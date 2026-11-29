@@ -4,8 +4,7 @@ Ferramenta que guia a aplicação da Soft Systems Methodology (SSM, Peter
 Checkland), estágio por estágio, e gera um relatório organizado e bem
 documentado, pronto para salvar em PDF.
 
-Versão: 2.0 (29/11/2026) — os 7 estágios da SSM + relatório.
-Próxima versão (v3): editor de figura rica na própria tela.
+Versão: 2.1 (29/11/2026) — os 7 estágios da SSM, editor de figura rica e relatório.
 
 ## Como usar
 1. Abra o arquivo `index.html` com dois cliques (Chrome, Edge, Firefox
@@ -13,11 +12,16 @@ Próxima versão (v3): editor de figura rica na própria tela.
 2. Na página **Início**, dê um título ao estudo.
 3. Siga os estágios pelo menu à esquerda. A bolinha indica a situação:
    cinza (vazio), amarela (em andamento), verde (completo).
-   - **Estágio 1**: descrição da situação, atores (por papel), preocupações,
-     conflitos e fontes de informação.
-   - **Estágio 2**: figura rica (envie a foto de um desenho) e as análises
-     1 (intervenção), 2 (sistema social) e 3 (sistema político).
-   - **Estágio 3**: uma definição-raiz por perspectiva, em 6 passos com
+   - **Estágio 1**: descrição da situação, atores (por papel) com o que cada
+     um quer e o que o preocupa, preocupações gerais, conflitos e fontes.
+   - **Estágio 2**: figura rica — desenhe no **editor** da própria página
+     (86 elementos em 9 grupos, com busca, setas, caneta livre, texto, cores, desfazer/refazer,
+     modelos prontos, "Trazer atores do Estágio 1", conferência da figura,
+     modo apresentação, baixar PNG) ou envie a foto de um desenho
+     feito à mão — e as análises 1 (intervenção), 2 (sistema social) e
+     3 (sistema político).
+   - **Estágio 3**: uma definição-raiz por perspectiva (dá para criar as
+     perspectivas a partir dos atores do Estágio 1), em 6 passos com
      perguntas simples (PQR, CATWOE e 3E), e a comparação entre perspectivas.
    - **Estágio 4**: um modelo conceitual por definição-raiz: atividades,
      dependências, monitoramento e controle (M1–M3) e diagrama automático.
@@ -61,7 +65,7 @@ relatório gerado com o exemplo.
 
 ## Ficha técnica
 - Linguagem: HTML, CSS e JavaScript (arquivo único, sem dependências).
-- Testes: `teste_automatico.py` (39 verificações com navegador automatizado).
+- Testes: `teste_automatico.py` (130 verificações com navegador automatizado).
 - A versão 1 (só definições-raiz) está guardada na pasta `v1/`.
 
 ## Referências

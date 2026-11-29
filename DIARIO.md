@@ -155,3 +155,77 @@
 - Com o NIT: titularidade, criadores e códigos do INPI; recalcular o hash
   se algo mudar depois do teste.
 - v3: editor de figura rica.
+
+## Sessão 3 — 29/11/2026 (domingo, 09h11–) — teste final do professor
+
+**Feito**
+- Estágio 1: preocupações agora são registradas **por ator** (nova coluna
+  "O que o preocupa" na lista de atores, ao lado de "O que quer"). As caixas
+  de texto da lista crescem conforme o conteúdo.
+- O antigo campo "Preocupações" virou "Preocupações gerais ou compartilhadas
+  (opcional)", para o que é de vários atores ou da situação como um todo.
+- Relatório: tabela "Atores envolvidos, seus interesses e preocupações"
+  (3 colunas); preocupações gerais logo abaixo, só se preenchidas.
+- Exemplo fictício: preocupações distribuídas entre os 6 atores + 2 gerais.
+- Arquivos salvos antes continuam abrindo: o texto antigo vai para o campo geral.
+- Testes: 84/84 (5 novos). `relatorio-exemplo.pdf` regenerado; hash SHA-512
+  recalculado em `registro/`.
+
+**Decisões**
+- Estágio 1 conta como completo quando pelo menos um ator tem preocupação
+  registrada (não exige de todos, para não travar o levantamento).
+
+**Editor de figura rica (09h40–) — antecipado a pedido do professor, versão completa**
+- Spec, plano e tarefas em `01-guia-ssm/spec-editor-figura-rica.md`.
+- Editor na própria página (Estágio 2): biblioteca de 43 elementos próprios em
+  6 grupos (incl. cadeias produtivas: lavoura, salina, armazém, caminhão, navio,
+  consumidor, pesca, meio ambiente, água); seta, seta dupla, influência
+  (tracejada) e linha, com texto; caneta livre; texto livre; mover, tamanho,
+  duplicar, frente/trás, apagar; 7 cores, 3 espessuras, tamanho do texto;
+  desfazer/refazer (também Ctrl+Z/Ctrl+Y); teclado (Delete, setas, Ctrl+D).
+- "Trazer atores do Estágio 1": boneco por ator + balão com a preocupação dele.
+- "Baixar imagem (PNG)". Área de desenho se ajusta à janela (também estreita).
+- O desenho é guardado como lista de elementos (editável depois) e convertido
+  em SVG para tela, relatório e PDF. Ao abrir arquivo, tudo é conferido
+  (textos tratados como texto; elementos desconhecidos descartados).
+- Foto continua possível; foto e desenho se substituem, com aviso.
+- Exemplo fictício refeito no editor. Versão do app: 2.1.
+- Testes: 112/112 (28 novos). PDF de exemplo e hash SHA-512 atualizados.
+
+**Decisões (editor)**
+- Uma figura por estudo; letra "à mão" (Comic Sans) com reserva sem serifa
+  em computadores que não a têm (Linux).
+- Ficam para depois: ligações que acompanham os elementos ao movê-los; várias
+  figuras por estudo; importar ícones próprios.
+
+**Biblioteca ampliada (10h00–) — a pedido do professor**
+- De 43 para 86 elementos, em 9 grupos. Novos grupos: Relações e comunicação;
+  Logística e transporte; Energia e meio ambiente. Novos elementos em Pessoas,
+  Lugares, Cadeias produtivas (fazenda, trator, gado, grãos), Recursos e regras
+  (indicador, cronograma, restrição, solução, manutenção, capacitação) e
+  Formas (nota adesiva, círculo, seta larga).
+- Caixa "Procurar elemento" na biblioteca (ignora acentos).
+- Testes: 115/115. PDF de exemplo e hash SHA-512 atualizados.
+
+**Inovações simples (10h06–) — professor escolheu 4 de 6 sugestões**
+- Modelos prontos de figura (cadeia produtiva, serviço público, projeto):
+  aparecem só com o desenho vazio, num cartão "Como você quer começar?",
+  junto com "Atores do Estágio 1" e "Começar em branco".
+- "Conferir a figura: X de 6": pessoas, estrutura, processos, o que pensam,
+  conflitos e observador (Checkland); recolhida numa linha, com dica do que falta.
+  Os modelos deixam "conflitos" de propósito para o grupo preencher.
+- Modo apresentação (tela cheia, sem menus; Esc sai), no editor e no Estágio 2.
+- Estágio 3: "Criar perspectivas a partir dos atores" (só aparece quando há
+  ator sem perspectiva; reaproveita a "Perspectiva 1" vazia).
+- Testes: 130/130. PDF de exemplo e hash SHA-512 atualizados.
+
+**Decisões**
+- Princípio reforçado pelo professor: não poluir a tela; pensar sempre no
+  usuário mais leigo (cada recurso aparece só quando faz sentido).
+- Sugestões não escolhidas, para depois: ligações que acompanham os elementos;
+  encaixar na grade.
+
+**Falta**
+- Professor testar o editor e o restante do guia.
+- Enviar estas mudanças ao GitHub (aguardando autorização nesta sessão).
+- Com o NIT: titularidade, criadores e códigos do INPI.

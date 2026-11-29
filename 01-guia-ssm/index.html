@@ -53,8 +53,10 @@
   .campo{background:#fbfcfe;border:1px solid var(--borda);border-left:4px solid var(--primaria);border-radius:8px;padding:12px 14px 10px;margin:16px 0}
   .campo label.rotulo{margin-top:0;font-size:1.02rem}
   .campo .pergunta{margin:2px 0 8px}
-  .cab-atores{display:grid;grid-template-columns:1fr 1.6fr auto;gap:10px;font-size:.82rem;color:var(--suave);font-weight:600;margin-bottom:4px}
+  .cab-atores{display:grid;grid-template-columns:1fr 1.4fr 1.4fr auto;gap:10px;font-size:.82rem;color:var(--suave);font-weight:600;margin-bottom:4px}
   .cab-atores span:last-child{width:84px}
+  @media (max-width:720px){.cab-atores{display:none}.linha-ator{grid-template-columns:1fr;border-bottom:1px dashed var(--borda);padding-bottom:8px}}
+  .linha-ator textarea{min-height:38px;resize:none;overflow:hidden}
   label.rotulo{display:block;font-weight:600;margin-top:10px}
   .pergunta{display:block;color:var(--suave);font-size:.9rem;font-weight:400}
   input[type=text],textarea{width:100%;font:inherit;padding:7px 9px;border:1px solid var(--borda);border-radius:6px;background:#fff}
@@ -152,7 +154,7 @@
   .acao{background:#fff;border:1px solid var(--borda);border-radius:8px;padding:8px 12px;margin:8px 0 8px 36px}
   .acao-cab{display:flex;justify-content:space-between;align-items:center}
   @media (max-width:640px){.acao{margin-left:0}}
-  .linha-ator{display:grid;grid-template-columns:1fr 1.6fr auto;gap:10px;margin-bottom:10px;align-items:start}
+  .linha-ator{display:grid;grid-template-columns:1fr 1.4fr 1.4fr auto;gap:10px;margin-bottom:10px;align-items:start}
   details.saiba ul{margin:4px 0 4px 18px;padding:0}
   .figura-box{border:2px dashed var(--borda);border-radius:10px;padding:14px;text-align:center;background:#fbfcfe}
   .figura-box img{max-width:100%;max-height:520px;border-radius:6px}
@@ -162,6 +164,74 @@
   dl.glossario dt{font-weight:700;margin-top:8px}
   dl.glossario dd{margin:0}
   .pre{white-space:pre-wrap}
+  /* ---------- Editor de figura rica ---------- */
+  .ed-fundo{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(15,23,42,.55);z-index:40;display:flex;padding:8px}
+  .ed-fundo[hidden]{display:none}
+  .ed-janela{background:#fff;border-radius:12px;flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+  .ed-topo{display:flex;flex-wrap:wrap;align-items:center;padding:6px 10px;background:var(--primaria);color:#fff}
+  .ed-topo h2{color:#fff;margin:0 14px 0 4px;font-size:1.05rem}
+  .ed-topo .grupo-b{display:flex;flex-wrap:wrap;margin:2px 10px 2px 0}
+  .ed-topo .grupo-b > *{margin:2px}
+  .ed-topo button{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.35);padding:5px 10px}
+  .ed-topo button:hover{background:rgba(255,255,255,.25)}
+  .ed-topo button.perigo{color:#ffd6d6}
+  .ed-topo button.concluir{background:#fff;color:var(--primaria);font-weight:700;margin-left:auto;padding:7px 16px}
+  .ed-corpo{flex:1;display:grid;grid-template-columns:236px 1fr;min-height:0}
+  .ed-paleta{border-right:1px solid var(--borda);overflow:auto;padding:6px 8px 12px;background:#fafbfc}
+  .ed-paleta h4{font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:var(--suave);margin:12px 2px 4px}
+  .ed-grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:4px;gap:4px}
+  .ed-grade button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:4px 2px;font-size:.66rem;line-height:1.15;min-height:64px;background:#fff}
+  #edBusca{width:100%;font:inherit;font-size:.85rem;padding:6px 8px;border:1px solid var(--borda);border-radius:6px;margin-bottom:2px}
+  .ed-cat[hidden], .ed-grade button[hidden]{display:none}
+  .ed-grade button svg{width:30px;height:30px;margin-bottom:3px;flex:0 0 auto}
+  .ed-ferr button.ativo{background:var(--primaria-clara);border-color:var(--primaria);color:var(--primaria);font-weight:700}
+  .ed-area{display:flex;flex-direction:column;min-width:0;min-height:0}
+  #edTela{flex:1;min-height:0;overflow:auto;background:#e3e8ee;padding:10px;text-align:center;position:relative}
+  #edTela svg{display:inline-block;vertical-align:top;box-shadow:0 1px 5px rgba(0,0,0,.25);touch-action:none;-webkit-user-select:none;user-select:none;cursor:default}
+  #edTela svg [data-id]{cursor:move}
+  #edTela.desenhar svg, #edTela.desenhar svg [data-id]{cursor:crosshair}
+  .ed-props{border-top:1px solid var(--borda);padding:6px 10px;display:flex;flex-wrap:wrap;align-items:flex-start;background:#fafbfc}
+  .ed-prop{margin:3px 14px 3px 0}
+  .ed-rot{display:block;font-size:.75rem;color:var(--suave);font-weight:600;margin-bottom:3px}
+  .ed-prop-texto{flex:1 1 260px;max-width:440px}
+  .ed-prop-texto textarea{min-height:44px}
+  .ed-cores{display:flex}
+  .ed-cor{width:28px;height:28px;border-radius:50%;padding:0;margin-right:5px;border:2px solid #fff;box-shadow:0 0 0 1px var(--borda)}
+  .ed-cor.ativa{box-shadow:0 0 0 3px var(--primaria)}
+  .ed-mini{display:flex}
+  .ed-mini button{margin-right:4px;padding:4px 9px}
+  .ed-mini button.ativa{background:var(--primaria-clara);border-color:var(--primaria);color:var(--primaria);font-weight:700}
+  .ed-dica{flex-basis:100%;margin:4px 0 0;font-size:.85rem;color:var(--suave)}
+    .ed-telawrap{flex:1;min-height:0;display:flex;position:relative}
+  #edTela{flex:1}
+  .ed-modelos{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(227,232,238,.92);display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto}
+  .ed-modelos[hidden], .ed-conferir[hidden], .apresentacao[hidden]{display:none}
+  .ed-modelos-caixa{background:#fff;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.18);padding:18px 20px;max-width:640px;width:100%}
+  .ed-modelos-caixa h3{margin:0 0 4px;color:var(--primaria)}
+  .ed-opcoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));grid-gap:8px;gap:8px;margin:12px 0}
+  .ed-opcoes button{text-align:left;padding:10px 12px;line-height:1.3}
+  .ed-opcoes button strong{display:block;color:var(--primaria);margin-bottom:2px}
+  .ed-opcoes button span{font-size:.82rem;color:var(--suave)}
+  .ed-rodape{display:flex;flex-wrap:wrap;background:#fafbfc;padding:0 12px 6px}
+  .ed-rodape > details{margin:2px 24px 2px 0;font-size:.85rem}
+  .ed-rodape > #edConferir{flex:1 1 520px}
+  .ed-rodape summary{cursor:pointer;color:var(--primaria)}
+  .ed-rodape ul{margin:4px 0;padding-left:20px}
+  .ed-conf{list-style:none;padding-left:4px !important;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));grid-gap:2px 16px;gap:2px 16px;max-height:118px;overflow:auto}
+  .ed-conf li{margin:1px 0}
+  .ed-conf .sim{color:#1d6b38}
+  .ed-conf .nao{color:var(--suave)}
+  .ed-conf small{display:block;margin-left:18px;color:var(--suave);font-size:.78rem;line-height:1.25}
+  .apresentacao{position:fixed;top:0;left:0;right:0;bottom:0;background:#fff;z-index:70;display:flex;align-items:center;justify-content:center}
+  .apresentacao img{max-width:100%;max-height:100%;object-fit:contain}
+  .apresentacao button{position:absolute;top:10px;right:10px;opacity:.75}
+  .apresentacao button:hover{opacity:1}
+  @media (max-width:820px){
+    .ed-corpo{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+    .ed-paleta{max-height:150px;border-right:0;border-bottom:1px solid var(--borda)}
+    .ed-grade{grid-template-columns:repeat(auto-fill,minmax(70px,1fr))}
+    .ed-topo button.concluir{margin-left:0}
+  }
   /* ---------- Relatório ---------- */
   #relatorio{background:#fff;border:1px solid var(--borda);border-radius:10px;padding:30px 40px;font-family:Georgia,"Times New Roman",serif;font-size:11.5pt;line-height:1.55;color:#111}
   #relatorio h1{font-size:20pt;margin:0 0 8px;color:#111}
@@ -256,7 +326,7 @@ window.onerror = function(msg, arq, linha){
 </script>
 <script>
 "use strict";
-const VERSAO_APP = "2.0";
+const VERSAO_APP = "2.1";
 const CHAVE_LOCAL = "guia-ssm-estudo";
 
 /* =====================================================================
@@ -268,10 +338,10 @@ const AJUDA = {
     explica:"Conte a situação como uma história, sem tentar ainda dizer qual é “o problema”. Inclua fatos, números e episódios marcantes.",
     exemplo:"As filas no almoço passam de 40 minutos, sobra muita comida no fim do dia e a administração precisa reduzir custos.",
     erro:"Começar já pela solução (“precisamos de um novo sistema de senhas”)."},
-  "e1.preocupacoes":{nome:"Preocupações", pergunta:"O que preocupa cada grupo? (uma por linha)",
-    explica:"Liste as inquietações, queixas e expectativas que aparecem nas conversas e documentos.",
-    exemplo:"Estudantes perdem o início das aulas da tarde.\nPró-reitoria teme estourar o orçamento.",
-    erro:"Misturar preocupações com soluções propostas."},
+  "e1.preocupacoes":{nome:"Preocupações gerais ou compartilhadas (opcional)", pergunta:"Há preocupações que não são de um ator só, ou que todos compartilham? (uma por linha)",
+    explica:"As preocupações de cada ator ficam na lista de atores, acima. Use este campo para o que é de vários atores ao mesmo tempo ou da situação como um todo.",
+    exemplo:"A situação pode virar notícia no jornal local.\nO contrato com a empresa terceirizada vence no próximo ano.",
+    erro:"Repetir aqui o que já está na lista de atores, ou misturar preocupações com soluções propostas."},
   "e1.conflitos":{nome:"Conflitos e tensões", pergunta:"Onde os interesses se chocam?",
     explica:"Conflitos são pontos em que o que um grupo quer atrapalha o que outro quer. Eles costumam virar símbolos (espadas cruzadas) na figura rica.",
     exemplo:"Reduzir custos (pró-reitoria) × ampliar o cardápio e o horário (estudantes).",
@@ -389,7 +459,7 @@ function novoEstudo(){
   return {formato:"guia-ssm", versao:2,
     estudo:{titulo:"", instituicao:"", versaoRelatorio:"1.0"},
     e1:{descricao:"", atores:[], preocupacoes:"", conflitos:"", fontes:""},
-    e2:{imagem:null, legenda:"", a1cliente:"", a1solucionador:"", a1donos:"", a2papeis:"", a2normas:"", a2valores:"", a3poder:"", a3uso:""},
+    e2:{imagem:null, desenho:null, legenda:"", a1cliente:"", a1solucionador:"", a1donos:"", a2papeis:"", a2normas:"", a2valores:"", a3poder:"", a3uso:""},
     e3:{perspectivas:[p], ativa:p.id},
     e4:{modelos:{}},
     e5:{comp:{}},
@@ -446,7 +516,7 @@ function itensEstagio(id){
   if (id === "e1") return [
     ["Descrição da situação", preenchido(e1.descricao)],
     ["Atores (pelo menos um)", e1.atores.some(a => preenchido(a.papel))],
-    ["Preocupações", preenchido(e1.preocupacoes)],
+    ["Preocupações (de pelo menos um ator)", e1.atores.some(a => preenchido(a.preocupacao))],
     ["Conflitos e tensões", preenchido(e1.conflitos)],
     ["Fontes de informação", preenchido(e1.fontes)]];
   if (id === "e2") return [
@@ -536,6 +606,8 @@ function saibaMaisAtores(){
       el("p",null, el("strong",null,"Exemplo (cadeia produtiva): "), "pequenos produtores, cooperativa, atravessadores, indústria beneficiadora, varejo, consumidores, órgão ambiental."),
       el("p",null, el("strong",null,"Erro comum: "), "listar só quem manda e esquecer quem sofre as consequências sem ter voz — ou usar nomes de pessoas (prefira o papel: “coordenadora do curso”, não o nome dela).")));
 }
+/* Faz a caixa de texto crescer conforme o conteúdo */
+function crescer(t){ t.style.height = "auto"; t.style.height = (t.scrollHeight + 2) + "px"; }
 /* Campo ligado ao estado por um "caminho" (ex.: "e1.descricao") */
 function campoTexto(caminho, chaveAjuda, opcoes = {}){
   const a = AJUDA[chaveAjuda || caminho];
@@ -674,22 +746,26 @@ function paginaE1(c){
       const papel = el("input",{type:"text", placeholder:"Papel ou grupo (ex.: estudantes)", "aria-label":"Papel ou grupo do ator " + (i+1)});
       papel.value = a.papel;
       papel.addEventListener("input", () => { a.papel = papel.value; alterou(); });
-      const vis = el("input",{type:"text", placeholder:"O que quer ou como vê a situação", "aria-label":"Interesse do ator " + (i+1)});
+      const vis = el("textarea",{rows:1, class:"ator-int", placeholder:"O que quer ou como vê a situação", "aria-label":"Interesse do ator " + (i+1)});
       vis.value = a.interesse;
-      vis.addEventListener("input", () => { a.interesse = vis.value; alterou(); });
-      listaAtores.append(el("div",{class:"linha-ator"}, papel, vis,
+      vis.addEventListener("input", () => { a.interesse = vis.value; crescer(vis); alterou(); });
+      const preo = el("textarea",{rows:1, class:"ator-preo", placeholder:"O que o preocupa (ex.: perder o início das aulas)", "aria-label":"Preocupações do ator " + (i+1)});
+      preo.value = a.preocupacao || "";
+      preo.addEventListener("input", () => { a.preocupacao = preo.value; crescer(preo); alterou(); });
+      listaAtores.append(el("div",{class:"linha-ator"}, papel, vis, preo,
         el("button",{class:"perigo", title:"Remover este ator", onclick:()=>{ estado.e1.atores.splice(i,1); alterou(); desenharAtores(); }}, "Remover")));
     });
+    setTimeout(() => Array.prototype.forEach.call(listaAtores.querySelectorAll("textarea"), crescer), 0);
   }
   desenharAtores();
   c.append(el("section",{class:"cartao"},
     el("h2",null,"Estágio 1 — " + est.titulo), blocoExplica(est),
     campoTexto("e1.descricao", null, {linhas:5}),
     el("div",{class:"campo", id:"campoAtores"},
-      el("label",{class:"rotulo"},"Atores envolvidos", el("span",{class:"pergunta"},"Quem participa ou é afetado? Use papéis ou grupos — nunca nomes de pessoas.")),
-      el("div",{class:"cab-atores"}, el("span",null,"Papel ou grupo"), el("span",null,"O que quer / como vê a situação"), el("span")),
+      el("label",{class:"rotulo"},"Atores envolvidos", el("span",{class:"pergunta"},"Quem participa ou é afetado? Para cada ator, registre o que ele quer e o que o preocupa. Use papéis ou grupos — nunca nomes de pessoas.")),
+      el("div",{class:"cab-atores"}, el("span",null,"Papel ou grupo"), el("span",null,"O que quer / como vê a situação"), el("span",null,"O que o preocupa"), el("span")),
       listaAtores,
-      el("button",{class:"primario", onclick:()=>{ estado.e1.atores.push({papel:"",interesse:""}); alterou(); desenharAtores(); const ult = listaAtores.querySelector(".linha-ator:last-child input"); if (ult) ult.focus(); }}, "+ Ator"),
+      el("button",{class:"primario", onclick:()=>{ estado.e1.atores.push({papel:"",interesse:"",preocupacao:""}); alterou(); desenharAtores(); const ult = listaAtores.querySelector(".linha-ator:last-child input"); if (ult) ult.focus(); }}, "+ Ator"),
       saibaMaisAtores()),
     campoTexto("e1.preocupacoes", null, {linhas:4}),
     campoTexto("e1.conflitos"),
@@ -705,21 +781,29 @@ function paginaE2(c){
   const caixa = el("div",{class:"figura-box", id:"caixaFigura"});
   function desenharFigura(){
     caixa.innerHTML = "";
+    const desenho = !!estado.e2.desenho;
+    const abrir = () => abrirEditor(() => { desenharFigura(); desenharMenu(); notificar(estado.e2.imagem ? "Figura rica guardada." : "O desenho ficou vazio: nenhuma figura foi guardada."); });
     if (estado.e2.imagem){
       caixa.append(el("img",{src:estado.e2.imagem, alt:"Figura rica"}),
+        el("p",{class:"dica", style:"margin:6px 0 0"}, desenho ? "Figura desenhada no editor — pode ser editada a qualquer momento." : "Figura enviada como imagem (foto ou desenho de outro programa)."),
         el("div",{class:"acoes", style:"justify-content:center"},
-          el("button",{onclick:()=>$("arqImagem").click()},"Trocar imagem"),
-          el("button",{class:"perigo", onclick:async()=>{ if (await perguntar("Remover a figura rica?",{ok:"Remover",perigo:true})){ estado.e2.imagem = null; alterou(); desenharFigura(); } }},"Remover imagem")));
+          desenho ? el("button",{class:"primario", id:"btnEditarDesenho", onclick:abrir},"Editar desenho")
+                  : el("button",{id:"btnDesenhar", onclick:async()=>{ if (await perguntar("Desenhar a figura no editor? A imagem enviada será substituída pelo desenho assim que você colocar o primeiro elemento.",{ok:"Desenhar"})) abrir(); }},"Desenhar no lugar da imagem"),
+          el("button",{id:"btnApresentar", title:"Mostrar a figura em tela cheia, para projetar numa oficina", onclick:()=>apresentar(estado.e2.imagem)},"Apresentar"),
+          el("button",{onclick:async()=>{ if (desenho && !await perguntar("Enviar uma imagem no lugar do desenho? O desenho será substituído.",{ok:"Continuar"})) return; $("arqImagem").click(); }}, desenho ? "Usar uma foto no lugar" : "Trocar imagem"),
+          el("button",{class:"perigo", onclick:async()=>{ if (await perguntar("Remover a figura rica?",{ok:"Remover",perigo:true})){ estado.e2.imagem = null; estado.e2.desenho = null; alterou(); desenharFigura(); } }},"Remover figura")));
     } else {
-      caixa.append(el("p",null,"Nenhuma figura rica ainda."),
-        el("button",{class:"primario", onclick:()=>$("arqImagem").click()},"Escolher imagem (foto ou desenho)"),
-        el("p",{class:"dica", style:"margin-top:8px"},"Formatos: JPG, PNG, WEBP ou GIF. A imagem é reduzida automaticamente e fica só no seu computador."));
+      caixa.append(el("p",null,"Nenhuma figura rica ainda. Você pode desenhar aqui mesmo ou enviar a foto de um desenho feito à mão."),
+        el("div",{class:"acoes", style:"justify-content:center"},
+          el("button",{class:"primario grande", id:"btnDesenhar", onclick:abrir},"✏ Desenhar figura rica"),
+          el("button",{class:"grande", onclick:()=>$("arqImagem").click()},"Enviar foto ou imagem")),
+        el("p",{class:"dica", style:"margin-top:8px"},"Fotos: JPG, PNG, WEBP ou GIF. A imagem é reduzida automaticamente e fica só no seu computador."));
     }
   }
   desenharFigura();
   $("arqImagem").onchange = e => {
     const f = e.target.files[0]; e.target.value = ""; if (!f) return;
-    reduzirImagem(f).then(url => { estado.e2.imagem = url; alterou(); desenharFigura(); })
+    reduzirImagem(f).then(url => { estado.e2.imagem = url; estado.e2.desenho = null; alterou(); desenharFigura(); })
       .catch(() => avisar("Não foi possível ler esta imagem. Tente outro arquivo (JPG ou PNG)."));
   };
   c.append(el("section",{class:"cartao"},
@@ -727,7 +811,16 @@ function paginaE2(c){
     el("h3",null,"Figura rica"),
     el("div",{class:"explica"},
       el("p",null,"A ", el("strong",null,"figura rica"), " é um desenho livre da situação: pessoas (bonecos), organizações, processos, balões com o que cada um pensa, e símbolos para conflitos (como espadas cruzadas). Não precisa ser bonito — precisa mostrar relações e tensões que um texto esconde."),
-      el("p",null,"Dica: desenhe à mão, com o grupo, numa folha grande; depois fotografe e envie aqui. Um editor de desenho na própria tela virá na versão 3.")),
+      el("p",null,"Você pode desenhar no editor da própria página (bonecos, organizações, elementos de cadeias produtivas, balões, setas, caneta livre) ou desenhar à mão com o grupo, numa folha grande, e enviar a foto."),
+      el("p",null,"Dica: no editor, você pode começar de um modelo pronto (cadeia produtiva, serviço público ou projeto) ou trazer os atores do Estágio 1. A linha “Conferir a figura”, embaixo, mostra o que ainda falta.")),
+    el("details",{class:"saiba"}, el("summary",null,"Saiba mais — o que costuma aparecer numa figura rica"),
+      el("div",null,
+        el("p",null, el("strong",null,"Estrutura: "), "organizações, setores, instalações, quem depende de quem."),
+        el("p",null, el("strong",null,"Processos: "), "o que acontece e circula — produtos, dinheiro, informação, pessoas (setas)."),
+        el("p",null, el("strong",null,"Pessoas e papéis: "), "os atores, sempre por papel ou grupo, e o que pensam (balões)."),
+        el("p",null, el("strong",null,"Clima e relações: "), "preocupações, conflitos (espadas cruzadas), alianças, tensões, valores."),
+        el("p",null, el("strong",null,"Quem estuda: "), "inclua também o grupo que conduz o estudo (o observador): ele faz parte da situação."),
+        el("p",null, el("strong",null,"Erro comum: "), "transformar a figura num organograma ou fluxograma “limpo”. A figura rica mostra também o que é confuso, informal e político."))),
     caixa,
     campoTexto("e2.legenda", null, {linhas:2})
   ));
@@ -767,8 +860,663 @@ function reduzirImagem(arquivo){
 }
 
 /* =====================================================================
+   EDITOR DE FIGURA RICA
+   O desenho é uma lista de elementos; a imagem (SVG) é gerada a partir dela.
+   ===================================================================== */
+const ED_W = 1200, ED_H = 800;
+const FONTE_MAO = "'Comic Sans MS','Comic Neue','Segoe Print','Chalkboard SE','Ubuntu','DejaVu Sans',Arial,sans-serif";
+const CORES_ED = [["#222222","Preto"],["#c0392b","Vermelho"],["#1f5fa8","Azul"],["#2e7d32","Verde"],["#d35400","Laranja"],["#6a3d9a","Roxo"],["#7a7a7a","Cinza"]];
+const ESPESSURAS = [[2,"Fina"],[3,"Média"],[6,"Grossa"]];
+const LINHAS_ED = {seta:"Seta", dupla:"Seta dupla", tracejada:"Influência (tracejada)", linha:"Linha"};
+const escSvg = t => String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+const r1 = v => Math.round(v * 10) / 10;
+
+function figurinha(cx, topo, s){
+  const r = 10*s, hy = topo + r, by = hy + r, ey = by + 30*s, ly = ey + 26*s;
+  return '<circle cx="'+r1(cx)+'" cy="'+r1(hy)+'" r="'+r1(r)+'" {B}/><path d="M'+r1(cx)+' '+r1(by)+' V'+r1(ey)+' M'+r1(cx-17*s)+' '+r1(by+12*s)+' H'+r1(cx+17*s)+' M'+r1(cx)+' '+r1(ey)+' L'+r1(cx-13*s)+' '+r1(ly)+' M'+r1(cx)+' '+r1(ey)+' L'+r1(cx+13*s)+' '+r1(ly)+'"/>';
+}
+function planta(x){
+  return '<path d="M'+x+' 88 V42 M'+x+' 58 Q'+(x-13)+' 54 '+(x-15)+' 44 M'+x+' 58 Q'+(x+13)+' 54 '+(x+15)+' 44 M'+x+' 72 Q'+(x-11)+' 68 '+(x-13)+' 60 M'+x+' 72 Q'+(x+11)+' 68 '+(x+13)+' 60"/>';
+}
+function poligonoEstrela(n, rExt, rInt, cx, cy, giro){
+  const p = [];
+  for (let i = 0; i < n*2; i++){ const a = giro + i*Math.PI/n, r = i%2 ? rInt : rExt; p.push(r1(cx + r*Math.cos(a)) + "," + r1(cy + r*Math.sin(a))); }
+  return p.join(" ");
+}
+function engrenagem(){
+  const p = [];
+  for (let i = 0; i < 8; i++){
+    const a = i * Math.PI/4;
+    [[-0.26,32],[-0.16,44],[0.16,44],[0.26,32]].forEach(([d,r]) => p.push(r1(50 + r*Math.cos(a+d)) + "," + r1(50 + r*Math.sin(a+d))));
+  }
+  return p.join(" ");
+}
+function raiosSol(){
+  let d = "";
+  for (let i = 0; i < 8; i++){ const a = i*Math.PI/4; d += "M"+r1(50+29*Math.cos(a))+" "+r1(50+29*Math.sin(a))+" L"+r1(50+43*Math.cos(a))+" "+r1(50+43*Math.sin(a))+" "; }
+  return '<path d="'+d.trim()+'"/>';
+}
+function multidao(){
+  let d = "";
+  [[16,24],[39,22],[62,24],[85,22],[27,50],[50,48],[73,50]].forEach(([x,y]) => {
+    d += '<circle cx="'+x+'" cy="'+y+'" r="8" {B}/><path d="M'+(x-14)+' '+(y+28)+' Q'+x+' '+(y+8)+' '+(x+14)+' '+(y+28)+' Z" {B}/>';
+  });
+  return d;
+}
+const POLEGAR = '<path d="M10 46 H26 V90 H10 Z" {T}/><path d="M26 50 L42 46 L50 18 Q60 14 60 28 L56 42 H84 Q92 44 90 54 L84 82 Q82 90 72 90 H26" {B}/>';
+const ROSTO = '<circle cx="50" cy="50" r="40" {B}/><circle cx="36" cy="42" r="3" fill="{C}"/><circle cx="64" cy="42" r="3" fill="{C}"/>';
+
+/* Biblioteca: cada símbolo é desenhado numa caixa de 100 × 100.
+   livre = largura e altura independentes; dentro = área do texto (senão, texto abaixo);
+   topo = texto no canto superior; vazado = só a borda responde ao clique. */
+const SIMBOLOS = [
+  {id:"pessoa", nome:"Pessoa", cat:"Pessoas", w:70, h:90, d:figurinha(50,6,1.1)},
+  {id:"grupo", nome:"Grupo de pessoas", cat:"Pessoas", w:120, h:100, d:figurinha(22,24,.8)+figurinha(78,24,.8)+figurinha(50,8,.95)},
+  {id:"lider", nome:"Líder / quem decide", cat:"Pessoas", w:70, h:90, d:figurinha(50,20,.95)+'<path d="M38 18 V7 L44 12 L50 4 L56 12 L62 7 V18 Z" {T}/>'},
+  {id:"feliz", nome:"Satisfeito", cat:"Pessoas", w:70, h:70, d:ROSTO+'<path d="M32 60 Q50 76 68 60"/>'},
+  {id:"preocupado", nome:"Preocupado", cat:"Pessoas", w:70, h:70, d:ROSTO+'<path d="M30 30 L42 34 M58 34 L70 30 M34 70 Q50 58 66 70"/>'},
+  {id:"bravo", nome:"Insatisfeito", cat:"Pessoas", w:70, h:70, d:ROSTO+'<path d="M30 28 L43 36 M57 36 L70 28 M34 70 L42 64 L50 70 L58 64 L66 70"/>'},
+  {id:"trabalhador", nome:"Trabalhador / operário", cat:"Pessoas", w:70, h:90, d:figurinha(50,20,.95)+'<path d="M38 28 Q38 13 50 13 Q62 13 62 28 Z" {T}/><path d="M34 28 H66"/>'},
+  {id:"estudante", nome:"Estudante", cat:"Pessoas", w:70, h:90, d:figurinha(50,22,.92)+'<path d="M50 6 L74 14 L50 22 L26 14 Z" {T}/><path d="M74 14 V24"/>'},
+  {id:"idoso", nome:"Idoso", cat:"Pessoas", w:70, h:90, d:figurinha(44,8,1.05)+'<path d="M62 42 Q70 42 70 50 V92"/>'},
+  {id:"multidao", nome:"Multidão / população", cat:"Pessoas", w:120, h:90, d:multidao()},
+
+  {id:"acordo", nome:"Acordo / parceria", cat:"Relações e comunicação", w:100, h:80, d:'<rect x="2" y="34" width="16" height="28" {T}/><rect x="82" y="34" width="16" height="28" {T}/><path d="M18 40 L42 32 L60 40 L50 48 L40 44 M82 38 L64 38 M18 58 L32 70 Q36 74 40 70 M38 76 Q42 80 46 76 M46 82 Q50 86 54 82 L82 58"/>'},
+  {id:"reuniao", nome:"Reunião / negociação", cat:"Relações e comunicação", w:100, h:90, d:'<ellipse cx="50" cy="54" rx="28" ry="15" {T}/><circle cx="50" cy="20" r="9" {B}/><circle cx="10" cy="54" r="9" {B}/><circle cx="90" cy="54" r="9" {B}/><circle cx="50" cy="88" r="9" {B}/>'},
+  {id:"megafone", nome:"Reivindicação / protesto", cat:"Relações e comunicação", w:90, h:80, d:'<path d="M14 40 H30 L74 16 V84 L30 60 H14 Z" {T}/><path d="M30 60 L36 84 H46 L42 64 M84 38 L94 32 M84 50 H96 M84 62 L94 68"/>'},
+  {id:"envelope", nome:"Mensagem / informação", cat:"Relações e comunicação", w:90, h:65, d:'<rect x="6" y="22" width="88" height="58" rx="4" {B}/><path d="M6 24 L50 56 L94 24"/>'},
+  {id:"celular", nome:"Celular / aplicativo", cat:"Relações e comunicação", w:55, h:90, d:'<rect x="28" y="6" width="44" height="88" rx="8" {B}/><path d="M42 13 H58"/><rect x="34" y="20" width="32" height="56" {T}/><circle cx="50" cy="85" r="3"/>'},
+  {id:"corrente", nome:"Elo / dependência", cat:"Relações e comunicação", w:100, h:50, d:'<rect x="6" y="32" width="52" height="30" rx="15"/><rect x="42" y="38" width="52" height="30" rx="15"/>'},
+  {id:"ideia", nome:"Ideia / proposta", cat:"Relações e comunicação", w:70, h:90, d:'<path d="M36 64 Q20 52 22 34 Q26 10 50 10 Q74 10 78 34 Q80 52 64 64 V74 H36 Z" {T}/><path d="M38 82 H62 M42 90 H58 M44 46 L50 54 L56 46"/>'},
+  {id:"alvo", nome:"Objetivo / meta", cat:"Relações e comunicação", w:80, h:80, d:'<circle cx="46" cy="54" r="40" {B}/><circle cx="46" cy="54" r="26"/><circle cx="46" cy="54" r="12" {T}/><path d="M46 54 L90 10 M78 10 H90 V22"/>'},
+  {id:"aprovado", nome:"Aprovação / apoio", cat:"Relações e comunicação", w:75, h:75, d:POLEGAR},
+  {id:"reprovado", nome:"Rejeição / oposição", cat:"Relações e comunicação", w:75, h:75, d:'<g transform="rotate(180 50 50)">'+POLEGAR+'</g>'},
+
+  {id:"organizacao", nome:"Organização / empresa", cat:"Organizações e lugares", w:90, h:90, d:'<rect x="20" y="10" width="60" height="84" {B}/><rect x="30" y="22" width="12" height="10"/><rect x="58" y="22" width="12" height="10"/><rect x="30" y="40" width="12" height="10"/><rect x="58" y="40" width="12" height="10"/><rect x="30" y="58" width="12" height="10"/><rect x="58" y="58" width="12" height="10"/><rect x="43" y="76" width="14" height="18"/>'},
+  {id:"publico", nome:"Órgão público / governo", cat:"Organizações e lugares", w:90, h:90, d:'<path d="M10 34 L50 8 L90 34 Z" {T}/><path d="M14 36 H86 M24 40 V84 M41 40 V84 M59 40 V84 M76 40 V84"/><rect x="12" y="84" width="76" height="9" {B}/>'},
+  {id:"escola", nome:"Universidade / escola", cat:"Organizações e lugares", w:90, h:90, d:'<path d="M50 18 L94 36 L50 54 L6 36 Z" {T}/><path d="M26 45 V66 Q50 80 74 66 V45 M94 36 V60"/><circle cx="94" cy="63" r="3" fill="{C}"/>'},
+  {id:"fabrica", nome:"Fábrica / indústria", cat:"Organizações e lugares", w:90, h:90, d:'<path d="M8 92 V50 L30 62 V50 L52 62 V50 L72 62 V22 H86 V92 Z" {B}/><path d="M80 14 q6 -6 12 -2 M72 8 q6 -6 12 -2"/><rect x="20" y="74" width="10" height="10"/><rect x="42" y="74" width="10" height="10"/>'},
+  {id:"comercio", nome:"Comércio / loja", cat:"Organizações e lugares", w:90, h:90, d:'<rect x="16" y="42" width="68" height="50" {B}/><path d="M10 26 H90 L86 42 H14 Z" {T}/><path d="M30 26 L28 42 M50 26 V42 M70 26 L72 42"/><rect x="42" y="62" width="16" height="30"/><rect x="22" y="54" width="14" height="14"/>'},
+  {id:"comunidade", nome:"Comunidade / moradias", cat:"Organizações e lugares", w:90, h:90, d:'<path d="M6 92 V58 L27 40 L48 58 V92 Z" {B}/><path d="M52 92 V50 L73 31 L94 50 V92 Z" {B}/><rect x="21" y="74" width="12" height="18"/><rect x="67" y="70" width="12" height="22"/>'},
+  {id:"restaurante", nome:"Refeição / restaurante", cat:"Organizações e lugares", w:90, h:90, d:'<circle cx="50" cy="55" r="28" {B}/><circle cx="50" cy="55" r="18"/><path d="M12 22 V90 M6 22 V38 Q12 46 18 38 V22 M88 22 Q76 40 82 56 H88 V90"/>'},
+  {id:"hospital", nome:"Hospital / saúde", cat:"Organizações e lugares", w:90, h:90, d:'<rect x="12" y="22" width="76" height="72" {B}/><path d="M44 34 H56 V44 H66 V56 H56 V66 H44 V56 H34 V44 H44 Z" {T}/><path d="M40 94 V80 H60 V94"/>'},
+  {id:"cidade", nome:"Cidade / centro urbano", cat:"Organizações e lugares", w:110, h:90, d:'<path d="M4 94 V54 H22 V30 H40 V60 H52 V16 H72 V44 H84 V36 H96 V94 Z" {B}/><path d="M28 40 h6 M28 50 h6 M58 26 h8 M58 36 h8 M58 46 h8 M10 64 h6 M10 74 h6 M88 48 h4 M88 58 h4"/>'},
+  {id:"feira", nome:"Feira / mercado local", cat:"Organizações e lugares", w:100, h:90, d:'<path d="M6 34 L18 14 H82 L94 34 Z" {T}/><path d="M6 34 Q18 44 30 34 Q42 44 50 34 Q62 44 70 34 Q82 44 94 34 M16 38 V92 M84 38 V92 M10 66 H90"/><circle cx="34" cy="59" r="5" {T}/><circle cx="50" cy="59" r="5" {T}/><circle cx="66" cy="59" r="5" {T}/>'},
+
+  {id:"lavoura", nome:"Lavoura / produção agrícola", cat:"Cadeias produtivas", w:100, h:90, d:'<path d="M4 90 H96"/>'+planta(22)+planta(50)+planta(78)},
+  {id:"fazenda", nome:"Fazenda / propriedade rural", cat:"Cadeias produtivas", w:90, h:90, d:'<path d="M10 92 V44 L30 22 H70 L90 44 V92 Z" {B}/><path d="M10 44 H90 M36 92 V60 H64 V92 M36 60 L64 92 M64 60 L36 92"/>'},
+  {id:"trator", nome:"Trator / mecanização", cat:"Cadeias produtivas", w:100, h:90, d:'<path d="M14 66 V40 H44 L50 20 H70 V48 H86 V66" {T}/><path d="M54 26 H66 V44 H54 Z"/><circle cx="30" cy="72" r="20" {B}/><circle cx="30" cy="72" r="6"/><circle cx="80" cy="80" r="12" {B}/>'},
+  {id:"gado", nome:"Gado / pecuária", cat:"Cadeias produtivas", w:80, h:85, d:'<path d="M30 30 Q50 22 70 30 L72 62 Q70 86 50 90 Q30 86 28 62 Z" {B}/><path d="M30 30 Q14 30 8 16 M70 30 Q86 30 92 16 M30 38 L14 46 M70 38 L86 46"/><ellipse cx="50" cy="76" rx="14" ry="9" {T}/><circle cx="40" cy="52" r="3" fill="{C}"/><circle cx="60" cy="52" r="3" fill="{C}"/>'},
+  {id:"graos", nome:"Grãos / safra", cat:"Cadeias produtivas", w:75, h:90, d:'<path d="M30 20 Q50 28 70 20 L66 10 H34 Z" {B}/><path d="M30 22 Q12 56 20 88 H80 Q88 56 70 22 Z" {T}/><path d="M50 44 V80 M50 52 Q42 48 40 40 M50 52 Q58 48 60 40 M50 64 Q42 60 40 52 M50 64 Q58 60 60 52 M50 76 Q42 72 40 64 M50 76 Q58 72 60 64"/>'},
+  {id:"salina", nome:"Salina / extração", cat:"Cadeias produtivas", w:100, h:90, d:'<path d="M4 72 H96 V92 H4 Z" {T}/><path d="M10 82 q6 -4 12 0 t12 0 M52 82 q6 -4 12 0 t12 0"/><path d="M12 72 L28 44 L44 72 Z M46 72 L64 34 L82 72 Z" {B}/><circle cx="86" cy="16" r="8"/>'},
+  {id:"armazem", nome:"Armazém / estoque", cat:"Cadeias produtivas", w:90, h:90, d:'<path d="M8 92 V40 L50 14 L92 40 V92 Z" {B}/><rect x="32" y="54" width="36" height="38"/><path d="M32 54 L68 92 M68 54 L32 92"/>'},
+  {id:"caminhao", nome:"Caminhão / transporte", cat:"Logística e transporte", w:110, h:90, d:'<rect x="4" y="30" width="58" height="44" {T}/><path d="M62 44 H80 L95 60 V74 H62 Z" {B}/><path d="M70 50 H79 L86 60 H70 Z"/><circle cx="22" cy="80" r="9" {B}/><circle cx="48" cy="80" r="9" {B}/><circle cx="80" cy="80" r="9" {B}/>'},
+  {id:"navio", nome:"Navio / porto", cat:"Logística e transporte", w:110, h:90, d:'<path d="M4 58 H96 L82 82 H18 Z" {B}/><rect x="18" y="38" width="20" height="20" {T}/><rect x="40" y="38" width="20" height="20" {T}/><rect x="64" y="24" width="16" height="34"/><path d="M4 92 q8 -5 16 0 t16 0 t16 0 t16 0 t16 0"/>'},
+  {id:"carrinho", nome:"Consumidor / mercado", cat:"Cadeias produtivas", w:90, h:90, d:'<path d="M4 18 H18 L30 66 H80 L90 32 H22"/><circle cx="38" cy="80" r="7" {B}/><circle cx="74" cy="80" r="7" {B}/>'},
+  {id:"peixe", nome:"Pesca / pescado", cat:"Cadeias produtivas", w:100, h:70, d:'<path d="M8 50 Q40 20 72 50 Q40 80 8 50 Z" {T}/><path d="M72 50 L94 32 V68 Z" {B}/><circle cx="26" cy="47" r="3" fill="{C}"/>'},
+  {id:"arvore", nome:"Meio ambiente / árvore", cat:"Energia e meio ambiente", w:90, h:90, d:'<rect x="44" y="60" width="12" height="32"/><path d="M50 64 C20 70 10 46 26 36 C22 16 44 6 54 16 C70 6 90 22 80 38 C94 50 80 70 50 64 Z" {T}/>'},
+  {id:"agua", nome:"Água / rio / mar", cat:"Energia e meio ambiente", w:100, h:70, d:'<path d="M6 30 q11 -10 22 0 t22 0 t22 0 t22 0 M6 52 q11 -10 22 0 t22 0 t22 0 t22 0 M6 74 q11 -10 22 0 t22 0 t22 0 t22 0"/>'},
+  {id:"aviao", nome:"Avião / carga aérea", cat:"Logística e transporte", w:85, h:85, d:'<path d="M50 6 Q56 6 56 18 V40 L94 60 V68 L56 58 V80 L68 88 V94 L50 90 L32 94 V88 L44 80 V58 L6 68 V60 L44 40 V18 Q44 6 50 6 Z" {T}/>'},
+  {id:"trem", nome:"Trem / ferrovia", cat:"Logística e transporte", w:75, h:90, d:'<rect x="14" y="10" width="72" height="66" rx="10" {B}/><rect x="22" y="20" width="56" height="22" {T}/><circle cx="32" cy="58" r="5"/><circle cx="68" cy="58" r="5"/><path d="M28 76 L16 94 M72 76 L84 94 M22 88 H78"/>'},
+  {id:"pacote", nome:"Pacote / carga", cat:"Logística e transporte", w:80, h:80, d:'<path d="M50 8 L90 26 V72 L50 92 L10 72 V26 Z" {B}/><path d="M10 26 L50 44 L90 26 M50 44 V92 M30 17 L70 35" /><path d="M70 35 V50" />'},
+  {id:"conteiner", nome:"Contêiner", cat:"Logística e transporte", w:110, h:70, d:'<rect x="4" y="22" width="92" height="58" {T}/><path d="M18 30 V72 M32 30 V72 M46 30 V72 M60 30 V72 M74 30 V72 M88 30 V72"/>'},
+  {id:"rota", nome:"Rota / trajeto", cat:"Logística e transporte", w:90, h:90, d:'<path d="M10 92 C10 60 84 70 80 40 C77 22 44 26 40 8" stroke-dasharray="10 8"/><circle cx="10" cy="92" r="6" fill="{C}"/><circle cx="40" cy="8" r="6" fill="{C}"/>'},
+  {id:"local", nome:"Local / localização", cat:"Logística e transporte", w:65, h:90, d:'<path d="M50 94 C30 64 18 52 18 36 A32 32 0 0 1 82 36 C82 52 70 64 50 94 Z" {T}/><circle cx="50" cy="36" r="12" {B}/>'},
+  {id:"sol", nome:"Sol / clima", cat:"Energia e meio ambiente", w:80, h:80, d:'<circle cx="50" cy="50" r="20" {T}/>'+raiosSol()},
+  {id:"solar", nome:"Energia solar", cat:"Energia e meio ambiente", w:100, h:80, d:'<path d="M16 20 H84 L94 70 H6 Z" {T}/><path d="M11 45 H89 M38 20 L34 70 M62 20 L66 70 M50 70 V92 M34 92 H66"/>'},
+  {id:"eolica", nome:"Energia eólica", cat:"Energia e meio ambiente", w:80, h:95, d:'<path d="M50 40 L46 94 H54 Z" {B}/><path d="M50 32 Q44 12 50 2 Q58 14 52 31 M54 38 Q74 40 84 52 Q66 56 54 41 M46 38 Q34 54 20 56 Q24 42 45 35" {T}/><circle cx="50" cy="36" r="5" {B}/>'},
+  {id:"gota", nome:"Gota / recurso hídrico", cat:"Energia e meio ambiente", w:65, h:85, d:'<path d="M50 6 C64 30 80 46 80 62 A30 30 0 0 1 20 62 C20 46 36 30 50 6 Z" {T}/><path d="M34 64 Q36 76 46 80"/>'},
+  {id:"fogo", nome:"Fogo / queimada", cat:"Energia e meio ambiente", w:70, h:90, d:'<path d="M50 94 C26 94 14 76 18 58 C22 42 34 36 34 18 C46 28 50 40 48 52 C56 46 58 36 56 26 C76 42 86 62 80 76 C76 88 64 94 50 94 Z" {T}/><path d="M50 92 C40 90 36 80 42 70 C46 76 50 74 50 66 C60 72 62 86 50 92 Z"/>'},
+  {id:"poluicao", nome:"Poluição / emissões", cat:"Energia e meio ambiente", w:90, h:90, d:'<path d="M14 94 V44 H30 V94 M46 94 V58 H62 V94 M6 94 H94"/><path d="M22 36 C12 32 16 18 26 20 C28 8 44 8 46 18 C56 12 66 22 60 30 C70 34 62 46 52 42 C46 48 30 46 22 36 Z" {T}/>'},
+  {id:"reciclagem", nome:"Reciclagem / economia circular", cat:"Energia e meio ambiente", w:85, h:85, d:'<path d="M30 22 A34 34 0 0 1 82 42 M80 64 A34 34 0 0 1 34 84 M18 66 A34 34 0 0 1 22 30"/><path d="M72 30 L83 44 L88 28 M90 60 L78 66 L84 78 M26 76 L34 86 L40 74 M10 40 L22 28 L28 42"/>'},
+
+  {id:"fala", nome:"Balão de fala", cat:"Ideias e sentimentos", w:240, h:130, livre:true, dentro:[10,12,90,66], d:'<path d="M10 8 H90 Q96 8 96 14 V64 Q96 70 90 70 H42 L22 94 L28 70 H10 Q4 70 4 64 V14 Q4 8 10 8 Z" {B}/>'},
+  {id:"pensamento", nome:"Balão de pensamento", cat:"Ideias e sentimentos", w:240, h:140, livre:true, dentro:[16,14,84,66], d:'<ellipse cx="50" cy="40" rx="46" ry="34" {B}/><circle cx="22" cy="82" r="6" {B}/><circle cx="10" cy="94" r="4" {B}/>'},
+  {id:"conflito", nome:"Conflito (espadas cruzadas)", cat:"Ideias e sentimentos", w:80, h:80, cor:"#c0392b", d:'<path d="M12 12 L76 76 M88 12 L24 76 M64 86 L86 64 M14 64 L36 86 M76 76 L92 92 M24 76 L8 92"/>'},
+  {id:"raio", nome:"Tensão / crise", cat:"Ideias e sentimentos", w:70, h:90, d:'<path d="M58 4 L24 54 H46 L36 96 L76 40 H54 Z" {T}/>'},
+  {id:"coracao", nome:"Valor / o que importa", cat:"Ideias e sentimentos", w:80, h:80, d:'<path d="M50 88 C10 60 5 35 20 22 C32 12 46 18 50 30 C54 18 68 12 80 22 C95 35 90 60 50 88 Z" {T}/>'},
+  {id:"estrela", nome:"Destaque / prioridade", cat:"Ideias e sentimentos", w:80, h:80, d:'<polygon points="'+poligonoEstrela(5,46,19,50,54,-Math.PI/2)+'" {T}/>'},
+  {id:"duvida", nome:"Dúvida / incerteza", cat:"Ideias e sentimentos", w:70, h:70, d:'<circle cx="50" cy="50" r="42" {B}/><path d="M36 38 Q36 22 50 22 Q64 22 64 36 Q64 46 50 52 V62"/><circle cx="50" cy="75" r="3.5" fill="{C}"/>'},
+  {id:"alerta", nome:"Alerta / risco", cat:"Ideias e sentimentos", w:80, h:75, d:'<path d="M50 8 L94 88 H6 Z" {T}/><path d="M50 36 V62"/><circle cx="50" cy="74" r="3.5" fill="{C}"/>'},
+  {id:"olho", nome:"Observador / quem estuda", cat:"Ideias e sentimentos", w:90, h:60, d:'<path d="M4 50 Q50 8 96 50 Q50 92 4 50 Z" {B}/><circle cx="50" cy="50" r="15"/><circle cx="50" cy="50" r="6" fill="{C}"/>'},
+
+  {id:"dinheiro", nome:"Dinheiro / orçamento", cat:"Recursos e regras", w:80, h:80, d:'<path d="M38 24 L32 12 H68 L62 24 Z" {B}/><path d="M38 24 Q8 52 18 80 Q50 98 82 80 Q92 52 62 24 Z" {T}/><text x="50" y="72" font-size="26" text-anchor="middle" fill="{C}" stroke="none" font-family="Arial,sans-serif" font-weight="bold">R$</text>'},
+  {id:"relogio", nome:"Tempo / prazo / fila", cat:"Recursos e regras", w:70, h:70, d:'<circle cx="50" cy="50" r="42" {B}/><path d="M50 50 V24 M50 50 L68 60 M50 12 V18 M50 82 V88 M12 50 H18 M82 50 H88"/>'},
+  {id:"documento", nome:"Documento / contrato", cat:"Recursos e regras", w:70, h:85, d:'<path d="M22 6 H64 L82 24 V94 H22 Z" {B}/><path d="M64 6 V24 H82 M32 40 H72 M32 54 H72 M32 68 H72 M32 82 H58"/>'},
+  {id:"balanca", nome:"Lei / justiça / norma", cat:"Recursos e regras", w:90, h:90, d:'<path d="M50 12 V88 M30 90 H70 M14 24 H86 M14 24 L4 56 M14 24 L24 56 M86 24 L76 56 M86 24 L96 56"/><path d="M4 56 Q14 68 24 56 Z M76 56 Q86 68 96 56 Z" {T}/><circle cx="50" cy="12" r="4" fill="{C}"/>'},
+  {id:"computador", nome:"Sistema / tecnologia", cat:"Recursos e regras", w:90, h:80, d:'<rect x="8" y="12" width="84" height="56" rx="4" {B}/><rect x="16" y="20" width="68" height="40" {T}/><path d="M50 68 V82 M28 86 H72"/>'},
+  {id:"lixo", nome:"Resíduo / desperdício", cat:"Recursos e regras", w:75, h:85, d:'<path d="M24 28 H76 L70 94 H30 Z" {B}/><path d="M16 22 H84 M42 22 V14 H58 V22 M40 40 V82 M50 40 V82 M60 40 V82"/>'},
+  {id:"processo", nome:"Processo / operação", cat:"Recursos e regras", w:80, h:80, d:'<polygon points="'+engrenagem()+'" {T}/><circle cx="50" cy="50" r="13" {B}/>'},
+  {id:"grafico", nome:"Indicador / desempenho", cat:"Recursos e regras", w:85, h:80, d:'<path d="M10 8 V90 H94"/><rect x="22" y="56" width="14" height="34" {T}/><rect x="44" y="38" width="14" height="52" {T}/><rect x="66" y="20" width="14" height="70" {T}/>'},
+  {id:"calendario", nome:"Calendário / cronograma", cat:"Recursos e regras", w:75, h:75, d:'<rect x="8" y="16" width="84" height="78" rx="6" {B}/><path d="M8 36 H92 M28 8 V24 M72 8 V24 M24 52 h8 M46 52 h8 M68 52 h8 M24 68 h8 M46 68 h8 M68 68 h8 M24 84 h8 M46 84 h8"/>'},
+  {id:"cadeado", nome:"Restrição / segurança", cat:"Recursos e regras", w:65, h:85, d:'<path d="M30 46 V30 Q30 10 50 10 Q70 10 70 30 V46"/><rect x="20" y="46" width="60" height="46" rx="6" {T}/><circle cx="50" cy="64" r="5" fill="{C}"/><path d="M50 68 V80"/>'},
+  {id:"chave", nome:"Solução / acesso", cat:"Recursos e regras", w:90, h:50, d:'<circle cx="28" cy="50" r="18" {B}/><circle cx="22" cy="50" r="5"/><path d="M46 50 H94 M78 50 V64 M90 50 V60"/>'},
+  {id:"ferramenta", nome:"Manutenção / ajuste", cat:"Recursos e regras", w:80, h:80, d:'<path d="M64 10 A22 22 0 0 0 46 42 L10 78 Q8 86 14 90 Q20 94 26 88 L62 52 A22 22 0 0 0 92 34 L78 42 L66 36 L62 24 L74 12 Z" {T}/>'},
+  {id:"livro", nome:"Conhecimento / capacitação", cat:"Recursos e regras", w:90, h:75, d:'<path d="M50 20 Q30 8 6 14 V86 Q30 80 50 92 Q70 80 94 86 V14 Q70 8 50 20 Z" {B}/><path d="M50 20 V92"/>'},
+
+  {id:"nuvem", nome:"Nuvem / contexto", cat:"Limites e textos", w:240, h:150, livre:true, dentro:[20,30,80,80], d:'<path d="M26 82 C8 82 4 60 18 54 C10 36 30 22 44 30 C50 12 76 14 80 32 C96 32 100 56 86 64 C94 80 74 90 64 82 C56 94 34 92 26 82 Z" {B}/>'},
+  {id:"caixa", nome:"Caixa com texto", cat:"Limites e textos", w:220, h:90, livre:true, dentro:[5,5,95,95], d:'<rect x="2" y="2" width="96" height="96" rx="6" {B}/>'},
+  {id:"fronteira", nome:"Fronteira do sistema", cat:"Limites e textos", w:420, h:280, livre:true, topo:true, vazado:true, tracejado:true, d:'<rect x="1" y="1" width="98" height="98" rx="3"/>'},
+  {id:"elipse", nome:"Agrupamento (elipse)", cat:"Limites e textos", w:300, h:180, livre:true, topo:true, vazado:true, d:'<ellipse cx="50" cy="50" rx="49" ry="49"/>'},
+  {id:"postit", nome:"Nota adesiva", cat:"Limites e textos", w:150, h:130, livre:true, dentro:[8,10,88,70], d:'<path d="M4 4 H96 V74 L74 96 H4 Z" fill="#fff3a8"/><path d="M96 74 H74 V96"/>'},
+  {id:"circulo", nome:"Círculo com texto", cat:"Limites e textos", w:140, h:140, livre:true, dentro:[16,18,84,82], d:'<ellipse cx="50" cy="50" rx="47" ry="47" {B}/>'},
+  {id:"setabloco", nome:"Seta larga com texto", cat:"Limites e textos", w:220, h:100, livre:true, dentro:[6,32,70,68], d:'<path d="M2 30 H66 V6 L98 50 L66 94 V70 H2 Z" {T}/>'},
+  {id:"texto", nome:"Texto livre", cat:"Limites e textos", w:260, h:60, livre:true, dentro:[0,0,100,100], d:''}
+];
+const SIMB = {}; SIMBOLOS.forEach(s => SIMB[s.id] = s);
+const CATS_ED = []; SIMBOLOS.forEach(s => { if (CATS_ED.indexOf(s.cat) < 0) CATS_ED.push(s.cat); });
+
+function linhasTexto(t, larg, tam){
+  const max = Math.max(4, Math.floor(larg / (tam * 0.56))), out = [];
+  String(t || "").split("\n").forEach(par => {
+    let l = "";
+    par.split(/\s+/).forEach(p => {
+      if (!p) return;
+      while (p.length > max){ if (l){ out.push(l); l = ""; } out.push(p.slice(0, max)); p = p.slice(max); }
+      if (!l) l = p; else if ((l + " " + p).length <= max) l += " " + p; else { out.push(l); l = p; }
+    });
+    out.push(l);
+  });
+  while (out.length && out[out.length-1] === "") out.pop();
+  return out;
+}
+function blocoTexto(linhas, x, y, tam, cor, ancora, halo){
+  if (!linhas.length) return "";
+  return '<text x="'+r1(x)+'" y="'+r1(y)+'" font-family="'+FONTE_MAO+'" font-size="'+tam+'" fill="'+cor+'" text-anchor="'+ancora+'"' +
+    (halo ? ' stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke"' : ' stroke="none"') + '>' +
+    linhas.map((l,i) => '<tspan x="'+r1(x)+'" dy="'+(i ? r1(tam*1.15) : 0)+'">'+(escSvg(l) || " ")+'</tspan>').join("") + '</text>';
+}
+function textoDoItem(it, s){
+  const tam = it.tam || 18;
+  if (!String(it.texto || "").trim()) return "";
+  if (s.dentro){
+    const a = s.dentro, x0 = it.x + a[0]*it.w/100, x1 = it.x + a[2]*it.w/100, y0 = it.y + a[1]*it.h/100, y1 = it.y + a[3]*it.h/100;
+    const ls = linhasTexto(it.texto, x1 - x0, tam);
+    return blocoTexto(ls, (x0+x1)/2, (y0+y1)/2 - (ls.length-1)*tam*1.15/2 + tam*0.35, tam, it.cor, "middle");
+  }
+  if (s.topo) return blocoTexto(linhasTexto(it.texto, it.w - 24, tam), it.x + 12, it.y + tam + 8, tam, it.cor, "start");
+  const larg = Math.max(it.w, 170);
+  return blocoTexto(linhasTexto(it.texto, larg, tam), it.x + it.w/2, it.y + it.h + tam + 2, tam, it.cor, "middle", true);
+}
+function caixaDoItem(it){
+  if (it.tipo === "linha") return {x:Math.min(it.x1,it.x2), y:Math.min(it.y1,it.y2), w:Math.abs(it.x2-it.x1), h:Math.abs(it.y2-it.y1)};
+  if (it.tipo === "caneta"){
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    it.pts.forEach(p => { x0 = Math.min(x0,p[0]); y0 = Math.min(y0,p[1]); x1 = Math.max(x1,p[0]); y1 = Math.max(y1,p[1]); });
+    return {x:x0, y:y0, w:Math.max(1,x1-x0), h:Math.max(1,y1-y0)};
+  }
+  return {x:it.x, y:it.y, w:it.w, h:it.h};
+}
+function svgItem(it, edicao){
+  let s = '<g data-id="'+escSvg(it.id)+'">';
+  if (it.tipo === "simbolo"){
+    const sb = SIMB[it.s];
+    if (edicao) s += sb.vazado ? '<rect x="'+r1(it.x)+'" y="'+r1(it.y)+'" width="'+r1(it.w)+'" height="'+r1(it.h)+'" fill="none" stroke="transparent" stroke-width="16"/>'
+                               : '<rect x="'+r1(it.x)+'" y="'+r1(it.y)+'" width="'+r1(it.w)+'" height="'+r1(it.h)+'" fill="transparent"/>';
+    const corpo = sb.d.replace(/\{C\}/g, it.cor).replace(/\{T\}/g, 'fill="'+it.cor+'" fill-opacity=".13"').replace(/\{B\}/g, 'fill="#ffffff"');
+    if (corpo) s += '<g class="ef" transform="translate('+r1(it.x)+' '+r1(it.y)+') scale('+(it.w/100).toFixed(4)+' '+(it.h/100).toFixed(4)+')" stroke="'+it.cor+'" stroke-width="'+(it.esp || 3)+'" fill="none" stroke-linecap="round" stroke-linejoin="round"'+(sb.tracejado ? ' stroke-dasharray="12 8"' : '')+'>'+corpo+'</g>';
+    s += textoDoItem(it, sb);
+  } else if (it.tipo === "linha"){
+    const a = Math.atan2(it.y2-it.y1, it.x2-it.x1), esp = it.esp || 3, tc = 14 + esp*2;
+    const cab = (x,y,ang) => 'M'+r1(x-tc*Math.cos(ang-0.45))+' '+r1(y-tc*Math.sin(ang-0.45))+' L'+r1(x)+' '+r1(y)+' L'+r1(x-tc*Math.cos(ang+0.45))+' '+r1(y-tc*Math.sin(ang+0.45));
+    const corpo = 'M'+r1(it.x1)+' '+r1(it.y1)+' L'+r1(it.x2)+' '+r1(it.y2);
+    if (edicao) s += '<path d="'+corpo+'" stroke="transparent" stroke-width="18" fill="none"/>';
+    s += '<path d="'+corpo+'" stroke="'+it.cor+'" stroke-width="'+esp+'" fill="none" stroke-linecap="round"'+(it.estilo === "tracejada" ? ' stroke-dasharray="12 9"' : '')+'/>';
+    let cabecas = "";
+    if (it.estilo !== "linha") cabecas += cab(it.x2, it.y2, a);
+    if (it.estilo === "dupla") cabecas += " " + cab(it.x1, it.y1, a + Math.PI);
+    if (cabecas) s += '<path d="'+cabecas+'" stroke="'+it.cor+'" stroke-width="'+esp+'" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+    if (String(it.texto || "").trim()){
+      const tam = it.tam || 16, ls = linhasTexto(it.texto, 200, tam);
+      s += blocoTexto(ls, (it.x1+it.x2)/2, (it.y1+it.y2)/2 - 8 - (ls.length-1)*tam*1.15, tam, it.cor, "middle", true);
+    }
+  } else if (it.tipo === "caneta"){
+    const d = it.pts.map((p,i) => (i ? "L" : "M") + r1(p[0]) + " " + r1(p[1])).join(" ");
+    if (edicao) s += '<path d="'+d+'" stroke="transparent" stroke-width="16" fill="none"/>';
+    s += '<path d="'+d+'" stroke="'+it.cor+'" stroke-width="'+(it.esp || 3)+'" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+  }
+  return s + '</g>';
+}
+function svgDesenho(des, edicao, sel){
+  let s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+ED_W+' '+ED_H+'" width="'+ED_W+'" height="'+ED_H+'"><style>.ef *{vector-effect:non-scaling-stroke}</style>';
+  s += edicao ? '<defs><pattern id="pontos" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#d3d9e1"/></pattern></defs><rect width="'+ED_W+'" height="'+ED_H+'" fill="#fffdf6"/><rect width="'+ED_W+'" height="'+ED_H+'" fill="url(#pontos)"/>'
+              : '<rect width="'+ED_W+'" height="'+ED_H+'" fill="#ffffff"/>';
+  s += des.itens.map(it => svgItem(it, edicao)).join("");
+  const it = edicao && sel ? des.itens.find(x => x.id === sel) : null;
+  if (it){
+    const alca = (x,y,nome,cursor) => '<circle cx="'+r1(x)+'" cy="'+r1(y)+'" r="10" fill="#1f6feb" stroke="#ffffff" stroke-width="2" data-alca="'+nome+'" style="cursor:'+cursor+'"/>';
+    if (it.tipo === "linha") s += alca(it.x1, it.y1, "a", "move") + alca(it.x2, it.y2, "b", "move");
+    else {
+      const b = caixaDoItem(it);
+      s += '<rect x="'+r1(b.x-6)+'" y="'+r1(b.y-6)+'" width="'+r1(b.w+12)+'" height="'+r1(b.h+12)+'" fill="none" stroke="#1f6feb" stroke-width="1.5" stroke-dasharray="6 4" pointer-events="none"/>' + alca(b.x+b.w+6, b.y+b.h+6, "se", "nwse-resize");
+    }
+  }
+  return s + '</svg>';
+}
+const urlDesenho = des => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgDesenho(des, false));
+
+/* Confere um desenho vindo de arquivo: só aceita tipos, números, cores e textos válidos */
+let contItem = 1;
+const novoIdItem = () => "it" + Date.now().toString(36) + (contItem++);
+function validarDesenho(d){
+  if (!d || !Array.isArray(d.itens)) return null;
+  const num = v => (typeof v === "number" && isFinite(v)) ? Math.max(-3000, Math.min(5000, v)) : 0;
+  const cor = v => (typeof v === "string" && /^#[0-9a-fA-F]{6}$/.test(v)) ? v : "#222222";
+  const txt = v => typeof v === "string" ? v.slice(0, 600) : "";
+  const tam = (v, p) => Math.max(10, Math.min(60, num(v) || p));
+  const esp = v => Math.max(1, Math.min(12, num(v) || 3));
+  const itens = [], usados = {};
+  const ident = v => { const ok = typeof v === "string" && /^[A-Za-z0-9_-]{1,40}$/.test(v) && !usados[v]; const r = ok ? v : novoIdItem(); usados[r] = true; return r; };
+  d.itens.slice(0, 1000).forEach(x => {
+    if (!x || typeof x !== "object") return;
+    if (x.tipo === "simbolo" && typeof x.s === "string" && SIMB.hasOwnProperty(x.s))
+      itens.push({id:ident(x.id), tipo:"simbolo", s:x.s, x:num(x.x), y:num(x.y), w:Math.max(10,num(x.w)), h:Math.max(10,num(x.h)), cor:cor(x.cor), esp:esp(x.esp), texto:txt(x.texto), tam:tam(x.tam,18)});
+    else if (x.tipo === "linha" && LINHAS_ED.hasOwnProperty(x.estilo))
+      itens.push({id:ident(x.id), tipo:"linha", estilo:x.estilo, x1:num(x.x1), y1:num(x.y1), x2:num(x.x2), y2:num(x.y2), cor:cor(x.cor), esp:esp(x.esp), texto:txt(x.texto), tam:tam(x.tam,16)});
+    else if (x.tipo === "caneta" && Array.isArray(x.pts)){
+      const pts = x.pts.slice(0, 5000).filter(p => Array.isArray(p) && p.length === 2).map(p => [num(p[0]), num(p[1])]);
+      if (pts.length >= 2) itens.push({id:ident(x.id), tipo:"caneta", pts:pts, cor:cor(x.cor), esp:esp(x.esp)});
+    }
+  });
+  return itens.length ? {itens:itens} : null;
+}
+
+/* Lista de conferência da figura rica (o que Checkland recomenda que apareça) */
+const temSimb = (its, f) => its.some(i => i.tipo === "simbolo" && f(i, SIMB[i.s]));
+const CONFERIR = [
+  {nome:"Pessoas e grupos", dica:"Use os bonecos do grupo “Pessoas” para os atores (sempre por papel, sem nomes).", ok:its => temSimb(its, (i,s) => s.cat === "Pessoas")},
+  {nome:"Organizações, lugares e estrutura", dica:"Inclua organizações, instalações ou elos da cadeia (grupos de organizações, cadeias produtivas e logística).", ok:its => temSimb(its, (i,s) => ["Organizações e lugares","Cadeias produtivas","Logística e transporte"].indexOf(s.cat) >= 0)},
+  {nome:"Processos e fluxos", dica:"Mostre com setas o que circula: produtos, dinheiro, informação, pessoas.", ok:its => its.some(i => i.tipo === "linha" && i.estilo !== "linha")},
+  {nome:"O que as pessoas pensam ou dizem", dica:"Use balões de fala ou de pensamento com as preocupações de cada ator.", ok:its => temSimb(its, i => (i.s === "fala" || i.s === "pensamento") && String(i.texto || "").trim() !== "")},
+  {nome:"Conflitos e tensões", dica:"Marque onde os interesses se chocam: espadas cruzadas, raio, protesto, rejeição.", ok:its => temSimb(its, i => ["conflito","raio","megafone","reprovado","bravo"].indexOf(i.s) >= 0)},
+  {nome:"Quem estuda a situação", dica:"Inclua o observador (o olho): quem conduz o estudo também faz parte da situação.", ok:its => temSimb(its, i => i.s === "olho")}
+];
+
+/* Modelos prontos: esqueletos com textos de exemplo, tudo editável */
+const fS = (s, x, y, w, h, texto, cor, tam) => ({tipo:"simbolo", s:s, x:x, y:y, w:w, h:h, cor:cor || "#222222", esp:3, texto:texto || "", tam:tam || 16});
+const fL = (estilo, x1, y1, x2, y2, texto, cor) => ({tipo:"linha", estilo:estilo, x1:x1, y1:y1, x2:x2, y2:y2, cor:cor || "#222222", esp:3, texto:texto || "", tam:15});
+const MODELOS_FIG = [
+  {id:"cadeia", nome:"Cadeia produtiva", desc:"Do produtor ao consumidor, com regulação, meio ambiente e resíduos.", itens:() => [
+    fS("fronteira", 40, 250, 1120, 230, "Cadeia produtiva (troque pelo nome da sua)", "#7a7a7a", 16),
+    fS("lavoura", 70, 300, 95, 85, "Produtores"), fS("fabrica", 300, 300, 90, 90, "Beneficiamento / indústria"),
+    fS("caminhao", 525, 300, 105, 85, "Transporte e distribuição"), fS("comercio", 765, 300, 90, 90, "Varejo / mercado"),
+    fS("carrinho", 990, 300, 90, 90, "Consumidores"),
+    fL("seta", 175, 345, 290, 345), fL("seta", 400, 345, 515, 345), fL("seta", 640, 345, 755, 345), fL("seta", 865, 345, 980, 345),
+    fS("publico", 520, 40, 100, 100, "Órgão regulador / fiscalização", "#6a3d9a"), fL("tracejada", 560, 190, 380, 290, "normas", "#6a3d9a"),
+    fS("pensamento", 30, 90, 240, 120, "O que preocupa os produtores?", "#1f5fa8", 16),
+    fS("arvore", 310, 560, 80, 80, "Meio ambiente", "#2e7d32"), fS("lixo", 560, 560, 70, 80, "Resíduos", "#2e7d32"),
+    fL("tracejada", 380, 440, 560, 560, "", "#2e7d32"),
+    fS("dinheiro", 1000, 80, 75, 75, "Preços e renda", "#d35400"),
+    fS("trabalhador", 820, 540, 60, 78, "Trabalhadores"),
+    fS("olho", 50, 680, 85, 55, "Quem estuda", "#7a7a7a", 14)]},
+  {id:"servico", nome:"Serviço público", desc:"Usuários, equipe, gestão, orçamento e normas de um serviço.", itens:() => [
+    fS("grupo", 90, 330, 150, 125, "Usuários do serviço", "#1f5fa8"), fS("fala", 40, 160, 260, 120, "O que os usuários dizem?", "#1f5fa8", 16),
+    fS("organizacao", 520, 300, 110, 110, "Serviço (ex.: posto de saúde, restaurante)"),
+    fS("trabalhador", 780, 300, 70, 90, "Equipe que executa"),
+    fS("publico", 940, 80, 110, 110, "Gestão / quem decide", "#6a3d9a"), fS("fala", 660, 40, 250, 110, "O que a gestão diz?", "#6a3d9a", 16),
+    fS("dinheiro", 960, 520, 80, 80, "Orçamento", "#d35400"), fS("documento", 540, 560, 70, 85, "Normas e contratos", "#6a3d9a"),
+    fL("seta", 260, 390, 505, 355, "uso do serviço", "#1f5fa8"), fL("seta", 935, 175, 645, 300, "decisões", "#6a3d9a"),
+    fL("seta", 955, 555, 625, 410, "recursos", "#d35400"), fL("dupla", 770, 345, 645, 345),
+    fS("olho", 50, 680, 85, 55, "Quem estuda", "#7a7a7a", 14)]},
+  {id:"projeto", nome:"Projeto", desc:"Equipe, patrocinador, partes interessadas, objetivo, prazo e orçamento.", itens:() => [
+    fS("fronteira", 400, 250, 400, 260, "Projeto (troque pelo nome)", "#7a7a7a", 16),
+    fS("grupo", 520, 320, 150, 125, "Equipe do projeto"),
+    fS("lider", 560, 30, 70, 90, "Patrocinador", "#6a3d9a"), fL("seta", 595, 150, 595, 240, "apoio e cobrança", "#6a3d9a"),
+    fS("multidao", 90, 330, 140, 105, "Partes interessadas", "#1f5fa8"), fL("dupla", 250, 380, 505, 380, "expectativas", "#1f5fa8"),
+    fS("pensamento", 40, 150, 250, 125, "O que esperam do projeto?", "#1f5fa8", 16),
+    fS("alvo", 950, 60, 80, 80, "Objetivo", "#2e7d32"), fS("calendario", 960, 290, 70, 70, "Prazo", "#d35400"),
+    fS("dinheiro", 960, 470, 75, 75, "Orçamento", "#d35400"),
+    fS("organizacao", 130, 540, 80, 80, "Organização que executa"), fL("tracejada", 220, 560, 450, 470, "", "#222222"),
+    fL("tracejada", 940, 120, 690, 320, "", "#2e7d32"), fL("tracejada", 950, 330, 690, 370, "", "#d35400"), fL("tracejada", 950, 505, 690, 420, "", "#d35400"),
+    fS("olho", 50, 680, 85, 55, "Quem estuda", "#7a7a7a", 14)]}
+];
+function usarModelo(id){
+  const m = MODELOS_FIG.filter(x => x.id === id)[0]; if (!m) return;
+  marcar(); ED.des.itens = validarDesenho({itens:m.itens()}).itens; ED.sel = null; mudou();
+  notificarEd("Modelo “" + m.nome + "” colocado. Clique em cada texto para trocá-lo pelo da sua situação.");
+}
+function notificarEd(msg){ const d = $("edDica"); if (d){ d.textContent = msg; d.style.fontWeight = "600"; setTimeout(() => { d.style.fontWeight = ""; }, 3000); } }
+
+/* Modo apresentação: a figura em tela cheia, sem menus */
+function apresentar(src){
+  if (!src) return;
+  let a = $("apresentacao");
+  if (!a){
+    a = el("div",{id:"apresentacao", class:"apresentacao nao-imprimir", hidden:true},
+      el("img",{id:"apresImg", alt:"Figura rica em tela cheia"}),
+      el("button",{id:"apresSair", onclick:sairApresentacao},"Sair da apresentação (Esc)"));
+    document.body.append(a);
+    document.addEventListener("keydown", ev => { if (!$("apresentacao").hidden && ev.key === "Escape"){ ev.preventDefault(); ev.stopPropagation(); sairApresentacao(); } }, true);
+    document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && !$("apresentacao").hidden) sairApresentacao(); });
+  }
+  $("apresImg").src = src; a.hidden = false;
+  try { if (a.requestFullscreen) a.requestFullscreen().catch(() => {}); } catch(e){}
+}
+function sairApresentacao(){
+  const a = $("apresentacao"); if (!a || a.hidden) return;
+  a.hidden = true;
+  try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {}); } catch(e){}
+}
+
+/* ---------- Janela do editor ---------- */
+const ED = {des:null, sel:null, ferr:"selecionar", cor:"#222222", esp:3, hist:[], fut:[], arrasto:null, cascata:0, aoFechar:null, textoMarcado:false};
+const clonar = o => JSON.parse(JSON.stringify(o));
+const itemSel = () => ED.des && ED.sel ? ED.des.itens.find(x => x.id === ED.sel) || null : null;
+function marcar(antes){ ED.hist.push(antes || JSON.stringify(ED.des.itens)); if (ED.hist.length > 150) ED.hist.shift(); ED.fut = []; }
+function salvarEd(){ estado.e2.desenho = ED.des.itens.length ? ED.des : null; estado.e2.imagem = ED.des.itens.length ? urlDesenho(ED.des) : null; alterou(); }
+function mudou(){ salvarEd(); renderEd(); }
+
+function iconeSimbolo(s){
+  const corpo = s.d.replace(/\{C\}/g,"#334155").replace(/\{T\}/g,'fill="#334155" fill-opacity=".13"').replace(/\{B\}/g,'fill="#ffffff"');
+  return '<svg viewBox="-6 -6 112 112" aria-hidden="true"><g stroke="#334155" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"'+(s.tracejado ? ' stroke-dasharray="14 9"' : '')+'>'+(corpo || '<text x="50" y="66" font-size="48" text-anchor="middle" fill="#334155" stroke="none" font-family="Georgia,serif">Aa</text>')+'</g></svg>';
+}
+function iconeFerramenta(f){
+  const g = c => '<svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="#334155" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round">'+c+'</g></svg>';
+  return {
+    selecionar: g('<path d="M22 12 L22 80 L40 64 L52 90 L64 84 L52 58 L76 58 Z" fill="#334155" fill-opacity=".15"/>'),
+    caneta: g('<path d="M16 80 C30 40 46 86 60 50 S86 30 88 20"/>'),
+    texto: g('<path d="M22 22 H78 M50 22 V82 M38 82 H62"/>'),
+    seta: g('<path d="M14 86 L84 16 M60 16 H84 V40"/>'),
+    dupla: g('<path d="M14 86 L84 16 M60 16 H84 V40 M14 62 V86 H38"/>'),
+    tracejada: g('<path d="M14 86 L84 16 M60 16 H84 V40" stroke-dasharray="12 10"/>'),
+    linha: g('<path d="M14 86 L86 14"/>')
+  }[f];
+}
+const NOMES_FERR = {selecionar:"Selecionar / mover", caneta:"Caneta à mão livre", texto:"Texto", seta:"Seta", dupla:"Seta dupla", tracejada:"Influência (tracejada)", linha:"Linha"};
+
+function montarEditor(){
+  if ($("editorFig")) return;
+  const html = (tag, attrs, inner) => { const e = el(tag, attrs); e.innerHTML = inner; return e; };
+  const btn = (id, rot, tit, fn, cls) => el("button",{id:id, title:tit, class:cls || null, onclick:fn}, rot);
+  const ferr = el("div",{class:"ed-grade ed-ferr"}, Object.keys(NOMES_FERR).map(f => {
+    const b = html("button",{"data-ferr":f, title:NOMES_FERR[f]}, iconeFerramenta(f) + "<span>" + escSvg(NOMES_FERR[f]) + "</span>");
+    b.addEventListener("click", () => escolherFerr(f)); return b; }));
+  const sem = t => String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  const busca = el("input",{type:"search", id:"edBusca", placeholder:"Procurar elemento (ex.: caminhão)", "aria-label":"Procurar elemento"});
+  busca.addEventListener("input", () => {
+    const q = sem(busca.value.trim());
+    Array.prototype.forEach.call(document.querySelectorAll(".ed-cat"), cat => {
+      let algum = false;
+      Array.prototype.forEach.call(cat.querySelectorAll("[data-simb]"), b => { const ok = !q || sem(b.title).indexOf(q) >= 0; b.hidden = !ok; if (ok) algum = true; });
+      cat.hidden = !algum;
+    });
+    $("edNada").hidden = !!document.querySelector(".ed-cat:not([hidden])");
+  });
+  const paleta = el("aside",{class:"ed-paleta", "aria-label":"Biblioteca de elementos"},
+    el("h4",null,"Ferramentas"), ferr,
+    el("h4",null,"Biblioteca (" + SIMBOLOS.length + " elementos)"), busca, el("p",{id:"edNada", class:"dica", hidden:true},"Nenhum elemento com esse nome."),
+    CATS_ED.map(cat => el("div",{class:"ed-cat"}, el("h4",null,cat), el("div",{class:"ed-grade"}, SIMBOLOS.filter(s => s.cat === cat).map(s => {
+      const b = html("button",{"data-simb":s.id, title:s.nome}, iconeSimbolo(s) + "<span>" + escSvg(s.nome) + "</span>");
+      b.addEventListener("click", () => adicionarSimbolo(s.id)); return b; })))));
+  const cores = el("div",{class:"ed-cores"}, CORES_ED.map(([c,n]) => el("button",{class:"ed-cor", "data-cor":c, title:n, "aria-label":"Cor " + n, style:"background:" + c, onclick:()=>mudarCor(c)})));
+  const esps = el("div",{class:"ed-mini"}, ESPESSURAS.map(([v,n]) => el("button",{"data-esp":String(v), onclick:()=>mudarEsp(v)}, n)));
+  const txt = el("textarea",{id:"edTexto", rows:2, placeholder:"Selecione um elemento para escrever nele"});
+  txt.addEventListener("focus", () => { ED.textoMarcado = false; });
+  txt.addEventListener("input", () => { const it = itemSel(); if (!it || it.tipo === "caneta") return;
+    if (!ED.textoMarcado){ marcar(); ED.textoMarcado = true; } it.texto = txt.value; mudou(); });
+  const props = el("div",{class:"ed-props"},
+    el("div",{class:"ed-prop"}, el("span",{class:"ed-rot"},"Cor"), cores),
+    el("div",{class:"ed-prop ed-prop-texto"}, el("label",{class:"ed-rot", for:"edTexto"},"Texto do elemento selecionado"), txt),
+    el("div",{class:"ed-prop"}, el("span",{class:"ed-rot"},"Tamanho do texto"),
+      el("div",{class:"ed-mini"}, el("button",{id:"edMenor", title:"Diminuir o texto", onclick:()=>mudarTam(-2)},"A−"), el("button",{id:"edMaior", title:"Aumentar o texto", onclick:()=>mudarTam(2)},"A+"))),
+    el("div",{class:"ed-prop"}, el("span",{class:"ed-rot"},"Traço"), esps),
+    el("p",{id:"edDica", class:"ed-dica"}));
+  const topo = el("div",{class:"ed-topo"},
+    el("h2",null,"Editor de figura rica"),
+    el("div",{class:"grupo-b"}, btn("edDesfazer","↶ Desfazer","Desfazer (Ctrl+Z)",desfazer), btn("edRefazer","↷ Refazer","Refazer (Ctrl+Y)",refazer)),
+    el("div",{class:"grupo-b"}, btn("edDuplicar","Duplicar","Duplicar o elemento selecionado (Ctrl+D)",duplicar), btn("edFrente","Trazer à frente","Colocar na frente dos outros",()=>camada(1)),
+      btn("edTras","Enviar para trás","Colocar atrás dos outros",()=>camada(-1)), btn("edApagar","Apagar","Apagar o elemento selecionado (Delete)",apagarSel,"perigo")),
+    el("div",{class:"grupo-b"}, btn("edAtores","Trazer atores do Estágio 1","Criar um boneco para cada ator, com a preocupação dele num balão",trazerAtores),
+      btn("edApresentar","Apresentar","Mostrar a figura em tela cheia, para projetar numa oficina",()=>{ if (ED.des.itens.length) apresentar(urlDesenho(ED.des)); else avisar("O desenho está vazio."); }),
+      btn("edPNG","Baixar imagem (PNG)","Baixar a figura como imagem",baixarPNG), btn("edLimpar","Limpar tudo","Apagar todo o desenho",limparTudo,"perigo")),
+    btn("edConcluir","Concluir ✓","Fechar o editor e voltar ao Estágio 2",fecharEditor,"concluir"));
+  const tela = el("div",{id:"edTela"});
+  tela.addEventListener("pointerdown", aoApertar);
+  tela.addEventListener("dblclick", ev => { if (ev.target.closest && ev.target.closest("[data-id]")) { const t = $("edTexto"); if (!t.disabled){ t.focus(); t.select(); } } });
+  const modelos = el("div",{id:"edModelos", class:"ed-modelos", hidden:true},
+    el("div",{class:"ed-modelos-caixa"},
+      el("h3",null,"Como você quer começar?"),
+      el("p",{class:"dica", style:"margin:0"},"Os modelos trazem um esqueleto com textos de exemplo. Depois é só trocar os textos, mover, apagar e acrescentar elementos."),
+      el("div",{class:"ed-opcoes"},
+        MODELOS_FIG.map(m => el("button",{"data-modelo":m.id, onclick:()=>usarModelo(m.id)}, el("strong",null,m.nome), el("span",null,m.desc))),
+        el("button",{id:"edModeloAtores", onclick:trazerAtores}, el("strong",null,"Atores do Estágio 1"), el("span",null,"Um boneco para cada ator, com a preocupação dele num balão."))),
+      el("button",{id:"edEmBranco", onclick:()=>{ ED.semModelo = true; renderEd(); }},"Começar em branco")));
+  const conferir = el("details",{id:"edConferir"}, el("summary",{id:"edConfResumo"},"Conferir a figura"),
+    el("ul",{class:"ed-conf", id:"edConfLista"}));
+  const ajuda = el("details",{class:"ed-ajuda"}, el("summary",null,"Como usar o editor"),
+    el("ul",null,
+      el("li",null,"Clique num elemento da biblioteca (à esquerda) para colocá-lo no desenho."),
+      el("li",null,"Arraste para mover. Puxe a bolinha azul do canto para mudar o tamanho."),
+      el("li",null,"Com um elemento selecionado, escreva o texto na caixa abaixo (ou dê dois cliques nele)."),
+      el("li",null,"Setas e caneta: escolha a ferramenta e arraste na área de desenho. Para voltar a mover, escolha “Selecionar / mover”."),
+      el("li",null,"Teclado: Delete apaga, Ctrl+Z desfaz, Ctrl+Y refaz, Ctrl+D duplica, setas movem (Shift + seta move mais).")));
+  const janela = el("div",{class:"ed-janela", role:"dialog", "aria-modal":"true", "aria-label":"Editor de figura rica"},
+    topo, el("div",{class:"ed-corpo"}, paleta, el("div",{class:"ed-area"}, el("div",{class:"ed-telawrap"}, tela, modelos), props, el("div",{class:"ed-rodape"}, conferir, ajuda))));
+  document.body.append(el("div",{id:"editorFig", class:"ed-fundo nao-imprimir", hidden:true}, janela));
+  document.addEventListener("keydown", aoTeclar, true);
+}
+function abrirEditor(aoFechar){
+  montarEditor();
+  ED.des = estado.e2.desenho ? estado.e2.desenho : {itens:[]};
+  ED.sel = null; ED.hist = []; ED.fut = []; ED.ferr = "selecionar"; ED.cascata = 0; ED.aoFechar = aoFechar || null; ED.semModelo = false;
+  $("editorFig").hidden = false; document.body.style.overflow = "hidden";
+  renderEd();
+}
+function fecharEditor(){
+  $("editorFig").hidden = true; document.body.style.overflow = "";
+  window.removeEventListener("pointermove", aoMover); window.removeEventListener("pointerup", aoSoltar);
+  ED.arrasto = null; salvarEd();
+  if (ED.aoFechar) ED.aoFechar();
+}
+function renderEd(){
+  const tela = $("edTela"); if (!tela) return;
+  if (ED.sel && !itemSel()) ED.sel = null;
+  tela.innerHTML = svgDesenho(ED.des, true, ED.sel);
+  ajustarTela();
+  $("edModelos").hidden = !(ED.des.itens.length === 0 && !ED.semModelo);
+  $("edModeloAtores").hidden = !estado.e1.atores.some(a => preenchido(a.papel));
+  const conf = CONFERIR.map(c => ({c:c, ok:c.ok(ED.des.itens)})), nOk = conf.filter(x => x.ok).length;
+  $("edConfResumo").textContent = "Conferir a figura: " + nOk + " de " + conf.length + " itens recomendados" + (nOk === conf.length ? " ✔" : "");
+  const lista = $("edConfLista"); lista.innerHTML = "";
+  conf.forEach(x => lista.append(el("li",{class:x.ok ? "sim" : "nao"}, (x.ok ? "✔ " : "○ ") + x.c.nome, x.ok ? null : el("small",null, x.c.dica))));
+  tela.className = ED.ferr === "selecionar" ? "" : "desenhar";
+  const it = itemSel();
+  $("edDesfazer").disabled = !ED.hist.length; $("edRefazer").disabled = !ED.fut.length;
+  ["edDuplicar","edFrente","edTras","edApagar"].forEach(id => $(id).disabled = !it);
+  const t = $("edTexto"), comTexto = it && it.tipo !== "caneta";
+  t.disabled = !comTexto;
+  if (document.activeElement !== t) t.value = comTexto ? (it.texto || "") : "";
+  t.placeholder = comTexto ? "Escreva aqui (Enter = nova linha)" : (it ? "A caneta não tem texto" : "Selecione um elemento para escrever nele");
+  $("edMenor").disabled = $("edMaior").disabled = !comTexto;
+  const corAtual = it ? it.cor : ED.cor, espAtual = it ? (it.esp || 3) : ED.esp;
+  Array.prototype.forEach.call(document.querySelectorAll(".ed-cor"), b => b.classList.toggle("ativa", b.getAttribute("data-cor") === corAtual));
+  Array.prototype.forEach.call(document.querySelectorAll("[data-esp]"), b => b.classList.toggle("ativa", Number(b.getAttribute("data-esp")) === espAtual));
+  Array.prototype.forEach.call(document.querySelectorAll("[data-ferr]"), b => b.classList.toggle("ativo", b.getAttribute("data-ferr") === ED.ferr));
+  $("edDica").textContent = ED.ferr === "caneta" ? "Caneta: arraste na área de desenho para rabiscar."
+    : (LINHAS_ED[ED.ferr] ? LINHAS_ED[ED.ferr] + ": arraste do ponto de partida até o ponto de chegada."
+    : (ED.ferr === "texto" ? "Texto: clique onde quer escrever." : (it ? "Elemento selecionado. Arraste para mover; a bolinha azul muda o tamanho." : "Clique num elemento da biblioteca para começar. " + ED.des.itens.length + " elemento(s) no desenho.")));
+}
+/* Faz a área de desenho caber inteira na janela, sem distorcer */
+function ajustarTela(){
+  const tela = $("edTela"), svg = tela && tela.querySelector("svg"); if (!svg) return;
+  const lw = Math.max(200, tela.clientWidth - 20), lh = Math.max(150, tela.clientHeight - 20);
+  const esc = Math.min(lw / ED_W, lh / ED_H);
+  svg.style.width = Math.floor(ED_W * esc) + "px"; svg.style.height = Math.floor(ED_H * esc) + "px";
+}
+window.addEventListener("resize", () => { const f = $("editorFig"); if (f && !f.hidden) ajustarTela(); });
+function escolherFerr(f){ ED.ferr = f; if (f !== "selecionar") ED.sel = null; renderEd(); }
+function centroVisivel(){
+  const tela = $("edTela"), svg = tela.querySelector("svg"); if (!svg) return {x:ED_W/2, y:ED_H/2};
+  const r = tela.getBoundingClientRect(), p = ptSvg({clientX:r.left + r.width/2, clientY:r.top + Math.min(r.height, svg.getBoundingClientRect().height)/2});
+  return {x:Math.max(80, Math.min(ED_W-80, p.x)), y:Math.max(80, Math.min(ED_H-80, p.y))};
+}
+function adicionarSimbolo(id, opcoes){
+  const s = SIMB[id], c = centroVisivel(), d = (ED.cascata++ % 6) * 24;
+  marcar();
+  const it = Object.assign({id:novoIdItem(), tipo:"simbolo", s:id, x:r1(c.x - s.w/2 + d), y:r1(c.y - s.h/2 + d), w:s.w, h:s.h, cor:s.cor || ED.cor, esp:ED.esp, texto:"", tam:18}, opcoes || {});
+  ED.des.itens.push(it); ED.sel = it.id; ED.ferr = "selecionar"; mudou();
+  return it;
+}
+function ptSvg(ev){
+  const svg = $("edTela").querySelector("svg"), m = svg.getScreenCTM();
+  if (!m) return {x:0, y:0};
+  const p = svg.createSVGPoint(); p.x = ev.clientX; p.y = ev.clientY;
+  const q = p.matrixTransform(m.inverse());
+  return {x:r1(q.x), y:r1(q.y)};
+}
+function aoApertar(ev){
+  if (ev.pointerType === "mouse" && ev.button !== 0) return;
+  ev.preventDefault();
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  const p = ptSvg(ev), antes = JSON.stringify(ED.des.itens);
+  const alvo = ev.target.closest ? ev.target.closest("[data-alca],[data-id]") : null;
+  ED.arrasto = null;
+  if (ED.ferr === "caneta"){
+    const it = {id:novoIdItem(), tipo:"caneta", pts:[[p.x,p.y]], cor:ED.cor, esp:ED.esp};
+    ED.des.itens.push(it); ED.arrasto = {modo:"caneta", it:it, antes:antes};
+  } else if (LINHAS_ED[ED.ferr]){
+    const it = {id:novoIdItem(), tipo:"linha", estilo:ED.ferr, x1:p.x, y1:p.y, x2:p.x, y2:p.y, cor:ED.cor, esp:ED.esp, texto:"", tam:16};
+    ED.des.itens.push(it); ED.arrasto = {modo:"nova", it:it, antes:antes};
+  } else if (ED.ferr === "texto"){
+    marcar();
+    const it = {id:novoIdItem(), tipo:"simbolo", s:"texto", x:r1(p.x - 20), y:r1(p.y - 30), w:260, h:60, cor:ED.cor, esp:ED.esp, texto:"", tam:20};
+    ED.des.itens.push(it); ED.sel = it.id; ED.ferr = "selecionar"; mudou();
+    setTimeout(() => $("edTexto").focus(), 0);
+    return;
+  } else if (alvo && alvo.getAttribute("data-alca") && itemSel()){
+    const it = itemSel(); ED.arrasto = {modo:"alca", alca:alvo.getAttribute("data-alca"), it:it, p0:p, orig:clonar(it), caixa:caixaDoItem(it), antes:antes};
+  } else if (alvo && alvo.getAttribute("data-id")){
+    ED.sel = alvo.getAttribute("data-id"); const it = itemSel();
+    ED.arrasto = {modo:"mover", it:it, p0:p, orig:clonar(it), antes:antes};
+  } else ED.sel = null;
+  renderEd();
+  if (ED.arrasto){ window.addEventListener("pointermove", aoMover); window.addEventListener("pointerup", aoSoltar); }
+}
+function aoMover(ev){
+  const a = ED.arrasto; if (!a) return;
+  const p = ptSvg(ev), it = a.it;
+  if (a.modo === "caneta"){ const u = it.pts[it.pts.length-1]; if (Math.abs(u[0]-p.x) + Math.abs(u[1]-p.y) > 2) it.pts.push([p.x,p.y]); }
+  else if (a.modo === "nova"){ it.x2 = p.x; it.y2 = p.y; }
+  else {
+    const dx = p.x - a.p0.x, dy = p.y - a.p0.y, o = a.orig;
+    if (a.modo === "mover"){
+      if (it.tipo === "simbolo"){ it.x = r1(o.x + dx); it.y = r1(o.y + dy); }
+      else if (it.tipo === "linha"){ it.x1 = r1(o.x1+dx); it.y1 = r1(o.y1+dy); it.x2 = r1(o.x2+dx); it.y2 = r1(o.y2+dy); }
+      else it.pts = o.pts.map(q => [r1(q[0]+dx), r1(q[1]+dy)]);
+    } else if (a.alca === "a"){ it.x1 = p.x; it.y1 = p.y; }
+    else if (a.alca === "b"){ it.x2 = p.x; it.y2 = p.y; }
+    else if (it.tipo === "simbolo"){
+      const livre = SIMB[it.s].livre && !ev.shiftKey;
+      it.w = r1(Math.max(20, o.w + dx));
+      it.h = livre ? r1(Math.max(20, o.h + dy)) : r1(it.w * o.h / o.w);
+    } else if (it.tipo === "caneta"){
+      const b = a.caixa, sx = Math.max(0.05, (b.w + dx) / b.w), sy = ev.shiftKey ? Math.max(0.05, (b.h + dy) / b.h) : sx;
+      it.pts = o.pts.map(q => [r1(b.x + (q[0]-b.x)*sx), r1(b.y + (q[1]-b.y)*sy)]);
+    }
+  }
+  renderEd();
+}
+function aoSoltar(){
+  window.removeEventListener("pointermove", aoMover); window.removeEventListener("pointerup", aoSoltar);
+  const a = ED.arrasto; ED.arrasto = null; if (!a) return;
+  const it = a.it;
+  if (a.modo === "nova" && Math.abs(it.x2-it.x1) + Math.abs(it.y2-it.y1) < 10){ ED.des.itens.pop(); renderEd(); return; }
+  if (a.modo === "caneta" && it.pts.length < 2){ ED.des.itens.pop(); renderEd(); return; }
+  if (a.modo === "nova") ED.sel = it.id;
+  if (JSON.stringify(ED.des.itens) !== a.antes){ marcar(a.antes); salvarEd(); }
+  renderEd();
+}
+function desfazer(){ if (!ED.hist.length) return; ED.fut.push(JSON.stringify(ED.des.itens)); ED.des.itens = JSON.parse(ED.hist.pop()); mudou(); }
+function refazer(){ if (!ED.fut.length) return; ED.hist.push(JSON.stringify(ED.des.itens)); ED.des.itens = JSON.parse(ED.fut.pop()); mudou(); }
+function apagarSel(){ const it = itemSel(); if (!it) return; marcar(); ED.des.itens = ED.des.itens.filter(x => x !== it); ED.sel = null; mudou(); }
+function duplicar(){
+  const it = itemSel(); if (!it) return; marcar();
+  const c = clonar(it); c.id = novoIdItem();
+  if (c.tipo === "simbolo"){ c.x += 24; c.y += 24; }
+  else if (c.tipo === "linha"){ c.x1 += 24; c.y1 += 24; c.x2 += 24; c.y2 += 24; }
+  else c.pts = c.pts.map(q => [q[0]+24, q[1]+24]);
+  ED.des.itens.push(c); ED.sel = c.id; mudou();
+}
+function camada(dir){
+  const it = itemSel(); if (!it) return; marcar();
+  ED.des.itens = ED.des.itens.filter(x => x !== it);
+  if (dir > 0) ED.des.itens.push(it); else ED.des.itens.unshift(it);
+  mudou();
+}
+function mudarCor(c){ ED.cor = c; const it = itemSel(); if (it && it.cor !== c){ marcar(); it.cor = c; mudou(); } else renderEd(); }
+function mudarEsp(v){ ED.esp = v; const it = itemSel(); if (it && (it.esp || 3) !== v){ marcar(); it.esp = v; mudou(); } else renderEd(); }
+function mudarTam(d){ const it = itemSel(); if (!it || it.tipo === "caneta") return; const n = Math.max(10, Math.min(48, (it.tam || 18) + d)); if (n !== it.tam){ marcar(); it.tam = n; mudou(); } }
+function moverSel(dx, dy){
+  const it = itemSel(); if (!it) return; marcar();
+  if (it.tipo === "simbolo"){ it.x += dx; it.y += dy; }
+  else if (it.tipo === "linha"){ it.x1 += dx; it.y1 += dy; it.x2 += dx; it.y2 += dy; }
+  else it.pts = it.pts.map(q => [q[0]+dx, q[1]+dy]);
+  mudou();
+}
+async function limparTudo(){
+  if (!ED.des.itens.length) return;
+  if (!await perguntar("Apagar todo o desenho? Você ainda poderá usar “Desfazer” enquanto o editor estiver aberto.", {ok:"Apagar tudo", perigo:true})) return;
+  marcar(); ED.des.itens = []; ED.sel = null; ED.semModelo = false; mudou();
+}
+function trazerAtores(){
+  const atores = estado.e1.atores.filter(a => preenchido(a.papel));
+  if (!atores.length){ avisar("Ainda não há atores no Estágio 1. Cadastre os atores lá e volte aqui."); return; }
+  marcar();
+  const col = 4, lx = (ED_W - 40) / col;
+  atores.slice(0, 12).forEach((a, i) => {
+    const x0 = 20 + (i % col) * lx, y0 = 30 + Math.floor(i / col) * 260;
+    if (preenchido(a.preocupacao)) ED.des.itens.push({id:novoIdItem(), tipo:"simbolo", s:"pensamento", x:r1(x0 + 50), y:y0, w:220, h:115, cor:ED.cor, esp:3, texto:a.preocupacao.trim(), tam:15});
+    ED.des.itens.push({id:novoIdItem(), tipo:"simbolo", s:"pessoa", x:r1(x0 + 20), y:y0 + 110, w:60, h:78, cor:ED.cor, esp:3, texto:a.papel.trim(), tam:16});
+  });
+  ED.sel = null; mudou();
+  if (atores.length > 12) avisar("Foram trazidos os 12 primeiros atores. Os demais podem ser incluídos com o boneco da biblioteca.");
+}
+function nomeBase(){
+  return (estado.estudo.titulo || "estudo-ssm").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-zA-Z0-9]+/g,"-").replace(/^-|-$/g,"").toLowerCase().slice(0,50) || "estudo-ssm";
+}
+function baixarPNG(){
+  if (!ED.des.itens.length){ avisar("O desenho está vazio."); return; }
+  const img = new Image();
+  img.onload = () => {
+    try {
+      const cv = document.createElement("canvas"); cv.width = ED_W * 2; cv.height = ED_H * 2;
+      cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+      cv.toBlob(b => {
+        const a = el("a",{href:URL.createObjectURL(b), download:nomeBase() + "-figura-rica.png"});
+        document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      }, "image/png");
+    } catch(e){ avisar("Este navegador não permitiu gerar a imagem. A figura continua no relatório em PDF."); }
+  };
+  img.onerror = () => avisar("Não foi possível gerar a imagem.");
+  img.src = urlDesenho(ED.des);
+}
+function aoTeclar(ev){
+  const f = $("editorFig"); if (!f || f.hidden || !$("modal").hidden) return;
+  const t = ev.target, digitando = t && (t.tagName === "TEXTAREA" || t.tagName === "INPUT");
+  const ctrl = ev.ctrlKey || ev.metaKey, k = ev.key;
+  if (digitando){ if (k === "Escape") t.blur(); return; }
+  if (ctrl && (k === "z" || k === "Z") && !ev.shiftKey){ ev.preventDefault(); desfazer(); }
+  else if (ctrl && (k === "y" || k === "Y" || ((k === "z" || k === "Z") && ev.shiftKey))){ ev.preventDefault(); refazer(); }
+  else if (ctrl && (k === "d" || k === "D")){ ev.preventDefault(); duplicar(); }
+  else if (k === "Delete" || k === "Backspace"){ if (itemSel()){ ev.preventDefault(); apagarSel(); } }
+  else if (k === "Escape"){ ED.sel = null; ED.ferr = "selecionar"; renderEd(); }
+  else if (k.indexOf("Arrow") === 0 && itemSel()){
+    ev.preventDefault(); const n = ev.shiftKey ? 20 : 4;
+    moverSel(k === "ArrowLeft" ? -n : k === "ArrowRight" ? n : 0, k === "ArrowUp" ? -n : k === "ArrowDown" ? n : 0);
+  }
+}
+
+/* =====================================================================
    PÁGINA: ESTÁGIO 3 (definições-raiz — trazido da v1)
    ===================================================================== */
+/* Atores do Estágio 1 que ainda não têm uma perspectiva com o nome deles */
+function atoresSemPerspectiva(){
+  const nomes = estado.e3.perspectivas.map(p => p.nome.toLowerCase()), vistos = {};
+  return estado.e1.atores.map(a => a.papel.trim()).filter(p => {
+    const k = p.toLowerCase(); if (!p || vistos[k]) return false; vistos[k] = true;
+    return !nomes.some(n => n.indexOf(k) >= 0);
+  });
+}
 function ativa(){ const e3 = estado.e3; return e3.perspectivas.find(p => p.id === e3.ativa) || e3.perspectivas[0]; }
 function partesDefinicao(p){
   const v = k => limpa(p[k]);
@@ -824,6 +1572,18 @@ function paginaE3(c){
   const tabela = el("table",{id:"tabela"});
   const btnRegerar = el("button",{id:"btnRegerar"},"Regerar a partir dos campos");
   const btnExcluir = el("button",{id:"btnExcluir",class:"perigo"},"Excluir");
+  const btnDosAtores = el("button",{id:"btnDosAtores", title:"Criar uma perspectiva para cada ator cadastrado no Estágio 1", onclick:async()=>{
+    const faltam = atoresSemPerspectiva(); if (!faltam.length) return;
+    if (!await perguntar("Criar " + faltam.length + " perspectiva(s), uma para cada ator do Estágio 1?\n\n" + faltam.map(a => "• Visão — " + a).join("\n") +
+      "\n\nDepois é só excluir as que não forem importantes para o estudo.", {ok:"Criar"})) return;
+    const ps = estado.e3.perspectivas, primeira = ps[0];
+    const nomes = faltam.slice();
+    if (ps.length === 1 && !temConteudo(primeira) && primeira.defManual === null && /^Perspectiva \d+$/.test(primeira.nome)) primeira.nome = "Visão — " + nomes.shift();
+    const novas = nomes.map(a => novaPerspectiva("Visão — " + a));
+    novas.forEach(p => ps.push(p));
+    estado.e3.ativa = (ps.length && primeira.nome === "Visão — " + faltam[0]) ? primeira.id : novas[0].id;
+    alterou(); desenharTudo3(); notificar(faltam.length + " perspectiva(s) criada(s). Clique em cada uma para preenchê-la.");
+  }}, "Criar perspectivas a partir dos atores");
 
   function saidas(){
     const p = ativa();
@@ -847,6 +1607,7 @@ function paginaE3(c){
     estado.e3.perspectivas.forEach(p => abas.append(el("button",{class:"aba"+(p.id===estado.e3.ativa?" ativa":""), "data-id":p.id,
       onclick:()=>{ estado.e3.ativa = p.id; alterou(); desenharTudo3(); }}, p.nome || "(sem nome)")));
     btnExcluir.disabled = estado.e3.perspectivas.length <= 1;
+    btnDosAtores.hidden = !atoresSemPerspectiva().length;
     $("nomeAtiva") && ($("nomeAtiva").textContent = ativa().nome);
   }
   function passo(n, titulo, dica, opcional, primeiro){
@@ -901,7 +1662,7 @@ function paginaE3(c){
       el("button",{id:"btnRenomear",onclick:async()=>{
         const p = ativa(), nome = await perguntar("Novo nome da perspectiva:", {entrada:p.nome, ok:"Renomear"});
         if (nome === null || !nome.trim()) return; p.nome = nome.trim(); alterou(); desenharAbas(); saidas(); $("nomeAtiva").textContent = p.nome; }},"Renomear"),
-      btnExcluir));
+      btnExcluir, btnDosAtores));
   const p5 = passo(5, "Sua definição-raiz", "A frase abaixo é montada sozinha a partir das suas respostas. Cada trecho sublinhado tem a cor da pergunta de onde veio.");
   p5.append(def,
     el("div",{class:"legenda"}, [["O que faz (P)","--cP"],["Como (Q)","--cQ"],["Para quê (R)","--cR"],["Quem ganha/perde (C)","--cC"],["Quem faz (A)","--cA"],["Transformação (T)","--cT"],["Por que faz sentido (W)","--cW"],["Quem pode mudar (O)","--cO"],["Limites (E)","--cE"]]
@@ -1563,12 +2324,13 @@ function montarRelatorio(){
   r.append(h2(1), el("p",{class:"explicacao"}, ESTAGIOS[0].explica), origemRel("e1"),
     el("h3",null,"Descrição da situação"), texto(e1.descricao),
     el("h3",null,"Atores envolvidos"));
-  const atores = e1.atores.filter(a => preenchido(a.papel) || preenchido(a.interesse));
-  if (atores.length) r.append(tituloTab("Atores envolvidos e seus interesses"),
-    el("table",null, el("thead",null, el("tr",null, el("th",null,"Papel ou grupo"), el("th",null,"Interesse / como vê a situação"))),
-      el("tbody",null, atores.map(a => el("tr",null, el("td",null,a.papel.trim()||"—"), el("td",null,a.interesse.trim()||"—"))))));
+  const atores = e1.atores.filter(a => preenchido(a.papel) || preenchido(a.interesse) || preenchido(a.preocupacao));
+  if (atores.length) r.append(tituloTab("Atores envolvidos, seus interesses e preocupações"),
+    el("table",null, el("thead",null, el("tr",null, el("th",null,"Papel ou grupo"), el("th",null,"Interesse / como vê a situação"), el("th",null,"Preocupações"))),
+      el("tbody",null, atores.map(a => el("tr",null, el("td",null,a.papel.trim()||"—"), el("td",null,a.interesse.trim()||"—"), el("td",{class:"pre"},(a.preocupacao||"").trim()||"—"))))));
   else r.append(texto(""));
-  r.append(el("h3",null,"Preocupações"), texto(e1.preocupacoes), el("h3",null,"Conflitos e tensões"), texto(e1.conflitos),
+  if (preenchido(e1.preocupacoes)) r.append(el("h3",null,"Preocupações gerais ou compartilhadas"), texto(e1.preocupacoes));
+  r.append(el("h3",null,"Conflitos e tensões"), texto(e1.conflitos),
     el("h3",null,"Fontes de informação"), texto(e1.fontes));
 
   // 3. Estágio 2
@@ -1719,9 +2481,11 @@ function validar(d){
   const es = d.estudo || {}, e1 = d.e1 || {}, e2 = d.e2 || {}, e3 = d.e3 || {};
   base.estudo = {titulo:txt(es.titulo), instituicao:txt(es.instituicao), versaoRelatorio:txt(es.versaoRelatorio) || "1.0"};
   base.e1 = {descricao:txt(e1.descricao), preocupacoes:txt(e1.preocupacoes), conflitos:txt(e1.conflitos), fontes:txt(e1.fontes),
-    atores: Array.isArray(e1.atores) ? e1.atores.map(a => ({papel:txt(a && a.papel), interesse:txt(a && a.interesse)})) : []};
-  Object.keys(base.e2).forEach(k => { if (k !== "imagem") base.e2[k] = txt(e2[k]); });
-  base.e2.imagem = (typeof e2.imagem === "string" && /^data:image\/(png|jpe?g|webp|gif|svg\+xml)[;,]/.test(e2.imagem)) ? e2.imagem : null;
+    atores: Array.isArray(e1.atores) ? e1.atores.map(a => ({papel:txt(a && a.papel), interesse:txt(a && a.interesse), preocupacao:txt(a && a.preocupacao)})) : []};
+  Object.keys(base.e2).forEach(k => { if (k !== "imagem" && k !== "desenho") base.e2[k] = txt(e2[k]); });
+  base.e2.desenho = validarDesenho(e2.desenho);
+  if (base.e2.desenho) base.e2.imagem = urlDesenho(base.e2.desenho);   // a imagem é sempre refeita a partir do desenho
+  else base.e2.imagem = (typeof e2.imagem === "string" && /^data:image\/(png|jpe?g|webp|gif)[;,]/.test(e2.imagem)) ? e2.imagem : null;
   if (Array.isArray(e3.perspectivas) && e3.perspectivas.length){
     base.e3.perspectivas = e3.perspectivas.map((x,i) => {
       x = x || {};
@@ -1763,7 +2527,7 @@ function validar(d){
 $("btnSalvar").addEventListener("click", () => {
   const dados = Object.assign({}, estado, preenchido(autor) ? {autor: autor} : {});
   const blob = new Blob([JSON.stringify(dados, null, 2)], {type:"application/json"});
-  const nome = (estado.estudo.titulo || "estudo-ssm").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-zA-Z0-9]+/g,"-").replace(/^-|-$/g,"").toLowerCase().slice(0,50) || "estudo-ssm";
+  const nome = nomeBase();
   const a = el("a",{href:URL.createObjectURL(blob), download: nome + ".ssm.json"});
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 });
@@ -1802,43 +2566,35 @@ $("btnApagar").addEventListener("click", async () => {
 /* =====================================================================
    EXEMPLO FICTÍCIO
    ===================================================================== */
-function figuraExemplo(){
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620" font-family="Comic Sans MS, Segoe Print, cursive" font-size="20">
-  <rect width="1000" height="620" fill="#fffdf6"/>
-  <text x="500" y="40" text-anchor="middle" font-size="26" font-weight="bold">Restaurante Universitário — Universidade do Vale Imaginário (fictício)</text>
-  <g stroke="#333" stroke-width="3" fill="none">
-    <rect x="390" y="230" width="220" height="140" rx="12" fill="#e8f0f8"/>
-    <path d="M410 230 L500 180 L590 230"/>
-  </g>
-  <defs><g id="b"><circle cx="0" cy="0" r="14"/><path d="M0 14 L0 50 M-18 28 L18 28 M0 50 L-14 76 M0 50 L14 76"/></g></defs>
-  <text x="500" y="295" text-anchor="middle" font-weight="bold">Restaurante</text>
-  <text x="500" y="322" text-anchor="middle" font-size="16">empresa terceirizada + equipe</text>
-  <g stroke="#333" stroke-width="3" fill="none">
-    <use href="#b" x="90" y="300"/><use href="#b" x="130" y="300"/><use href="#b" x="170" y="300"/><use href="#b" x="210" y="300"/><use href="#b" x="250" y="300"/><use href="#b" x="290" y="300"/>
-  </g>
-  <text x="190" y="410" text-anchor="middle">Estudantes (fila de 40 min)</text>
-  <rect x="70" y="208" width="240" height="38" rx="19" fill="#fff" stroke="#c2410c" stroke-width="2"/>
-  <text x="190" y="232" text-anchor="middle" fill="#c2410c">“Vou perder a aula!”</text>
-  <g stroke="#333" stroke-width="3" fill="none"><use href="#b" x="800" y="140"/><use href="#b" x="850" y="140"/></g>
-  <text x="825" y="250" text-anchor="middle">Pró-reitoria (assist. estudantil)</text>
-  <rect x="700" y="60" width="250" height="44" rx="20" fill="#fff" stroke="#334155" stroke-width="2"/>
-  <text x="825" y="89" text-anchor="middle" fill="#334155">“Precisamos cortar custos”</text>
-  <g stroke="#333" stroke-width="3" fill="none"><use href="#b" x="800" y="440"/><use href="#b" x="850" y="440"/></g>
-  <text x="825" y="550" text-anchor="middle">Comissão de sustentabilidade</text>
-  <rect x="690" y="575" width="270" height="36" rx="18" fill="#fff" stroke="#15803d" stroke-width="2"/>
-  <text x="825" y="600" text-anchor="middle" fill="#15803d">“Quanta comida no lixo!”</text>
-  <g stroke="#a12626" stroke-width="5"><path d="M640 170 L700 220 M700 170 L640 220"/></g>
-  <text x="670" y="150" text-anchor="middle" fill="#a12626" font-size="16">conflito</text>
-  <path d="M330 330 L385 300" stroke="#333" stroke-width="2" marker-end="url(#s)"/>
-  <path d="M615 330 L760 470" stroke="#333" stroke-width="2" stroke-dasharray="6 5"/>
-  <text x="720" y="380" fill="#555" font-size="16">sobras</text>
-  <rect x="420" y="430" width="160" height="60" fill="#f3e8d7" stroke="#8a5a00" stroke-width="2"/>
-  <text x="500" y="466" text-anchor="middle" fill="#8a5a00" font-size="17">Orçamento limitado</text>
-  <defs><marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#333"/></marker></defs>
-</svg>`;
-  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+function desenhoExemplo(){
+  const S = (s, x, y, w, h, texto, cor, tam) => ({tipo:"simbolo", s:s, x:x, y:y, w:w, h:h, cor:cor || "#222222", esp:3, texto:texto || "", tam:tam || 18});
+  const L = (estilo, x1, y1, x2, y2, texto, cor) => ({tipo:"linha", estilo:estilo, x1:x1, y1:y1, x2:x2, y2:y2, cor:cor || "#222222", esp:3, texto:texto || "", tam:16});
+  return validarDesenho({itens:[
+    S("texto", 120, 12, 960, 50, "Restaurante universitário — Universidade do Vale Imaginário (fictício)", "#222222", 24),
+    S("fronteira", 440, 250, 330, 250, "Restaurante universitário", "#7a7a7a", 16),
+    S("restaurante", 530, 300, 120, 120, "Refeições (empresa terceirizada + equipe da cozinha)", "#222222", 16),
+    S("grupo", 80, 330, 170, 140, "Estudantes — fila de 40 min", "#1f5fa8"),
+    S("fala", 40, 170, 260, 130, "Vou perder a aula da tarde!", "#1f5fa8", 18),
+    S("relogio", 280, 470, 70, 70, "40 min", "#1f5fa8", 16),
+    S("publico", 970, 170, 120, 120, "Pró-reitoria de assuntos estudantis", "#6a3d9a", 16),
+    S("fala", 760, 70, 250, 120, "Precisamos cortar custos", "#6a3d9a", 18),
+    S("conflito", 330, 150, 80, 80, "conflito", "#c0392b", 16),
+    S("dinheiro", 1000, 470, 80, 80, "Orçamento menor no próximo ano", "#d35400", 15),
+    S("lixo", 780, 520, 75, 85, "Sobras: comida no lixo", "#2e7d32", 15),
+    S("grupo", 980, 615, 140, 110, "Comissão de sustentabilidade", "#2e7d32", 16),
+    S("pensamento", 560, 650, 240, 125, "Quanta comida desperdiçada!", "#2e7d32", 17),
+    S("olho", 40, 650, 90, 60, "Grupo de trabalho (quem estuda)", "#7a7a7a", 15),
+    L("seta", 260, 390, 520, 360, "almoço", "#1f5fa8"),
+    L("seta", 960, 240, 680, 330, "contrato e metas de custo", "#6a3d9a"),
+    L("tracejada", 680, 430, 790, 535, "sobras", "#2e7d32"),
+    L("dupla", 1035, 360, 1040, 455, "", "#d35400"),
+    L("tracejada", 975, 660, 865, 575, "", "#2e7d32")
+  ]});
 }
 function exemplo(){
+  const e = exemploBase(); e.e2.imagem = urlDesenho(e.e2.desenho); return e;
+}
+function exemploBase(){
   const mk = (nome, v) => Object.assign(novaPerspectiva(nome), v);
   const ps = [
     mk("Visão dos estudantes", {P:"oferecer refeições nutritivas a preço acessível", Q:"um cardápio planejado e um atendimento ágil",
@@ -1951,13 +2707,16 @@ function exemplo(){
   return {formato:"guia-ssm", versao:2,
     estudo:{titulo:"Restaurante universitário da Universidade do Vale Imaginário (exemplo fictício)", instituicao:"Universidade do Vale Imaginário (fictícia)", versaoRelatorio:"1.0"},
     e1:{descricao:"As filas no almoço passam de 40 minutos e muitos estudantes chegam atrasados às aulas da tarde. Ao mesmo tempo, sobra muita comida no fim do dia, que vai para o lixo. A pró-reitoria de assuntos estudantis precisa reduzir custos porque o orçamento do próximo ano será menor, e a empresa terceirizada afirma que já opera no limite.",
-      atores:[{papel:"Estudantes",interesse:"Comer bem, barato e a tempo das aulas"},{papel:"Pró-reitoria de assuntos estudantis",interesse:"Cumprir a assistência estudantil dentro do orçamento"},
-        {papel:"Empresa terceirizada que administra o restaurante",interesse:"Manter o contrato viável e renová-lo"},{papel:"Equipe da cozinha",interesse:"Trabalho organizado, sem sobrecarga no horário de pico"},{papel:"Comissão de sustentabilidade",interesse:"Reduzir o desperdício e o impacto ambiental"},
-        {papel:"Nutricionista do restaurante",interesse:"Garantir cardápio equilibrado e seguro"}],
-      preocupacoes:"Estudantes perdem o início das aulas da tarde.\nPró-reitoria teme estourar o orçamento.\nComissão vê toneladas de comida descartadas por mês.\nEmpresa terceirizada diz que não há margem para mais funcionários.",
+      atores:[{papel:"Estudantes",interesse:"Comer bem, barato e a tempo das aulas",preocupacao:"Perder o início das aulas da tarde por causa da fila"},
+        {papel:"Pró-reitoria de assuntos estudantis",interesse:"Cumprir a assistência estudantil dentro do orçamento",preocupacao:"Estourar o orçamento do próximo ano, que será menor"},
+        {papel:"Empresa terceirizada que administra o restaurante",interesse:"Manter o contrato viável e renová-lo",preocupacao:"Não há margem para contratar mais funcionários"},
+        {papel:"Equipe da cozinha",interesse:"Trabalho organizado, sem sobrecarga no horário de pico",preocupacao:"Ritmo pesado entre 11h30 e 13h"},
+        {papel:"Comissão de sustentabilidade",interesse:"Reduzir o desperdício e o impacto ambiental",preocupacao:"Toneladas de comida descartadas por mês"},
+        {papel:"Nutricionista do restaurante",interesse:"Garantir cardápio equilibrado e seguro",preocupacao:"Cortes de custo que empobreçam o cardápio"}],
+      preocupacoes:"A situação pode virar notícia no jornal local.\nO contrato com a empresa terceirizada vence no próximo ano.",
       conflitos:"Reduzir custos (pró-reitoria) × ampliar horário e cardápio (estudantes).\nProduzir menos para desperdiçar menos (comissão) × risco de faltar comida no fim da fila (estudantes).",
       fontes:"Observação das filas em cinco dias; conversas com a equipe do restaurante e com a representação estudantil; relatório de custos do último ano; pesagem das sobras por uma semana."},
-    e2:{imagem:figuraExemplo(), legenda:"Figura rica do restaurante universitário, elaborada em oficina com estudantes e equipe (exemplo fictício)",
+    e2:{imagem:null, desenho:desenhoExemplo(), legenda:"Figura rica do restaurante universitário, elaborada em oficina com estudantes e equipe (exemplo fictício)",
       a1cliente:"pró-reitoria de assuntos estudantis", a1solucionador:"grupo de trabalho de engenharia de produção",
       a1donos:"estudantes, pró-reitoria de assuntos estudantis, empresa terceirizada que administra o restaurante (e, em segundo plano, a comissão de sustentabilidade)",
       a2papeis:"nutricionista, fiscal do contrato, representante estudantil, coordenador da comissão de sustentabilidade",
