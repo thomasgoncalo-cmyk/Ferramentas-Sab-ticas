@@ -102,6 +102,17 @@
   .previa{background:#fffdf3;border:1px solid #eadf9f;border-radius:8px;padding:8px 12px;font-size:.9rem;margin:0 0 10px;box-shadow:0 2px 6px rgba(0,0,0,.06)}
   .previa b{color:var(--aviso)}
   details.recolhe > summary{cursor:pointer;font-weight:700;color:var(--primaria);font-size:1.02rem}
+  .origem{background:#fff;border:1px solid #c9d6e6;border-left:5px solid #7a4fb5;border-radius:8px;padding:8px 12px;margin:0 0 12px;font-size:.9rem}
+  .origem p{margin:3px 0}
+  .origem-tit{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:#7a4fb5;font-weight:700}
+  .autoria{border:2px solid #7a4fb5;background:#faf7fe}
+  .autoria h2{color:#5b3796}
+  .autoria .ref-item{border-top:1px solid #e4daf2;padding:8px 0}
+  .autoria .ref-item:first-of-type{border-top:none}
+  .autoria .papel{display:block;color:var(--suave);font-size:.88rem}
+  a.link-ext{color:var(--primaria);word-break:break-all}
+  #relatorio p.ref{margin:6px 0;text-align:left}
+  #relatorio a.link-ext{color:#1f4e79}
   .linha-ator{display:grid;grid-template-columns:1fr 1.6fr auto;gap:10px;margin-bottom:10px;align-items:start}
   details.saiba ul{margin:4px 0 4px 18px;padding:0}
   .figura-box{border:2px dashed var(--borda);border-radius:10px;padding:14px;text-align:center;background:#fbfcfe}
@@ -460,7 +471,7 @@ function campoTexto(caminho, chaveAjuda, opcoes = {}){
   return el("div",{class:"campo"}, el("label",{class:"rotulo",for:id}, a.nome, el("span",{class:"pergunta"},a.pergunta)), ta, saibaMais(a));
 }
 function blocoExplica(est){
-  return el("div",{class:"explica"}, el("p",null, el("strong",null,"O que é este estágio? "), est.explica));
+  return el("div",null, blocoOrigem(est.id), el("div",{class:"explica"}, el("p",null, el("strong",null,"O que é este estágio? "), est.explica)));
 }
 
 /* =====================================================================
@@ -540,6 +551,7 @@ function paginaInicio(c){
   c.append(
     el("section",{class:"cartao"},
       el("h2",null,"Bem-vindo ao Guia SSM"),
+      el("p",{class:"origem", style:"font-size:.95rem"}, el("strong",null,"Método criado por Peter Checkland"), " e colaboradores, na Universidade de Lancaster (Reino Unido), a partir de 1969. Este guia apenas organiza a aplicação do método; a autoria é deles. Veja as fontes originais logo abaixo."),
       el("p",null,"A ", el("strong",null,"Soft Systems Methodology (SSM)"), ", criada por Peter Checkland, é um método para lidar com ",
         el("strong",null,"situações-problema confusas"), ", em que as pessoas envolvidas nem concordam sobre qual é o problema. Em vez de buscar “a” solução, a SSM ajuda o grupo a ",
         el("strong",null,"aprender sobre a situação"), " olhando-a por vários ângulos, até chegar a mudanças que sejam desejáveis e viáveis."),
@@ -550,6 +562,13 @@ function paginaInicio(c){
       el("label",{class:"rotulo",for:"f_titulo"},"Título do estudo", el("span",{class:"pergunta"},"Um nome curto para a situação estudada. Aparece no relatório.")),
       tit,
       el("div",{style:"margin-top:14px"}, el("button",{class:"primario grande", onclick:()=>irPara("e1")}, "Começar pelo Estágio 1 →"))),
+    el("section",{class:"cartao autoria", id:"autoria"},
+      el("h2",null,"Autores e textos originais do método"),
+      el("p",{class:"dica"},"Cite sempre os autores ao usar a SSM. Os links abrem em outra aba (só quando você clica; a ferramenta não se conecta sozinha à internet)."),
+      ["ssm1972","catwoe1976","stsp1981","ssma1990","lfa2006","retro2000"].map(k => { const r = REFS[k];
+        return el("div",{class:"ref-item"},
+          el("strong",null, r.curto), " — ", el("em",null, r.titulo), ". ", r.onde,
+          el("span",{class:"papel"}, r.papel), linkExterno(r.link, "Abrir (" + r.tipoLink + ") ↗")); })),
     el("section",{class:"cartao"},
       el("h2",null,"Como usar"),
       el("ol",null,
@@ -933,7 +952,7 @@ function montarRelatorio(){
 
   // 2. Estágio 1
   const e1 = estado.e1;
-  r.append(h2(1), el("p",{class:"explicacao"}, ESTAGIOS[0].explica),
+  r.append(h2(1), el("p",{class:"explicacao"}, ESTAGIOS[0].explica), origemRel("e1"),
     el("h3",null,"Descrição da situação"), texto(e1.descricao),
     el("h3",null,"Atores envolvidos"));
   const atores = e1.atores.filter(a => preenchido(a.papel) || preenchido(a.interesse));
@@ -946,7 +965,7 @@ function montarRelatorio(){
 
   // 3. Estágio 2
   const e2 = estado.e2;
-  r.append(h2(2), el("p",{class:"explicacao"}, ESTAGIOS[1].explica));
+  r.append(h2(2), el("p",{class:"explicacao"}, ESTAGIOS[1].explica), origemRel("e2"));
   if (e2.imagem) r.append(el("div",{class:"bloco-fig"}, el("h3",null,"Figura rica"), el("figure",{style:"margin:0"}, el("img",{src:e2.imagem,alt:"Figura rica"}),
     el("figcaption",{class:"legenda-fig"}, "Figura " + (++nFig) + " — " + (limpa(e2.legenda) || "Figura rica da situação") + "."))));
   else r.append(el("h3",null,"Figura rica"), texto("", "Figura rica não incluída."));
@@ -958,7 +977,7 @@ function montarRelatorio(){
     tabelaDupla([["Fontes de poder",e2.a3poder],["Como o poder é exercido",e2.a3uso]]));
 
   // 4. Estágio 3
-  r.append(h2(3), el("p",{class:"explicacao"}, ESTAGIOS[2].explica),
+  r.append(h2(3), el("p",{class:"explicacao"}, ESTAGIOS[2].explica), origemRel("e3"),
     el("p",null,"Foram elaboradas " + estado.e3.perspectivas.length + " definição(ões)-raiz, uma para cada perspectiva considerada."));
   estado.e3.perspectivas.forEach((p,i) => {
     r.append(el("h3",null, "4." + (i+1) + " " + (p.nome || "Perspectiva sem nome")),
@@ -984,13 +1003,72 @@ function montarRelatorio(){
 
   // 8. Referências
   r.append(h2(7),
-    el("p",null,"CHECKLAND, P. ", el("em",null,"Systems Thinking, Systems Practice"), ". Chichester: Wiley, 1981."),
-    el("p",null,"CHECKLAND, P.; SCHOLES, J. ", el("em",null,"Soft Systems Methodology in Action"), ". Chichester: Wiley, 1990."),
-    el("p",null,"CHECKLAND, P.; POULTER, J. ", el("em",null,"Learning for Action: a short definitive account of Soft Systems Methodology and its use for practitioners, teachers and students"), ". Chichester: Wiley, 2006."));
+    el("p",null,"A Soft Systems Methodology foi proposta por Peter Checkland (1972) e desenvolvida com colaboradores da Universidade de Lancaster. As fontes originais de cada elemento usado neste relatório são:"),
+    el("ul",null, Object.keys(ORIGEM).map(e => ORIGEM[e].map(([o,k]) => el("li",null, o + " — " + REFS[k].curto))).reduce((a,b)=>a.concat(b),[])
+      .filter((li,i,arr) => arr.findIndex(x => x.textContent === li.textContent) === i)),
+    ...["catwoe1976","ssm1972","stsp1981","ssma1990","lfa2006","retro2000"].sort((a,b)=>REFS[a].autores.localeCompare(REFS[b].autores) || REFS[a].curto.localeCompare(REFS[b].curto)).map(k => referenciaABNT(REFS[k])));
   r.append(el("div",{class:"rodape-rel"}, "Relatório gerado em " + hoje + " pelo Guia SSM, versão " + VERSAO_APP + ". Processamento realizado inteiramente no navegador do usuário."));
   return r;
 }
 
+/* =====================================================================
+   AUTORIA DO MÉTODO — referências originais (com link)
+   ===================================================================== */
+const GS = q => "https://scholar.google.com/scholar?q=" + encodeURIComponent(q);
+const REFS = {
+  ssm1972:{curto:"Checkland (1972)", autores:"CHECKLAND, P. B.", titulo:"Towards a systems-based methodology for real-world problem solving",
+    onde:"Journal of Systems Engineering, v. 3, n. 2, p. 87–116, 1972.", italico:"Journal of Systems Engineering",
+    link:GS("Checkland 1972 \"Towards a systems-based methodology for real-world problem solving\""), tipoLink:"buscar no Google Acadêmico (artigo sem versão digital oficial)",
+    papel:"Artigo em que a SSM foi proposta pela primeira vez."},
+  catwoe1976:{curto:"Smyth e Checkland (1976)", autores:"SMYTH, D. S.; CHECKLAND, P. B.", titulo:"Using a systems approach: the structure of root definitions",
+    onde:"Journal of Applied Systems Analysis, v. 5, n. 1, p. 75–83, 1976.",
+    link:GS("Smyth Checkland 1976 \"Using a systems approach: the structure of root definitions\""), tipoLink:"buscar no Google Acadêmico (artigo sem versão digital oficial)",
+    papel:"Artigo que propôs o CATWOE para construir definições-raiz."},
+  stsp1981:{curto:"Checkland (1981)", autores:"CHECKLAND, P.", titulo:"Systems Thinking, Systems Practice",
+    onde:"Chichester: Wiley, 1981. (Reeditado em 1999, com a retrospectiva de 30 anos.)",
+    link:"https://www.wiley-vch.de/publish/en/books/ISBN0-471-98606-2", tipoLink:"página da editora (edição de 1999)",
+    papel:"Livro que apresentou a SSM em 7 estágios, a figura rica e os modelos conceituais."},
+  ssma1990:{curto:"Checkland e Scholes (1990)", autores:"CHECKLAND, P.; SCHOLES, J.", titulo:"Soft Systems Methodology in Action",
+    onde:"Chichester: Wiley, 1990.",
+    link:"https://search.worldcat.org/title/Soft-systems-methodology-:-a-30-year-retrospective/oclc/41712902", tipoLink:"registro no WorldCat",
+    papel:"Livro que apresentou as Análises 1, 2 e 3 e os critérios 3E."},
+  lfa2006:{curto:"Checkland e Poulter (2006)", autores:"CHECKLAND, P.; POULTER, J.", titulo:"Learning for Action: a short definitive account of Soft Systems Methodology and its use for practitioners, teachers and students",
+    onde:"Chichester: Wiley, 2006.",
+    link:"https://search.worldcat.org/oclc/67374920", tipoLink:"registro no WorldCat",
+    papel:"Livro que sistematizou a fórmula PQR (fazer P, por meio de Q, a fim de R)."},
+  retro2000:{curto:"Checkland (2000)", autores:"CHECKLAND, P.", titulo:"Soft systems methodology: a thirty year retrospective",
+    onde:"Systems Research and Behavioral Science, v. 17, n. S1, p. S11–S58, 2000.",
+    link:"https://doi.org/10.1002/1099-1743(200011)17:1+%3C::AID-SRES374%3E3.0.CO;2-O", tipoLink:"DOI",
+    papel:"Artigo em que o próprio Checkland revê os 30 anos de desenvolvimento da SSM."}
+};
+/* O que cada estágio deve a quem */
+const ORIGEM = {
+  e1:[["Soft Systems Methodology (SSM)","ssm1972"],["Os 7 estágios","stsp1981"]],
+  e2:[["Figura rica","stsp1981"],["Análises 1, 2 e 3","ssma1990"]],
+  e3:[["Definição-raiz e CATWOE","catwoe1976"],["Fórmula PQR","lfa2006"],["Critérios 3E","ssma1990"]],
+  e4:[["Modelos conceituais","stsp1981"],["Monitoramento pelos 3E","ssma1990"]],
+  e5:[["Comparação modelo × mundo real","stsp1981"]],
+  e6:[["Mudanças desejáveis e viáveis","stsp1981"]],
+  e7:[["Ação para melhorar a situação","stsp1981"]]
+};
+function origemRel(idEst){
+  return el("p",{class:"explicacao"}, "Proposto por: ", (ORIGEM[idEst]||[]).map(([o,k]) => o + " — " + REFS[k].curto).join("; ") + ".");
+}
+function linkExterno(url, texto){
+  return el("a",{href:url, target:"_blank", rel:"noopener noreferrer", class:"link-ext"}, texto);
+}
+function blocoOrigem(idEst){
+  const itens = ORIGEM[idEst] || [];
+  return el("div",{class:"origem"},
+    el("div",{class:"origem-tit"},"Quem propôs"),
+    itens.map(([o,k]) => { const r = REFS[k];
+      return el("p",null, el("strong",null,o + ": "), r.curto + " — ", el("em",null,r.titulo), ". ", linkExterno(r.link, "Abrir (" + r.tipoLink + ") ↗")); }));
+}
+function referenciaABNT(r){
+  const livro = !/Journal|Research/.test(r.onde);
+  return el("p",{class:"ref"}, r.autores + " ", livro ? el("strong",null,r.titulo) : r.titulo, ". " + r.onde + " ",
+    /scholar\.google/.test(r.link) ? "Busca: " : "Disponível em: ", linkExterno(r.link, r.link), ".");
+}
 const GLOSSARIO = [
   ["SSM (Soft Systems Methodology)","Método de Peter Checkland para estruturar situações-problema em que há visões diferentes entre as pessoas envolvidas."],
   ["Situação-problema","A situação real que incomoda, ainda sem um “problema” definido."],

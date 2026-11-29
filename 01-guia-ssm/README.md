@@ -59,3 +59,20 @@ relatório gerado com o exemplo.
 - Checkland, P. *Systems Thinking, Systems Practice*. Wiley, 1981.
 - Checkland, P.; Scholes, J. *Soft Systems Methodology in Action*. Wiley, 1990.
 - Checkland, P.; Poulter, J. *Learning for Action*. Wiley, 2006.
+
+## Autoria do método
+
+A Soft Systems Methodology foi criada por **Peter Checkland** e colaboradores
+(Universidade de Lancaster). Este guia apenas organiza a aplicação do método.
+Fontes originais (com links na própria ferramenta e no relatório):
+
+- CHECKLAND, P. B. Towards a systems-based methodology for real-world problem
+  solving. *Journal of Systems Engineering*, v. 3, n. 2, p. 87–116, 1972.
+- SMYTH, D. S.; CHECKLAND, P. B. Using a systems approach: the structure of
+  root definitions. *Journal of Applied Systems Analysis*, v. 5, n. 1, p. 75–83, 1976.
+- CHECKLAND, P. *Systems Thinking, Systems Practice*. Chichester: Wiley, 1981.
+- CHECKLAND, P.; SCHOLES, J. *Soft Systems Methodology in Action*. Chichester: Wiley, 1990.
+- CHECKLAND, P.; POULTER, J. *Learning for Action*. Chichester: Wiley, 2006.
+- CHECKLAND, P. Soft systems methodology: a thirty year retrospective.
+  *Systems Research and Behavioral Science*, v. 17, n. S1, p. S11–S58, 2000.
+  https://doi.org/10.1002/1099-1743(200011)17:1+%3C::AID-SRES374%3E3.0.CO;2-O

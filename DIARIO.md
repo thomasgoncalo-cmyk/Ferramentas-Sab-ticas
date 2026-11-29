@@ -94,6 +94,15 @@
   (estágios 1 e 2 e figura rica ajustados; comissão de sustentabilidade
   continua como ator). `relatorio-exemplo.pdf` regenerado.
 - Testes: 44/44 (5 novos).
+- Autoria do método em destaque: cartão "Autores e textos originais do método"
+  no Início; quadro "Quem propôs" no topo de cada estágio; "Proposto por" em
+  cada capítulo do relatório; referências ABNT com link clicável (também no
+  PDF). Fontes: Checkland (1972, artigo original da SSM); Smyth e Checkland
+  (1976, CATWOE); Checkland (1981, 7 estágios, figura rica, modelos);
+  Checkland e Scholes (1990, Análises 1–3 e 3E); Checkland e Poulter (2006,
+  PQR); Checkland (2000, retrospectiva, DOI). Os artigos de 1972 e 1976 não
+  têm versão digital oficial: o link abre a busca no Google Acadêmico.
+  Links só abrem ao clicar (nenhuma conexão automática). 48/48 testes.
 
 **Decisões**
 - No relatório em PDF, as siglas tradicionais (CATWOE etc.) continuam.

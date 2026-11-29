@@ -15,10 +15,12 @@ with sync_playwright() as pw:
         pg.click("#modalOk"); pg.wait_for_selector("#modal", state="hidden")
     pg.goto(url)
     check("abre sem erros", not erros)
+    check("início: autores com 6 links para as fontes", pg.locator("#autoria a.link-ext").count()==6)
     check("menu com 7 estágios + relatório", pg.locator("nav button").count()==9)
     # estágio 1
     pg.click("nav button[data-pagina=e1]")
     pg.fill("#f_e1_descricao","Situação de teste")
+    check("estágio 1: quadro 'Quem propôs' com Checkland (1972)", "Checkland (1972)" in pg.inner_text(".origem"))
     check("estágio 1: saiba mais com exemplos de atores", "Quem faz o trabalho" in pg.inner_html("#saibaAtores"))
     check("estágio 1: campos em blocos separados", pg.locator("section.cartao .campo").count()>=5)
     pg.click("button:has-text(\"+ Ator\")"); pg.fill("#listaAtores .linha-ator input >> nth=0","Estudantes")
@@ -66,7 +68,7 @@ with sync_playwright() as pw:
     check("autor recuperado do arquivo", pg.evaluate("autor")=="Autor Fictício")
     # relatório
     pg.click("nav >> text=Relatório (PDF)"); rel = pg.inner_text("#relatorio")
-    for parte in ["Relatório de aplicação da Soft Systems Methodology","Autor(es): Autor Fictício","Sumário","1. Introdução","Figura 1 —","Tabela 1 —","Quadro de pendências","Glossário","Referências","CHECKLAND"]:
+    for parte in ["Relatório de aplicação da Soft Systems Methodology","Autor(es): Autor Fictício","Sumário","1. Introdução","Figura 1 —","Tabela 1 —","Quadro de pendências","Glossário","Referências","CHECKLAND","SMYTH, D. S.","https://doi.org/10.1002"]:
         check("relatório contém: "+parte, parte in rel)
     check("relatório: figura rica aparece", pg.locator("#relatorio img").count()==1)
     pg.screenshot(path="tela_relatorio.png", full_page=True)
