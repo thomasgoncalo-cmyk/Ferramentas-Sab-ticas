@@ -253,5 +253,8 @@
 - Etapas: A (estrutura + modos 1 e 2/AIDA), B (modo 3 + incertezas),
   C (modo 4 + relatório completo + registro).
 
+- 12:07: spec aprovada; `plano.md` e `tarefas.md` escritos.
+- 12:09: professor decidiu parar aqui e retomar depois.
+
 **Falta**
-- Aprovar a spec → plano → tarefas → Etapa A.
+- Etapa A (tarefas 1–10 de `02-guia-sca/tarefas.md`), em outra sessão.
