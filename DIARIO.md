@@ -148,9 +148,10 @@
   hash SHA-512 do código-fonte e da pasta, e script `gerar-hash.sh` para
   recalcular.
 
+- 08h50: tudo enviado ao GitHub (escrita liberada após pedido do professor).
+
 **Falta**
-- Teste final do professor.
-- Enviar ao GitHub (acesso de escrita negado nesta sessão).
+- Teste final do professor (em outra conversa).
 - Com o NIT: titularidade, criadores e códigos do INPI; recalcular o hash
   se algo mudar depois do teste.
 - v3: editor de figura rica.
