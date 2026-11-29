@@ -258,3 +258,54 @@
 
 **Falta**
 - Etapa A (tarefas 1–10 de `02-guia-sca/tarefas.md`), em outra sessão.
+
+## Sessão 5 — 29/11/2026 (domingo, 12h09–) — 03 · Guia CSH
+
+**Feito**
+- Discussão de candidatos de PO soft: VFT (Keeney), mapa cognitivo
+  (SODA/JOURNEY), Teoria do Drama (Howard, Bennett, Bryant), Heurística
+  Crítica de Sistemas (CSH, Ulrich) e Análise Morfológica (Zwicky/Ritchey).
+- Professor escolheu a **CSH**. Spec em `03-guia-csh/spec.md`, revista às
+  12h17 para alinhamento estrito a Ulrich e Reynolds (2010), conferido no
+  texto dos autores: 12 perguntas na sequência-padrão (fig. 6.3); "deveria
+  ser" antes de "é" (p. 258); comparação só "coincidem / não coincidem"
+  (p. 264), sem escala; os 4 usos do quadro 6.5 (mapeamento ideal,
+  avaliação, reenquadramento, contestação) definem o passo final.
+- 12h21: spec aprovada; `plano.md` e `tarefas.md` escritos.
+- **Etapa A** (tarefas 1–10): Início com faixa de autoria, "Como você quer
+  começar?", figura dos 4 grupos e cartão com o **ARTIGO ORIGINAL** (Ulrich,
+  1987, EJOR, DOI 10.1016/0377-2217(87)90036-1) em destaque; passos 1–3;
+  glossário; relatório parcial; exemplo de Enseada Azul. 54/54 testes.
+- **Etapa B** (tarefas 11–17): passo 4 (coincidem / não coincidem, questão
+  em aberto, mapa das fronteiras em SVG com cor e símbolo, resumo por grupo,
+  tabela "Entre pontos de vista" com marcação "divergem?"); passo 5
+  conforme o uso (síntese da visão; "rever o é?"; recorte alternativo;
+  argumento de contestação com "Usar modelo de frase"); relatório completo
+  em 8 capítulos; exemplo completo; README com "Privacidade"; `/registro`
+  com descrição técnica, `gerar-hash.sh` e hashes SHA-512. Versão 1.0.
+  Testes: **100/100** (Etapa A 54 + Etapa B 46).
+- 12h51: tudo enviado ao GitHub a pedido do professor; hashes recalculados
+  com a pasta completa (spec, plano e tarefas incluídos).
+
+**Decisões**
+- Perspectivas: de 1 a 3, o usuário decide.
+- Ordem dos modos: a de Ulrich ("deveria ser" primeiro).
+- Exemplo fictício: ampliação do porto de Enseada Azul (uso "avaliação",
+  perspectivas do porto e da colônia de pescadores).
+- Escala da diferença: não há escala no método; fica "coincidem / não
+  coincidem" com a questão de fronteira em aberto descrita.
+- Princípio: nenhuma etapa sem respaldo no texto dos autores.
+- Em vez de reproduzir o texto em inglês das 12 perguntas (direitos
+  autorais), o "Saiba mais" mostra uma tradução fiel feita para a ferramenta
+  + o termo original de Ulrich; o relatório avisa que as traduções são da
+  ferramenta.
+- 12h38: o texto cinza de exemplo dentro dos campos (placeholder) fica como
+  está.
+- Comparação entre pontos de vista marcada pelo grupo, não pela ferramenta.
+
+**Falta**
+- Professor testar a versão 1.0 no Chrome dele.
+- Conferir DOI da 2ª ed. (2020) e volume/ano da revisão de Hutcheson et al.
+- Com o NIT: titularidade, criadores e códigos do INPI.
+- Etapa A da SCA continua pendente.
+- VFT e Teoria do Drama ficam na fila de PO soft.

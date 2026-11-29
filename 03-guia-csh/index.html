@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia CSH — Heurística Crítica de Sistemas</title>
+<style>
+  :root{
+    --fundo:#f6f7f9; --papel:#fff; --texto:#1f2937; --suave:#6b7280; --borda:#d8dce3;
+    --primaria:#5b2a6e; --primaria-clara:#f3ecf6; --aviso:#8a5a00; --aviso-fundo:#fff6e0; --perigo:#a12626;
+    --g1:#1f6feb; --g2:#c2410c; --g3:#0b8f8f; --g4:#15803d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.5}
+  header{background:var(--primaria);color:#fff;padding:12px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  header > div{margin:4px 0}
+  header h1{font-size:1.2rem;margin:0}
+  header .sub{font-size:.82rem;opacity:.85}
+  .barra{display:flex;flex-wrap:wrap;margin:-3px}
+  .barra > *{margin:3px}
+  button{font:inherit;cursor:pointer;border:1px solid var(--borda);background:#fff;color:var(--texto);padding:6px 12px;border-radius:6px}
+  button:hover{background:#f0f2f5}
+  button:disabled{opacity:.5;cursor:default}
+  header button{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.35)}
+  header button:hover{background:rgba(255,255,255,.25)}
+  button.primario{background:var(--primaria);color:#fff;border-color:var(--primaria)}
+  button.perigo{color:var(--perigo);border-color:#e6b8b8}
+  header button.perigo{color:#ffd6d6;border-color:rgba(255,180,180,.5)}
+  button.grande{font-size:1.05rem;padding:10px 18px}
+  a{color:var(--primaria)}
+  .aviso-local{background:#eef5ec;border-bottom:1px solid #cfe3c9;color:#245b1d;font-size:.85rem;padding:6px 20px}
+  .aviso-local.erro{background:var(--aviso-fundo);color:var(--aviso);border-color:#f0d58c}
+  .layout{display:grid;grid-template-columns:240px minmax(0,1fr);max-width:1280px;margin:0 auto;padding:18px}
+  .layout > nav{margin-right:18px}
+  @media (max-width:820px){.layout{grid-template-columns:150px minmax(0,1fr);padding:10px} .layout > nav{margin-right:10px} nav button{padding:7px 6px;font-size:.88rem} .breve-txt{display:none}}
+  nav{background:var(--papel);border:1px solid var(--borda);border-radius:10px;padding:8px;align-self:start;position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto}
+  nav button{display:flex;align-items:center;width:100%;text-align:left;border:none;background:none;padding:8px 10px;border-radius:6px}
+  nav button.ativo{background:var(--primaria-clara);color:var(--primaria);font-weight:600}
+  nav .grupo-nav{font-size:.75rem;color:var(--suave);text-transform:uppercase;letter-spacing:.04em;margin:10px 10px 2px}
+  .bola{flex:0 0 10px;width:10px;margin-right:8px;height:10px;border-radius:50%;background:#cbd2db}
+  .bola.andamento{background:#e0a800} .bola.completo{background:#1f9d55} .bola.breve{background:none;border:1px dashed #b8bfc9}
+  .breve-txt{font-size:.72rem;color:var(--suave);margin-left:auto;padding-left:6px}
+  .modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+  .modal[hidden]{display:none}
+  .caixa-modal{background:#fff;border-radius:12px;padding:18px 20px;max-width:480px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .caixa-modal p{margin:0 0 12px}
+  .caixa-modal .acoes{justify-content:flex-end;margin-top:12px}
+  section.cartao{background:var(--papel);border:1px solid var(--borda);border-radius:10px;padding:16px 18px;margin-bottom:18px}
+  h2{font-size:1.15rem;margin:0 0 6px;color:var(--primaria)}
+  h3{font-size:1rem;margin:16px 0 6px}
+  .nomeTec{font-size:.8rem;font-weight:400;color:var(--suave);margin-left:6px}
+  .guia{font-style:italic;color:var(--suave);margin:0 0 10px}
+  .dica{color:var(--suave);font-size:.92rem;margin:0 0 10px}
+  .explica{background:var(--primaria-clara);border-radius:8px;padding:10px 14px;margin:6px 0 12px;font-size:.95rem}
+  .explica p{margin:4px 0}
+  .faixa{background:#2e1538;color:#fff;border-radius:8px;padding:10px 14px;margin:10px 0;font-size:.95rem}
+  .faixa a{color:#f5d0ff}
+  .bloco{border:1px solid var(--borda);border-radius:8px;padding:12px 14px;margin:14px 0;background:#fcfcfd}
+  .bloco > .num{display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:var(--primaria);color:#fff;font-weight:700;margin-right:8px;font-size:.9rem}
+  .bloco > h3{display:inline;margin:0}
+  label.rotulo{display:block;font-weight:600;margin-top:10px}
+  .pergunta{display:block;color:var(--suave);font-size:.9rem;font-weight:400}
+  input[type=text],textarea{width:100%;font:inherit;padding:7px 9px;border:1px solid var(--borda);border-radius:6px;background:#fff}
+  textarea{min-height:52px;resize:vertical}
+  details.saiba{margin:6px 0 2px;font-size:.88rem}
+  details.saiba summary{cursor:pointer;color:var(--primaria)}
+  details.saiba > div{background:var(--primaria-clara);border-radius:6px;padding:8px 10px;margin-top:4px}
+  details.saiba p{margin:4px 0}
+  details.pratica summary{color:#1d6b38}
+  details.pratica > div{background:#eef7f0}
+  .selo{display:inline-block;font-size:.75rem;font-weight:600;border:1px solid currentColor;border-radius:10px;padding:0 8px;margin-left:6px;vertical-align:middle;white-space:nowrap}
+  .acoes{display:flex;flex-wrap:wrap;margin:3px -3px}
+  .acoes > *{margin:3px}
+  .passos{display:flex;justify-content:space-between;align-items:center;margin:0 0 18px;flex-wrap:wrap}
+  .passos > *{margin:3px 0}
+  .avisos{background:var(--aviso-fundo);border:1px solid #f0d58c;color:var(--aviso);border-radius:8px;padding:8px 12px;margin-top:14px;font-size:.92rem}
+  .avisos ul{margin:4px 0 0 18px;padding:0}
+  .avisos.ok{background:#eaf7ee;border-color:#b6e0c2;color:#1d6b38}
+  .abas{display:flex;flex-wrap:wrap;margin:5px -3px 9px}
+  .abas > *{margin:3px}
+  .aba{border-radius:18px;padding:5px 14px}
+  .aba.ativa{background:var(--primaria);color:#fff;border-color:var(--primaria)}
+  .progresso{height:8px;background:#e5e7eb;border-radius:4px;overflow:hidden;margin:4px 0 2px}
+  .progresso > i{display:block;height:100%;background:#1f9d55}
+  .usos{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));margin:8px -5px}
+  .usos > button{margin:5px;text-align:left;padding:10px 12px;border-width:2px;border-radius:10px;display:block}
+  .usos > button.escolhido{border-color:var(--primaria);background:var(--primaria-clara)}
+  .usos b{display:block;color:var(--primaria)}
+  .usos small{display:block;color:var(--suave)}
+  .linha-persp{display:flex;align-items:center;margin-bottom:6px}
+  .linha-persp input{flex:1;margin-right:6px}
+  .linha-persp .ord{width:24px;color:var(--suave);font-weight:700}
+  .grupoQ{border:1px solid var(--borda);border-radius:10px;margin:10px 0;background:#fff;border-left-width:6px}
+  .grupoQ > button.cab{display:flex;align-items:center;width:100%;border:none;background:none;text-align:left;padding:10px 12px;border-radius:10px}
+  .grupoQ > button.cab b{margin-right:6px}
+  .grupoQ > button.cab{flex-wrap:wrap}
+  .grupoQ > button.cab .cont{margin-left:auto;color:var(--suave);font-size:.88rem;padding-left:8px;white-space:nowrap}
+  @media (max-width:620px){.grupoQ > button.cab .sub-g{display:none} #relatorio{padding:14px 12px} #relatorio table{font-size:9pt} #relatorio td, #relatorio th{padding:4px 5px;word-break:break-word}}
+  .tab-rel{overflow-x:auto}
+  @media print{.tab-rel{overflow:visible}}
+  .grupoQ .corpo{padding:0 14px 10px}
+  .q{border-top:1px dashed var(--borda);padding:10px 0 6px}
+  .q:first-child{border-top:none}
+  .q .nq{display:inline-block;min-width:26px;height:26px;line-height:26px;text-align:center;border-radius:6px;color:#fff;font-weight:700;margin-right:6px;font-size:.88rem}
+  .q .tipo{display:block;font-size:.78rem;color:var(--suave);text-transform:uppercase;letter-spacing:.03em;margin:0 0 2px}
+  .q .rotuloQ{font-weight:600}
+  .ref-dev{background:#f3f4f6;border-left:3px solid #9ca3af;border-radius:4px;padding:5px 9px;margin:6px 0;font-size:.9rem;color:#374151}
+  .divisor{display:flex;align-items:center;color:var(--suave);font-size:.85rem;margin:16px 0 4px}
+  .divisor:before,.divisor:after{content:"";flex:1;border-top:2px dashed #c5cbd3}
+  .divisor span{padding:0 10px;text-align:center}
+  .quatro{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:10px -4px 4px}
+  .quatro > div{margin:0 4px;border-radius:8px;padding:8px;font-size:.85rem;border-top:5px solid}
+  .quatro b{display:block}
+  .quatro ol{margin:4px 0 0;padding-left:18px}
+  .rotuloEnv{display:grid;grid-template-columns:3fr 1fr;margin:0 -4px;font-size:.8rem;color:var(--suave);text-align:center}
+  .rotuloEnv > div{margin:0 4px;border-top:2px solid #9ca3af;padding-top:2px}
+  @media (max-width:720px){.quatro{grid-template-columns:repeat(2,minmax(0,1fr))} .quatro > div{margin:4px} .rotuloEnv{display:none}}
+  .refs li{margin:6px 0}
+  .artigo{border:2px solid var(--primaria);border-radius:10px;padding:10px 14px;margin:10px 0;background:#fff}
+  .artigo .tag{display:inline-block;background:var(--primaria);color:#fff;font-size:.75rem;font-weight:700;border-radius:4px;padding:1px 8px;margin-bottom:4px}
+  .comecar{display:grid;grid-template-columns:1fr 1fr;margin:8px -5px}
+  .comecar > button{margin:5px;text-align:left;padding:12px 14px;border-radius:10px;border-width:2px}
+  .comecar b{display:block;font-size:1.02rem}
+  .comecar small{display:block;color:var(--suave)}
+  @media (max-width:620px){.comecar{grid-template-columns:1fr}}
+  .tabela-wrap{overflow-x:auto}
+  .cmp{border:1px solid var(--borda);border-left-width:5px;border-radius:8px;padding:10px 12px;margin:10px 0;background:#fff}
+  .cmp.sim{border-color:#9bd3ae;border-left-color:#15803d;background:#f4fbf6}
+  .cmp.nao{border-color:#f0b4b4;border-left-color:#b91c1c;background:#fff7f7}
+  .cmp .duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin:8px -5px}
+  .cmp .duas > div{margin:0 5px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:6px;padding:6px 9px;font-size:.92rem}
+  .cmp .duas b{display:block;font-size:.78rem;color:var(--suave);text-transform:uppercase;letter-spacing:.03em}
+  @media (max-width:620px){.cmp .duas{grid-template-columns:minmax(0,1fr)} .cmp .duas > div{margin:4px 5px}}
+  button.escolha{border-width:2px}
+  button.escolha[aria-pressed="true"].bsim{background:#15803d;color:#fff;border-color:#15803d}
+  button.escolha[aria-pressed="true"].bnao{background:#b91c1c;color:#fff;border-color:#b91c1c}
+  button.escolha[aria-pressed="true"].bneu{background:var(--primaria);color:#fff;border-color:var(--primaria)}
+  .mapa{overflow-x:auto;margin:6px 0}
+  .mapa svg{max-width:100%;height:auto;display:block}
+  .tit-grupo{font-weight:700;margin:16px 0 0;font-size:.95rem}
+  table{border-collapse:collapse;width:100%;font-size:.92rem}
+  th,td{border:1px solid var(--borda);padding:7px 9px;vertical-align:top;text-align:left}
+  thead th{background:var(--primaria-clara)}
+  td.vazio{color:#b0b6bf;font-style:italic}
+  dl.glossario dt{font-weight:700;margin-top:8px}
+  dl.glossario dd{margin:0}
+  .pre{white-space:pre-wrap}
+  footer{max-width:1280px;margin:0 auto 30px;padding:0 18px;color:var(--suave);font-size:.85rem}
+  /* ---------- Relatório ---------- */
+  #relatorio{background:#fff;border:1px solid var(--borda);border-radius:10px;padding:30px 40px;font-family:Georgia,"Times New Roman",serif;font-size:11.5pt;line-height:1.55;color:#111}
+  #relatorio h1{font-size:20pt;margin:0 0 8px;color:#111}
+  #relatorio h2{font-size:14pt;color:#111;border-bottom:1px solid #999;padding-bottom:3px;margin:26px 0 8px}
+  #relatorio h3{font-size:12pt;margin:14px 0 4px}
+  #relatorio table{font-size:10pt;margin:6px 0 4px}
+  #relatorio th, #relatorio td{border-color:#999}
+  #relatorio thead th{background:#eee}
+  #relatorio .grupo-linha td{background:#f3f3f3;font-weight:bold}
+  #relatorio .titulo-tab{font-size:10pt;margin:12px 0 2px;font-weight:bold}
+  #relatorio .explicacao{font-style:italic;color:#333}
+  #relatorio .proposto{font-size:10pt;color:#333;margin:-2px 0 8px}
+  .capa{min-height:24cm;display:flex;flex-direction:column;justify-content:center;text-align:center}
+  .capa .sub{font-size:13pt;margin-bottom:40px}
+  .capa .meta{font-size:11.5pt;line-height:1.9}
+  .sumario ol{padding-left:22px} .sumario li{margin:2px 0}
+  .quebra{break-after:page;page-break-after:always}
+  .rodape-rel{font-size:9pt;color:#555;margin-top:30px;border-top:1px solid #ccc;padding-top:6px}
+  @page{size:A4;margin:2cm}
+  @media print{
+    body{background:#fff}
+    header, nav, footer, .aviso-local, .nao-imprimir{display:none !important}
+    .layout{display:block;padding:0;max-width:none}
+    #conteudo > :not(#relatorio){display:none !important}
+    #relatorio{border:none;padding:0;border-radius:0}
+    #relatorio h2, #relatorio h3, #relatorio .titulo-tab{break-after:avoid;page-break-after:avoid}
+    #relatorio tr{break-inside:avoid;page-break-inside:avoid}
+    #relatorio thead{display:table-header-group}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Guia CSH — Heurística Crítica de Sistemas</h1>
+    <div class="sub">Quem ganha, quem decide, quem fica de fora · tudo roda no seu navegador, nada é enviado</div>
+  </div>
+  <div class="barra">
+    <button id="btnNovo" title="Apagar todos os campos e recomeçar do passo 1">Resetar</button>
+    <button id="btnAbrir" title="Abrir um arquivo salvo antes">Abrir arquivo</button>
+    <button id="btnSalvar" title="Baixar um arquivo com todo o estudo (cópia de segurança)">Salvar arquivo</button>
+    <button id="btnExemplo" title="Carregar um estudo fictício para aprender">Carregar exemplo</button>
+    <button id="btnApagar" class="perigo" title="Apagar o estudo guardado neste navegador">Apagar dados deste navegador</button>
+    <button id="btnGlossario" title="Abrir o glossário: o significado de cada termo">? Glossário</button>
+    <input type="file" id="arquivo" accept=".json,application/json" hidden>
+  </div>
+</header>
+<div class="aviso-local" id="avisoLocal">Seu trabalho é guardado automaticamente <strong>apenas neste navegador, neste computador</strong>. Nada é enviado pela internet. Para levar a outro computador ou ter uma cópia de segurança, use “Salvar arquivo”.</div>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalMsg">
+  <div class="caixa-modal">
+    <p id="modalMsg" class="pre"></p>
+    <div class="acoes"><button id="modalCancelar">Cancelar</button><button id="modalOk" class="primario">OK</button></div>
+  </div>
+</div>
+
+<div class="layout">
+  <nav id="menu" aria-label="Passos"></nav>
+  <main id="conteudo"></main>
+</div>
+
+<footer>
+  <strong>Privacidade:</strong> nada é coletado nem enviado. O estudo fica guardado só neste navegador (botão “Apagar dados deste navegador” para remover)
+  e no arquivo que você decidir salvar. O nome do autor nunca é guardado automaticamente. Descreva pessoas sempre por papel ou grupo (“pescadores artesanais”, “prefeitura”), nunca pelo nome.
+</footer>
+
+<script>
+/* Se algo der errado, mostra uma mensagem na própria página (JavaScript antigo, roda em qualquer navegador) */
+window.onerror = function(msg, arq, linha){
+  var c = document.getElementById("conteudo");
+  if (c && !document.getElementById("caixaErro")){
+    var d = document.createElement("section");
+    d.id = "caixaErro"; d.className = "cartao"; d.style.borderColor = "#e6b8b8";
+    d.innerHTML = "<h2 style='color:#a12626'>Ocorreu um erro na ferramenta</h2>" +
+      "<p>Tente atualizar o navegador (no Chrome: menu ⋮ → Ajuda → Sobre o Google Chrome) ou abrir em outro navegador (Firefox, Edge).</p>" +
+      "<p>Se o problema continuar, envie a mensagem abaixo para quem desenvolveu a ferramenta:</p>";
+    var pre = document.createElement("pre");
+    pre.style.whiteSpace = "pre-wrap"; pre.style.background = "#f6f7f9"; pre.style.padding = "8px";
+    pre.textContent = String(msg) + " (linha " + linha + ")\nNavegador: " + navigator.userAgent;
+    d.appendChild(pre); c.insertBefore(d, c.firstChild); window.scrollTo(0,0);
+  }
+};
+window.onunhandledrejection = function(ev){
+  var r = ev && ev.reason; window.onerror((r && r.message) || String(r), "", "?");
+};
+</script>
+<script>
+"use strict";
+var VERSAO_APP = "1.0";
+var CHAVE_LOCAL = "guia-csh-estudo";
+var MAX_PERSP = 3;
+
+/* =====================================================================
+   O MÉTODO: os 4 grupos e as 12 perguntas de fronteira
+   (Ulrich, 1983, 1987; Ulrich e Reynolds, 2010, tabela 6.1 e fig. 6.3)
+   Os textos do método ficam aqui, separados do que o usuário escreve.
+   ===================================================================== */
+var GRUPOS = [
+  {id:"motivacao", n:1, nome:"Motivação", sub:"de onde vem o propósito", cor:"--g1", envolvidos:true,
+   explica:"Para quem e para que o sistema existe, e como se sabe que ele melhorou."},
+  {id:"poder", n:2, nome:"Poder", sub:"quem controla", cor:"--g2", envolvidos:true,
+   explica:"Quem decide, o que essa pessoa ou grupo controla e o que fica fora do seu controle."},
+  {id:"conhecimento", n:3, nome:"Conhecimento", sub:"que saber conta", cor:"--g3", envolvidos:true,
+   explica:"Quem é ouvido como especialista, que tipo de saber vale e o que dá segurança de que vai dar certo."},
+  {id:"legitimidade", n:4, nome:"Legitimidade", sub:"quem fala pelos afetados", cor:"--g4", envolvidos:false,
+   explica:"Quem defende os que sofrem as consequências sem participar, como eles podem contestar e que visão de mundo está por trás de tudo."}
+];
+var TIPOS = [
+  {nome:"Quem", explica:"A 1ª pergunta de cada grupo trata de um papel: quem ocupa aquela posição (Ulrich e Reynolds chamam de “interessados”, stakeholders)."},
+  {nome:"O que interessa", explica:"A 2ª pergunta de cada grupo trata do que importa para esse papel (os “interesses em jogo”, stakes)."},
+  {nome:"Problema-chave", explica:"A 3ª pergunta de cada grupo trata da questão difícil que surge dali (as “questões de interesse”, stakeholding issues)."}
+];
+/* Para cada pergunta:
+   dev / e  = pergunta em português comum, nos modos "deveria ser" e "é"
+   cat      = categoria de Ulrich (selo), ing = termo original em inglês
+   fiel     = tradução fiel da pergunta de Ulrich, com o "ou seja" (feita para esta ferramenta)
+   explica  = explicação para leigos; erro = erro comum */
+var PERGUNTAS = [
+  {n:1, g:0, cat:"beneficiário", ing:"client / beneficiary",
+   dev:"A quem o sistema deveria servir? De quem deveriam ser os interesses atendidos?",
+   e:"A quem o sistema serve hoje? De quem são os interesses atendidos?",
+   fiel:"Quem é (deveria ser) o cliente ou beneficiário? Ou seja, de quem são (deveriam ser) os interesses atendidos?",
+   explica:"Pense em quem sai ganhando. Não é necessariamente quem paga ou quem participa das reuniões, e sim quem recebe os benefícios.",
+   erro:"Responder com quem executa o projeto (a empresa contratada, a equipe) em vez de quem é beneficiado."},
+  {n:2, g:0, cat:"propósito", ing:"purpose",
+   dev:"Para que o sistema deveria servir? Quais deveriam ser as consequências?",
+   e:"Para que o sistema serve hoje? Quais são as consequências?",
+   fiel:"Qual é (deveria ser) o propósito? Ou seja, quais são (deveriam ser) as consequências?",
+   explica:"O objetivo do sistema, olhado pelas consequências que ele produz, e não só pelo que está escrito nos documentos.",
+   erro:"Copiar o objetivo oficial do projeto sem perguntar quais consequências ele realmente produz."},
+  {n:3, g:0, cat:"medida de melhoria", ing:"measure of improvement",
+   dev:"Como deveríamos saber que a situação melhorou?",
+   e:"Como se mede hoje se a situação melhorou?",
+   fiel:"Qual é (deveria ser) a medida de melhoria ou de sucesso? Ou seja, como se pode (deveria poder) julgar se as consequências, juntas, constituem uma melhoria?",
+   explica:"O indicador que diz se deu certo. Ele revela o que realmente importa: o que não é medido costuma ser esquecido.",
+   erro:"Listar só indicadores fáceis de medir (dinheiro, toneladas) e esquecer os efeitos sobre pessoas e natureza."},
+  {n:4, g:1, cat:"tomador de decisão", ing:"decision-maker",
+   dev:"Quem deveria decidir? Quem deveria poder mudar o rumo e a medida de melhoria?",
+   e:"Quem decide hoje? Quem pode mudar o rumo e a medida de melhoria?",
+   fiel:"Quem é (deveria ser) o tomador de decisão? Ou seja, quem está (deveria estar) em posição de mudar a medida de melhoria?",
+   explica:"Quem tem o poder real de mudar o sistema, inclusive de mudar o que conta como sucesso.",
+   erro:"Responder só com o cargo formal e esquecer quem decide de fato (por exemplo, quem financia)."},
+  {n:5, g:1, cat:"recursos", ing:"resources",
+   dev:"Que recursos e condições de sucesso deveriam estar nas mãos de quem decide?",
+   e:"Que recursos e condições de sucesso estão hoje nas mãos de quem decide?",
+   fiel:"Que recursos e outras condições de sucesso são (deveriam ser) controlados pelo tomador de decisão? Ou seja, que condições de sucesso os envolvidos podem (deveriam poder) garantir?",
+   explica:"Dinheiro, equipe, informação, autorizações, tempo: tudo o que quem decide controla para fazer o sistema funcionar.",
+   erro:"Pensar só em dinheiro."},
+  {n:6, g:1, cat:"ambiente de decisão", ing:"decision environment",
+   dev:"Que condições de sucesso deveriam ficar fora do controle de quem decide?",
+   e:"Que condições de sucesso ficam hoje fora do controle de quem decide?",
+   fiel:"Que condições de sucesso fazem (deveriam fazer) parte do ambiente de decisão? Ou seja, que condições o tomador de decisão não controla (não deveria controlar), por exemplo do ponto de vista de quem não está envolvido?",
+   explica:"O que quem decide não pode ou não deveria poder mudar sozinho: leis, a natureza, direitos de outros grupos, o mercado.",
+   erro:"Tratar como “obstáculo” algo que deveria ser um limite legítimo (por exemplo, um direito de quem é afetado)."},
+  {n:7, g:2, cat:"especialista", ing:"expert",
+   dev:"Quem deveria ser ouvido como especialista ou profissional?",
+   e:"Quem é ouvido hoje como especialista ou profissional?",
+   fiel:"Quem é (deveria ser) considerado profissional ou especialista? Ou seja, quem está (deveria estar) envolvido como fonte competente de experiência e conhecimento?",
+   explica:"Quem é tratado como alguém que “entende do assunto” e por isso tem voz técnica.",
+   erro:"Esquecer quem tem conhecimento prático, mas não tem diploma (moradores, trabalhadores, comunidades tradicionais)."},
+  {n:8, g:2, cat:"expertise", ing:"expertise",
+   dev:"Que tipo de conhecimento deveria ser consultado? O que deveria contar como saber relevante?",
+   e:"Que tipo de conhecimento é consultado hoje? O que conta como saber relevante?",
+   fiel:"Que tipo de conhecimento especializado é (deveria ser) consultado? Ou seja, o que conta (deveria contar) como conhecimento relevante?",
+   explica:"Não quem sabe, mas que saber vale: estudos técnicos, dados econômicos, experiência local, conhecimento tradicional.",
+   erro:"Repetir a resposta da pergunta 7 (aqui é o tipo de saber, não a pessoa)."},
+  {n:9, g:2, cat:"garantidor", ing:"guarantor",
+   dev:"O que ou quem deveria dar a segurança de que vai dar certo?",
+   e:"O que ou quem dá hoje a segurança de que vai dar certo?",
+   fiel:"O que ou quem é (deveria ser) tomado como garantia de sucesso? Ou seja, onde os envolvidos buscam (deveriam buscar) a segurança de que a melhoria acontecerá — por exemplo, no consenso entre especialistas, na participação dos interessados, na experiência e intuição dos envolvidos ou na vontade política?",
+   explica:"Aquilo em que as pessoas confiam para acreditar que o plano vai funcionar. Muitas vezes é uma garantia falsa, como “os especialistas aprovaram”.",
+   erro:"Responder “um bom planejamento” sem dizer em quem ou em quê se está confiando."},
+  {n:10, g:3, cat:"testemunha", ing:"witness",
+   dev:"Quem deveria falar pelos interesses dos afetados que não participam (incluindo a natureza e as gerações futuras)?",
+   e:"Quem fala hoje pelos interesses dos afetados que não participam (incluindo a natureza e as gerações futuras)?",
+   fiel:"Quem é (deveria ser) testemunha dos interesses dos afetados, mas não envolvidos? Ou seja, quem é (deveria ser) tratado como interessado legítimo, e quem defende (deveria defender) os interesses de quem não pode falar por si, incluindo as gerações futuras e a natureza?",
+   explica:"Os afetados sofrem as consequências, mas não estão na sala. A “testemunha” é quem leva a voz deles para a decisão.",
+   erro:"Responder com quem decide (por exemplo, a prefeitura). A testemunha fala pelos afetados, não pelos decisores."},
+  {n:11, g:3, cat:"emancipação", ing:"emancipation",
+   dev:"Como os afetados deveriam poder se defender e contestar as premissas e promessas de quem está envolvido?",
+   e:"Como os afetados podem hoje se defender e contestar as premissas e promessas de quem está envolvido?",
+   fiel:"O que assegura (deveria assegurar) a emancipação dos afetados em relação às premissas e promessas dos envolvidos? Ou seja, onde está (deveria estar) a legitimidade?",
+   explica:"“Emancipação” aqui quer dizer liberdade: os afetados não ficam presos ao que os envolvidos decidiram por eles. Pense em canais reais de contestação.",
+   erro:"Considerar que um canal formal (uma audiência, um formulário) basta, sem perguntar se os afetados conseguem de fato usá-lo."},
+  {n:12, g:3, cat:"visão de mundo", ing:"worldview",
+   dev:"Que visão de mundo deveria orientar as decisões? Como as diferentes visões de melhoria deveriam ser conciliadas?",
+   e:"Que visão de mundo orienta hoje as decisões? Como as diferentes visões de melhoria são conciliadas?",
+   fiel:"Que visão de mundo é (deveria ser) determinante? Ou seja, que diferentes visões de melhoria são (deveriam ser) consideradas, e como são (deveriam ser) conciliadas?",
+   explica:"A crença de fundo que faz o sistema parecer “natural” ou “certo”, como “crescer é sempre bom”.",
+   erro:"Achar que não existe visão de mundo, só “fatos”. Toda decisão parte de alguma."}
+];
+
+var USOS = [
+  {id:"ideal", tela:"Construir uma visão", selo:"mapeamento ideal", guia:"Qual é a nossa visão?",
+   explica:"Para planejar algo novo ou imaginar como o sistema deveria ser, ganhando distância crítica do que existe hoje.",
+   faz:"Você responde as 12 perguntas no modo “deveria ser”. O modo “é” fica opcional."},
+  {id:"avaliacao", tela:"Avaliar a situação atual", selo:"avaliação", guia:"Onde estamos?",
+   explica:"Para avaliar um projeto ou política que já existe, comparando como ele é com como deveria ser.",
+   faz:"Você responde os dois modos e, no passo 4, compara as respostas pergunta por pergunta."},
+  {id:"reenquadramento", tela:"Repensar o recorte", selo:"reenquadramento", guia:"Qual é o contexto relevante?",
+   explica:"Para perguntar se a fronteira escolhida faz sentido: o que deveria entrar ou sair da análise.",
+   faz:"Você responde os dois modos, compara e, no passo 5, propõe um recorte alternativo."},
+  {id:"contestacao", tela:"Contestar uma proposta", selo:"contestação", guia:"Você não está afirmando demais?",
+   explica:"Para questionar uma proposta de outros (de um governo, de uma empresa, de um especialista) mostrando as escolhas de fronteira que ela não justifica.",
+   faz:"No passo 2 você diz como deveria ser; no passo 3 descreve o que a proposta assume; no passo 5 monta os argumentos."}
+];
+function usoPorId(id){ for (var i = 0; i < USOS.length; i++) if (USOS[i].id === id) return USOS[i]; return null; }
+
+/* =====================================================================
+   ESTADO (os dados do estudo)
+   ===================================================================== */
+var contador = 1;
+function doze(v){ var a = []; for (var i = 0; i < 12; i++) a.push(v); return a; }
+function novaPerspectiva(nome){
+  return {id:"p" + Date.now().toString(36) + (contador++), nome:nome,
+    dev:doze(""), e:doze(""), coincide:doze(null), aberto:doze(""),
+    revisar:doze(""), nota:doze(""), recorte:doze(""), efeito:doze(""), argumento:doze(""), visao:""};
+}
+function novoEstudo(){
+  var p = novaPerspectiva("Perspectiva 1");
+  return {formato:"guia-csh", versao:1,
+    estudo:{titulo:"", instituicao:"", versaoRelatorio:"1.0"},
+    p1:{sistema:"", uso:""},
+    perspectivas:[p], ativa:p.id, divergem:doze(false)};
+}
+var estado = novoEstudo();
+var autor = "";            // NUNCA vai para a guarda automática
+var pagina = "inicio";
+var grupoAberto = {dev:0, e:0};
+
+function preenchido(t){ return !!(t && String(t).trim()); }
+function ativa(){
+  for (var i = 0; i < estado.perspectivas.length; i++) if (estado.perspectivas[i].id === estado.ativa) return estado.perspectivas[i];
+  return estado.perspectivas[0];
+}
+function normaliza(t){ return String(t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g," ").trim(); }
+function nomeModo(modo){
+  if (modo === "dev") return "Como deveria ser";
+  return estado.p1.uso === "contestacao" ? "O que a proposta assume" : "Como é";
+}
+function passo3Opcional(){ return estado.p1.uso === "ideal"; }
+function ambos(p, i){ return preenchido(p.dev[i]) && preenchido(p.e[i]); }
+function abertas(p){ var r = []; for (var i = 0; i < 12; i++) if (ambos(p,i) && p.coincide[i] === false) r.push(i); return r; }
+function esc(t){ return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+/* =====================================================================
+   GUARDA AUTOMÁTICA (armazenamento local do navegador)
+   ===================================================================== */
+var timerGuarda = null;
+function alterou(){
+  clearTimeout(timerGuarda);
+  timerGuarda = setTimeout(guardarLocal, 300);
+  desenharMenu();
+}
+function guardarLocal(){
+  try { localStorage.setItem(CHAVE_LOCAL, JSON.stringify(estado)); mostrarAvisoLocal(true); }   // "estado" não contém o autor
+  catch(e){ mostrarAvisoLocal(false); }
+}
+var timerNotif = null;
+function notificar(msg){
+  var a = $("avisoLocal");
+  a.className = "aviso-local"; a.textContent = "✔ " + msg; a.style.fontWeight = "600";
+  clearTimeout(timerNotif);
+  timerNotif = setTimeout(function(){ a.style.fontWeight = ""; mostrarAvisoLocal(true); }, 4000);
+}
+function mostrarAvisoLocal(ok){
+  var a = $("avisoLocal");
+  if (ok){ a.className = "aviso-local"; a.innerHTML = "Seu trabalho é guardado automaticamente <strong>apenas neste navegador, neste computador</strong>. Nada é enviado pela internet. Para levar a outro computador ou ter uma cópia de segurança, use “Salvar arquivo”."; }
+  else { a.className = "aviso-local erro"; a.innerHTML = "<strong>Atenção:</strong> não foi possível guardar automaticamente (o navegador bloqueou). Use “Salvar arquivo” para não perder o trabalho."; }
+}
+function lerLocal(){
+  try { var t = localStorage.getItem(CHAVE_LOCAL); return t ? validar(JSON.parse(t)) : null; }
+  catch(e){ return null; }
+}
+
+/* =====================================================================
+   SITUAÇÃO DE CADA PASSO (vazio / em andamento / completo)
+   ===================================================================== */
+function itensPasso(id){
+  var it = [];
+  if (id === "p1"){
+    it.push(["O sistema em análise", preenchido(estado.p1.sistema)]);
+    it.push(["Para que vamos usar o método (uso)", !!usoPorId(estado.p1.uso)]);
+    estado.perspectivas.forEach(function(p, i){ it.push(["Nome da perspectiva " + (i+1), preenchido(p.nome)]); });
+  }
+  if (id === "p4"){
+    estado.perspectivas.forEach(function(p){
+      PERGUNTAS.forEach(function(q, i){
+        if (!ambos(p,i)) return;
+        it.push([p.nome + " — pergunta " + q.n + ": os modos coincidem?", p.coincide[i] !== null]);
+        if (p.coincide[i] === false) it.push([p.nome + " — pergunta " + q.n + ": questão de fronteira em aberto", preenchido(p.aberto[i])]);
+      });
+    });
+  }
+  if (id === "p5"){
+    var u = estado.p1.uso;
+    if (!usoPorId(u)) it.push(["Uso do método (passo 1)", false]);
+    else estado.perspectivas.forEach(function(p){
+      if (u === "ideal"){ it.push([p.nome + " — síntese da visão", preenchido(p.visao)]); return; }
+      abertas(p).forEach(function(i){
+        var q = PERGUNTAS[i];
+        if (u === "avaliacao") it.push([p.nome + " — pergunta " + q.n + ": rever o “é”?", !!p.revisar[i]]);
+        if (u === "reenquadramento") it.push([p.nome + " — pergunta " + q.n + ": recorte alternativo", preenchido(p.recorte[i])]);
+        if (u === "contestacao") it.push([p.nome + " — pergunta " + q.n + ": argumento", preenchido(p.argumento[i])]);
+      });
+    });
+  }
+  if (id === "p2" || id === "p3"){
+    var modo = id === "p2" ? "dev" : "e";
+    estado.perspectivas.forEach(function(p){
+      PERGUNTAS.forEach(function(q, i){ it.push([p.nome + " — pergunta " + q.n + " (" + q.cat + ")", preenchido(p[modo][i])]); });
+    });
+  }
+  return it;
+}
+function situacao(id){
+  var it = itensPasso(id); if (!it.length) return "vazio";
+  var n = it.filter(function(x){ return x[1]; }).length;
+  return n === 0 ? "vazio" : (n === it.length ? "completo" : "andamento");
+}
+function contaModo(p, modo, grupo){
+  var n = 0, t = 0;
+  PERGUNTAS.forEach(function(q, i){ if (grupo === undefined || q.g === grupo){ t++; if (preenchido(p[modo][i])) n++; } });
+  return [n, t];
+}
+
+/* =====================================================================
+   FERRAMENTAS DE DESENHO DA TELA
+   ===================================================================== */
+function $(id){ return document.getElementById(id); }
+function el(tag, attrs){
+  var e = document.createElement(tag);
+  if (attrs) Object.keys(attrs).forEach(function(k){
+    var v = attrs[k];
+    if (v === null || v === undefined || v === false) return;
+    if (k === "class") e.className = v; else if (k === "style") e.setAttribute("style", v);
+    else if (k.indexOf("on") === 0) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? "" : v);
+  });
+  var filhos = Array.prototype.slice.call(arguments, 2);
+  (function anexar(lista){
+    lista.forEach(function(f){
+      if (f === null || f === undefined || f === false) return;
+      if (Array.isArray(f)) anexar(f);
+      else e.appendChild(f.nodeType ? f : document.createTextNode(String(f)));
+    });
+  })(filhos);
+  return e;
+}
+function trocarFilhos(alvo, origem){ alvo.innerHTML = ""; Array.prototype.slice.call(origem.childNodes).forEach(function(n){ alvo.appendChild(n); }); }
+function saiba(titulo){ return el("details",{class:"saiba"}, el("summary",null,titulo || "Saiba mais"), el.apply(null, ["div", null].concat(Array.prototype.slice.call(arguments,1)))); }
+function pratica(){ var d = el.apply(null, ["details",{class:"saiba pratica"}, el("summary",null,"Como fazer, na prática"), el.apply(null, ["div", null].concat(Array.prototype.slice.call(arguments)))]); return d; }
+function selo(texto, cor){ return el("span",{class:"selo", style: cor ? "color:var(" + cor + ")" : "color:var(--primaria)", title:"Termo técnico do método"}, texto); }
+function bloco(n, titulo, pergunta){ return el("div",{class:"bloco"}, el("span",{class:"num"}, String(n)), el("h3",null,titulo), pergunta ? el("p",{class:"guia", style:"margin-top:6px"}, pergunta) : null); }
+function caixaTexto(id, valor, placeholder, aoMudar, linhas){
+  var ta = el("textarea",{id:id, rows: linhas || 2, placeholder: placeholder || ""});
+  ta.value = valor || "";
+  ta.addEventListener("input", function(){ aoMudar(ta.value); alterou(); });
+  return ta;
+}
+
+/* =====================================================================
+   CAIXAS DE DIÁLOGO (substituem as janelinhas do navegador)
+   ===================================================================== */
+function perguntar(msg, op){
+  op = op || {};
+  return new Promise(function(resolver){
+    var m = $("modal"), bOk = $("modalOk"), bCan = $("modalCancelar");
+    $("modalMsg").textContent = msg;
+    bOk.textContent = op.ok || "OK";
+    bCan.hidden = !!op.soAviso; bCan.textContent = op.cancelar || "Cancelar";
+    bOk.style.background = op.perigo ? "var(--perigo)" : "";
+    bOk.style.borderColor = op.perigo ? "var(--perigo)" : "";
+    m.hidden = false;
+    try { bOk.focus(); } catch(e){}
+    function fechar(v){ m.hidden = true; bOk.onclick = bCan.onclick = null; document.removeEventListener("keydown", teclas, true); resolver(v); }
+    function teclas(ev){ if (ev.key === "Escape"){ ev.preventDefault(); fechar(false); } else if (ev.key === "Enter"){ ev.preventDefault(); fechar(true); } }
+    bOk.onclick = function(){ fechar(true); };
+    bCan.onclick = function(){ fechar(false); };
+    document.addEventListener("keydown", teclas, true);
+  });
+}
+function avisar(msg){ return perguntar(msg, {soAviso:true}); }
+
+/* =====================================================================
+   MENU E NAVEGAÇÃO
+   ===================================================================== */
+var PASSOS = [
+  {id:"p1", n:1, curto:"O que olhamos e para quê", titulo:"O que estamos olhando, e para quê?", tec:"sistema de referência, uso e perspectivas"},
+  {id:"p2", n:2, curto:"Como deveria ser", titulo:"Como deveria ser?", tec:"modo normativo (ought)"},
+  {id:"p3", n:3, curto:"Como é", titulo:"Como é?", tec:"modo descritivo (is)"},
+  {id:"p4", n:4, curto:"Os modos coincidem?", titulo:"Os dois modos coincidem?", tec:"reflexão de fronteira"},
+  {id:"p5", n:5, curto:"Conforme o uso", titulo:"Conforme o uso escolhido", tec:"mapeamento ideal, avaliação, reenquadramento ou contestação"}
+];
+function passoPorId(id){ for (var i = 0; i < PASSOS.length; i++) if (PASSOS[i].id === id) return PASSOS[i]; return null; }
+function rotuloPasso(ps){
+  if (ps.id === "p3") return "3. " + (estado.p1.uso === "contestacao" ? "O que a proposta assume" : "Como é") + (passo3Opcional() ? " (opcional)" : "");
+  if (ps.id === "p5" && usoPorId(estado.p1.uso)) return "5. " + usoPorId(estado.p1.uso).tela;
+  return ps.n + ". " + ps.curto;
+}
+function desenharMenu(){
+  var m = $("menu"); m.innerHTML = "";
+  m.appendChild(el("button",{class: pagina === "inicio" ? "ativo" : "", onclick:function(){ irPara("inicio"); }}, "Início — como usar"));
+  m.appendChild(el("div",{class:"grupo-nav"},"Passos da CSH"));
+  PASSOS.forEach(function(ps){
+    var b = ps.breve ? "breve" : situacao(ps.id);
+    m.appendChild(el("button",{class: pagina === ps.id ? "ativo" : "", "data-pagina":ps.id, onclick:function(){ irPara(ps.id); }},
+      el("span",{class:"bola " + b, title:{vazio:"vazio",andamento:"em andamento",completo:"completo",breve:"em breve"}[b]}), rotuloPasso(ps),
+      ps.breve ? el("span",{class:"breve-txt"}, ps.breve) : null));
+  });
+  m.appendChild(el("div",{class:"grupo-nav"},"Resultado"));
+  m.appendChild(el("button",{class: pagina === "relatorio" ? "ativo" : "", "data-pagina":"relatorio", onclick:function(){ irPara("relatorio"); }}, "Relatório (PDF)"));
+  m.appendChild(el("button",{class: pagina === "glossario" ? "ativo" : "", "data-pagina":"glossario", onclick:function(){ irPara("glossario"); }}, "Glossário"));
+}
+function irPara(p){ pagina = p; desenharMenu(); desenharPagina(); window.scrollTo(0,0); }
+var ORDEM = ["inicio","p1","p2","p3","p4","p5","relatorio"];
+function nomePagina(id){
+  if (id === "inicio") return "Início";
+  if (id === "relatorio") return "Relatório";
+  return "Passo " + rotuloPasso(passoPorId(id));
+}
+function navegacaoPassos(atual){
+  var i = ORDEM.indexOf(atual); if (i < 0) return el("span");
+  var ant = ORDEM[i-1], prox = ORDEM[i+1];
+  return el("div",{class:"passos nao-imprimir"},
+    ant ? el("button",{onclick:function(){ irPara(ant); }}, "← " + nomePagina(ant)) : el("span"),
+    prox ? el("button",{class:"primario", onclick:function(){ irPara(prox); }}, "Próximo: " + nomePagina(prox) + " →") : el("span"));
+}
+function desenharPagina(){
+  var c = $("conteudo"); c.innerHTML = "";
+  if (pagina === "inicio") paginaInicio(c);
+  else if (pagina === "p1") paginaP1(c);
+  else if (pagina === "p2") paginaModo(c, "dev");
+  else if (pagina === "p3") paginaModo(c, "e");
+  else if (pagina === "p4") paginaP4(c);
+  else if (pagina === "p5") paginaP5(c);
+  else if (pagina === "relatorio") paginaRelatorio(c);
+  else if (pagina === "glossario") c.appendChild(cartaoGlossario());
+  if (pagina === "relatorio") c.insertBefore(navegacaoPassos(pagina), $("relatorio"));
+  else if (pagina !== "inicio" && pagina !== "glossario") c.appendChild(navegacaoPassos(pagina));
+  document.title = (estado.estudo.titulo ? estado.estudo.titulo + " — " : "") + "Guia CSH";
+}
+
+/* =====================================================================
+   AUTORIA E REFERÊNCIAS
+   ===================================================================== */
+function busca(t){ return "https://scholar.google.com/scholar?q=" + encodeURIComponent(t); }
+var REFS = {
+  u1987:{abnt:["ULRICH, W. Critical heuristics of social systems design. ", el, "European Journal of Operational Research", ", v. 31, n. 3, p. 276-283, 1987."],
+    doi:"10.1016/0377-2217(87)90036-1"},
+  u1983:{abnt:["ULRICH, W. ", el, "Critical heuristics of social planning: a new approach to practical philosophy", ". Bern: Haupt, 1983. Reimpressão: Chichester: Wiley, 1994 (mesma paginação)."],
+    busca:"Ulrich 1983 Critical heuristics of social planning"},
+  ur2010:{abnt:["ULRICH, W.; REYNOLDS, M. Critical systems heuristics. In: REYNOLDS, M.; HOLWELL, S. (ed.). ", el, "Systems approaches to managing change: a practical guide", ". London: Springer, 2010. p. 243-292."],
+    doi:"10.1007/978-1-84882-809-4_6"},
+  ur2020:{abnt:["ULRICH, W.; REYNOLDS, M. Critical systems heuristics: the idea and practice of boundary critique. In: REYNOLDS, M.; HOLWELL, S. (ed.). ", el, "Systems approaches to making change: a practical guide", ". 2. ed. London: Springer, 2020."],
+    busca:"Ulrich Reynolds 2020 Critical systems heuristics the idea and practice of boundary critique"},
+  hmb:{abnt:["HUTCHESON, M.; MORTON, A.; BLAIR, S. Critical systems heuristics: a systematic review. ", el, "Systemic Practice and Action Research", ", 2023 (publicado on-line)."],
+    doi:"10.1007/s11213-023-09665-9"}
+};
+var ORDEM_REFS = ["u1983","u1987","ur2010","ur2020","hmb"];
+function refABNT(id){
+  var r = REFS[id], partes = [];
+  r.abnt.forEach(function(x, i){ if (x === el) return; partes.push(r.abnt[i-1] === el ? el("em",null,x) : x); });
+  var link = r.doi ? el("a",{href:"https://doi.org/" + r.doi, target:"_blank", rel:"noopener noreferrer"}, "DOI: " + r.doi)
+                   : el("a",{href:busca(r.busca), target:"_blank", rel:"noopener noreferrer"}, "buscar no Google Acadêmico");
+  return el("span",null, partes, " ", link, ".");
+}
+function faixaAutoria(){
+  return el("div",{class:"faixa", id:"faixaAutoria"},
+    "Método proposto por ", el("strong",null,"Werner Ulrich"), " (livro de 1983; ",
+    el("a",{href:"https://doi.org/" + REFS.u1987.doi, target:"_blank", rel:"noopener noreferrer"},"artigo original de 1987"),
+    ") e apresentado na forma prática por Werner Ulrich e Martin Reynolds (2010).");
+}
+function cartaoAutores(){
+  return el("section",{class:"cartao", id:"cartaoAutores"},
+    el("h2",null,"Autores e textos originais do método"),
+    el("p",{class:"dica"},"Os links só abrem quando você clica. A ferramenta não faz nenhuma conexão sozinha."),
+    el("div",{class:"artigo", id:"artigoOriginal"},
+      el("span",{class:"tag"},"ARTIGO ORIGINAL"),
+      el("p",{style:"margin:4px 0"}, refABNT("u1987")),
+      el("p",{class:"dica", style:"margin:4px 0 0"},"É o artigo em que Ulrich apresentou o método à comunidade de Pesquisa Operacional, numa das revistas mais importantes da área. É curto e é a melhor porta de entrada para o texto original.")),
+    el("ul",{class:"refs"},
+      el("li",null, el("strong",null,"Livro original (obra fundadora): "), refABNT("u1983"),
+        el("div",{class:"dica"},"Onde nascem as 12 categorias de fronteira e os dois modos de pergunta, “é” e “deveria ser”.")),
+      el("li",null, el("strong",null,"Guia prático (base desta ferramenta): "), refABNT("ur2010"),
+        el("div",{class:"dica"},"Traz as 12 perguntas organizadas em 4 grupos, a sequência recomendada, a sugestão de começar pelo “deveria ser” e os 4 usos do método.")),
+      el("li",null, el("strong",null,"2ª edição do guia: "), refABNT("ur2020")),
+      el("li",null, el("strong",null,"Revisão sistemática: "), refABNT("hmb"),
+        el("div",{class:"dica"},"Mostra como o método tem sido aplicado em pesquisas."))));
+}
+
+/* =====================================================================
+   PÁGINA: INÍCIO
+   ===================================================================== */
+function figuraQuatroGrupos(){
+  return el("div",null,
+    el("div",{class:"quatro", id:"figQuatro"}, GRUPOS.map(function(g){
+      return el("div",{style:"border-top-color:var(" + g.cor + ");background:#fafafa"},
+        el("b",{style:"color:var(" + g.cor + ")"}, g.n + ". " + g.nome), el("span",{class:"dica"}, g.sub),
+        el("ol",{start:String(g.n*3-2)}, PERGUNTAS.filter(function(q){ return q.g === g.n-1; }).map(function(q){ return el("li",null,q.cat); })));
+    })),
+    el("div",{class:"rotuloEnv"}, el("div",null,"Envolvidos — quem participa"), el("div",null,"Afetados — quem sofre as consequências")));
+}
+function estudoVazio(){
+  return !preenchido(estado.estudo.titulo) && !preenchido(estado.estudo.instituicao) && !preenchido(autor) &&
+    ["p1","p2","p3"].every(function(id){ return id === "p1" ? (!preenchido(estado.p1.sistema) && !estado.p1.uso) : situacao(id) === "vazio"; }) &&
+    estado.perspectivas.length <= 1;
+}
+function carregarExemplo(){
+  confirmaTroca("Carregar o exemplo fictício de Enseada Azul?").then(function(ok){
+    if (!ok) return; estado = exemplo(); autor = ""; guardarLocal(); irPara("p1");
+    notificar("Exemplo fictício carregado. Percorra os passos 1 a 5 pelo menu à esquerda.");
+  });
+}
+function paginaInicio(c){
+  var tit = el("input",{type:"text", id:"f_titulo", placeholder:"Ex.: Ampliação do porto de Enseada Azul"});
+  tit.value = estado.estudo.titulo;
+  tit.addEventListener("input", function(){ estado.estudo.titulo = tit.value; alterou(); });
+  var vazio = estudoVazio();
+  var comecar = el("section",{class:"cartao", id:"cartaoComecar"},
+    el("h2",null, vazio ? "Como você quer começar?" : "Continuar o estudo"),
+    vazio ? el("div",{class:"comecar"},
+      el("button",{id:"btnVerExemplo", onclick:carregarExemplo}, el("b",null,"Ver o exemplo de Enseada Azul"),
+        el("small",null,"Um estudo fictício já preenchido: a ampliação de um porto, vista pela equipe do porto e pelos pescadores.")),
+      el("button",{id:"btnEmBranco", class:"", onclick:function(){ irPara("p1"); }}, el("b",null,"Começar em branco pelo passo 1 →"),
+        el("small",null,"Você descreve a sua situação e responde às perguntas passo a passo.")))
+    : el("div",{class:"acoes"},
+      el("button",{class:"primario grande", id:"btnContinuar", onclick:function(){ irPara("p1"); }}, "Continuar pelo passo 1 →"),
+      el("button",{onclick:carregarExemplo}, "Ver o exemplo de Enseada Azul")),
+    el("label",{class:"rotulo",for:"f_titulo"},"Título do estudo", el("span",{class:"pergunta"},"Um nome curto para o estudo. Aparece no relatório.")),
+    tit);
+  c.appendChild(el("section",{class:"cartao"},
+    el("h2",null,"Bem-vindo ao Guia CSH"),
+    faixaAutoria(),
+    el("p",null,"A ", el("strong",null,"Heurística Crítica de Sistemas"), " (em inglês, ", el("em",null,"Critical Systems Heuristics"), ", CSH) é um método para ",
+      el("strong",null,"tornar visíveis as escolhas que todo projeto faz sem dizer"), ": a quem ele serve, quem decide, que conhecimento conta e quem fica de fora."),
+    el("p",null,"“Heurística” quer dizer um roteiro de perguntas que ajuda a pensar, e não uma fórmula que dá a resposta. “Crítica” quer dizer que o objetivo é questionar, inclusive o que parece óbvio."),
+    el("div",{class:"explica"},
+      el("p",null, el("strong",null,"A ideia central, em uma frase: "), "nenhuma análise vê tudo. Sempre decidimos o que fica dentro e o que fica fora. Ulrich chama essas decisões de ",
+        el("strong",null,"julgamentos de fronteira"), ". O método não tenta eliminá-los (é impossível), e sim mostrá-los, para que possam ser discutidos.")),
+    el("h3",null,"As 12 perguntas, em 4 grupos"),
+    el("p",{class:"dica"},"Os três primeiros grupos falam de quem participa (os envolvidos). O quarto fala de quem sofre as consequências sem participar (os afetados)."),
+    figuraQuatroGrupos(),
+    el("h3",null,"Cada pergunta é respondida duas vezes"),
+    el("p",null,"Primeiro, ", el("strong",null,"como deveria ser"), "; depois, ", el("strong",null,"como é"), ". Quando as duas respostas não coincidem, aparece uma questão de fronteira em aberto, que merece debate. Segundo Ulrich, essas diferenças são a regra, não a exceção."),
+    saiba("Por que começar pelo “deveria ser”?",
+      el("p",null,"Ulrich e Reynolds (2010, p. 258) recomendam começar pelo “deveria ser” porque, em grupo, muitas pessoas acham isso mais fácil. E também porque deixa claro, desde o início, de que ponto de vista o grupo está olhando. Quem começa descrevendo “como é” corre o risco de achar que está sendo neutro, quando na verdade já fez escolhas.")),
+    el("h3",null,"Os passos deste guia"),
+    el("ol",null,
+      el("li",null, el("strong",null,"O que estamos olhando, e para quê? "), "Descrever o sistema, escolher o uso do método e os pontos de vista."),
+      el("li",null, el("strong",null,"Como deveria ser? "), "As 12 perguntas no modo ideal."),
+      el("li",null, el("strong",null,"Como é? "), "As mesmas 12 perguntas, descrevendo a realidade."),
+      el("li",null, el("strong",null,"Os modos coincidem? "), "Comparar as respostas e ver, num mapa colorido, onde ficam as questões em aberto."),
+      el("li",null, el("strong",null,"Conforme o uso "), "— visão, avaliação, novo recorte ou contestação."))));
+  c.appendChild(comecar);
+  c.appendChild(cartaoAutores());
+  c.appendChild(el("section",{class:"cartao"},
+    el("h2",null,"Como usar"),
+    el("ol",null,
+      el("li",null,"Siga os passos pelo menu à esquerda. A bolinha mostra a situação: ", el("strong",null,"cinza"), " = vazio, ", el("strong",null,"amarela"), " = em andamento, ", el("strong",null,"verde"), " = completo."),
+      el("li",null,"Em cada pergunta, abra “Como fazer, na prática” para ver um exemplo e “Saiba mais” para ver a pergunta original de Ulrich e o erro mais comum."),
+      el("li",null,"Os termos técnicos aparecem num selo colorido ao lado da pergunta. O significado de todos está no ", el("strong",null,"Glossário"), " (botão “?” no alto)."),
+      el("li",null,"Os passos podem ser revisitados a qualquer momento: se mudar uma resposta, a comparação do passo 4 é atualizada."),
+      el("li",null,"Seu trabalho é guardado sozinho neste navegador. Use ", el("strong",null,"Salvar arquivo"), " para ter uma cópia de segurança ou levar a outro computador."),
+      el("li",null,"Ao final, vá em ", el("strong",null,"Relatório"), " e clique em ", el("strong",null,"Imprimir / Salvar em PDF"), ".")),
+    el("p",{class:"dica"},"Privacidade: descreva pessoas sempre por papel ou grupo (“pescadores artesanais”, “autoridade portuária”), nunca pelo nome. Isso é especialmente importante aqui, porque o método trata de conflitos e de grupos vulneráveis.")));
+}
+
+/* =====================================================================
+   PÁGINA: PASSO 1
+   ===================================================================== */
+function paginaP1(c){
+  var ps = passoPorId("p1");
+  var cart = el("section",{class:"cartao"},
+    el("h2",null,"Passo 1 · " + ps.titulo, el("span",{class:"nomeTec"}, ps.tec)),
+    el("p",{class:"guia"},"Antes das perguntas, o grupo combina três coisas: o que vai olhar, para que vai usar o método e de que pontos de vista."));
+
+  // 1. Sistema
+  var b1 = bloco(1, "O que vamos olhar?", "Qual projeto, política ou situação vamos analisar?");
+  b1.appendChild(el("label",{class:"rotulo", for:"f_sistema"},"O sistema em análise", selo("sistema de referência"),
+    el("span",{class:"pergunta"},"Uma ou duas frases. Pode ser algo que já existe ou algo que está sendo proposto.")));
+  b1.appendChild(caixaTexto("f_sistema", estado.p1.sistema, "Ex.: Ampliação do porto de Enseada Azul para receber navios maiores", function(v){ estado.p1.sistema = v; }, 2));
+  b1.appendChild(pratica(el("p",null,"Exemplo: “Ampliação do porto de Enseada Azul (cidade fictícia) para receber navios maiores, com dragagem do canal e novo cais sobre parte do manguezal.”"),
+    el("p",null,"Dica: diga o que é e o que muda. Não precisa dizer ainda se é bom ou ruim.")));
+  b1.appendChild(saiba(null, el("p",null,"Ulrich e Reynolds chamam isto de sistema de referência: o “pedaço do mundo” que se decidiu olhar. Ele já é, ele mesmo, um julgamento de fronteira — e as 12 perguntas servem justamente para examinar esse recorte."),
+    el("p",null, el("strong",null,"Erro comum: "), "descrever o problema já com a solução embutida (“o porto precisa crescer”).")));
+
+  // 2. Uso
+  var b2 = bloco(2, "Para que vamos usar o método?", "Os autores descrevem 4 usos. Cada um tem uma pergunta-guia.");
+  var grade = el("div",{class:"usos", role:"radiogroup", "aria-label":"Uso do método"});
+  function desenharUsos(){
+    grade.innerHTML = "";
+    USOS.forEach(function(u){
+      grade.appendChild(el("button",{class: estado.p1.uso === u.id ? "escolhido" : "", role:"radio", "aria-checked": estado.p1.uso === u.id ? "true" : "false", "data-uso":u.id,
+        onclick:function(){ escolherUso(u.id); }},
+        el("b",null, u.tela), selo(u.selo), el("small",{style:"margin-top:4px;font-style:italic"},"“" + u.guia + "”"),
+        el("small",{style:"margin-top:4px"}, u.explica)));
+    });
+    var u = usoPorId(estado.p1.uso);
+    resumoUso.innerHTML = "";
+    if (u) resumoUso.appendChild(el("div",{class:"avisos ok"}, el("strong",null,"Uso escolhido: " + u.tela + ". "), u.faz));
+    else resumoUso.appendChild(el("p",{class:"dica"},"Clique em um dos quatro cartões. Na dúvida, escolha “Avaliar a situação atual”, que é o uso mais básico."));
+  }
+  function escolherUso(id){
+    if (estado.p1.uso === id) return;
+    var temE = estado.perspectivas.some(function(p){ return contaModo(p,"e")[0] > 0; });
+    var p = (estado.p1.uso && temE) ? perguntar("Trocar o uso do método para “" + usoPorId(id).tela + "”?\n\nNenhuma resposta será apagada: muda apenas o que os passos 3 e 5 pedem.", {ok:"Trocar"}) : Promise.resolve(true);
+    p.then(function(ok){ if (!ok) return; estado.p1.uso = id; alterou(); desenharUsos(); });
+  }
+  var resumoUso = el("div",{id:"resumoUso"});
+  b2.appendChild(grade); b2.appendChild(resumoUso);
+  b2.appendChild(pratica(el("p",null,"No exemplo de Enseada Azul, o porto já tem um projeto de ampliação em andamento. O grupo quer saber onde está e onde deveria estar: por isso escolhe ", el("strong",null,"Avaliar a situação atual"), "."),
+    el("p",null,"Se a colônia de pescadores quisesse se preparar para uma audiência pública contra o projeto, escolheria ", el("strong",null,"Contestar uma proposta"), ".")));
+  b2.appendChild(saiba(null, el("p",null,"Os quatro usos estão no quadro 6.5 de Ulrich e Reynolds (2010): mapeamento ideal (construir uma visão), avaliação (esclarecer valores e ver onde estamos), reenquadramento (rever a fronteira, propondo outro recorte) e contestação (o uso mais avançado e argumentativo, em que se questiona a proposta de outros)."),
+    el("p",null,"Você pode trocar o uso depois. Nada do que foi escrito é apagado.")));
+  desenharUsos();
+
+  // 3. Perspectivas
+  var b3 = bloco(3, "De que pontos de vista vamos responder?", "Quem está respondendo às perguntas? Você pode ter de 1 a 3 pontos de vista.");
+  var lista = el("div",{id:"listaPersp"});
+  var btnAdd = el("button",{class:"primario", id:"btnAddPersp", onclick:function(){
+    if (estado.perspectivas.length >= MAX_PERSP) return;
+    var p = novaPerspectiva("Perspectiva " + (estado.perspectivas.length + 1));
+    estado.perspectivas.push(p); alterou(); desenharPersp();
+    var ult = lista.querySelectorAll("input"); if (ult.length) { ult[ult.length-1].focus(); ult[ult.length-1].select(); }
+  }}, "+ Ponto de vista");
+  var notaMax = el("p",{class:"dica", id:"notaMax"});
+  function desenharPersp(){
+    lista.innerHTML = "";
+    estado.perspectivas.forEach(function(p, i){
+      var inp = el("input",{type:"text", "aria-label":"Nome do ponto de vista " + (i+1), placeholder:"Ex.: equipe de planejamento do porto"});
+      inp.value = p.nome;
+      inp.addEventListener("input", function(){ p.nome = inp.value; alterou(); });
+      var rem = el("button",{class:"perigo", title:"Remover este ponto de vista", disabled: estado.perspectivas.length <= 1, onclick:function(){
+        var n = contaModo(p,"dev")[0] + contaModo(p,"e")[0];
+        var msg = "Remover o ponto de vista “" + (p.nome || "sem nome") + "”?" + (n ? "\n\nAs " + n + " respostas dele nos passos 2 e 3 serão apagadas. Esta ação não pode ser desfeita." : "");
+        perguntar(msg, {ok:"Remover", perigo:true}).then(function(ok){
+          if (!ok) return;
+          estado.perspectivas = estado.perspectivas.filter(function(x){ return x.id !== p.id; });
+          if (estado.ativa === p.id) estado.ativa = estado.perspectivas[0].id;
+          alterou(); desenharPersp();
+        });
+      }}, "Remover");
+      lista.appendChild(el("div",{class:"linha-persp"}, el("span",{class:"ord"}, (i+1) + "."), inp, rem));
+    });
+    btnAdd.disabled = estado.perspectivas.length >= MAX_PERSP;
+    notaMax.textContent = estado.perspectivas.length >= MAX_PERSP ? "Limite de 3 pontos de vista atingido nesta versão." :
+      "Cada ponto de vista responde às 12 perguntas separadamente.";
+  }
+  desenharPersp();
+  b3.appendChild(el("label",{class:"rotulo"},"Pontos de vista", selo("perspectivas"), el("span",{class:"pergunta"},"Use o nome de um papel ou grupo, nunca o nome de uma pessoa.")));
+  b3.appendChild(lista); b3.appendChild(btnAdd); b3.appendChild(notaMax);
+  b3.appendChild(pratica(el("p",null,"No exemplo: 1. “Equipe de planejamento do porto” e 2. “Colônia de pescadores artesanais”."),
+    el("p",null,"Como escolher: comece por quem está conduzindo o estudo. Depois, acrescente um grupo afetado que costuma não ser ouvido. Comparar os dois é o que dá força à análise.")));
+  b3.appendChild(saiba(null, el("p",null,"Ulrich e Reynolds abrem o capítulo com uma ideia do filósofo C. West Churchman: a abordagem sistêmica começa quando passamos a ver o mundo pelos olhos de outra pessoa. Por isso o mesmo conjunto de perguntas pode ser respondido de pontos de vista diferentes."),
+    el("p",null, el("strong",null,"Erro comum: "), "responder “de modo neutro”, sem dizer de onde se fala. Para o método, isso não existe: toda resposta tem um ponto de vista.")));
+
+  cart.appendChild(b1); cart.appendChild(b2); cart.appendChild(b3);
+  c.appendChild(cart);
+}
+
+/* =====================================================================
+   PÁGINAS: PASSO 2 (deveria ser) e PASSO 3 (é)
+   ===================================================================== */
+function avisosModo(p, modo){
+  var a = [];
+  var dentro = contaModo(p, modo);
+  var g4 = contaModo(p, modo, 3);
+  if (dentro[0] >= 3 && g4[0] === 0)
+    a.push("O grupo 4 (Legitimidade) está vazio. Sem ele, a análise fica só do ponto de vista de quem participa. Pergunte: quem é afetado e não está na sala?");
+  var r4 = normaliza(p[modo][3]), r10 = normaliza(p[modo][9]);
+  if (r4 && r10 && (r4 === r10))
+    a.push("As respostas das perguntas 4 (quem decide) e 10 (quem fala pelos afetados) estão iguais. A testemunha fala pelos afetados, não pelos decisores. Vale rever a pergunta 10.");
+  if (!usoPorId(estado.p1.uso))
+    a.push("O uso do método ainda não foi escolhido no passo 1. Ele define o que os passos 3 e 5 pedem.");
+  return a;
+}
+function seletorPersp(){
+  if (estado.perspectivas.length > 1){
+    var abas = el("div",{class:"abas", id:"abasPersp", role:"tablist"});
+    estado.perspectivas.forEach(function(p){
+      abas.appendChild(el("button",{class:"aba" + (p.id === ativa().id ? " ativa" : ""), role:"tab", "data-id":p.id,
+        onclick:function(){ estado.ativa = p.id; alterou(); desenharPagina(); }}, p.nome || "(sem nome)"));
+    });
+    return el("div",null, el("strong",null,"Ponto de vista:"), abas);
+  }
+  return el("p",null, el("strong",null,"Ponto de vista: "), ativa().nome || "(sem nome)", el("span",{class:"dica"}," — para acrescentar outros, volte ao passo 1."));
+}
+function paginaModo(c, modo){
+  var ps = passoPorId(modo === "dev" ? "p2" : "p3");
+  var contest = estado.p1.uso === "contestacao";
+  var titulo = modo === "dev" ? "Como deveria ser?" : (contest ? "O que a proposta assume?" : "Como é?");
+  var intro;
+  if (modo === "dev") intro = el("div",{class:"explica"},
+    el("p",null, el("strong",null,"O que fazer neste passo: "), "responder às 12 perguntas imaginando como as coisas ", el("strong",null,"deveriam"), " ser, do ponto de vista escolhido. Não se preocupe ainda com o que é possível."),
+    el("p",null,"Por que este passo vem primeiro? Os autores recomendam começar pelo ideal: é mais fácil em grupo e deixa claro de onde o grupo está olhando antes de descrever a realidade (Ulrich e Reynolds, 2010, p. 258)."));
+  else if (contest) intro = el("div",{class:"explica"},
+    el("p",null, el("strong",null,"O que fazer neste passo: "), "descrever, para cada pergunta, o que a proposta que vocês vão contestar ", el("strong",null,"assume"), " — mesmo que ela não diga isso abertamente."),
+    el("p",null,"A resposta do passo 2 aparece em cinza, para comparar."));
+  else intro = el("div",{class:"explica"},
+    el("p",null, el("strong",null,"O que fazer neste passo: "), "responder às mesmas 12 perguntas descrevendo como as coisas ", el("strong",null,"são hoje"), ", na prática, e não como estão escritas nos documentos."),
+    el("p",null,"A sua resposta do passo 2 (“como deveria ser”) aparece em cinza acima de cada campo, para você comparar."),
+    passo3Opcional() ? el("p",null, el("strong",null,"Neste estudo este passo é opcional, "), "porque o uso escolhido é “Construir uma visão”.") : null);
+
+  var cart = el("section",{class:"cartao"},
+    el("h2",null,"Passo " + ps.n + " · " + titulo, el("span",{class:"nomeTec"}, ps.tec)), intro);
+
+  cart.appendChild(seletorPersp());
+  var prog = el("div",{id:"progresso"});
+  cart.appendChild(prog);
+
+  var p = ativa();
+  var grupos = el("div",{id:"grupos"});
+  var avisos = el("div",{id:"avisosModo"});
+  var cabecalhos = [];
+
+  function atualizar(){
+    var t = contaModo(p, modo);
+    prog.innerHTML = "";
+    prog.appendChild(el("div",{class:"dica", style:"margin:8px 0 0"}, el("strong",{id:"contagem"}, t[0] + " de 12 respostas"), " neste ponto de vista"));
+    prog.appendChild(el("div",{class:"progresso"}, el("i",{style:"width:" + Math.round(100*t[0]/12) + "%"})));
+    cabecalhos.forEach(function(h, gi){
+      var n = contaModo(p, modo, gi)[0];
+      h.cont.textContent = n + " de 3";
+      h.bola.className = "bola " + (n === 0 ? "vazio" : (n === 3 ? "completo" : "andamento"));
+    });
+    var lista = avisosModo(p, modo);
+    avisos.innerHTML = "";
+    if (lista.length) avisos.appendChild(el("div",{class:"avisos"}, el("strong",null,"Pontos de atenção:"), el("ul",null, lista.map(function(x){ return el("li",null,x); }))));
+    else if (t[0] === 12) avisos.appendChild(el("div",{class:"avisos ok"}, modo === "dev"
+      ? "As 12 perguntas do “deveria ser” estão respondidas. Siga para o passo 3." : "As 12 perguntas estão respondidas neste ponto de vista."));
+  }
+
+  GRUPOS.forEach(function(g, gi){
+    if (gi === 3) grupos.appendChild(el("div",{class:"divisor"}, el("span",null,"Até aqui: os envolvidos (quem participa). A seguir: os afetados (quem sofre as consequências sem participar).")));
+    var aberto = grupoAberto[modo] === gi;
+    var bola = el("span",{class:"bola"}), cont = el("span",{class:"cont"});
+    var corpo = el("div",{class:"corpo", hidden: !aberto});
+    var cab = el("button",{class:"cab", "aria-expanded": aberto ? "true" : "false", "data-grupo":g.id, onclick:function(){
+      grupoAberto[modo] = (grupoAberto[modo] === gi) ? -1 : gi;
+      desenharPagina();
+      var alvo = document.querySelector('[data-grupo="' + g.id + '"]'); if (alvo) alvo.scrollIntoView({block:"start"});
+    }}, bola, el("b",{style:"color:var(" + g.cor + ")"}, "Grupo " + g.n + " · " + g.nome), el("span",{class:"dica sub-g", style:"margin:0"}, "— " + g.sub), cont,
+       el("span",{"aria-hidden":"true", style:"margin-left:8px"}, aberto ? "▲" : "▼"));
+    cabecalhos.push({bola:bola, cont:cont});
+    var caixa = el("div",{class:"grupoQ", style:"border-left-color:var(" + g.cor + ")"}, cab, corpo);
+    if (aberto){
+      corpo.appendChild(el("p",{class:"dica"}, g.explica));
+      PERGUNTAS.forEach(function(q, i){
+        if (q.g !== gi) return;
+        var tipo = TIPOS[(q.n - 1) % 3];
+        var id = "q_" + modo + "_" + q.n;
+        var exP = EXEMPLO_PORTO[i];
+        corpo.appendChild(el("div",{class:"q", "data-q":String(q.n)},
+          el("span",{class:"tipo"}, tipo.nome),
+          el("label",{for:id, class:"rotuloQ"}, el("span",{class:"nq", style:"background:var(" + g.cor + ")"}, String(q.n)),
+            q[modo === "dev" ? "dev" : "e"], selo(q.cat, g.cor)),
+          (modo === "e") ? el("div",{class:"ref-dev"}, el("strong",null,"Como deveria ser (passo 2): "), preenchido(p.dev[i]) ? p.dev[i] : el("em",null,"ainda não respondido")) : null,
+          caixaTexto(id, p[modo][i], "Escreva aqui…", function(v){
+            p[modo][i] = v;
+            if (!preenchido(v) && p.coincide[i] !== null){ p.coincide[i] = null; notificar("A comparação da pergunta " + q.n + " (passo 4) voltou a “sem resposta”, porque um dos modos ficou vazio."); }
+            atualizar(); }, 2),
+          pratica(
+            el("p",null, el("strong",null,"Exemplo (equipe do porto de Enseada Azul): "), modo === "dev" ? exP.dev : exP.e),
+            modo === "dev" ? null : el("p",null, el("strong",null,"No “deveria ser”, a mesma equipe respondeu: "), exP.dev),
+            el("p",{class:"dica", style:"margin:4px 0 0"}, "Responda com frases curtas e concretas. Use papéis e grupos, não nomes de pessoas.")),
+          saiba(null,
+            el("p",null, q.explica),
+            el("p",null, el("strong",null,"A pergunta de Ulrich (tradução fiel): "), q.fiel),
+            el("p",null, el("strong",null,"Termo original: "), el("em",null, q.ing), " · ", el("strong",null,"Tipo: "), tipo.nome.toLowerCase(), " — ", tipo.explica),
+            el("p",null, el("strong",null,"Erro comum: "), q.erro))));
+      });
+    }
+    grupos.appendChild(caixa);
+  });
+  cart.appendChild(grupos);
+  cart.appendChild(avisos);
+  c.appendChild(cart);
+  atualizar();
+}
+
+/* =====================================================================
+   MAPA DAS FRONTEIRAS (figura SVG feita pelo próprio programa)
+   ===================================================================== */
+function mapaSVG(p){
+  var W = 640, cw = 152, ch = 46, x0 = 8, y0 = 34, gap = 6;
+  var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + (y0 + 3*(ch+gap) + 26) + '" width="' + W + '" role="img" aria-label="Mapa das fronteiras: ' + esc(p.nome || "ponto de vista") + '" font-family="Arial, sans-serif">';
+  var cores = {"--g1":"#1f6feb","--g2":"#c2410c","--g3":"#0b8f8f","--g4":"#15803d"};
+  GRUPOS.forEach(function(g, gi){
+    var x = x0 + gi*(cw+gap);
+    s += '<rect x="' + x + '" y="4" width="' + cw + '" height="24" rx="4" fill="' + cores[g.cor] + '"/>';
+    s += '<text x="' + (x + cw/2) + '" y="20" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">' + g.n + '. ' + esc(g.nome) + '</text>';
+    PERGUNTAS.forEach(function(q, i){
+      if (q.g !== gi) return;
+      var y = y0 + ((q.n - 1) % 3)*(ch+gap);
+      var est = !ambos(p,i) || p.coincide[i] === null ? 0 : (p.coincide[i] ? 1 : 2);
+      var fundo = ["#f3f4f6","#dcfce7","#fee2e2"][est], borda = ["#9ca3af","#15803d","#b91c1c"][est], simb = ["–","=","≠"][est];
+      s += '<rect x="' + x + '" y="' + y + '" width="' + cw + '" height="' + ch + '" rx="6" fill="' + fundo + '" stroke="' + borda + '" stroke-width="2"' + (est === 0 ? ' stroke-dasharray="4 3"' : '') + '/>';
+      s += '<text x="' + (x + 8) + '" y="' + (y + 19) + '" font-size="12" font-weight="bold" fill="#111">' + q.n + '</text>';
+      s += '<text x="' + (x + 26) + '" y="' + (y + 19) + '" font-size="11" fill="#111">' + esc(q.cat) + '</text>';
+      s += '<text x="' + (x + cw - 10) + '" y="' + (y + 36) + '" text-anchor="end" font-size="18" font-weight="bold" fill="' + borda + '">' + simb + '</text>';
+    });
+  });
+  var yl = y0 + 3*(ch+gap) + 16;
+  s += '<text x="' + x0 + '" y="' + yl + '" font-size="11" fill="#374151">= coincidem   ≠ não coincidem (questão em aberto)   – ainda sem comparação</text>';
+  s += '</svg>';
+  return s;
+}
+function mapaEl(p){ var d = el("div",{class:"mapa"}); d.innerHTML = mapaSVG(p); return d; }
+function contagens(p){
+  var r = {sim:0, nao:0, vazio:0, semDados:0};
+  for (var i = 0; i < 12; i++){
+    if (!ambos(p,i)) r.semDados++;
+    else if (p.coincide[i] === true) r.sim++;
+    else if (p.coincide[i] === false) r.nao++;
+    else r.vazio++;
+  }
+  return r;
+}
+
+/* =====================================================================
+   PÁGINA: PASSO 4 — os modos coincidem?
+   ===================================================================== */
+function minusc(t){ t = String(t).trim().replace(/[.;\s]+$/,""); return /^[A-ZÀ-Ý][a-zà-ÿ]/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t; }
+function redesenharMantendo(){ var y = window.pageYOffset; desenharPagina(); window.scrollTo(0, y); }
+function paginaP4(c){
+  var ps = passoPorId("p4"), p = ativa();
+  var nomeE = estado.p1.uso === "contestacao" ? "O que a proposta assume" : "Como é";
+  var cart = el("section",{class:"cartao"},
+    el("h2",null,"Passo 4 · " + ps.titulo, el("span",{class:"nomeTec"}, ps.tec)),
+    el("div",{class:"explica"},
+      el("p",null, el("strong",null,"O que fazer neste passo: "), "para cada pergunta, leia as duas respostas lado a lado e diga se elas ", el("strong",null,"coincidem"), " ou ", el("strong",null,"não coincidem"), "."),
+      el("p",null,"Quando não coincidem, escreva em uma frase qual questão fica em aberto. É isso que vai para o debate. Não se preocupe se houver muitas: segundo Ulrich, diferenças entre o “é” e o “deveria ser” são a regra, não a exceção.")),
+    saiba(null,
+      el("p",null,"Ulrich e Reynolds (2010, p. 264) descrevem esta etapa como uma reflexão: conferir se os julgamentos “é” correspondem aos julgamentos “deveria ser” e, se não correspondem, perguntar se eles deveriam ser revistos."),
+      el("p",null,"Por isso não há nota nem escala: o método só pergunta se coincidem ou não. O que importa é descrever bem a questão que fica em aberto."),
+      el("p",null, el("strong",null,"Erro comum: "), "marcar “coincidem” só porque as palavras são parecidas. Pergunte: na prática, quem decide, quem ganha e quem é ouvido é o mesmo nos dois casos?")),
+    seletorPersp());
+  var resumo = el("div",{id:"resumoP4"});
+  var mapa = el("div",{id:"mapaP4"});
+  function atualizar(){
+    mapa.innerHTML = ""; mapa.appendChild(mapaEl(p));
+    var k = contagens(p), lista = [];
+    resumo.innerHTML = "";
+    if (k.semDados === 12){
+      resumo.appendChild(el("div",{class:"avisos"}, "Ainda não há perguntas com os dois modos respondidos neste ponto de vista. Responda os passos 2 e 3 primeiro.",
+        el("div",{class:"acoes"}, el("button",{onclick:function(){ irPara("p2"); }},"Ir ao passo 2"), el("button",{onclick:function(){ irPara("p3"); }},"Ir ao passo 3"))));
+      return;
+    }
+    var porGrupo = GRUPOS.map(function(g, gi){ var n = 0; PERGUNTAS.forEach(function(q, i){ if (q.g === gi && ambos(p,i) && p.coincide[i] === false) n++; }); return n; });
+    resumo.appendChild(el("div",{class: k.vazio ? "avisos" : "avisos ok", id:"contagemP4"},
+      el("strong",null, k.nao + (k.nao === 1 ? " questão em aberto" : " questões em aberto")), " · " + k.sim + " coincidem · " + k.vazio + " a comparar" + (k.semDados ? " · " + k.semDados + " sem os dois modos" : "") + ".",
+      k.nao ? el("div",null, "Por grupo: " + GRUPOS.map(function(g, gi){ return g.nome + " " + porGrupo[gi]; }).join(" · ") + ".") : null,
+      contaModo(p,"dev",3)[0] + contaModo(p,"e",3)[0] === 0 ? el("div",null, el("strong",null,"Atenção: "), "o grupo 4 (afetados) está vazio neste ponto de vista. Pergunte: quem é afetado e não está na sala?") : null));
+  }
+  cart.appendChild(el("h3",null,"Mapa das fronteiras"));
+  cart.appendChild(el("p",{class:"dica"},"Cada quadradinho é uma pergunta. Verde (=) coincide; vermelho (≠) é uma questão em aberto; cinza tracejado (–) ainda não foi comparado."));
+  cart.appendChild(mapa); cart.appendChild(resumo);
+  cart.appendChild(pratica(
+    el("p",null, el("strong",null,"Exemplo (equipe do porto, pergunta 1): "), "deveria servir “às empresas exportadoras e à cidade”; hoje serve “principalmente às exportadoras e à autoridade portuária”. ", el("strong",null,"Não coincidem."), " Questão em aberto: “a cidade e os empregos aparecem no discurso, mas na prática só exportadores e porto se beneficiam”."),
+    el("p",null,"Escreva a questão em aberto como algo a discutir, sem acusar ninguém.")));
+  var lista = el("div",{id:"listaP4"});
+  GRUPOS.forEach(function(g, gi){
+    if (gi === 3) lista.appendChild(el("div",{class:"divisor"}, el("span",null,"A seguir: os afetados (quem sofre as consequências sem participar).")));
+    lista.appendChild(el("div",{class:"tit-grupo", style:"color:var(" + g.cor + ")"}, "Grupo " + g.n + " · " + g.nome + " — " + g.sub));
+    PERGUNTAS.forEach(function(q, i){
+      if (q.g !== gi) return;
+      var tem = ambos(p,i), v = p.coincide[i];
+      var card = el("div",{class:"cmp" + (tem && v === true ? " sim" : (tem && v === false ? " nao" : "")), "data-q":String(q.n)},
+        el("div",{class:"rotuloQ"}, el("span",{class:"nq", style:"display:inline-block;min-width:24px;text-align:center;border-radius:6px;color:#fff;font-weight:700;margin-right:6px;background:var(" + g.cor + ")"}, String(q.n)), q.dev, selo(q.cat, g.cor)),
+        el("div",{class:"duas"},
+          el("div",null, el("b",null,"Como deveria ser"), preenchido(p.dev[i]) ? p.dev[i] : el("em",{class:"dica"},"não respondido")),
+          el("div",null, el("b",null, nomeE), preenchido(p.e[i]) ? p.e[i] : el("em",{class:"dica"},"não respondido"))));
+      if (!tem){
+        card.appendChild(el("p",{class:"dica", style:"margin:0"},"Para comparar, responda esta pergunta nos dois modos (passos 2 e 3)."));
+      } else {
+        var marcar = function(val){ p.coincide[i] = (p.coincide[i] === val) ? null : val; alterou(); redesenharMantendo(); };
+        card.appendChild(el("div",{class:"acoes"},
+          el("button",{class:"escolha bsim", "aria-pressed": v === true ? "true" : "false", "data-acao":"sim", onclick:function(){ marcar(true); }}, "= Coincidem"),
+          el("button",{class:"escolha bnao", "aria-pressed": v === false ? "true" : "false", "data-acao":"nao", onclick:function(){ marcar(false); }}, "≠ Não coincidem")));
+        if (v === false){
+          card.appendChild(el("label",{class:"rotulo", for:"ab_" + q.n},"Qual questão de fronteira fica em aberto?", selo("questão de fronteira"), el("span",{class:"pergunta"},"Uma frase: o que precisa ser discutido.")));
+          card.appendChild(caixaTexto("ab_" + q.n, p.aberto[i], "Escreva aqui…", function(val){ p.aberto[i] = val; }, 2));
+        }
+      }
+      lista.appendChild(card);
+    });
+  });
+  cart.appendChild(lista);
+  c.appendChild(cart);
+  atualizar();
+  if (estado.perspectivas.length > 1) c.appendChild(cartaoEntrePerspectivas());
+}
+function cartaoEntrePerspectivas(){
+  var ps = estado.perspectivas;
+  var corpo = el("tbody");
+  PERGUNTAS.forEach(function(q, i){
+    var cb = el("input",{type:"checkbox", id:"div_" + q.n, "aria-label":"Os pontos de vista divergem na pergunta " + q.n});
+    cb.checked = !!estado.divergem[i];
+    cb.addEventListener("change", function(){ estado.divergem[i] = cb.checked; alterou(); cont.textContent = contaDiv(); });
+    corpo.appendChild(el("tr",null,
+      el("td",null, el("strong",null, q.n + ". "), q.cat),
+      ps.map(function(p){ return el("td",{class: preenchido(p.dev[i]) ? "pre" : "vazio"}, preenchido(p.dev[i]) ? p.dev[i] : "—"); }),
+      el("td",{style:"text-align:center"}, cb)));
+  });
+  function contaDiv(){ var n = estado.divergem.filter(function(x){ return x; }).length; return n + (n === 1 ? " pergunta marcada" : " perguntas marcadas") + " como divergentes."; }
+  var cont = el("p",{class:"dica", id:"contaDiv"}, contaDiv());
+  return el("section",{class:"cartao", id:"entrePersp"},
+    el("h2",null,"Entre pontos de vista", el("span",{class:"nomeTec"},"comparação das perspectivas")),
+    el("p",{class:"guia"},"Os pontos de vista concordam sobre como as coisas deveriam ser?"),
+    el("div",{class:"explica"}, el("p",null,"A tabela mostra as respostas “deveria ser” de cada ponto de vista lado a lado. Marque a última coluna quando eles ", el("strong",null,"divergem"), ". É o grupo que marca: comparar textos automaticamente não seria confiável.")),
+    el("div",{class:"tabela-wrap"}, el("table",null,
+      el("thead",null, el("tr",null, el("th",null,"Pergunta"), ps.map(function(p){ return el("th",null, p.nome || "(sem nome)"); }), el("th",{style:"width:80px"},"Divergem?"))),
+      corpo)),
+    cont);
+}
+
+/* =====================================================================
+   PÁGINA: PASSO 5 — conforme o uso escolhido
+   ===================================================================== */
+function paginaP5(c){
+  var ps = passoPorId("p5"), u = usoPorId(estado.p1.uso), p = ativa();
+  if (!u){
+    c.appendChild(el("section",{class:"cartao"}, el("h2",null,"Passo 5 · " + ps.titulo),
+      el("div",{class:"avisos"},"O uso do método ainda não foi escolhido. É ele que define o que este passo pede.",
+        el("div",{class:"acoes"}, el("button",{class:"primario", onclick:function(){ irPara("p1"); }},"Escolher no passo 1")))));
+    return;
+  }
+  var nomeE = u.id === "contestacao" ? "O que a proposta assume" : "Como é";
+  var textos = {
+    ideal:["Em poucas frases, qual é a visão do grupo?", "Junte as respostas do “deveria ser” numa visão curta, que possa ser lida em voz alta numa reunião."],
+    avaliacao:["Os julgamentos de hoje devem ser revistos?", "Para cada questão em aberto, o grupo decide se o “é” deve ser revisto para se aproximar do “deveria ser” (Ulrich e Reynolds, 2010, p. 264)."],
+    reenquadramento:["Qual seria um recorte melhor?", "Para cada questão em aberto, proponha uma fronteira alternativa: o que deveria entrar ou sair da análise, e o que isso muda."],
+    contestacao:["Por que a proposta está afirmando demais?", "Para cada questão em aberto, monte um argumento curto mostrando que a proposta depende de uma escolha de fronteira que ela não justifica."]
+  }[u.id];
+  var cart = el("section",{class:"cartao"},
+    el("h2",null,"Passo 5 · " + u.tela, selo(u.selo), el("span",{class:"nomeTec"},"pergunta-guia: “" + u.guia + "”")),
+    el("p",{class:"guia"}, textos[0]),
+    el("div",{class:"explica"}, el("p",null, el("strong",null,"O que fazer neste passo: "), textos[1])),
+    seletorPersp());
+  var lista = el("div",{id:"listaP5"});
+  if (u.id === "ideal"){
+    lista.appendChild(el("h3",null,"As respostas do “deveria ser”"));
+    lista.appendChild(el("div",{class:"tabela-wrap"}, el("table",null, el("tbody",null,
+      PERGUNTAS.map(function(q, i){ return el("tr",null, el("td",{style:"width:32%"}, el("strong",null, q.n + ". "), q.cat), el("td",{class: preenchido(p.dev[i]) ? "pre" : "vazio"}, preenchido(p.dev[i]) ? p.dev[i] : "—")); })))));
+    lista.appendChild(el("label",{class:"rotulo", for:"f_visao"},"Síntese da visão", selo("mapeamento ideal"), el("span",{class:"pergunta"},"Três a cinco frases: a quem serve, quem decide, que saber conta e quem fala pelos afetados.")));
+    lista.appendChild(caixaTexto("f_visao", p.visao, "Escreva aqui…", function(v){ p.visao = v; }, 5));
+    lista.appendChild(pratica(el("p",null,"Exemplo (colônia de pescadores): “O porto deve servir à cidade inteira, decidido por um conselho com a colônia de pesca e os moradores, ouvindo engenheiros, biólogos e pescadores, e com monitoramento independente que proteja o manguezal.”")));
+  } else {
+    var ab = abertas(p);
+    if (!ab.length){
+      lista.appendChild(el("div",{class:"avisos"}, contagens(p).sim + contagens(p).nao === 0
+        ? "Ainda não há comparações feitas neste ponto de vista. Faça o passo 4 primeiro."
+        : "Nenhuma questão em aberto neste ponto de vista: todas as perguntas comparadas coincidem.",
+        el("div",{class:"acoes"}, el("button",{onclick:function(){ irPara("p4"); }},"Ir ao passo 4"))));
+    }
+    ab.forEach(function(i){
+      var q = PERGUNTAS[i], g = GRUPOS[q.g];
+      var card = el("div",{class:"cmp nao", "data-q":String(q.n)},
+        el("div",{class:"rotuloQ"}, el("span",{class:"nq", style:"display:inline-block;min-width:24px;text-align:center;border-radius:6px;color:#fff;font-weight:700;margin-right:6px;background:var(" + g.cor + ")"}, String(q.n)), q.cat, el("span",{class:"dica"}," · grupo " + g.n + ", " + g.nome)),
+        el("div",{class:"duas"},
+          el("div",null, el("b",null,"Como deveria ser"), p.dev[i]),
+          el("div",null, el("b",null, nomeE), p.e[i])),
+        el("p",{style:"margin:4px 0"}, el("strong",null,"Questão em aberto: "), preenchido(p.aberto[i]) ? p.aberto[i] : el("em",{class:"dica"},"não descrita no passo 4")));
+      if (u.id === "avaliacao"){
+        var marcar = function(val){ p.revisar[i] = (p.revisar[i] === val) ? "" : val; alterou(); redesenharMantendo(); };
+        card.appendChild(el("div",{class:"rotulo"},"O “é” deve ser revisto para se aproximar do “deveria ser”?"));
+        card.appendChild(el("div",{class:"acoes"},
+          [["sim","Sim, rever"],["nao","Não"],["discussao","Ainda em discussão"]].map(function(o){
+            return el("button",{class:"escolha bneu", "aria-pressed": p.revisar[i] === o[0] ? "true" : "false", "data-rev":o[0], onclick:function(){ marcar(o[0]); }}, o[1]); })));
+        card.appendChild(el("label",{class:"rotulo", for:"nt_" + q.n},"Por quê? O que seria preciso? (opcional)"));
+        card.appendChild(caixaTexto("nt_" + q.n, p.nota[i], "Escreva aqui…", function(v){ p.nota[i] = v; }, 2));
+      }
+      if (u.id === "reenquadramento"){
+        card.appendChild(el("label",{class:"rotulo", for:"rc_" + q.n},"Recorte alternativo", selo("reenquadramento"), el("span",{class:"pergunta"},"O que deveria entrar ou sair da fronteira da análise?")));
+        card.appendChild(caixaTexto("rc_" + q.n, p.recorte[i], "Escreva aqui…", function(v){ p.recorte[i] = v; }, 2));
+        card.appendChild(el("label",{class:"rotulo", for:"ef_" + q.n},"O que mudaria? (opcional)", el("span",{class:"pergunta"},"Que fatos e valores passariam a contar com o novo recorte?")));
+        card.appendChild(caixaTexto("ef_" + q.n, p.efeito[i], "Escreva aqui…", function(v){ p.efeito[i] = v; }, 2));
+      }
+      if (u.id === "contestacao"){
+        var ta = caixaTexto("ar_" + q.n, p.argumento[i], "Escreva aqui…", function(v){ p.argumento[i] = v; }, 4);
+        card.appendChild(el("label",{class:"rotulo", for:"ar_" + q.n},"Argumento", selo("emprego polêmico"), el("span",{class:"pergunta"},"Por que essa escolha não se justifica só com conhecimento técnico?")));
+        card.appendChild(ta);
+        card.appendChild(el("div",{class:"acoes"}, el("button",{"data-modelo":String(q.n), onclick:function(){
+          var modelo = "A proposta assume que " + minusc(p.e[i]) + ". Essa é uma escolha de fronteira, não um fato técnico: nenhum especialista pode provar, só com conhecimento técnico, que ela é a escolha certa. Do nosso ponto de vista, deveria ser assim: " + minusc(p.dev[i]) + ". Por isso, esta questão precisa ser decidida com a participação de quem é afetado.";
+          if (preenchido(ta.value)){ perguntar("Substituir o texto do argumento pelo modelo de frase?", {ok:"Substituir"}).then(function(ok){ if (ok){ ta.value = modelo; p.argumento[i] = modelo; alterou(); } }); }
+          else { ta.value = modelo; p.argumento[i] = modelo; alterou(); }
+        }}, "Usar modelo de frase")));
+      }
+      lista.appendChild(card);
+    });
+    if (u.id === "contestacao") lista.appendChild(saiba("Saiba mais — por que isso funciona?",
+      el("p",null,"Ulrich chama este uso de emprego polêmico dos julgamentos de fronteira. A ideia é que toda proposta depende de escolhas sobre quem ganha, quem decide e que saber conta, e essas escolhas não podem ser provadas por especialistas: são questões de valor."),
+      el("p",null,"Por isso, ao mostrar que a proposta assume uma fronteira que não justifica, o cidadão comum fica em pé de igualdade com o especialista. Ele não precisa provar que tem razão: basta mostrar que o outro também não pode provar."),
+      el("p",null, el("strong",null,"Erro comum: "), "tentar vencer o especialista no terreno técnico. O argumento é sobre a escolha de fronteira, não sobre os cálculos.")));
+    if (u.id === "avaliacao") lista.appendChild(pratica(el("p",null,"Exemplo (equipe do porto, pergunta 10): “ninguém fala pelos afetados” × “órgão ambiental e Câmara deveriam falar”. Decisão: ", el("strong",null,"Sim, rever"), ". Nota: “convidar a colônia de pesca e o órgão ambiental para as reuniões de planejamento”.")));
+    if (u.id === "reenquadramento") lista.appendChild(pratica(el("p",null,"Exemplo (pergunta 3): recorte alternativo — “incluir a renda dos pescadores e a área de manguezal preservada entre os indicadores de sucesso”. O que mudaria — “o projeto passaria a ser avaliado também pelo que tira de quem vive do mar”.")));
+  }
+  cart.appendChild(lista);
+  c.appendChild(cart);
+}
+
+/* =====================================================================
+   GLOSSÁRIO
+   ===================================================================== */
+var GLOSSARIO = [
+  ["CSH (Heurística Crítica de Sistemas)","Método de Werner Ulrich para tornar visíveis e discutir as escolhas de fronteira de um projeto, política ou sistema."],
+  ["Heurística","Roteiro de perguntas que ajuda a pensar; não é uma fórmula que entrega a resposta."],
+  ["Julgamento de fronteira","Decisão (consciente ou não) sobre o que entra e o que fica de fora de uma análise: a quem servir, quem decide, que saber conta, quem é ouvido."],
+  ["Crítica de fronteira","Examinar os julgamentos de fronteira de uma proposta (a própria ou a de outros) para ver o que eles incluem e o que deixam de fora."],
+  ["Sistema de referência","O “pedaço do mundo” que se decidiu olhar no estudo."],
+  ["Modo “deveria ser” (normativo)","Responder às perguntas dizendo como as coisas deveriam ser. Em inglês, ought."],
+  ["Modo “é” (descritivo)","Responder às perguntas dizendo como as coisas são na prática. Em inglês, is."],
+  ["Envolvidos","Quem participa do sistema: beneficiários, decisores e especialistas (grupos 1 a 3)."],
+  ["Afetados","Quem sofre as consequências sem participar das decisões, incluindo a natureza e as gerações futuras (grupo 4)."],
+  ["Beneficiário","Aquele cujos interesses o sistema atende (pergunta 1)."],
+  ["Medida de melhoria","O critério que diz se a situação melhorou (pergunta 3)."],
+  ["Tomador de decisão","Quem tem o poder de mudar o sistema e a medida de melhoria (pergunta 4)."],
+  ["Ambiente de decisão","Condições de sucesso que ficam fora do controle de quem decide (pergunta 6)."],
+  ["Garantidor","Aquilo ou aquele em que se confia para acreditar que o plano vai dar certo (pergunta 9)."],
+  ["Testemunha","Quem fala pelos interesses dos afetados que não participam (pergunta 10)."],
+  ["Emancipação","A possibilidade real de os afetados contestarem as premissas e promessas de quem decide (pergunta 11)."],
+  ["Visão de mundo","A crença de fundo que faz o sistema parecer natural ou certo (pergunta 12)."],
+  ["Mapeamento ideal","Uso do método para construir uma visão de como o sistema deveria ser."],
+  ["Avaliação","Uso do método para comparar como o sistema é com como deveria ser."],
+  ["Reenquadramento","Uso do método para rever o recorte e propor uma fronteira alternativa."],
+  ["Contestação","Uso do método para questionar uma proposta mostrando as escolhas de fronteira que ela não justifica (Ulrich chama de emprego polêmico dos julgamentos de fronteira)."]
+];
+function cartaoGlossario(){
+  return el("section",{class:"cartao", id:"glossario"}, el("h2",null,"Glossário"),
+    el("p",{class:"dica"},"O significado dos termos técnicos usados neste guia."),
+    el("dl",{class:"glossario"}, GLOSSARIO.map(function(x){ return [el("dt",null,x[0]), el("dd",null,x[1])]; })));
+}
+
+/* =====================================================================
+   PÁGINA: RELATÓRIO
+   ===================================================================== */
+function paginaRelatorio(c){
+  var inAutor = el("input",{type:"text", id:"f_autor", placeholder:"Opcional"}); inAutor.value = autor;
+  inAutor.addEventListener("input", function(){ autor = inAutor.value; montar(); });   // não chama alterou(): não vai para a guarda automática
+  var inInst = el("input",{type:"text", id:"f_inst", placeholder:"Opcional"}); inInst.value = estado.estudo.instituicao;
+  inInst.addEventListener("input", function(){ estado.estudo.instituicao = inInst.value; alterou(); montar(); });
+  var inVer = el("input",{type:"text", id:"f_versao"}); inVer.value = estado.estudo.versaoRelatorio;
+  inVer.addEventListener("input", function(){ estado.estudo.versaoRelatorio = inVer.value; alterou(); montar(); });
+  var rel = el("div",{id:"relatorio"});
+  function montar(){ trocarFilhos(rel, montarRelatorio()); }
+  c.appendChild(el("section",{class:"cartao nao-imprimir"},
+    el("h2",null,"Relatório da aplicação da CSH"),
+    el("p",{class:"dica"},"Confira os dados da capa, revise a prévia abaixo e clique em “Imprimir / Salvar em PDF”. Na janela de impressão, escolha “Salvar como PDF” como destino. O relatório sai mesmo com o estudo incompleto: o que faltar aparece como pendência."),
+    el("label",{class:"rotulo", for:"f_autor"},"Autor(es)", el("span",{class:"pergunta"},"Opcional. Por privacidade, o nome não é guardado automaticamente: só vai para o relatório e para o arquivo que você salvar.")), inAutor,
+    el("label",{class:"rotulo", for:"f_inst"},"Instituição", el("span",{class:"pergunta"},"Opcional.")), inInst,
+    el("label",{class:"rotulo", for:"f_versao"},"Versão do relatório", el("span",{class:"pergunta"},"Ex.: 1.0, 1.1 — ajuda a controlar revisões.")), inVer,
+    el("div",{class:"acoes", style:"margin-top:12px"}, el("button",{class:"primario", id:"btnImprimir", onclick:function(){ window.print(); }},"Imprimir / Salvar em PDF"))));
+  c.appendChild(rel);
+  montar();
+}
+function montarRelatorio(){
+  var r = el("div");
+  var hoje = new Date().toLocaleDateString("pt-BR",{day:"2-digit",month:"long",year:"numeric"});
+  var nTab = 0;
+  function tituloTab(t){ return el("p",{class:"titulo-tab"}, "Tabela " + (++nTab) + " — " + t); }
+  function texto(t, vazio){ return preenchido(t) ? el("p",{class:"pre"}, String(t).trim()) : el("p",{style:"color:#777;font-style:italic"}, vazio || "Não preenchido."); }
+  function proposto(){ return el("p",{class:"proposto"}, el("strong",null,"Proposto por: "), "Werner Ulrich (1983, 1987); forma prática de Ulrich e Reynolds (2010)."); }
+  var u = usoPorId(estado.p1.uso);
+  var capitulos = ["Introdução", "O que foi olhado, e para quê", "Como deveria ser e como é", "Os modos coincidem?", "Conforme o uso: " + (u ? u.tela.toLowerCase() : "uso não escolhido"), "Quadro de pendências", "Glossário", "Referências"];
+  var nFig = 0;
+  function h2(i){ return el("h2",null, (i+1) + ". " + capitulos[i]); }
+
+  // Capa
+  r.appendChild(el("div",{class:"capa quebra"},
+    el("h1",null, estado.estudo.titulo.trim() || "Estudo sem título"),
+    el("div",{class:"sub"},"Relatório de aplicação da Heurística Crítica de Sistemas (CSH)"),
+    el("div",{class:"meta"},
+      preenchido(autor) ? el("div",null, el("strong",null,"Autor(es): "), autor.trim()) : null,
+      preenchido(estado.estudo.instituicao) ? el("div",null, el("strong",null,"Instituição: "), estado.estudo.instituicao.trim()) : null,
+      el("div",null, el("strong",null,"Data: "), hoje),
+      el("div",null, el("strong",null,"Versão do relatório: "), estado.estudo.versaoRelatorio.trim() || "1.0"))));
+  // Sumário
+  r.appendChild(el("div",{class:"sumario quebra"}, el("h2",null,"Sumário"), el("ol",null, capitulos.map(function(t){ return el("li",null,t); }))));
+
+  // 1. Introdução
+  r.appendChild(h2(0)); r.appendChild(proposto());
+  r.appendChild(el("p",null,"Este relatório registra a aplicação da Heurística Crítica de Sistemas (Critical Systems Heuristics, CSH), de Werner Ulrich, ao estudo “" + (estado.estudo.titulo.trim() || "estudo sem título") + "”. A CSH é um método de estruturação de problemas que torna explícitos os julgamentos de fronteira de um sistema — a quem ele serve, quem decide, que conhecimento é considerado relevante e quem fala pelos afetados — para que possam ser discutidos."));
+  r.appendChild(el("p",null,"O método usa 12 perguntas de fronteira, organizadas em quatro grupos (motivação, poder, conhecimento e legitimidade). Os três primeiros tratam dos envolvidos; o quarto, dos afetados que não participam. Cada pergunta é respondida no modo normativo (“deveria ser”) e no modo descritivo (“é”). Seguindo Ulrich e Reynolds (2010), o modo normativo foi respondido primeiro. As diferenças entre os modos indicam questões de fronteira não resolvidas."));
+
+  // 2. O que foi olhado
+  r.appendChild(h2(1)); r.appendChild(proposto());
+  r.appendChild(el("h3",null,"Sistema de referência")); r.appendChild(texto(estado.p1.sistema));
+  r.appendChild(el("h3",null,"Uso do método"));
+  r.appendChild(u ? el("p",null, el("strong",null, u.tela + " (" + u.selo + "). "), "Pergunta-guia dos autores: “" + u.guia + "” " + u.explica) : texto("", "Uso não escolhido."));
+  r.appendChild(el("h3",null,"Pontos de vista (perspectivas)"));
+  r.appendChild(el("ol",null, estado.perspectivas.map(function(p){ return el("li",null, p.nome || "(sem nome)"); })));
+
+  // 3. Respostas
+  r.appendChild(h2(2)); r.appendChild(proposto());
+  r.appendChild(el("p",{class:"explicacao"},"Para cada ponto de vista, as 12 perguntas de fronteira nos dois modos. A coluna “Categoria” traz o termo de Ulrich; a pergunta usada na ferramenta está em português comum." + (passo3Opcional() ? " Neste estudo, o modo “é” era opcional (uso: mapeamento ideal)." : "")));
+  var nomeE = estado.p1.uso === "contestacao" ? "O que a proposta assume" : "É";
+  estado.perspectivas.forEach(function(p, pi){
+    r.appendChild(el("h3",null, "3." + (pi+1) + " " + (p.nome || "Ponto de vista sem nome")));
+    r.appendChild(tituloTab("Perguntas de fronteira — " + (p.nome || "ponto de vista sem nome")));
+    var corpo = el("tbody");
+    GRUPOS.forEach(function(g, gi){
+      corpo.appendChild(el("tr",{class:"grupo-linha"}, el("td",{colspan:"4"}, "Grupo " + g.n + " — " + g.nome + " (" + g.sub + ")" + (g.envolvidos ? "" : " · afetados"))));
+      PERGUNTAS.forEach(function(q, i){
+        if (q.g !== gi) return;
+        corpo.appendChild(el("tr",null,
+          el("td",null, String(q.n)),
+          el("td",null, el("strong",null, q.cat), el("br"), el("span",{style:"font-size:9pt;color:#444"}, q.dev)),
+          el("td",{class:"pre"}, preenchido(p.dev[i]) ? p.dev[i].trim() : "—"),
+          el("td",{class:"pre"}, preenchido(p.e[i]) ? p.e[i].trim() : "—")));
+      });
+    });
+    r.appendChild(el("div",{class:"tab-rel"}, el("table",null,
+      el("thead",null, el("tr",null, el("th",{style:"width:24px"},"Nº"), el("th",{style:"width:28%"},"Categoria e pergunta"), el("th",null,"Deveria ser"), el("th",null, nomeE))),
+      corpo)));
+  });
+
+  // 4. Comparação dos modos
+  r.appendChild(h2(3)); r.appendChild(proposto());
+  r.appendChild(el("p",{class:"explicacao"},"Para cada pergunta com os dois modos respondidos, o grupo indicou se os julgamentos “é” e “deveria ser” coincidem. Quando não coincidem, registrou a questão de fronteira em aberto (Ulrich e Reynolds, 2010, p. 264). O método não usa escala nem pontuação."));
+  estado.perspectivas.forEach(function(p, pi){
+    var k = contagens(p);
+    r.appendChild(el("h3",null, "4." + (pi+1) + " " + (p.nome || "Ponto de vista sem nome")));
+    r.appendChild(el("p",null, k.nao + " questão(ões) em aberto, " + k.sim + " pergunta(s) em que os modos coincidem" + (k.vazio ? ", " + k.vazio + " ainda não comparada(s)" : "") + (k.semDados ? " e " + k.semDados + " sem os dois modos respondidos" : "") + "."));
+    var fig = el("div",{class:"bloco-fig", style:"break-inside:avoid"}, mapaEl(p),
+      el("p",{style:"font-size:10pt;text-align:center;margin:4px 0 12px"}, "Figura " + (++nFig) + " — Mapa das fronteiras: " + (p.nome || "ponto de vista sem nome") + "."));
+    r.appendChild(fig);
+    var ab = abertas(p);
+    if (ab.length){
+      r.appendChild(tituloTab("Questões de fronteira em aberto — " + (p.nome || "ponto de vista sem nome")));
+      r.appendChild(el("div",{class:"tab-rel"}, el("table",null,
+        el("thead",null, el("tr",null, el("th",{style:"width:24px"},"Nº"), el("th",{style:"width:18%"},"Categoria"), el("th",null,"Questão em aberto"))),
+        el("tbody",null, ab.map(function(i){ return el("tr",null, el("td",null,String(PERGUNTAS[i].n)), el("td",null,PERGUNTAS[i].cat), el("td",{class:"pre"}, preenchido(p.aberto[i]) ? p.aberto[i].trim() : "—")); })))));
+    }
+  });
+  if (estado.perspectivas.length > 1){
+    var nd = estado.divergem.filter(function(x){ return x; }).length;
+    r.appendChild(el("h3",null, "4." + (estado.perspectivas.length + 1) + " Entre pontos de vista"));
+    r.appendChild(el("p",null, "O grupo marcou " + nd + " pergunta(s) em que os pontos de vista divergem sobre como as coisas deveriam ser."));
+    if (nd){
+      r.appendChild(tituloTab("Perguntas em que os pontos de vista divergem (modo “deveria ser”)"));
+      r.appendChild(el("div",{class:"tab-rel"}, el("table",null,
+        el("thead",null, el("tr",null, el("th",{style:"width:18%"},"Pergunta"), estado.perspectivas.map(function(p){ return el("th",null, p.nome || "(sem nome)"); }))),
+        el("tbody",null, PERGUNTAS.filter(function(q, i){ return estado.divergem[i]; }).map(function(q){
+          var i = q.n - 1;
+          return el("tr",null, el("td",null, q.n + ". " + q.cat), estado.perspectivas.map(function(p){ return el("td",{class:"pre"}, preenchido(p.dev[i]) ? p.dev[i].trim() : "—"); }));
+        })))));
+    }
+  }
+
+  // 5. Conforme o uso
+  r.appendChild(h2(4)); r.appendChild(proposto());
+  if (!u) r.appendChild(texto("", "O uso do método não foi escolhido."));
+  else {
+    r.appendChild(el("p",{class:"explicacao"}, "Uso escolhido: " + u.tela.toLowerCase() + " (" + u.selo + "), com a pergunta-guia “" + u.guia + "” (Ulrich e Reynolds, 2010, quadro 6.5)."));
+    var rotRev = {sim:"Sim, rever", nao:"Não", discussao:"Em discussão", "":"—"};
+    estado.perspectivas.forEach(function(p, pi){
+      r.appendChild(el("h3",null, "5." + (pi+1) + " " + (p.nome || "Ponto de vista sem nome")));
+      if (u.id === "ideal"){ r.appendChild(el("p",null, el("strong",null,"Síntese da visão: ")), texto(p.visao)); return; }
+      var ab = abertas(p);
+      if (!ab.length){ r.appendChild(el("p",null,"Não há questões em aberto neste ponto de vista.")); return; }
+      var cab, linha;
+      if (u.id === "avaliacao"){
+        cab = ["Nº","Questão em aberto","Rever o “é”?","Observação"];
+        linha = function(i){ return [p.aberto[i], rotRev[p.revisar[i] || ""], p.nota[i]]; };
+      } else if (u.id === "reenquadramento"){
+        cab = ["Nº","Questão em aberto","Recorte alternativo","O que mudaria"];
+        linha = function(i){ return [p.aberto[i], p.recorte[i], p.efeito[i]]; };
+      } else {
+        cab = ["Nº","O que a proposta assume","Argumento"];
+        linha = function(i){ return [p.e[i], p.argumento[i]]; };
+      }
+      r.appendChild(tituloTab(u.tela + " — " + (p.nome || "ponto de vista sem nome")));
+      r.appendChild(el("div",{class:"tab-rel"}, el("table",null,
+        el("thead",null, el("tr",null, cab.map(function(t, j){ return el("th", j === 0 ? {style:"width:24px"} : null, t); }))),
+        el("tbody",null, ab.map(function(i){ return el("tr",null, el("td",null, String(PERGUNTAS[i].n)),
+          linha(i).map(function(v){ return el("td",{class:"pre"}, preenchido(v) ? String(v).trim() : "—"); })); })))));
+    });
+  }
+
+  // 5. Pendências
+  var pend = [];
+  ["p1","p2","p3","p4","p5"].forEach(function(id){
+    if (id === "p3" && passo3Opcional()) return;
+    itensPasso(id).filter(function(x){ return !x[1]; }).forEach(function(x){ pend.push([passoPorId(id).n, x[0]]); });
+  });
+  r.appendChild(h2(5));
+  r.appendChild(el("p",null,"Itens ainda não preenchidos, listados para orientar as próximas rodadas do estudo."));
+  if (pend.length) r.appendChild(el("div",null, tituloTab("Pendências por passo"),
+    el("table",null, el("thead",null, el("tr",null, el("th",{style:"width:60px"},"Passo"), el("th",null,"Item"))),
+      el("tbody",null, pend.map(function(x){ return el("tr",null, el("td",null,String(x[0])), el("td",null,x[1])); })))));
+  else r.appendChild(el("p",null,"Não há pendências."));
+
+  // 6. Glossário
+  r.appendChild(h2(6));
+  r.appendChild(el("dl",{class:"glossario"}, GLOSSARIO.map(function(x){ return [el("dt",null,x[0]), el("dd",null,x[1])]; })));
+  // 7. Referências
+  r.appendChild(h2(7));
+  ORDEM_REFS.forEach(function(id){ r.appendChild(el("p",null, refABNT(id))); });
+  r.appendChild(el("p",{style:"font-size:10pt;color:#333"},"As perguntas em português e suas traduções foram elaboradas para esta ferramenta a partir de Ulrich e Reynolds (2010)."));
+  r.appendChild(el("div",{class:"rodape-rel"}, "Relatório gerado em " + hoje + " pelo Guia CSH, versão " + VERSAO_APP + ". Processamento realizado inteiramente no navegador do usuário."));
+  return r;
+}
+
+/* =====================================================================
+   ARQUIVO: SALVAR / ABRIR / VALIDAR
+   ===================================================================== */
+function validar(d){
+  if (!d || d.formato !== "guia-csh") throw new Error("este arquivo não foi criado pelo Guia CSH.");
+  function txt(v){ return typeof v === "string" ? v : ""; }
+  function lista12(a, f){ var r = []; for (var i = 0; i < 12; i++) r.push(f(Array.isArray(a) ? a[i] : undefined)); return r; }
+  var base = novoEstudo();
+  var es = d.estudo || {}, p1 = d.p1 || {};
+  base.estudo = {titulo:txt(es.titulo), instituicao:txt(es.instituicao), versaoRelatorio:txt(es.versaoRelatorio) || "1.0"};
+  base.p1 = {sistema:txt(p1.sistema), uso: usoPorId(p1.uso) ? p1.uso : ""};
+  if (Array.isArray(d.perspectivas) && d.perspectivas.length){
+    base.perspectivas = d.perspectivas.slice(0, MAX_PERSP).map(function(x, i){
+      x = x || {};
+      var p = novaPerspectiva(txt(x.nome) || "Perspectiva " + (i+1));
+      if (typeof x.id === "string" && /^[a-z0-9]{1,40}$/i.test(x.id)) p.id = x.id;
+      p.dev = lista12(x.dev, txt); p.e = lista12(x.e, txt); p.aberto = lista12(x.aberto, txt);
+      p.coincide = lista12(x.coincide, function(v){ return v === true || v === false ? v : null; });
+      p.revisar = lista12(x.revisar, function(v){ return ["sim","nao","discussao"].indexOf(v) >= 0 ? v : ""; });
+      p.nota = lista12(x.nota, txt); p.recorte = lista12(x.recorte, txt); p.efeito = lista12(x.efeito, txt); p.argumento = lista12(x.argumento, txt);
+      p.visao = txt(x.visao);
+      return p;
+    });
+    var ids = base.perspectivas.map(function(p){ return p.id; });
+    base.ativa = ids.indexOf(d.ativa) >= 0 ? d.ativa : ids[0];
+  }
+  base.divergem = lista12(d.divergem, function(v){ return v === true; });
+  return base;
+}
+function confirmaTroca(msg){
+  if (estudoVazio()) return Promise.resolve(true);
+  return perguntar(msg + "\n\nO estudo atual será substituído. Se quiser mantê-lo, cancele e use “Salvar arquivo” antes.", {ok:"Continuar"});
+}
+$("btnSalvar").addEventListener("click", function(){
+  var dados = JSON.parse(JSON.stringify(estado));
+  if (preenchido(autor)) dados.autor = autor;
+  var blob = new Blob([JSON.stringify(dados, null, 2)], {type:"application/json"});
+  var nome = (estado.estudo.titulo || "estudo-csh").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-zA-Z0-9]+/g,"-").replace(/^-|-$/g,"").toLowerCase().slice(0,50) || "estudo-csh";
+  var a = el("a",{href:URL.createObjectURL(blob), download: nome + ".csh.json"});
+  document.body.appendChild(a); a.click(); a.parentNode.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  notificar("Arquivo “" + nome + ".csh.json” baixado. Guarde-o em local seguro.");
+});
+$("btnAbrir").addEventListener("click", function(){ $("arquivo").value = ""; $("arquivo").click(); });
+$("arquivo").addEventListener("change", function(ev){
+  var f = ev.target.files[0]; if (!f) return;
+  confirmaTroca("Abrir o arquivo “" + f.name + "”?").then(function(ok){
+    if (!ok) return;
+    var r = new FileReader();
+    r.onload = function(){
+      try { var d = JSON.parse(r.result); estado = validar(d); autor = typeof d.autor === "string" ? d.autor : ""; guardarLocal(); irPara("inicio"); notificar("Arquivo “" + f.name + "” aberto."); }
+      catch(err){ avisar("Não foi possível abrir o arquivo: " + err.message); }
+    };
+    r.readAsText(f, "utf-8");
+  });
+});
+$("btnNovo").addEventListener("click", function(){
+  if (estudoVazio()){ irPara("p1"); notificar("O estudo já está em branco, pronto para preencher. Comece pelo passo 1, abaixo."); return; }
+  perguntar("Resetar o estudo? Todos os campos serão apagados e você voltará ao passo 1.\n\nSe quiser manter o estudo atual, cancele e use “Salvar arquivo” antes.", {ok:"Resetar", perigo:true}).then(function(ok){
+    if (!ok) return; estado = novoEstudo(); autor = ""; grupoAberto = {dev:0, e:0}; guardarLocal(); irPara("p1");
+    notificar("Estudo resetado. Comece pelo passo 1, abaixo.");
+  });
+});
+$("btnExemplo").addEventListener("click", carregarExemplo);
+$("btnGlossario").addEventListener("click", function(){ irPara("glossario"); });
+$("btnApagar").addEventListener("click", function(){
+  perguntar("Apagar o estudo guardado neste navegador?\n\nIsso remove a cópia automática deste computador. Arquivos que você salvou não são afetados.", {ok:"Apagar", perigo:true}).then(function(ok){
+    if (!ok) return;
+    try { localStorage.removeItem(CHAVE_LOCAL); } catch(e){}
+    clearTimeout(timerGuarda);
+    estado = novoEstudo(); autor = ""; irPara("inicio");
+    var a = $("avisoLocal"); a.className = "aviso-local"; a.textContent = "Dados apagados deste navegador. O que você digitar a partir de agora volta a ser guardado automaticamente (só neste computador).";
+  });
+});
+
+/* =====================================================================
+   EXEMPLO FICTÍCIO: ampliação do porto de Enseada Azul
+   ===================================================================== */
+var EXEMPLO_PORTO = [
+  {dev:"As empresas exportadoras e a cidade de Enseada Azul, com mais empregos e arrecadação.", e:"Principalmente as empresas exportadoras e a autoridade portuária.", ab:"A cidade e os empregos aparecem no discurso, mas na prática só exportadores e porto se beneficiam.", rev:"sim"},
+  {dev:"Ampliar o porto para receber navios maiores e gerar desenvolvimento para a região.", e:"Dobrar a movimentação de cargas em dez anos."},
+  {dev:"Toneladas movimentadas, empregos criados na cidade e arrecadação do município.", e:"Toneladas movimentadas por ano e prazo da obra cumprido.", ab:"Empregos e arrecadação do município não são medidos; só toneladas e prazo.", rev:"sim", nota:"Incluir indicadores de emprego local no acompanhamento da obra."},
+  {dev:"Autoridade portuária, com aprovação da prefeitura e do órgão ambiental.", e:"Autoridade portuária e governo estadual.", ab:"A prefeitura e o órgão ambiental deveriam aprovar, mas a decisão fica com o porto e o governo estadual.", rev:"discussao", nota:"Depende de acordo com o governo estadual."},
+  {dev:"Orçamento da obra, projeto de engenharia, cronograma e contratação das empreiteiras.", e:"Orçamento, projeto e contratos; o licenciamento ambiental é tratado como formalidade.", ab:"O licenciamento deveria ser condição de sucesso, mas é tratado como formalidade.", rev:"sim"},
+  {dev:"Licença ambiental, preço internacional das cargas e clima.", e:"Preço internacional das cargas, clima e o prazo do licenciamento, visto como atraso.", ab:"A licença ambiental deveria ser um limite legítimo, mas é vista como atraso.", rev:"sim"},
+  {dev:"Engenheiros portuários, consultoria ambiental e economistas.", e:"Engenheiros portuários e uma consultoria ambiental contratada pelo próprio porto.", ab:"Faltam economistas e uma consultoria ambiental independente do porto.", rev:"sim"},
+  {dev:"Estudos de engenharia, de demanda de cargas e de impacto ambiental.", e:"Estudos de engenharia e de demanda de cargas.", ab:"Os estudos de impacto ambiental não são consultados de fato.", rev:"sim"},
+  {dev:"Um projeto de engenharia bem feito e a licença ambiental aprovada.", e:"A experiência da autoridade portuária em obras anteriores.", ab:"A garantia deveria ser o projeto e a licença; hoje é só a experiência do próprio porto.", rev:"discussao", nota:"Discutir se a experiência em obras anteriores basta."},
+  {dev:"O órgão ambiental e a Câmara de Vereadores.", e:"Ninguém de forma específica; existe uma audiência pública obrigatória.", ab:"Deveria haver quem fale pelos afetados (órgão ambiental, Câmara); hoje ninguém fala.", rev:"sim", nota:"Convidar a colônia de pesca e o órgão ambiental para as reuniões de planejamento."},
+  {dev:"A audiência pública e a possibilidade de recorrer à Justiça.", e:"Uma audiência pública em horário comercial, com documentos técnicos difíceis de entender.", ab:"A audiência existe, mas em horário e linguagem que dificultam a participação.", rev:"sim"},
+  {dev:"O crescimento econômico traz desenvolvimento para todos.", e:"Mais carga movimentada significa progresso."}
+];
+var EXEMPLO_PESCA = [
+  {dev:"A cidade inteira, incluindo pescadores, moradores do bairro vizinho e quem depende do manguezal.", e:"As empresas exportadoras; os pescadores perdem área de pesca.", ab:"Deveria servir à cidade toda; serve aos exportadores.", rev:"sim"},
+  {dev:"Desenvolver o porto sem destruir o manguezal nem a pesca artesanal.", e:"Aumentar a carga movimentada, sem considerar o custo ambiental e social.", ab:"Deveria conciliar porto e pesca; hoje só importa a carga.", rev:"sim"},
+  {dev:"Além das toneladas, a renda das famílias de pescadores e a saúde do manguezal.", e:"Só toneladas movimentadas e prazo da obra.", ab:"A renda dos pescadores e a saúde do manguezal não são medidas.", rev:"sim"},
+  {dev:"Um conselho com autoridade portuária, prefeitura, colônia de pesca e moradores.", e:"Autoridade portuária e governo estadual, sem ouvir a colônia.", ab:"A colônia de pesca e os moradores não têm assento na decisão.", rev:"sim", nota:"Levar ao conselho a proposta de assento para a colônia de pesca."},
+  {dev:"Parte do orçamento para compensar os pescadores e recuperar áreas de pesca.", e:"Todo o orçamento vai para a obra; nada para compensação.", ab:"Não há recursos para compensação nem para recuperar áreas de pesca.", rev:"sim"},
+  {dev:"O ciclo do manguezal e a época de reprodução dos peixes, como limites a respeitar.", e:"O manguezal e a pesca são tratados como obstáculos à obra.", ab:"Manguezal e pesca deveriam ser limites, mas são tratados como obstáculos.", rev:"sim"},
+  {dev:"Engenheiros, biólogos independentes e os próprios pescadores, que conhecem o mar.", e:"Só engenheiros e a consultoria paga pelo porto.", ab:"Os pescadores e biólogos independentes não são ouvidos.", rev:"sim"},
+  {dev:"Conhecimento técnico e conhecimento tradicional da pesca, juntos.", e:"Só o conhecimento técnico conta.", ab:"O conhecimento tradicional da pesca é ignorado.", rev:"sim"},
+  {dev:"Um acordo entre as partes e o monitoramento ambiental independente.", e:"A palavra da autoridade portuária.", ab:"A garantia é só a palavra do porto, sem monitoramento independente.", rev:"sim"},
+  {dev:"Representantes da colônia de pesca e de uma organização ambiental independente.", e:"Ninguém fala pelos pescadores nem pelo manguezal.", ab:"Ninguém fala pelos pescadores nem pelo manguezal.", rev:"sim"},
+  {dev:"Audiências à noite, em linguagem simples, e direito de proteger as áreas de pesca essenciais.", e:"Uma audiência em horário comercial, com documentos difíceis de entender.", ab:"A audiência não é acessível a quem trabalha no mar.", rev:"sim"},
+  {dev:"Desenvolvimento só é progresso se não empobrece quem já vive do mar.", e:"Progresso é medido só em carga e em dinheiro.", ab:"O progresso é medido só em carga e dinheiro, sem considerar quem vive do mar.", rev:"discussao"}
+];
+function exemplo(){
+  var a = novaPerspectiva("Equipe de planejamento do porto");
+  var b = novaPerspectiva("Colônia de pescadores artesanais");
+  for (var i = 0; i < 12; i++){
+    a.dev[i] = EXEMPLO_PORTO[i].dev; a.e[i] = EXEMPLO_PORTO[i].e; b.dev[i] = EXEMPLO_PESCA[i].dev; b.e[i] = EXEMPLO_PESCA[i].e;
+    a.coincide[i] = !EXEMPLO_PORTO[i].ab; a.aberto[i] = EXEMPLO_PORTO[i].ab || ""; a.revisar[i] = EXEMPLO_PORTO[i].rev || ""; a.nota[i] = EXEMPLO_PORTO[i].nota || "";
+    b.coincide[i] = !EXEMPLO_PESCA[i].ab; b.aberto[i] = EXEMPLO_PESCA[i].ab || ""; b.revisar[i] = EXEMPLO_PESCA[i].rev || ""; b.nota[i] = EXEMPLO_PESCA[i].nota || "";
+  }
+  return {formato:"guia-csh", versao:1,
+    estudo:{titulo:"Ampliação do porto de Enseada Azul (exemplo fictício)", instituicao:"Universidade do Vale Imaginário (fictícia)", versaoRelatorio:"1.0"},
+    p1:{sistema:"Ampliação do porto de Enseada Azul (cidade fictícia) para receber navios maiores, com dragagem do canal e novo cais sobre parte do manguezal. Afetados: pescadores artesanais, moradores do bairro vizinho, o manguezal e as gerações futuras.", uso:"avaliacao"},
+    perspectivas:[a, b], ativa:a.id,
+    divergem:[true,false,true,true,true,true,true,true,true,true,true,true]};
+}
+
+/* =====================================================================
+   INÍCIO
+   ===================================================================== */
+var guardado = lerLocal();
+if (guardado) estado = guardado;
+irPara("inicio");
+</script>
+</body>
+</html>
