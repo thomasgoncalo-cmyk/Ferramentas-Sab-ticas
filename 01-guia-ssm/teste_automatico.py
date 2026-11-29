@@ -15,7 +15,7 @@ with sync_playwright() as pw:
         pg.click("#modalOk"); pg.wait_for_selector("#modal", state="hidden")
     pg.goto(url)
     check("abre sem erros", not erros)
-    check("início: autores com 6 links para as fontes", pg.locator("#autoria a.link-ext").count()==6)
+    check("início: autores com 7 links para as fontes", pg.locator("#autoria a.link-ext").count()==7)
     check("menu com 7 estágios + relatório", pg.locator("nav button").count()==9)
     # estágio 1
     pg.click("nav button[data-pagina=e1]")
@@ -56,7 +56,7 @@ with sync_playwright() as pw:
     check("apagar dados do navegador", pg.evaluate("localStorage.getItem('guia-ssm-estudo')") is None and pg.evaluate("estado.e1.descricao")=="")
     # exemplo + salvar/abrir com autor
     pg.click("#btnExemplo"); modal()
-    check("exemplo: estágios 1-3 completos", all("completo" in pg.locator(f"nav button[data-pagina={e}] .bola").get_attribute("class") for e in ["e1","e2","e3"]))
+    check("exemplo: estágios 1-5 completos", all("completo" in pg.locator(f"nav button[data-pagina={e}] .bola").get_attribute("class") for e in ["e1","e2","e3","e4","e5"]))
     pg.click("nav >> text=Relatório (PDF)"); pg.fill("#f_autor","Autor Fictício")
     antes = pg.evaluate("JSON.stringify(estado)")
     with pg.expect_download() as dl: pg.click("#btnSalvar")
@@ -70,7 +70,10 @@ with sync_playwright() as pw:
     pg.click("nav >> text=Relatório (PDF)"); rel = pg.inner_text("#relatorio")
     for parte in ["Relatório de aplicação da Soft Systems Methodology","Autor(es): Autor Fictício","Sumário","1. Introdução","Figura 1 —","Tabela 1 —","Quadro de pendências","Glossário","Referências","CHECKLAND","SMYTH, D. S.","https://doi.org/10.1002"]:
         check("relatório contém: "+parte, parte in rel)
-    check("relatório: figura rica aparece", pg.locator("#relatorio img").count()==1)
+    check("relatório: figura rica aparece", pg.locator("#relatorio img[alt='Figura rica']").count()==1)
+    check("relatório: 3 diagramas de modelo conceitual", pg.locator("#relatorio img[alt^='Modelo conceitual']").count()==3)
+    for parte in ["Estágio 4 — Modelos conceituais","Figura 2 — Modelo conceitual","Comparação do modelo com o mundo real","MILLER, G. A.","Questionamento ordenado"]:
+        check("relatório contém: "+parte, parte in rel)
     pg.screenshot(path="tela_relatorio.png", full_page=True)
     pg.emulate_media(media="print"); pg.pdf(path="relatorio_exemplo.pdf", format="A4", print_background=True)
     pg.emulate_media(media="screen")
@@ -90,6 +93,33 @@ with sync_playwright() as pw:
     check("Início: botão Começar leva ao Estágio 1", "Estágio 1" in pg.inner_text("#conteudo h2"))
     check("Resetar: estudo em branco, estágios cinza", all(pg.locator(f"nav button[data-pagina={e}] .bola").get_attribute("class")=="bola vazio" for e in ["e1","e2","e3"]))
     pg.screenshot(path="tela_novo.png", full_page=False)
+    # ---- Etapa B: estágio 4 ----
+    pg.click("nav button[data-pagina=e4]")
+    check("estágio 4: 5 passos", pg.locator(".passo").count()==5)
+    check("estágio 4: monitoramento criado automaticamente (M1–M3)", pg.input_value("#f_mon1").startswith("Definir critérios"))
+    for t in ["Planejar o cardápio","Comprar alimentos","Servir refeições"]:
+        pg.click("#btnAddAtiv"); pg.fill(".ativ-texto >> nth=-1", t)
+    pg.wait_for_timeout(200)
+    check("estágio 4: aviso da regra 7 ± 2 com 3 atividades", "7 ± 2" in pg.inner_text("#avisos4"))
+    pg.locator(".campo.ativ").nth(1).locator(".chip", has_text="1").click()
+    pg.locator(".campo.ativ").nth(2).locator(".chip", has_text="2").click()
+    check("estágio 4: dependência registrada", pg.evaluate("(()=>{const m=modeloDe(ativa());return m.atividades[1].dependeDe[0]===m.atividades[0].id})()"))
+    src = pg.get_attribute("#diagrama img","src") or ""
+    check("estágio 4: diagrama desenhado com as atividades", src.startswith("data:image/svg+xml") and "Planejar%20o%20card" in src and "marker-end" in __import__("urllib.parse").parse.unquote(src))
+    pg.locator(".campo.ativ").nth(0).locator(".chip", has_text="2").click()
+    check("estágio 4: aviso de dependência circular", "circular" in pg.inner_text("#avisos4"))
+    pg.locator(".campo.ativ").nth(0).locator(".chip", has_text="2").click()
+    pg.locator(".campo.ativ").nth(0).locator("button.perigo").click()
+    check("estágio 4: remover atividade limpa as dependências", pg.evaluate("(()=>{const m=modeloDe(ativa());const ids=m.atividades.map(a=>a.id);return m.atividades.length===2&&m.atividades.every(a=>a.dependeDe.every(d=>ids.indexOf(d)>=0))})()"))
+    # ---- estágio 5 ----
+    pg.click("nav button[data-pagina=e5]")
+    check("estágio 5: um cartão por atividade + monitoramento", pg.locator(".campo.comp").count()==3)
+    pg.select_option(".sel-existe >> nth=0", "nao")
+    check("estágio 5: atividade que não existe vira candidata a mudança", "Comprar alimentos" in pg.inner_text("#candidatas"))
+    check("estágio 5: status em andamento", "andamento" in pg.locator("nav button[data-pagina=e5] .bola").get_attribute("class"))
+    pg.click("nav button[data-pagina=e4]"); pg.fill(".ativ-texto >> nth=0", "Comprar alimentos frescos"); pg.click("nav button[data-pagina=e5]")
+    check("estágio 5: resposta mantida após editar a atividade", pg.input_value(".sel-existe >> nth=0")=="nao" and "frescos" in pg.inner_text(".comp-tit >> nth=0"))
+    pg.screenshot(path="tela_e5.png", full_page=True)
     # menu na lateral em tela estreita
     pg.set_viewport_size({"width":700,"height":900}); pg.wait_for_timeout(200)
     bn=pg.locator("nav").bounding_box(); bc=pg.locator("#conteudo").bounding_box()

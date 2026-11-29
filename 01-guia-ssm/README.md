@@ -4,7 +4,7 @@ Ferramenta que guia a aplicação da Soft Systems Methodology (SSM, Peter
 Checkland), estágio por estágio, e gera um relatório organizado e bem
 documentado, pronto para salvar em PDF.
 
-Versão: 2.0 — Etapa A (28/11/2026): estágios 1, 2 e 3 + relatório.
+Versão: 2.0 — Etapa B (29/11/2026): estágios 1 a 5 + relatório (estágios 6 e 7 na Etapa C).
 Próximas etapas: B (estágios 4 e 5), C (estágios 6 e 7); v3 com editor
 de figura rica.
 

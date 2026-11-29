@@ -40,3 +40,38 @@ estilo especial esconde o resto da tela e formata em A4.
 O mesmo robô da v1, agora conferindo também: guarda automática,
 apagar dados, nome fora do armário, imagem salva e reaberta, e o
 relatório com todas as partes.
+
+## Etapa B (29/11/2026) — estágios 4 e 5
+
+### Estágio 4 — Modelos conceituais (em 5 passos)
+1. Escolher a definição-raiz (uma perspectiva do Estágio 3 = um modelo).
+2. Listar as atividades (cada uma com um verbo) e marcar, em botões
+   numerados, de quais outras ela "depende".
+3. Subsistema de monitoramento e controle: três atividades já prontas
+   (M1 definir critérios 3E, M2 monitorar, M3 agir para corrigir),
+   editáveis, mostrando os 3E do Estágio 3.
+4. Diagrama desenhado sozinho: bolhas em camadas (cada atividade fica
+   abaixo das que ela depende), setas longas em curva pela lateral,
+   caixa do subsistema operacional e caixa de monitoramento.
+5. Observações (opcional).
+Avisos didáticos: menos de 5 ou mais de 9 atividades (regra "7 ± 2"),
+atividade sem texto, sem dependências, atividade solta, dependência
+circular.
+
+### Estágio 5 — Comparação (em 3 passos)
+1. Escolher a perspectiva (mostra a definição-raiz e o diagrama).
+2. Um cartão por atividade do modelo (e um para o monitoramento):
+   existe no mundo real? (sim / em parte / não / não sei), como é feita,
+   quem faz (papel), como é avaliada, comentários e ideias de mudança.
+   As respostas ficam presas à atividade, não à sua posição: editar o
+   texto no Estágio 4 não apaga a comparação.
+3. Resumo: contagem das respostas e lista de "candidatas a mudança"
+   (atividades que não existem ou existem em parte), que alimentará o
+   Estágio 6.
+
+### Decisões
+- Um modelo por definição-raiz (padrão de Checkland).
+- Monitoramento e controle criado automaticamente, editável.
+- Relatório: capítulos 5 (modelos, com figura e tabela por perspectiva)
+  e 6 (comparação, com tabela por perspectiva); autoria indicada
+  (Checkland 1981; Checkland e Scholes 1990; Miller 1956 para "7 ± 2").

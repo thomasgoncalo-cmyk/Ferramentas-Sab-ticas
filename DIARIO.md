@@ -107,8 +107,27 @@
 **Decisões**
 - No relatório em PDF, as siglas tradicionais (CATWOE etc.) continuam.
 
+**Etapa B feita (manhã de 29/11)**
+- Estágio 4 (modelos conceituais) em 5 passos: escolher a definição-raiz;
+  listar atividades com "depende de" (botões numerados); monitoramento e
+  controle M1–M3 já criado (editável, mostra os 3E); diagrama automático
+  em camadas (setas longas em curva); observações. Avisos: regra 7 ± 2,
+  atividade solta, sem dependências, dependência circular.
+- Estágio 5 (comparação) em 3 passos: escolher a perspectiva; um cartão por
+  atividade (existe? como? quem? como é avaliada? comentários), com cor
+  conforme a resposta; resumo com contagem e "candidatas a mudança".
+- Relatório: capítulos dos estágios 4 (figura + tabela por perspectiva) e
+  5 (tabela de comparação por perspectiva). Nova referência: Miller (1956),
+  origem da regra "7 ± 2" (DOI). Glossário ampliado.
+- Exemplo fictício completo nos estágios 4 e 5 (três perspectivas).
+- Testes: 65/65.
+
+**Decisões (Etapa B)**
+- Um modelo por definição-raiz; monitoramento criado automaticamente e
+  editável (padrão de Checkland; o professor autorizou seguir "na mesma
+  linha").
+
 **Falta**
-- Enviar ao GitHub (acesso de escrita negado nesta sessão; alterações
-  guardadas no Projeto).
-- Etapa B — decidir: um modelo por definição-raiz basta? atividade de
-  monitoramento criada automaticamente? Depois: plano, tarefas e código.
+- Enviar ao GitHub (acesso de escrita negado nesta sessão).
+- Etapa C: estágios 6 (mudanças, a partir das candidatas do Estágio 5) e
+  7 (ação), revisão final e `/registro` para o INPI.
