@@ -229,3 +229,29 @@
 - Professor testar o editor e o restante do guia.
 - (10h12) Tudo enviado ao GitHub a pedido do professor.
 - Com o NIT: titularidade, criadores e códigos do INPI.
+
+## Sessão 4 — 29/11/2026 (domingo, 11h40–) — 02 · Guia SCA (em paralelo ao SSM)
+
+**Feito**
+- Escolhida a segunda ferramenta: Abordagem da Escolha Estratégica (SCA,
+  Friend e Hickling), trabalhada em paralelo ao teste final do Guia SSM.
+- Spec escrita em `02-guia-sca/spec.md` (aguardando aprovação final).
+
+**Decisões**
+- Guia completo dos 4 modos (Moldar, Desenhar, Comparar, Escolher) com
+  relatório em PDF, mas com **navegação livre** (abas sem bloqueio),
+  porque o método é cíclico; pacote de compromissos pode ser montado a
+  qualquer momento; relatório mostra o estado atual.
+- 11h53: exemplo fictício = coleta seletiva em Vila Serena; foco com no
+  máximo 4 áreas (recomendação dos autores); comparação em escala verbal
+  de 5 pontos.
+- 12h04: amigável para leigos desde o início (modos com nome comum e
+  pergunta-guia, passos numerados, selo com termo técnico, "Como fazer, na
+  prática", "Saiba mais", não poluir a tela) e indicação do texto-base:
+  Luckman (1967, artigo original da AIDA, DOI 10.1057/jors.1967.68),
+  Friend e Jessop (1969), Friend e Hickling (1987).
+- Etapas: A (estrutura + modos 1 e 2/AIDA), B (modo 3 + incertezas),
+  C (modo 4 + relatório completo + registro).
+
+**Falta**
+- Aprovar a spec → plano → tarefas → Etapa A.

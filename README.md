@@ -12,6 +12,7 @@ Para usar, baixe o `index.html` da ferramenta e abra com dois cliques.
 | Pasta | Ferramenta | Situação |
 |---|---|---|
 | `01-guia-ssm/` | Guia SSM — Soft Systems Methodology (7 estágios + relatório em PDF) | Etapa A pronta (estágios 1–3); Etapas B e C a fazer |
+| `02-guia-sca/` | Guia da Escolha Estratégica — SCA (4 modos + relatório em PDF) | Spec em aprovação |
 
 ## Ideias na fila
 - `_ideias/matriz-de-riscos/` — Matriz de riscos (spec pronta)
