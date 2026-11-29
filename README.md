@@ -1,0 +1,24 @@
+# Ferramentas Sabáticas
+
+Pequenas ferramentas para Engenharia de Produção (MCDA, logística, gestão
+de projetos, sustentabilidade e PO soft), desenvolvidas aos sábados com
+Spec Driven Development (spec → plano → tarefas → código → entrega).
+
+Cada ferramenta é um único arquivo `index.html`: roda no navegador, sem
+servidor, sem login, sem banco de dados e sem enviar dados para fora.
+Para usar, baixe o `index.html` da ferramenta e abra com dois cliques.
+
+## Ferramentas
+| Pasta | Ferramenta | Situação |
+|---|---|---|
+| `01-guia-ssm/` | Guia SSM — Soft Systems Methodology (7 estágios + relatório em PDF) | Etapa A pronta (estágios 1–3); Etapas B e C a fazer |
+
+## Ideias na fila
+- `_ideias/matriz-de-riscos/` — Matriz de riscos (spec pronta)
+
+## Histórico
+Ver `DIARIO.md`.
+
+## Privacidade
+Nenhuma ferramenta coleta ou envia dados. Todo o processamento acontece no
+navegador do usuário. Detalhes no README de cada ferramenta.

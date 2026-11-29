@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia SSM — Soft Systems Methodology</title>
+<style>
+  :root{
+    --fundo:#f6f7f9; --papel:#fff; --texto:#1f2937; --suave:#6b7280; --borda:#d8dce3;
+    --primaria:#1f4e79; --primaria-clara:#e8f0f8; --aviso:#8a5a00; --aviso-fundo:#fff6e0; --perigo:#a12626;
+    --cP:#1f6feb; --cQ:#0b8f8f; --cR:#6b3fbf; --cC:#c2410c; --cA:#15803d;
+    --cT:#b91c1c; --cW:#a16207; --cO:#334155; --cE:#be185d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.5}
+  header{background:var(--primaria);color:#fff;padding:12px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  header > div{margin:4px 0}
+  header h1{font-size:1.2rem;margin:0}
+  header .sub{font-size:.82rem;opacity:.85}
+  .barra{display:flex;flex-wrap:wrap;margin:-3px}
+  .barra > *{margin:3px}
+  button{font:inherit;cursor:pointer;border:1px solid var(--borda);background:#fff;color:var(--texto);padding:6px 12px;border-radius:6px}
+  button:hover{background:#f0f2f5}
+  button:disabled{opacity:.5;cursor:default}
+  header button{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.35)}
+  header button:hover{background:rgba(255,255,255,.25)}
+  button.primario{background:var(--primaria);color:#fff;border-color:var(--primaria)}
+  button.perigo{color:var(--perigo);border-color:#e6b8b8}
+  header button.perigo{color:#ffd6d6;border-color:rgba(255,180,180,.5)}
+  .aviso-local{background:#eef5ec;border-bottom:1px solid #cfe3c9;color:#245b1d;font-size:.85rem;padding:6px 20px}
+  .aviso-local.erro{background:var(--aviso-fundo);color:var(--aviso);border-color:#f0d58c}
+  .layout{display:grid;grid-template-columns:240px 1fr;gap:18px;max-width:1280px;margin:0 auto;padding:18px}
+  @media (max-width:820px){.layout{grid-template-columns:170px 1fr;gap:10px;padding:10px} nav button{padding:7px 6px;font-size:.9rem} .breve-txt{display:none}}
+  .modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+  .modal[hidden]{display:none}
+  .caixa-modal{background:#fff;border-radius:12px;padding:18px 20px;max-width:480px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .caixa-modal p{margin:0 0 12px}
+  .caixa-modal .acoes{justify-content:flex-end;margin-top:12px}
+  nav{background:var(--papel);border:1px solid var(--borda);border-radius:10px;padding:8px;align-self:start;position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto}
+  nav button{display:flex;align-items:center;width:100%;text-align:left;border:none;background:none;padding:8px 10px;border-radius:6px}
+  nav button.ativo{background:var(--primaria-clara);color:var(--primaria);font-weight:600}
+  nav .grupo-nav{font-size:.75rem;color:var(--suave);text-transform:uppercase;letter-spacing:.04em;margin:10px 10px 2px}
+  .bola{flex:0 0 10px;width:10px;margin-right:8px;height:10px;border-radius:50%;background:#cbd2db}
+  .bola.andamento{background:#e0a800} .bola.completo{background:#1f9d55} .bola.breve{background:none;border:1px dashed #b8bfc9}
+  .breve-txt{font-size:.72rem;color:var(--suave);margin-left:auto;padding-left:6px}
+  section.cartao{background:var(--papel);border:1px solid var(--borda);border-radius:10px;padding:16px 18px;margin-bottom:18px}
+  h2{font-size:1.15rem;margin:0 0 6px;color:var(--primaria)}
+  h3{font-size:1rem;margin:16px 0 6px}
+  .dica{color:var(--suave);font-size:.92rem;margin:0 0 10px}
+  .explica{background:var(--primaria-clara);border-radius:8px;padding:10px 14px;margin:6px 0 12px;font-size:.95rem}
+  .explica p{margin:4px 0}
+  label.rotulo{display:block;font-weight:600;margin-top:10px}
+  .pergunta{display:block;color:var(--suave);font-size:.9rem;font-weight:400}
+  input[type=text],textarea{width:100%;font:inherit;padding:7px 9px;border:1px solid var(--borda);border-radius:6px;background:#fff}
+  textarea{min-height:52px;resize:vertical}
+  details.saiba{margin:4px 0 2px;font-size:.88rem}
+  details.saiba summary{cursor:pointer;color:var(--primaria)}
+  details.saiba div{background:var(--primaria-clara);border-radius:6px;padding:8px 10px;margin-top:4px}
+  details.saiba p{margin:4px 0}
+  .marca{display:inline-block;min-width:22px;padding:0 6px;border-radius:4px;color:#fff;font-weight:700;font-size:.85rem;text-align:center;margin-right:6px}
+  .grade2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+  @media (max-width:720px){.grade2{grid-template-columns:1fr}}
+  .seta{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+  .seta > span{font-size:1.4rem;color:var(--cT)}
+  .abas{display:flex;flex-wrap:wrap;margin:5px -3px 9px}
+  .abas > *{margin:3px}
+  .aba{border-radius:18px;padding:5px 14px}
+  .aba.ativa{background:var(--primaria);color:#fff;border-color:var(--primaria)}
+  .passos{display:flex;justify-content:space-between;align-items:center;margin:0 0 18px}
+  button.grande{font-size:1.05rem;padding:10px 18px}
+  .acoes{display:flex;flex-wrap:wrap;margin:3px -3px}
+  .acoes > *{margin:3px}
+  .grupo{border-left:4px solid var(--primaria-clara);padding-left:12px;margin-top:14px}
+  .avisos{background:var(--aviso-fundo);border:1px solid #f0d58c;color:var(--aviso);border-radius:8px;padding:8px 12px;margin-top:14px;font-size:.92rem}
+  .avisos ul{margin:4px 0 0 18px;padding:0}
+  .avisos.ok{background:#eaf7ee;border-color:#b6e0c2;color:#1d6b38}
+  .defraiz{background:#fbfcfe;border:1px solid var(--borda);border-radius:8px;padding:12px 14px;font-size:1.05rem;margin-top:8px}
+  .trecho{border-bottom:3px solid;padding-bottom:1px}
+  .legenda{display:flex;flex-wrap:wrap;font-size:.82rem;color:var(--suave);margin-top:8px}
+  .legenda span{display:inline-flex;align-items:center;margin:3px 12px 3px 0}
+  .legenda i{margin-right:4px}
+  .legenda i{display:inline-block;width:14px;height:4px;border-radius:2px}
+  .nota{font-size:.88rem;color:var(--aviso);margin-top:6px}
+  .tabela-wrap{overflow-x:auto}
+  table{border-collapse:collapse;width:100%;font-size:.92rem}
+  th,td{border:1px solid var(--borda);padding:7px 9px;vertical-align:top;text-align:left}
+  thead th{background:var(--primaria-clara)}
+  tbody th{background:#fafbfc;width:170px}
+  td.vazio{color:#b0b6bf;font-style:italic}
+  .linha-ator{display:grid;grid-template-columns:1fr 1.6fr auto;gap:8px;margin-bottom:6px;align-items:start}
+  .figura-box{border:2px dashed var(--borda);border-radius:10px;padding:14px;text-align:center;background:#fbfcfe}
+  .figura-box img{max-width:100%;max-height:520px;border-radius:6px}
+  .etapas7{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0}
+  .etapas7 div{border:1px solid var(--borda);border-radius:8px;padding:8px 10px;font-size:.88rem;background:#fbfcfe}
+  .etapas7 b{display:block;color:var(--primaria)}
+  dl.glossario dt{font-weight:700;margin-top:8px}
+  dl.glossario dd{margin:0}
+  .pre{white-space:pre-wrap}
+  /* ---------- Relatório ---------- */
+  #relatorio{background:#fff;border:1px solid var(--borda);border-radius:10px;padding:30px 40px;font-family:Georgia,"Times New Roman",serif;font-size:11.5pt;line-height:1.55;color:#111}
+  #relatorio h1{font-size:20pt;margin:0 0 8px;color:#111}
+  #relatorio h2{font-size:14pt;color:#111;border-bottom:1px solid #999;padding-bottom:3px;margin:26px 0 8px}
+  #relatorio h3{font-size:12pt;margin:14px 0 4px}
+  #relatorio table{font-size:10pt;margin:6px 0 4px}
+  #relatorio th, #relatorio td{border-color:#999}
+  #relatorio thead th{background:#eee}
+  #relatorio tbody th{background:#f7f7f7}
+  #relatorio .legenda-fig{font-size:10pt;text-align:center;margin:4px 0 14px}
+  #relatorio .titulo-tab{font-size:10pt;margin:12px 0 2px;font-weight:bold}
+  #relatorio .explicacao{font-style:italic;color:#333}
+  #relatorio img{max-width:100%;max-height:14cm;display:block;margin:8px auto 0}
+  .capa{min-height:24cm;display:flex;flex-direction:column;justify-content:center;text-align:center}
+  .capa .sub{font-size:13pt;margin-bottom:40px}
+  .capa .meta{font-size:11.5pt;line-height:1.9}
+  .sumario ol{padding-left:22px} .sumario li{margin:2px 0}
+  .quebra{break-after:page;page-break-after:always}
+  .rodape-rel{font-size:9pt;color:#555;margin-top:30px;border-top:1px solid #ccc;padding-top:6px}
+  footer{max-width:1280px;margin:0 auto 30px;padding:0 18px;color:var(--suave);font-size:.85rem}
+  @page{size:A4;margin:2cm}
+  @media print{
+    body{background:#fff}
+    header, nav, footer, .aviso-local, .nao-imprimir{display:none !important}
+    .layout{display:block;padding:0;max-width:none}
+    #conteudo > :not(#relatorio){display:none !important}
+    #relatorio{border:none;padding:0;border-radius:0}
+    .capa{min-height:24cm}
+    #relatorio h2, #relatorio h3, #relatorio .titulo-tab{break-after:avoid;page-break-after:avoid}
+    #relatorio tr, #relatorio .bloco-fig{break-inside:avoid;page-break-inside:avoid}
+    #relatorio thead{display:table-header-group}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Guia SSM — Soft Systems Methodology</h1>
+    <div class="sub">Do estudo da situação ao relatório · tudo roda no seu navegador, nada é enviado</div>
+  </div>
+  <div class="barra">
+    <button id="btnNovo" title="Apagar todos os campos e recomeçar do Estágio 1">Resetar</button>
+    <button id="btnAbrir" title="Abrir um arquivo salvo antes">Abrir arquivo</button>
+    <button id="btnSalvar" title="Baixar um arquivo com todo o estudo (cópia de segurança)">Salvar arquivo</button>
+    <button id="btnExemplo" title="Carregar um estudo fictício para aprender">Carregar exemplo</button>
+    <button id="btnApagar" class="perigo" title="Apagar o estudo guardado neste navegador">Apagar dados deste navegador</button>
+    <input type="file" id="arquivo" accept=".json,application/json" hidden>
+    <input type="file" id="arqImagem" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+  </div>
+</header>
+<div class="aviso-local" id="avisoLocal">Seu trabalho é guardado automaticamente <strong>apenas neste navegador, neste computador</strong>. Nada é enviado pela internet. Para levar a outro computador ou ter uma cópia de segurança, use “Salvar arquivo”.</div>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalMsg">
+  <div class="caixa-modal">
+    <p id="modalMsg" class="pre"></p>
+    <input type="text" id="modalEntrada" hidden>
+    <div class="acoes"><button id="modalCancelar">Cancelar</button><button id="modalOk" class="primario">OK</button></div>
+  </div>
+</div>
+
+<div class="layout">
+  <nav id="menu" aria-label="Estágios"></nav>
+  <main id="conteudo"></main>
+</div>
+
+<footer>
+  <strong>Privacidade:</strong> nada é coletado nem enviado. O estudo fica guardado só neste navegador (botão “Apagar dados deste navegador” para remover)
+  e no arquivo que você decidir salvar. O nome do autor nunca é guardado automaticamente. Descreva atores por papel ou grupo, não pelo nome de pessoas.
+</footer>
+
+<script>
+/* Se algo der errado, mostra uma mensagem na própria página (escrito em JavaScript antigo, roda em qualquer navegador) */
+window.onunhandledrejection = function(ev){
+  var r = ev && ev.reason; window.onerror((r && r.message) || String(r), "", (r && r.stack) ? r.stack.split("\n")[1] : "?");
+};
+window.onerror = function(msg, arq, linha){
+  var c = document.getElementById("conteudo");
+  if (c && !document.getElementById("caixaErro")){
+    var d = document.createElement("section");
+    d.id = "caixaErro"; d.className = "cartao";
+    d.style.borderColor = "#e6b8b8";
+    d.innerHTML = "<h2 style='color:#a12626'>Ocorreu um erro na ferramenta</h2>" +
+      "<p>Tente atualizar o navegador (no Chrome: menu ⋮ → Ajuda → Sobre o Google Chrome) ou abrir em outro navegador (Firefox, Edge).</p>" +
+      "<p>Se o problema continuar, envie a mensagem abaixo para quem desenvolveu a ferramenta:</p>";
+    var pre = document.createElement("pre");
+    pre.style.whiteSpace = "pre-wrap"; pre.style.background = "#f6f7f9"; pre.style.padding = "8px";
+    pre.textContent = String(msg) + " (linha " + linha + ")\nNavegador: " + navigator.userAgent;
+    d.appendChild(pre); c.insertBefore(d, c.firstChild); window.scrollTo(0,0);
+  }
+};
+</script>
+<script>
+"use strict";
+const VERSAO_APP = "2.0 (etapa A)";
+const CHAVE_LOCAL = "guia-ssm-estudo";
+
+/* =====================================================================
+   TEXTOS DE AJUDA (explicações para leigos)
+   ===================================================================== */
+const AJUDA = {
+  // Estágio 1
+  "e1.descricao":{nome:"Descrição da situação", pergunta:"O que está acontecendo? O que incomoda as pessoas?",
+    explica:"Conte a situação como uma história, sem tentar ainda dizer qual é “o problema”. Inclua fatos, números e episódios marcantes.",
+    exemplo:"As filas no almoço passam de 40 minutos, sobra muita comida no fim do dia e a administração precisa reduzir custos.",
+    erro:"Começar já pela solução (“precisamos de um novo sistema de senhas”)."},
+  "e1.preocupacoes":{nome:"Preocupações", pergunta:"O que preocupa cada grupo? (uma por linha)",
+    explica:"Liste as inquietações, queixas e expectativas que aparecem nas conversas e documentos.",
+    exemplo:"Estudantes perdem o início das aulas da tarde.\nGestão teme estourar o orçamento.",
+    erro:"Misturar preocupações com soluções propostas."},
+  "e1.conflitos":{nome:"Conflitos e tensões", pergunta:"Onde os interesses se chocam?",
+    explica:"Conflitos são pontos em que o que um grupo quer atrapalha o que outro quer. Eles costumam virar símbolos (espadas cruzadas) na figura rica.",
+    exemplo:"Reduzir custos (gestão) × ampliar o cardápio e o horário (estudantes).",
+    erro:"Esconder conflitos por parecerem “políticos”: na SSM eles são informação valiosa."},
+  "e1.fontes":{nome:"Fontes de informação", pergunta:"De onde vieram as informações?",
+    explica:"Registre como você conheceu a situação: entrevistas, observação, documentos, reuniões. Isso dá transparência ao estudo.",
+    exemplo:"Observação das filas em 5 dias; conversa com a equipe do restaurante; relatório de custos do último ano.",
+    erro:"Citar nomes de entrevistados (prefira o papel: “nutricionista do restaurante”)."},
+  // Estágio 2
+  "e2.legenda":{nome:"Legenda da figura rica", pergunta:"O que a figura mostra?",
+    explica:"Uma frase que ajude o leitor do relatório a entender a figura.",
+    exemplo:"Figura rica do restaurante universitário, elaborada com estudantes e equipe em oficina.",
+    erro:"Deixar sem legenda: no relatório a figura fica sem contexto."},
+  "e2.a1cliente":{nome:"Cliente do estudo", pergunta:"Quem pediu ou motivou este estudo?",
+    explica:"Na Análise 1 (análise da intervenção), o cliente é quem encomendou o estudo ou deu origem a ele.",
+    exemplo:"pró-reitoria de assuntos estudantis",
+    erro:"Confundir com os clientes do CATWOE (beneficiários da transformação)."},
+  "e2.a1solucionador":{nome:"Solucionador (quem conduz)", pergunta:"Quem conduz o estudo?",
+    explica:"É quem aplica a SSM: você, sua equipe ou um grupo de trabalho.",
+    exemplo:"grupo de trabalho de engenharia de produção",
+    erro:"Achar que o solucionador é neutro: ele também tem visão de mundo."},
+  "e2.a1donos":{nome:"Donos do problema", pergunta:"Quem tem algo a ganhar ou perder com a situação?",
+    explica:"Todos os que se sentem afetados ou que poderiam ser consultados. Geralmente viram as perspectivas do estágio 3.",
+    exemplo:"estudantes, gestão administrativa, equipe do restaurante, comissão de sustentabilidade",
+    erro:"Listar só quem tem poder formal."},
+  "e2.a2papeis":{nome:"Papéis", pergunta:"Que papéis sociais existem na situação?",
+    explica:"Na Análise 2 (sistema social), papéis são posições reconhecidas pelo grupo, formais ou informais.",
+    exemplo:"nutricionista, fiscal do contrato, representante estudantil",
+    erro:"Escrever nomes de pessoas em vez de papéis."},
+  "e2.a2normas":{nome:"Normas", pergunta:"Que comportamentos se esperam de cada papel?",
+    explica:"Normas são as regras, escritas ou não, sobre como cada papel deve agir.",
+    exemplo:"o fiscal do contrato deve cobrar metas de custo; o representante estudantil deve levar as queixas ao conselho",
+    erro:"Listar só regras formais e esquecer os costumes."},
+  "e2.a2valores":{nome:"Valores", pergunta:"Pelo que o desempenho de cada papel é julgado?",
+    explica:"Valores são os critérios que o grupo usa para dizer se alguém está fazendo bem o seu papel.",
+    exemplo:"bom gestor é quem não estoura o orçamento; bom restaurante é o que não deixa ninguém sem almoço",
+    erro:"Confundir valores pessoais com os valores compartilhados pelo grupo."},
+  "e2.a3poder":{nome:"Fontes de poder", pergunta:"O que dá poder a quem tem poder?",
+    explica:"Na Análise 3 (sistema político), o poder aparece como “mercadorias” que se possuem: cargo, orçamento, informação, prestígio, capacidade de mobilizar pessoas.",
+    exemplo:"a gestão controla o orçamento; os estudantes têm capacidade de mobilização e voz no conselho",
+    erro:"Tratar poder só como hierarquia formal."},
+  "e2.a3uso":{nome:"Como o poder é exercido", pergunta:"Como essas fontes de poder são usadas, obtidas ou perdidas?",
+    explica:"Descreva como as decisões realmente acontecem: negociações, pressões, alianças.",
+    exemplo:"reajustes do contrato só passam com apoio da representação estudantil no conselho",
+    erro:"Julgar moralmente em vez de descrever."},
+  // Estágio 3 (CATWOE / PQR / 3E)
+  P:{sigla:"P", nome:"P — O que o sistema faz", cor:"--cP", pergunta:"Qual é a atividade principal? Comece com um verbo.",
+    explica:"P é o “o quê”: a atividade central do sistema, escrita com um verbo no infinitivo.",
+    exemplo:"oferecer refeições nutritivas a preço acessível", erro:"Descrever um problema (“há filas”) em vez de uma atividade (“servir refeições”)."},
+  Q:{sigla:"Q", nome:"Q — Como (por meio de quê)", cor:"--cQ", pergunta:"Por quais meios a atividade será realizada?",
+    explica:"Q é o “como”: os meios, recursos ou processos usados para fazer P.",
+    exemplo:"um cardápio planejado e um atendimento ágil", erro:"Repetir o P com outras palavras."},
+  R:{sigla:"R", nome:"R — Para quê", cor:"--cR", pergunta:"Qual é o propósito maior? Por que isso importa?",
+    explica:"R é o “para quê”: o objetivo de longo prazo que justifica fazer P.",
+    exemplo:"garantir a permanência dos estudantes na universidade", erro:"Escrever um resultado imediato em vez do propósito maior."},
+  C:{sigla:"C", nome:"C — Clientes", cor:"--cC", pergunta:"Quem ganha ou perde com essa transformação?",
+    explica:"Clientes são os beneficiários ou as vítimas do sistema — não necessariamente quem paga.",
+    exemplo:"estudantes, especialmente os de baixa renda", erro:"Confundir clientes (quem recebe o efeito) com atores (quem faz)."},
+  A:{sigla:"A", nome:"A — Atores", cor:"--cA", pergunta:"Quem executa as atividades do sistema?",
+    explica:"Atores são as pessoas ou grupos que realizam a transformação. Use papéis ou grupos, não nomes.",
+    exemplo:"equipe do restaurante e empresa terceirizada", erro:"Escrever nomes de pessoas."},
+  Tin:{sigla:"T", nome:"Entrada", cor:"--cT", pergunta:"O que entra, antes de ser transformado?",
+    explica:"A entrada é o estado inicial da “coisa” que será transformada.",
+    exemplo:"estudantes com necessidade de alimentação durante o dia de estudos", erro:"Colocar recursos (dinheiro, insumos) como entrada e um produto diferente como saída."},
+  Tout:{sigla:"T", nome:"Saída", cor:"--cT", pergunta:"O que sai, depois de transformado?",
+    explica:"A saída é a mesma “coisa” da entrada, agora no estado transformado.",
+    exemplo:"estudantes alimentados adequadamente e a tempo das aulas", erro:"A saída ser outra coisa que não a entrada transformada."},
+  W:{sigla:"W", nome:"W — Visão de mundo (Weltanschauung)", cor:"--cW", pergunta:"Que crença faz essa transformação ter sentido?",
+    explica:"W é o ponto de vista que torna o sistema significativo. É o que mais muda de uma perspectiva para outra.",
+    exemplo:"a alimentação faz parte da política de permanência estudantil", erro:"Deixar W em branco: sem ele, a definição perde o motivo de existir."},
+  O:{sigla:"O", nome:"O — Donos (Owners)", cor:"--cO", pergunta:"Quem poderia encerrar ou mudar este sistema?",
+    explica:"Donos são quem tem autoridade sobre o sistema: podem interrompê-lo, mudá-lo ou financiá-lo.",
+    exemplo:"reitoria da universidade", erro:"Confundir donos com atores: quem opera nem sempre é quem decide."},
+  E:{sigla:"E", nome:"E — Restrições do ambiente", cor:"--cE", pergunta:"O que está fora do controle do sistema e precisa ser aceito como dado?",
+    explica:"São as condições externas que o sistema não controla: leis, orçamento, clima, mercado, cultura.",
+    exemplo:"orçamento anual limitado, normas sanitárias e espaço físico do refeitório", erro:"Listar coisas que o próprio sistema poderia mudar."},
+  efic:{nome:"Eficácia (opcional)", pergunta:"Como saber se a transformação funciona?",
+    explica:"Eficácia: o sistema produz a saída esperada?", exemplo:"percentual de estudantes atendidos com refeição adequada", erro:"Medir custo aqui (isso é eficiência)."},
+  eficie:{nome:"Eficiência (opcional)", pergunta:"Como saber se usa poucos recursos?",
+    explica:"Eficiência: a transformação usa o mínimo de recursos necessários?", exemplo:"custo por refeição servida", erro:"Medir o resultado final aqui (isso é eficácia)."},
+  efetiv:{nome:"Efetividade (opcional)", pergunta:"Como saber se atende ao propósito maior (R)?",
+    explica:"Efetividade: o sistema contribui para o objetivo de longo prazo?", exemplo:"redução da evasão de estudantes de baixa renda", erro:"Repetir a eficácia; a efetividade olha para além do próprio sistema."}
+};
+
+/* Descrição de cada estágio (aparece na tela e no relatório) */
+const ESTAGIOS = [
+  {id:"e1", n:1, titulo:"Situação-problema não estruturada", curto:"Situação não estruturada",
+   explica:"O ponto de partida: conhecer a situação que incomoda, sem pressa de definir “o problema”. Reúnem-se fatos, atores, preocupações e conflitos, a partir de conversas, observação e documentos."},
+  {id:"e2", n:2, titulo:"Situação-problema expressa", curto:"Situação expressa (figura rica)",
+   explica:"A situação é “desenhada” numa figura rica — um desenho livre com pessoas, processos, preocupações e conflitos — e examinada por três análises: da intervenção (quem estuda e para quem), do sistema social (papéis, normas e valores) e do sistema político (poder)."},
+  {id:"e3", n:3, titulo:"Definições-raiz de sistemas relevantes", curto:"Definições-raiz",
+   explica:"Para cada perspectiva relevante, escreve-se uma definição-raiz: uma frase precisa sobre um sistema que faria sentido segundo aquela visão de mundo, construída com os roteiros PQR e CATWOE."},
+  {id:"e4", n:4, titulo:"Modelos conceituais", curto:"Modelos conceituais", breve:"Etapa B",
+   explica:"Para cada definição-raiz, monta-se o conjunto mínimo de atividades (de 5 a 9, em geral) necessárias para que o sistema faça o que a definição diz, ligadas por dependências lógicas."},
+  {id:"e5", n:5, titulo:"Comparação dos modelos com a realidade", curto:"Comparação", breve:"Etapa B",
+   explica:"Cada atividade do modelo conceitual é comparada com o que acontece no mundo real: existe? como é feita? por quem? como é avaliada? A comparação alimenta o debate."},
+  {id:"e6", n:6, titulo:"Mudanças desejáveis e viáveis", curto:"Mudanças", breve:"Etapa C",
+   explica:"Do debate surgem mudanças, que precisam ser ao mesmo tempo sistemicamente desejáveis (fazem sentido pelos modelos) e culturalmente viáveis (aceitáveis para as pessoas envolvidas)."},
+  {id:"e7", n:7, titulo:"Ações para melhorar a situação", curto:"Ação", breve:"Etapa C",
+   explica:"As mudanças aceitas viram um plano de ação: o quê, quem (por papel) e até quando."}
+];
+
+/* =====================================================================
+   ESTADO (os dados do estudo)
+   ===================================================================== */
+const CHAVES3 = ["P","Q","R","C","A","Tin","Tout","W","O","E","efic","eficie","efetiv"];
+let contador = 1;
+function novaPerspectiva(nome){
+  const p = {id:"p"+Date.now().toString(36)+(contador++), nome:nome, defManual:null, defBase:null};
+  CHAVES3.forEach(k => p[k] = "");
+  return p;
+}
+function novoEstudo(){
+  const p = novaPerspectiva("Perspectiva 1");
+  return {formato:"guia-ssm", versao:2,
+    estudo:{titulo:"", instituicao:"", versaoRelatorio:"1.0"},
+    e1:{descricao:"", atores:[], preocupacoes:"", conflitos:"", fontes:""},
+    e2:{imagem:null, legenda:"", a1cliente:"", a1solucionador:"", a1donos:"", a2papeis:"", a2normas:"", a2valores:"", a3poder:"", a3uso:""},
+    e3:{perspectivas:[p], ativa:p.id}};
+}
+let estado = novoEstudo();
+let autor = "";            // NUNCA vai para a guarda automática
+let pagina = "inicio";
+
+function obter(caminho){ return caminho.split(".").reduce((o,k)=> (o == null ? undefined : o[k]), estado); }
+function definir(caminho, valor){ const ks = caminho.split("."), u = ks.pop(); ks.reduce((o,k)=>o[k], estado)[u] = valor; }
+const limpa = t => (t||"").trim().replace(/[.;,\s]+$/,"");
+const preenchido = t => !!(t && String(t).trim());
+
+/* =====================================================================
+   GUARDA AUTOMÁTICA (armazenamento local do navegador)
+   ===================================================================== */
+let timerGuarda = null;
+function alterou(){
+  clearTimeout(timerGuarda);
+  timerGuarda = setTimeout(guardarLocal, 300);
+  desenharMenu();
+}
+function guardarLocal(){
+  try {
+    localStorage.setItem(CHAVE_LOCAL, JSON.stringify(estado));   // "estado" não contém o autor
+    mostrarAvisoLocal(true);
+  } catch(e){ mostrarAvisoLocal(false); }
+}
+let timerNotif = null;
+function notificar(msg){
+  const a = document.getElementById("avisoLocal");
+  a.className = "aviso-local"; a.textContent = "✔ " + msg;
+  a.style.fontWeight = "600";
+  clearTimeout(timerNotif);
+  timerNotif = setTimeout(() => { a.style.fontWeight = ""; mostrarAvisoLocal(true); }, 4000);
+}
+function mostrarAvisoLocal(ok){
+  const a = document.getElementById("avisoLocal");
+  if (ok){ a.className = "aviso-local"; a.innerHTML = "Seu trabalho é guardado automaticamente <strong>apenas neste navegador, neste computador</strong>. Nada é enviado pela internet. Para levar a outro computador ou ter uma cópia de segurança, use “Salvar arquivo”."; }
+  else { a.className = "aviso-local erro"; a.innerHTML = "<strong>Atenção:</strong> não foi possível guardar automaticamente (o navegador bloqueou ou o espaço acabou, geralmente por causa de uma imagem grande). Use “Salvar arquivo” para não perder o trabalho."; }
+}
+function lerLocal(){
+  try { const t = localStorage.getItem(CHAVE_LOCAL); return t ? validar(JSON.parse(t)) : null; }
+  catch(e){ return null; }
+}
+
+/* =====================================================================
+   SITUAÇÃO DE CADA ESTÁGIO (vazio / em andamento / completo)
+   ===================================================================== */
+function itensEstagio(id){
+  const e1 = estado.e1, e2 = estado.e2;
+  if (id === "e1") return [
+    ["Descrição da situação", preenchido(e1.descricao)],
+    ["Atores (pelo menos um)", e1.atores.some(a => preenchido(a.papel))],
+    ["Preocupações", preenchido(e1.preocupacoes)],
+    ["Conflitos e tensões", preenchido(e1.conflitos)],
+    ["Fontes de informação", preenchido(e1.fontes)]];
+  if (id === "e2") return [
+    ["Figura rica", !!e2.imagem], ["Legenda da figura rica", preenchido(e2.legenda)],
+    ["Análise 1 — cliente do estudo", preenchido(e2.a1cliente)], ["Análise 1 — solucionador", preenchido(e2.a1solucionador)],
+    ["Análise 1 — donos do problema", preenchido(e2.a1donos)],
+    ["Análise 2 — papéis", preenchido(e2.a2papeis)], ["Análise 2 — normas", preenchido(e2.a2normas)], ["Análise 2 — valores", preenchido(e2.a2valores)],
+    ["Análise 3 — fontes de poder", preenchido(e2.a3poder)], ["Análise 3 — como o poder é exercido", preenchido(e2.a3uso)]];
+  if (id === "e3"){
+    const it = [];
+    const nomes = {P:"P",Q:"Q",R:"R",C:"C (clientes)",A:"A (atores)",Tin:"T (entrada)",Tout:"T (saída)",W:"W (visão de mundo)",O:"O (donos)",E:"E (restrições)"};
+    estado.e3.perspectivas.forEach(p => Object.keys(nomes).forEach(k => it.push([p.nome + " — " + nomes[k], preenchido(p[k])])));
+    return it;
+  }
+  return [];
+}
+function situacao(id){
+  const it = itensEstagio(id); if (!it.length) return "vazio";
+  const n = it.filter(x => x[1]).length;
+  return n === 0 ? "vazio" : (n === it.length ? "completo" : "andamento");
+}
+
+/* =====================================================================
+   FERRAMENTAS DE DESENHO DA TELA
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+function achatar(a){ const r = []; (function f(x){ x.forEach(i => Array.isArray(i) ? f(i) : r.push(i)); })(a); return r; }
+function trocarFilhos(alvo, origem){ alvo.innerHTML = ""; Array.prototype.slice.call(origem.childNodes).forEach(n => alvo.appendChild(n)); }
+function el(tag, attrs, ...filhos){
+  const e = document.createElement(tag);
+  if (attrs) for (const [k,v] of Object.entries(attrs)){
+    if (v === null || v === undefined || v === false) continue;
+    if (k === "class") e.className = v; else if (k === "style") e.setAttribute("style", v);
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? "" : v);
+  }
+  achatar(filhos).forEach(f => { if (f !== null && f !== undefined && f !== false) e.append(f.nodeType ? f : document.createTextNode(String(f))); });
+  return e;
+}
+function saibaMais(a){
+  return el("details",{class:"saiba"}, el("summary",null,"Saiba mais"),
+    el("div",null, el("p",null,a.explica), el("p",null,el("strong",null,"Exemplo: "),a.exemplo), el("p",null,el("strong",null,"Erro comum: "),a.erro)));
+}
+/* Campo ligado ao estado por um "caminho" (ex.: "e1.descricao") */
+function campoTexto(caminho, chaveAjuda, opcoes = {}){
+  const a = AJUDA[chaveAjuda || caminho];
+  const id = "f_" + caminho.replace(/\./g,"_");
+  const ta = el("textarea",{id, rows: opcoes.linhas || 3, placeholder:"Ex.: " + a.exemplo.split("\n")[0]});
+  ta.value = obter(caminho) || "";
+  ta.addEventListener("input", () => { definir(caminho, ta.value); alterou(); opcoes.aoMudar && opcoes.aoMudar(); });
+  return el("div",null, el("label",{class:"rotulo",for:id}, a.nome, el("span",{class:"pergunta"},a.pergunta)), ta, saibaMais(a));
+}
+function blocoExplica(est){
+  return el("div",{class:"explica"}, el("p",null, el("strong",null,"O que é este estágio? "), est.explica));
+}
+
+/* =====================================================================
+   CAIXAS DE DIÁLOGO (substituem as janelinhas do navegador)
+   ===================================================================== */
+function perguntar(msg, op = {}){
+  return new Promise(resolver => {
+    const m = $("modal"), ent = $("modalEntrada"), bOk = $("modalOk"), bCan = $("modalCancelar");
+    $("modalMsg").textContent = msg;
+    const comEntrada = typeof op.entrada === "string";
+    ent.hidden = !comEntrada; ent.value = comEntrada ? op.entrada : "";
+    bOk.textContent = op.ok || "OK";
+    bCan.hidden = !!op.soAviso; bCan.textContent = op.cancelar || "Cancelar";
+    bOk.className = op.perigo ? "primario" : "primario";
+    if (op.perigo) bOk.style.background = "var(--perigo)"; else bOk.style.background = "";
+    m.hidden = false;
+    try { m.querySelector(".caixa-modal").scrollIntoView({block:"center"}); } catch(e){}
+    (comEntrada ? ent : bOk).focus({preventScroll:true}); if (comEntrada) ent.select();
+    function fechar(v){ m.hidden = true; bOk.onclick = bCan.onclick = null; document.removeEventListener("keydown", teclas, true); resolver(v); }
+    function teclas(e){ if (e.key === "Escape"){ e.preventDefault(); fechar(comEntrada ? null : false); }
+                        else if (e.key === "Enter"){ e.preventDefault(); bOk.click(); } }
+    bOk.onclick = () => fechar(comEntrada ? ent.value : true);
+    bCan.onclick = () => fechar(comEntrada ? null : false);
+    document.addEventListener("keydown", teclas, true);
+  });
+}
+const avisar = msg => perguntar(msg, {soAviso:true});
+
+/* =====================================================================
+   MENU
+   ===================================================================== */
+function desenharMenu(){
+  const m = $("menu"); m.innerHTML = "";
+  const item = (id, rotulo, bolaClasse, breve) => el("button",{class: pagina===id ? "ativo" : "", "data-pagina":id, onclick:()=>irPara(id)},
+    el("span",{class:"bola " + bolaClasse, title: {vazio:"vazio",andamento:"em andamento",completo:"completo",breve:"em breve"}[bolaClasse]||""}), rotulo,
+    breve ? el("span",{class:"breve-txt"}, breve) : null);
+  m.append(el("button",{class: pagina==="inicio"?"ativo":"", onclick:()=>irPara("inicio")}, "Início — como usar"));
+  m.append(el("div",{class:"grupo-nav"},"Estágios da SSM"));
+  ESTAGIOS.forEach(e => m.append(item(e.id, e.n + ". " + e.curto, e.breve ? "breve" : situacao(e.id), e.breve)));
+  m.append(el("div",{class:"grupo-nav"},"Resultado"));
+  m.append(el("button",{class: pagina==="relatorio"?"ativo":"", onclick:()=>irPara("relatorio")}, "Relatório (PDF)"));
+}
+function irPara(p){ pagina = p; desenharMenu(); desenharPagina(); window.scrollTo(0,0); }
+
+const ORDEM = ["inicio","e1","e2","e3","e4","e5","e6","e7","relatorio"];
+function nomePagina(id){
+  if (id === "inicio") return "Início";
+  if (id === "relatorio") return "Relatório";
+  const e = ESTAGIOS.find(x => x.id === id); return "Estágio " + e.n + " — " + e.curto;
+}
+function navegacaoPassos(atual){
+  const i = ORDEM.indexOf(atual), ant = ORDEM[i-1], prox = ORDEM[i+1];
+  return el("div",{class:"passos nao-imprimir"},
+    ant ? el("button",{onclick:()=>irPara(ant)}, "← " + nomePagina(ant)) : el("span"),
+    prox ? el("button",{class:"primario", onclick:()=>irPara(prox)}, "Próximo: " + nomePagina(prox) + " →") : el("span"));
+}
+function desenharPagina(){
+  const c = $("conteudo"); c.innerHTML = "";
+  if (pagina === "inicio") paginaInicio(c);
+  else if (pagina === "e1") paginaE1(c);
+  else if (pagina === "e2") paginaE2(c);
+  else if (pagina === "e3") paginaE3(c);
+  else if (pagina === "relatorio") paginaRelatorio(c);
+  else paginaEmBreve(c, ESTAGIOS.find(e => e.id === pagina));
+  if (pagina === "relatorio") c.insertBefore(navegacaoPassos(pagina), c.querySelector("#relatorio"));
+  else if (pagina !== "inicio") c.appendChild(navegacaoPassos(pagina));
+  document.title = (estado.estudo.titulo ? estado.estudo.titulo + " — " : "") + "Guia SSM";
+}
+
+/* =====================================================================
+   PÁGINA: INÍCIO
+   ===================================================================== */
+function paginaInicio(c){
+  const tit = el("input",{type:"text", id:"f_titulo", placeholder:"Ex.: Filas e desperdício no restaurante universitário"});
+  tit.value = estado.estudo.titulo;
+  tit.addEventListener("input", () => { estado.estudo.titulo = tit.value; alterou(); });
+  c.append(
+    el("section",{class:"cartao"},
+      el("h2",null,"Bem-vindo ao Guia SSM"),
+      el("p",null,"A ", el("strong",null,"Soft Systems Methodology (SSM)"), ", criada por Peter Checkland, é um método para lidar com ",
+        el("strong",null,"situações-problema confusas"), ", em que as pessoas envolvidas nem concordam sobre qual é o problema. Em vez de buscar “a” solução, a SSM ajuda o grupo a ",
+        el("strong",null,"aprender sobre a situação"), " olhando-a por vários ângulos, até chegar a mudanças que sejam desejáveis e viáveis."),
+      el("p",null,"Este guia leva você pelos ", el("strong",null,"7 estágios"), " do método. Em cada um há explicações, perguntas-guia e exemplos. No final, a página ",
+        el("strong",null,"Relatório"), " monta um documento organizado, pronto para salvar em PDF."),
+      el("div",{class:"etapas7"}, ESTAGIOS.map(e => el("div",null, el("b",null, e.n + ". " + e.curto), e.breve ? "(em breve — " + e.breve + ")" : ""))),
+      el("p",{class:"dica"},"Os estágios 1, 2, 5, 6 e 7 acontecem no “mundo real” (a situação e as pessoas); os estágios 3 e 4 acontecem no “mundo do pensamento sistêmico” (modelos). A comparação (5) liga os dois mundos."),
+      el("label",{class:"rotulo",for:"f_titulo"},"Título do estudo", el("span",{class:"pergunta"},"Um nome curto para a situação estudada. Aparece no relatório.")),
+      tit,
+      el("div",{style:"margin-top:14px"}, el("button",{class:"primario grande", onclick:()=>irPara("e1")}, "Começar pelo Estágio 1 →"))),
+    el("section",{class:"cartao"},
+      el("h2",null,"Como usar"),
+      el("ol",null,
+        el("li",null,"Siga os estágios pelo menu à esquerda. A bolinha mostra a situação: ", el("strong",null,"cinza"), " = vazio, ", el("strong",null,"amarela"), " = em andamento, ", el("strong",null,"verde"), " = completo."),
+        el("li",null,"Não precisa seguir a ordem à risca: a SSM é um ciclo de aprendizagem, e é normal voltar a estágios anteriores."),
+        el("li",null,"Seu trabalho é guardado sozinho neste navegador. Use ", el("strong",null,"Salvar arquivo"), " para ter uma cópia de segurança ou levar a outro computador."),
+        el("li",null,"Na dúvida, clique em ", el("strong",null,"Carregar exemplo"), " e veja um estudo fictício completo."),
+        el("li",null,"Ao final, vá em ", el("strong",null,"Relatório"), " e clique em ", el("strong",null,"Imprimir / Salvar em PDF"), ".")),
+      el("p",{class:"dica"},"Privacidade: descreva pessoas sempre por papel ou grupo (“nutricionista”, “estudantes”), nunca pelo nome.")),
+    glossario()
+  );
+}
+
+/* =====================================================================
+   PÁGINA: ESTÁGIO 1
+   ===================================================================== */
+function paginaE1(c){
+  const est = ESTAGIOS[0];
+  const listaAtores = el("div",{id:"listaAtores"});
+  function desenharAtores(){
+    listaAtores.innerHTML = "";
+    if (!estado.e1.atores.length) listaAtores.append(el("p",{class:"dica"},"Nenhum ator ainda. Clique em “+ Ator”."));
+    estado.e1.atores.forEach((a, i) => {
+      const papel = el("input",{type:"text", placeholder:"Papel ou grupo (ex.: estudantes)", "aria-label":"Papel ou grupo do ator " + (i+1)});
+      papel.value = a.papel;
+      papel.addEventListener("input", () => { a.papel = papel.value; alterou(); });
+      const vis = el("input",{type:"text", placeholder:"O que quer ou como vê a situação", "aria-label":"Interesse do ator " + (i+1)});
+      vis.value = a.interesse;
+      vis.addEventListener("input", () => { a.interesse = vis.value; alterou(); });
+      listaAtores.append(el("div",{class:"linha-ator"}, papel, vis,
+        el("button",{class:"perigo", title:"Remover este ator", onclick:()=>{ estado.e1.atores.splice(i,1); alterou(); desenharAtores(); }}, "Remover")));
+    });
+  }
+  desenharAtores();
+  c.append(el("section",{class:"cartao"},
+    el("h2",null,"Estágio 1 — " + est.titulo), blocoExplica(est),
+    campoTexto("e1.descricao", null, {linhas:5}),
+    el("label",{class:"rotulo"},"Atores envolvidos", el("span",{class:"pergunta"},"Quem participa ou é afetado? Use papéis ou grupos — nunca nomes de pessoas.")),
+    listaAtores,
+    el("button",{class:"primario", onclick:()=>{ estado.e1.atores.push({papel:"",interesse:""}); alterou(); desenharAtores(); const ult = listaAtores.querySelector(".linha-ator:last-child input"); if (ult) ult.focus(); }}, "+ Ator"),
+    campoTexto("e1.preocupacoes", null, {linhas:4}),
+    campoTexto("e1.conflitos"),
+    campoTexto("e1.fontes")
+  ));
+}
+
+/* =====================================================================
+   PÁGINA: ESTÁGIO 2
+   ===================================================================== */
+function paginaE2(c){
+  const est = ESTAGIOS[1];
+  const caixa = el("div",{class:"figura-box", id:"caixaFigura"});
+  function desenharFigura(){
+    caixa.innerHTML = "";
+    if (estado.e2.imagem){
+      caixa.append(el("img",{src:estado.e2.imagem, alt:"Figura rica"}),
+        el("div",{class:"acoes", style:"justify-content:center"},
+          el("button",{onclick:()=>$("arqImagem").click()},"Trocar imagem"),
+          el("button",{class:"perigo", onclick:async()=>{ if (await perguntar("Remover a figura rica?",{ok:"Remover",perigo:true})){ estado.e2.imagem = null; alterou(); desenharFigura(); } }},"Remover imagem")));
+    } else {
+      caixa.append(el("p",null,"Nenhuma figura rica ainda."),
+        el("button",{class:"primario", onclick:()=>$("arqImagem").click()},"Escolher imagem (foto ou desenho)"),
+        el("p",{class:"dica", style:"margin-top:8px"},"Formatos: JPG, PNG, WEBP ou GIF. A imagem é reduzida automaticamente e fica só no seu computador."));
+    }
+  }
+  desenharFigura();
+  $("arqImagem").onchange = e => {
+    const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+    reduzirImagem(f).then(url => { estado.e2.imagem = url; alterou(); desenharFigura(); })
+      .catch(() => avisar("Não foi possível ler esta imagem. Tente outro arquivo (JPG ou PNG)."));
+  };
+  c.append(el("section",{class:"cartao"},
+    el("h2",null,"Estágio 2 — " + est.titulo), blocoExplica(est),
+    el("h3",null,"Figura rica"),
+    el("div",{class:"explica"},
+      el("p",null,"A ", el("strong",null,"figura rica"), " é um desenho livre da situação: pessoas (bonecos), organizações, processos, balões com o que cada um pensa, e símbolos para conflitos (como espadas cruzadas). Não precisa ser bonito — precisa mostrar relações e tensões que um texto esconde."),
+      el("p",null,"Dica: desenhe à mão, com o grupo, numa folha grande; depois fotografe e envie aqui. Um editor de desenho na própria tela virá na versão 3.")),
+    caixa,
+    campoTexto("e2.legenda", null, {linhas:2})
+  ));
+  c.append(el("section",{class:"cartao"},
+    el("h2",null,"Análise 1 — Intervenção"),
+    el("p",{class:"dica"},"Quem está estudando a situação, a pedido de quem, e quem são os interessados."),
+    campoTexto("e2.a1cliente", null, {linhas:2}), campoTexto("e2.a1solucionador", null, {linhas:2}), campoTexto("e2.a1donos", null, {linhas:3})));
+  c.append(el("section",{class:"cartao"},
+    el("h2",null,"Análise 2 — Sistema social"),
+    el("p",{class:"dica"},"Papéis, normas e valores: como o grupo se organiza e julga o comportamento das pessoas."),
+    campoTexto("e2.a2papeis"), campoTexto("e2.a2normas"), campoTexto("e2.a2valores")));
+  c.append(el("section",{class:"cartao"},
+    el("h2",null,"Análise 3 — Sistema político"),
+    el("p",{class:"dica"},"Como o poder se manifesta: quem o tem, de onde vem e como é usado."),
+    campoTexto("e2.a3poder"), campoTexto("e2.a3uso")));
+}
+/* Reduz a imagem para no máximo 1600 px (cabe na guarda automática e no arquivo) */
+function reduzirImagem(arquivo){
+  return new Promise((ok, falha) => {
+    const leitor = new FileReader();
+    leitor.onerror = falha;
+    leitor.onload = () => {
+      const img = new Image();
+      img.onerror = falha;
+      img.onload = () => {
+        const max = 1600, esc = Math.min(1, max / Math.max(img.width, img.height));
+        const cv = document.createElement("canvas");
+        cv.width = Math.round(img.width * esc); cv.height = Math.round(img.height * esc);
+        const ctx = cv.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0,0,cv.width,cv.height);
+        ctx.drawImage(img, 0, 0, cv.width, cv.height);
+        ok(cv.toDataURL("image/jpeg", 0.85));
+      };
+      img.src = leitor.result;
+    };
+    leitor.readAsDataURL(arquivo);
+  });
+}
+
+/* =====================================================================
+   PÁGINA: ESTÁGIO 3 (definições-raiz — trazido da v1)
+   ===================================================================== */
+function ativa(){ const e3 = estado.e3; return e3.perspectivas.find(p => p.id === e3.ativa) || e3.perspectivas[0]; }
+function partesDefinicao(p){
+  const v = k => limpa(p[k]);
+  const partes = [{t:"Um sistema"}];
+  if (v("O") && v("A")) partes.push({t:", de propriedade de "},{t:v("O"),c:"--cO"},{t:" e operado por "},{t:v("A"),c:"--cA"});
+  else if (v("O")) partes.push({t:", de propriedade de "},{t:v("O"),c:"--cO"});
+  else if (v("A")) partes.push({t:", operado por "},{t:v("A"),c:"--cA"});
+  if (v("P")) partes.push({t:", para "},{t:v("P"),c:"--cP"});
+  if (v("Q")) partes.push({t:", por meio de "},{t:v("Q"),c:"--cQ"});
+  if (v("R")) partes.push({t:", a fim de "},{t:v("R"),c:"--cR"});
+  if (v("Tin") && v("Tout")) partes.push({t:", transformando "},{t:v("Tin"),c:"--cT"},{t:" em "},{t:v("Tout"),c:"--cT"});
+  if (v("C")) partes.push({t:", em benefício de "},{t:v("C"),c:"--cC"});
+  if (v("W")) partes.push({t:", com base na visão de que "},{t:v("W"),c:"--cW"});
+  if (v("E")) partes.push({t:", considerando as restrições de "},{t:v("E"),c:"--cE"});
+  partes.push({t:"."});
+  return partes;
+}
+const textoDefinicao = p => partesDefinicao(p).map(x => x.t).join("");
+const definicaoFinal = p => p.defManual !== null ? p.defManual : textoDefinicao(p);
+const temConteudo = p => ["P","Q","R","C","A","Tin","Tout","W","O","E"].some(k => limpa(p[k]));
+function avisosDef(p){
+  const a = [], nomes = {P:"P (o quê)",Q:"Q (como)",R:"R (para quê)",C:"C (clientes)",A:"A (atores)",O:"O (donos)",E:"E (restrições)"};
+  const tin = limpa(p.Tin), tout = limpa(p.Tout);
+  if (!tin && !tout) a.push("A transformação (T) está vazia: informe o que entra e o que sai.");
+  else if (!tin) a.push("A transformação (T) está sem entrada: o que existe antes da transformação?");
+  else if (!tout) a.push("A transformação (T) está sem saída: o que existe depois da transformação?");
+  else if (tin.toLowerCase() === tout.toLowerCase()) a.push("A entrada e a saída da transformação estão iguais: a saída deve ser a entrada já transformada.");
+  if (!limpa(p.W)) a.push("A visão de mundo (W) está vazia. Sem ela, não fica claro por que este sistema faz sentido — e é ela que diferencia as perspectivas.");
+  const vazios = Object.keys(nomes).filter(k => !limpa(p[k])).map(k => nomes[k]);
+  if (vazios.length) a.push("Campos ainda vazios: " + vazios.join(", ") + ".");
+  if (p.defManual !== null && p.defBase !== textoDefinicao(p))
+    a.push("Os campos mudaram depois que você editou a definição à mão. Revise o texto ou clique em “Regerar a partir dos campos”.");
+  return a;
+}
+function campo3(k, aoMudar){
+  const a = AJUDA[k], id = "f_" + k;
+  const ta = el("textarea",{id, rows:2, "data-campo":k, placeholder:"Ex.: " + a.exemplo});
+  ta.value = ativa()[k];
+  ta.addEventListener("input", () => { ativa()[k] = ta.value; alterou(); aoMudar(); });
+  return el("div",null,
+    el("label",{class:"rotulo",for:id}, a.sigla ? el("span",{class:"marca",style:"background:var("+a.cor+")"},a.sigla) : null, a.nome, el("span",{class:"pergunta"},a.pergunta)),
+    ta, saibaMais(a));
+}
+function paginaE3(c){
+  const est = ESTAGIOS[2];
+  const abas = el("div",{class:"abas",id:"abas"});
+  const form = el("div",{id:"formulario"});
+  const avisos = el("div",{id:"avisos",class:"avisos"});
+  const def = el("div",{class:"defraiz",id:"defraiz"});
+  const nota = el("div",{class:"nota",id:"notaManual"});
+  const editor = el("div",{id:"editorDef",hidden:true});
+  const txt = el("textarea",{id:"txtDef",rows:4});
+  const tabela = el("table",{id:"tabela"});
+  const btnRegerar = el("button",{id:"btnRegerar"},"Regerar a partir dos campos");
+  const btnExcluir = el("button",{id:"btnExcluir",class:"perigo"},"Excluir");
+
+  function saidas(){
+    const p = ativa();
+    def.innerHTML = "";
+    if (p.defManual !== null){ def.textContent = p.defManual; nota.textContent = "Texto editado à mão (as cores não aparecem em texto editado)."; }
+    else {
+      nota.textContent = "";
+      if (!temConteudo(p)) def.append(el("span",{style:"color:#9ca3af"},"Preencha os campos acima e a definição-raiz aparecerá aqui."));
+      else partesDefinicao(p).forEach(x => def.append(x.c ? el("span",{class:"trecho",style:"border-color:var("+x.c+")"},x.t) : document.createTextNode(x.t)));
+    }
+    btnRegerar.disabled = p.defManual === null;
+    const lista = avisosDef(p); avisos.innerHTML = "";
+    if (!lista.length){ avisos.className = "avisos ok"; avisos.textContent = "Tudo preenchido. Leia a definição-raiz em voz alta: ela faz sentido para quem tem essa visão de mundo?"; }
+    else { avisos.className = "avisos"; avisos.append(el("strong",null,"Pontos de atenção:"), el("ul",null, lista.map(t => el("li",null,t)))); }
+    trocarFilhos(tabela, tabelaComparacao());
+  }
+  function desenharAbas(){
+    abas.innerHTML = "";
+    estado.e3.perspectivas.forEach(p => abas.append(el("button",{class:"aba"+(p.id===estado.e3.ativa?" ativa":""), "data-id":p.id,
+      onclick:()=>{ estado.e3.ativa = p.id; alterou(); desenharTudo3(); }}, p.nome || "(sem nome)")));
+    btnExcluir.disabled = estado.e3.perspectivas.length <= 1;
+    $("nomeAtiva") && ($("nomeAtiva").textContent = ativa().nome);
+  }
+  function desenharForm(){
+    form.innerHTML = "";
+    const det3E = el("details",{class:"grupo"},
+      el("summary",null, el("strong",null,"Critérios 3E (opcional)"), " — como avaliar se o sistema funciona"),
+      el("p",{class:"dica"},"Os 3E indicam como você mediria o desempenho do sistema. Serão usados no modelo conceitual (estágio 4)."),
+      campo3("efic",saidas), campo3("eficie",saidas), campo3("efetiv",saidas));
+    const p = ativa(); if (limpa(p.efic)||limpa(p.eficie)||limpa(p.efetiv)) det3E.open = true;
+    form.append(
+      el("div",{class:"grupo"}, el("h3",null,"PQR — o núcleo da definição"),
+        el("p",{class:"dica"},"Pense numa frase do tipo: fazer P, por meio de Q, a fim de R."),
+        campo3("P",saidas), campo3("Q",saidas), campo3("R",saidas)),
+      el("div",{class:"grupo"}, el("h3",null,"CATWOE — lista de conferência"),
+        el("p",{class:"dica"},"Seis elementos que garantem que a definição está completa. Comece pela Transformação (T) e pela Visão de mundo (W): são o coração da definição."),
+        el("label",{class:"rotulo"}, el("span",{class:"marca",style:"background:var(--cT)"},"T"),"T — Transformação",
+          el("span",{class:"pergunta"},"O que entra e o que sai transformado? A entrada e a saída devem ser a mesma “coisa” em estados diferentes.")),
+        el("div",{class:"seta"}, campo3("Tin",saidas), el("span",{"aria-hidden":"true"},"→"), campo3("Tout",saidas)),
+        campo3("W",saidas),
+        el("div",{class:"grade2"}, campo3("C",saidas), campo3("A",saidas), campo3("O",saidas), campo3("E",saidas))),
+      det3E);
+  }
+  function desenharTudo3(){ editor.hidden = true; desenharAbas(); desenharForm(); saidas(); }
+
+  c.append(
+    el("section",{class:"cartao"},
+      el("h2",null,"Estágio 3 — " + est.titulo), blocoExplica(est),
+      el("div",{class:"explica"},
+        el("p",null,el("strong",null,"PQR: "),"fazer ",el("em",null,"P")," (o quê), por meio de ",el("em",null,"Q")," (como), a fim de ",el("em",null,"R")," (para quê)."),
+        el("p",null,el("strong",null,"CATWOE: "),"Clientes, Atores, Transformação, visão de mundo (",el("em",null,"Weltanschauung"),"), donos (",el("em",null,"Owners"),") e restrições do ambiente (",el("em",null,"Environment"),")."),
+        el("p",null,"Crie uma ",el("strong",null,"perspectiva")," para cada ponto de vista relevante — os “donos do problema” do estágio 2 são bons candidatos.")),
+      el("h3",null,"Perspectivas"), abas,
+      el("div",{class:"acoes"},
+        el("button",{id:"btnAddPersp",class:"primario",onclick:async()=>{
+          const n = estado.e3.perspectivas.length + 1;
+          const nome = await perguntar("Nome da nova perspectiva (ex.: “Visão dos estudantes”):", {entrada:"Perspectiva " + n, ok:"Criar"});
+          if (nome === null) return;
+          const p = novaPerspectiva(nome.trim() || "Perspectiva " + n);
+          estado.e3.perspectivas.push(p); estado.e3.ativa = p.id; alterou(); desenharTudo3(); }},"+ Nova perspectiva"),
+        el("button",{id:"btnRenomear",onclick:async()=>{
+          const p = ativa(), nome = await perguntar("Novo nome da perspectiva:", {entrada:p.nome, ok:"Renomear"});
+          if (nome === null || !nome.trim()) return; p.nome = nome.trim(); alterou(); desenharAbas(); saidas(); $("nomeAtiva").textContent = p.nome; }},"Renomear"),
+        btnExcluir)),
+    el("section",{class:"cartao"},
+      el("h2",null,"Preencher: ", el("span",{id:"nomeAtiva"}, ativa().nome)),
+      form, avisos,
+      el("h3",null,"Definição-raiz desta perspectiva"),
+      el("p",{class:"dica"},"A frase abaixo é montada a partir dos campos. Cada trecho sublinhado tem a cor do elemento de onde veio."),
+      def,
+      el("div",{class:"legenda"}, [["P","--cP"],["Q","--cQ"],["R","--cR"],["C — Clientes","--cC"],["A — Atores","--cA"],["T — Transformação","--cT"],["W — Visão de mundo","--cW"],["O — Donos","--cO"],["E — Restrições","--cE"]]
+        .map(([n,cor]) => el("span",null, el("i",{style:"background:var("+cor+")"}), n))),
+      nota,
+      el("div",{class:"acoes"}, el("button",{id:"btnEditarDef",onclick:()=>{ txt.value = definicaoFinal(ativa()); editor.hidden = false; txt.focus(); }},"Editar texto final"), btnRegerar),
+      editor),
+    el("section",{class:"cartao"},
+      el("h2",null,"Comparar perspectivas"),
+      el("p",{class:"dica"},"Leia linha por linha: onde as perspectivas divergem? Geralmente as maiores diferenças estão na visão de mundo (W) e em quem são os clientes (C)."),
+      el("div",{class:"tabela-wrap"}, tabela))
+  );
+  editor.append(txt, el("div",{class:"acoes"},
+    el("button",{id:"btnSalvarDef",class:"primario",onclick:()=>{
+      const p = ativa(), t = txt.value.trim();
+      if (!t || t === textoDefinicao(p)){ p.defManual = null; p.defBase = null; } else { p.defManual = t; p.defBase = textoDefinicao(p); }
+      editor.hidden = true; alterou(); saidas(); }},"Usar este texto"),
+    el("button",{id:"btnCancelarDef",onclick:()=>{ editor.hidden = true; }},"Cancelar")));
+  btnRegerar.addEventListener("click", async () => {
+    const p = ativa(); if (p.defManual === null) return;
+    if (!await perguntar("Substituir o texto que você editou pela frase montada a partir dos campos? O texto editado será perdido.",{ok:"Substituir",perigo:true})) return;
+    p.defManual = null; p.defBase = null; alterou(); saidas(); });
+  btnExcluir.addEventListener("click", async () => {
+    if (estado.e3.perspectivas.length <= 1) return;
+    const p = ativa();
+    if (!await perguntar("Excluir a perspectiva “" + p.nome + "”? Esta ação não pode ser desfeita.",{ok:"Excluir",perigo:true})) return;
+    estado.e3.perspectivas = estado.e3.perspectivas.filter(x => x.id !== p.id);
+    estado.e3.ativa = estado.e3.perspectivas[0].id; alterou(); desenharTudo3(); });
+  desenharTudo3();
+}
+function tabelaComparacao(){
+  const ps = estado.e3.perspectivas;
+  const linhas = [
+    ["P — O quê", p=>p.P], ["Q — Como", p=>p.Q], ["R — Para quê", p=>p.R], ["C — Clientes", p=>p.C], ["A — Atores", p=>p.A],
+    ["T — Transformação", p=> (limpa(p.Tin)||limpa(p.Tout)) ? (limpa(p.Tin)||"?") + "  →  " + (limpa(p.Tout)||"?") : ""],
+    ["W — Visão de mundo", p=>p.W], ["O — Donos", p=>p.O], ["E — Restrições", p=>p.E],
+    ["Eficácia", p=>p.efic], ["Eficiência", p=>p.eficie], ["Efetividade", p=>p.efetiv]];
+  const t = el("table");
+  t.append(el("thead",null, el("tr",null, el("th",null,"Elemento"), ps.map(p => el("th",null,p.nome||"(sem nome)")))));
+  t.append(el("tbody",null, linhas.map(([rot,f]) => el("tr",null, el("th",null,rot),
+    ps.map(p => { const v = limpa(f(p)); return el("td", v ? null : {class:"vazio"}, v || "—"); })))));
+  return t;
+}
+
+/* =====================================================================
+   PÁGINA: ESTÁGIOS AINDA NÃO DISPONÍVEIS
+   ===================================================================== */
+function paginaEmBreve(c, est){
+  c.append(el("section",{class:"cartao"},
+    el("h2",null,"Estágio " + est.n + " — " + est.titulo), blocoExplica(est),
+    el("p",null,"Este estágio estará disponível na ", el("strong",null, est.breve), " do desenvolvimento do guia."),
+    el("p",{class:"dica"},"Enquanto isso, você pode registrar suas anotações nos estágios anteriores e gerar o relatório com o que já foi feito.")));
+}
+
+/* =====================================================================
+   PÁGINA: RELATÓRIO
+   ===================================================================== */
+function paginaRelatorio(c){
+  const inAutor = el("input",{type:"text",id:"f_autor",placeholder:"Opcional"}); inAutor.value = autor;
+  inAutor.addEventListener("input", () => { autor = inAutor.value; montar(); });   // não chama alterou(): não vai para a guarda automática
+  const inInst = el("input",{type:"text",id:"f_inst",placeholder:"Opcional (ex.: Universidade do Vale Imaginário)"}); inInst.value = estado.estudo.instituicao;
+  inInst.addEventListener("input", () => { estado.estudo.instituicao = inInst.value; alterou(); montar(); });
+  const inVer = el("input",{type:"text",id:"f_versao"}); inVer.value = estado.estudo.versaoRelatorio;
+  inVer.addEventListener("input", () => { estado.estudo.versaoRelatorio = inVer.value; alterou(); montar(); });
+  const rel = el("div",{id:"relatorio"});
+  function montar(){ trocarFilhos(rel, montarRelatorio()); }
+  c.append(el("section",{class:"cartao nao-imprimir"},
+      el("h2",null,"Relatório da aplicação da SSM"),
+      el("p",{class:"dica"},"Confira os dados da capa, revise a prévia abaixo e clique em “Imprimir / Salvar em PDF”. Na janela de impressão, escolha “Salvar como PDF” como destino."),
+      el("div",{class:"grade2"},
+        el("div",null, el("label",{class:"rotulo",for:"f_autor"},"Autor(es)", el("span",{class:"pergunta"},"Opcional. Por privacidade, o nome não é guardado automaticamente: só vai para o relatório e para o arquivo que você salvar.")), inAutor),
+        el("div",null, el("label",{class:"rotulo",for:"f_inst"},"Instituição", el("span",{class:"pergunta"},"Opcional.")), inInst)),
+      el("div",{class:"grade2"}, el("div",null, el("label",{class:"rotulo",for:"f_versao"},"Versão do relatório", el("span",{class:"pergunta"},"Ex.: 1.0, 1.1 — ajuda a controlar revisões.")), inVer)),
+      el("div",{class:"acoes",style:"margin-top:12px"}, el("button",{class:"primario",id:"btnImprimir",onclick:()=>window.print()},"Imprimir / Salvar em PDF"))),
+    rel);
+  montar();
+}
+
+function montarRelatorio(){
+  const r = el("div");
+  const hoje = new Date().toLocaleDateString("pt-BR",{day:"2-digit",month:"long",year:"numeric"});
+  let nFig = 0, nTab = 0;
+  const tituloTab = t => el("p",{class:"titulo-tab"}, "Tabela " + (++nTab) + " — " + t);
+  const texto = (t, vazio) => preenchido(t) ? el("p",{class:"pre"}, t.trim()) : el("p",{class:"vazio",style:"color:#777;font-style:italic"}, vazio || "Não preenchido.");
+  const tabelaDupla = (pares) => el("table",null, el("tbody",null, pares.map(([k,v]) => el("tr",null, el("th",null,k), el("td",{class:"pre"}, preenchido(v) ? v.trim() : "—")))));
+  const capitulos = [
+    "Introdução", "Estágio 1 — " + ESTAGIOS[0].titulo, "Estágio 2 — " + ESTAGIOS[1].titulo,
+    "Estágio 3 — " + ESTAGIOS[2].titulo, "Estágios 4 a 7", "Quadro de pendências", "Glossário", "Referências"];
+  const h2 = i => el("h2",null, (i+1) + ". " + capitulos[i]);
+
+  // Capa
+  r.append(el("div",{class:"capa quebra"},
+    el("h1",null, estado.estudo.titulo.trim() || "Estudo sem título"),
+    el("div",{class:"sub"},"Relatório de aplicação da Soft Systems Methodology (SSM)"),
+    el("div",{class:"meta"},
+      preenchido(autor) ? el("div",null, el("strong",null,"Autor(es): "), autor.trim()) : null,
+      preenchido(estado.estudo.instituicao) ? el("div",null, el("strong",null,"Instituição: "), estado.estudo.instituicao.trim()) : null,
+      el("div",null, el("strong",null,"Data: "), hoje),
+      el("div",null, el("strong",null,"Versão do relatório: "), estado.estudo.versaoRelatorio.trim() || "1.0"))));
+
+  // Sumário
+  r.append(el("div",{class:"sumario quebra"}, el("h2",null,"Sumário"), el("ol",null, capitulos.map(t => el("li",null,t)))));
+
+  // 1. Introdução
+  r.append(h2(0),
+    el("p",null,"Este relatório registra a aplicação da Soft Systems Methodology (SSM), de Peter Checkland, à situação “" + (estado.estudo.titulo.trim() || "estudo sem título") + "”. A SSM é um método de estruturação de problemas que trata a situação como um processo de aprendizagem: em vez de buscar uma solução única, compara modelos de sistemas relevantes — construídos a partir de diferentes visões de mundo — com a situação real, para chegar a mudanças sistemicamente desejáveis e culturalmente viáveis."),
+    el("p",null,"O método é apresentado aqui em sete estágios. Os estágios 1 e 2 exprimem a situação; os estágios 3 e 4 constroem modelos no “mundo do pensamento sistêmico”; os estágios 5 a 7 retornam ao mundo real para comparação, definição de mudanças e ação."));
+  const tIntro = el("table",null, el("thead",null, el("tr",null, el("th",null,"Estágio"), el("th",null,"Situação neste relatório"))),
+    el("tbody",null, ESTAGIOS.map(e => el("tr",null, el("td",null, e.n + ". " + e.titulo),
+      el("td",null, e.breve ? "Não disponível nesta versão da ferramenta" : {vazio:"Não iniciado",andamento:"Em andamento",completo:"Completo"}[situacao(e.id)])))));
+  r.append(tituloTab("Situação dos estágios do método"), tIntro);
+
+  // 2. Estágio 1
+  const e1 = estado.e1;
+  r.append(h2(1), el("p",{class:"explicacao"}, ESTAGIOS[0].explica),
+    el("h3",null,"Descrição da situação"), texto(e1.descricao),
+    el("h3",null,"Atores envolvidos"));
+  const atores = e1.atores.filter(a => preenchido(a.papel) || preenchido(a.interesse));
+  if (atores.length) r.append(tituloTab("Atores envolvidos e seus interesses"),
+    el("table",null, el("thead",null, el("tr",null, el("th",null,"Papel ou grupo"), el("th",null,"Interesse / como vê a situação"))),
+      el("tbody",null, atores.map(a => el("tr",null, el("td",null,a.papel.trim()||"—"), el("td",null,a.interesse.trim()||"—"))))));
+  else r.append(texto(""));
+  r.append(el("h3",null,"Preocupações"), texto(e1.preocupacoes), el("h3",null,"Conflitos e tensões"), texto(e1.conflitos),
+    el("h3",null,"Fontes de informação"), texto(e1.fontes));
+
+  // 3. Estágio 2
+  const e2 = estado.e2;
+  r.append(h2(2), el("p",{class:"explicacao"}, ESTAGIOS[1].explica));
+  if (e2.imagem) r.append(el("div",{class:"bloco-fig"}, el("h3",null,"Figura rica"), el("figure",{style:"margin:0"}, el("img",{src:e2.imagem,alt:"Figura rica"}),
+    el("figcaption",{class:"legenda-fig"}, "Figura " + (++nFig) + " — " + (limpa(e2.legenda) || "Figura rica da situação") + "."))));
+  else r.append(el("h3",null,"Figura rica"), texto("", "Figura rica não incluída."));
+  r.append(el("h3",null,"Análise 1 — Intervenção"), tituloTab("Análise da intervenção"),
+    tabelaDupla([["Cliente do estudo",e2.a1cliente],["Solucionador",e2.a1solucionador],["Donos do problema",e2.a1donos]]),
+    el("h3",null,"Análise 2 — Sistema social"), tituloTab("Análise do sistema social"),
+    tabelaDupla([["Papéis",e2.a2papeis],["Normas",e2.a2normas],["Valores",e2.a2valores]]),
+    el("h3",null,"Análise 3 — Sistema político"), tituloTab("Análise do sistema político"),
+    tabelaDupla([["Fontes de poder",e2.a3poder],["Como o poder é exercido",e2.a3uso]]));
+
+  // 4. Estágio 3
+  r.append(h2(3), el("p",{class:"explicacao"}, ESTAGIOS[2].explica),
+    el("p",null,"Foram elaboradas " + estado.e3.perspectivas.length + " definição(ões)-raiz, uma para cada perspectiva considerada."));
+  estado.e3.perspectivas.forEach((p,i) => {
+    r.append(el("h3",null, "4." + (i+1) + " " + (p.nome || "Perspectiva sem nome")),
+      temConteudo(p) || p.defManual !== null ? el("p",null, el("strong",null,"Definição-raiz: "), definicaoFinal(p)) : texto(""));
+  });
+  r.append(tituloTab("Comparação das perspectivas pelos elementos PQR, CATWOE e 3E"), tabelaComparacao());
+
+  // 5. Estágios 4–7
+  r.append(h2(4), el("p",null,"Os estágios a seguir ainda não estão disponíveis nesta versão da ferramenta e serão incluídos nas próximas versões do relatório:"),
+    el("ul",null, ESTAGIOS.slice(3).map(e => el("li",null, el("strong",null,"Estágio " + e.n + " — " + e.titulo + ": "), e.explica))));
+
+  // 6. Pendências
+  const pend = [];
+  ["e1","e2","e3"].forEach(id => itensEstagio(id).filter(x => !x[1]).forEach(x => pend.push([ESTAGIOS.find(e=>e.id===id).n, x[0]])));
+  r.append(h2(5), el("p",null,"Itens ainda não preenchidos, listados para orientar as próximas rodadas do estudo (a SSM é um processo iterativo)."));
+  if (pend.length) r.append(tituloTab("Pendências por estágio"),
+    el("table",null, el("thead",null, el("tr",null, el("th",null,"Estágio"), el("th",null,"Item"))),
+      el("tbody",null, pend.map(([n,t]) => el("tr",null, el("td",null,String(n)), el("td",null,t))))));
+  else r.append(el("p",null,"Não há pendências nos estágios disponíveis."));
+
+  // 7. Glossário
+  r.append(h2(6), el("dl",{class:"glossario"}, GLOSSARIO.map(([t,d]) => [el("dt",null,t), el("dd",null,d)])));
+
+  // 8. Referências
+  r.append(h2(7),
+    el("p",null,"CHECKLAND, P. ", el("em",null,"Systems Thinking, Systems Practice"), ". Chichester: Wiley, 1981."),
+    el("p",null,"CHECKLAND, P.; SCHOLES, J. ", el("em",null,"Soft Systems Methodology in Action"), ". Chichester: Wiley, 1990."),
+    el("p",null,"CHECKLAND, P.; POULTER, J. ", el("em",null,"Learning for Action: a short definitive account of Soft Systems Methodology and its use for practitioners, teachers and students"), ". Chichester: Wiley, 2006."));
+  r.append(el("div",{class:"rodape-rel"}, "Relatório gerado em " + hoje + " pelo Guia SSM, versão " + VERSAO_APP + ". Processamento realizado inteiramente no navegador do usuário."));
+  return r;
+}
+
+const GLOSSARIO = [
+  ["SSM (Soft Systems Methodology)","Método de Peter Checkland para estruturar situações-problema em que há visões diferentes entre as pessoas envolvidas."],
+  ["Situação-problema","A situação real que incomoda, ainda sem um “problema” definido."],
+  ["Figura rica","Desenho livre da situação, com pessoas, processos, preocupações e conflitos."],
+  ["Análises 1, 2 e 3","Análise da intervenção (quem estuda e para quem), do sistema social (papéis, normas e valores) e do sistema político (poder)."],
+  ["Sistema relevante","Um sistema imaginado que, segundo certa visão, ajudaria a entender ou melhorar a situação."],
+  ["Definição-raiz","Frase precisa que descreve um sistema relevante: o que ele faz, como, para quê e segundo qual visão."],
+  ["PQR","Roteiro da definição-raiz: fazer P, por meio de Q, a fim de R."],
+  ["CATWOE","Lista de conferência: Clientes, Atores, Transformação, Visão de mundo (W), Donos (O) e Restrições do ambiente (E)."],
+  ["Weltanschauung (W)","Palavra alemã para “visão de mundo”: a crença que faz a transformação ter sentido."],
+  ["3E","Critérios de desempenho: eficácia (funciona?), eficiência (com poucos recursos?) e efetividade (atende ao propósito maior?)."],
+  ["Modelo conceitual","Conjunto de atividades necessárias para realizar a definição-raiz, ligadas por dependências lógicas."],
+  ["Mudança desejável e viável","Mudança que faz sentido segundo os modelos (desejável) e é aceitável para as pessoas envolvidas (viável)."]
+];
+function glossario(){
+  return el("section",{class:"cartao"}, el("h2",null,"Glossário"),
+    el("dl",{class:"glossario"}, GLOSSARIO.map(([t,d]) => [el("dt",null,t), el("dd",null,d)])));
+}
+
+/* =====================================================================
+   ARQUIVO: SALVAR / ABRIR / VALIDAR
+   ===================================================================== */
+function validar(d){
+  if (!d || d.formato !== "guia-ssm") throw new Error("este arquivo não foi criado pelo Guia SSM.");
+  const txt = v => typeof v === "string" ? v : "";
+  const base = novoEstudo();
+  const es = d.estudo || {}, e1 = d.e1 || {}, e2 = d.e2 || {}, e3 = d.e3 || {};
+  base.estudo = {titulo:txt(es.titulo), instituicao:txt(es.instituicao), versaoRelatorio:txt(es.versaoRelatorio) || "1.0"};
+  base.e1 = {descricao:txt(e1.descricao), preocupacoes:txt(e1.preocupacoes), conflitos:txt(e1.conflitos), fontes:txt(e1.fontes),
+    atores: Array.isArray(e1.atores) ? e1.atores.map(a => ({papel:txt(a && a.papel), interesse:txt(a && a.interesse)})) : []};
+  Object.keys(base.e2).forEach(k => { if (k !== "imagem") base.e2[k] = txt(e2[k]); });
+  base.e2.imagem = (typeof e2.imagem === "string" && /^data:image\/(png|jpe?g|webp|gif|svg\+xml)[;,]/.test(e2.imagem)) ? e2.imagem : null;
+  if (Array.isArray(e3.perspectivas) && e3.perspectivas.length){
+    base.e3.perspectivas = e3.perspectivas.map((x,i) => {
+      x = x || {};
+      const p = novaPerspectiva(txt(x.nome) || "Perspectiva " + (i+1));
+      if (typeof x.id === "string" && x.id) p.id = x.id;
+      CHAVES3.forEach(k => p[k] = txt(x[k]));
+      p.defManual = typeof x.defManual === "string" ? x.defManual : null;
+      p.defBase = typeof x.defBase === "string" ? x.defBase : null;
+      return p;
+    });
+    base.e3.ativa = base.e3.perspectivas.some(p => p.id === e3.ativa) ? e3.ativa : base.e3.perspectivas[0].id;
+  }
+  return base;
+}
+$("btnSalvar").addEventListener("click", () => {
+  const dados = Object.assign({}, estado, preenchido(autor) ? {autor: autor} : {});
+  const blob = new Blob([JSON.stringify(dados, null, 2)], {type:"application/json"});
+  const nome = (estado.estudo.titulo || "estudo-ssm").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-zA-Z0-9]+/g,"-").replace(/^-|-$/g,"").toLowerCase().slice(0,50) || "estudo-ssm";
+  const a = el("a",{href:URL.createObjectURL(blob), download: nome + ".ssm.json"});
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+});
+function confirmaTroca(msg){
+  return perguntar(msg + "\n\nO estudo atual será substituído. Se quiser mantê-lo, cancele e use “Salvar arquivo” antes.", {ok:"Continuar"});
+}
+$("btnAbrir").addEventListener("click", () => { $("arquivo").value = ""; $("arquivo").click(); });
+$("arquivo").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  if (!await confirmaTroca("Abrir o arquivo “" + f.name + "”?")) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try { const d = JSON.parse(r.result); estado = validar(d); autor = typeof d.autor === "string" ? d.autor : ""; guardarLocal(); irPara("inicio"); notificar("Arquivo “" + f.name + "” aberto."); }
+    catch(err){ avisar("Não foi possível abrir o arquivo: " + err.message); }
+  };
+  r.readAsText(f, "utf-8");
+});
+function estudoVazio(){
+  return !preenchido(estado.estudo.titulo) && !preenchido(estado.estudo.instituicao) && !preenchido(autor) &&
+    ["e1","e2","e3"].every(id => situacao(id) === "vazio") && estado.e3.perspectivas.length <= 1;
+}
+$("btnNovo").addEventListener("click", async () => {
+  if (estudoVazio()){ irPara("e1"); notificar("O estudo já está em branco, pronto para preencher. Comece pelo Estágio 1, abaixo."); return; }
+  if (!await confirmaTroca("Resetar o estudo? Todos os campos serão apagados e você voltará ao Estágio 1.")) return;
+  estado = novoEstudo(); autor = ""; guardarLocal(); irPara("e1"); notificar("Estudo resetado. Comece pelo Estágio 1, abaixo.");
+});
+$("btnExemplo").addEventListener("click", async () => { if (!await confirmaTroca("Carregar o exemplo fictício?")) return; estado = exemplo(); autor = ""; guardarLocal(); irPara("inicio"); notificar("Exemplo fictício carregado. Navegue pelos estágios no menu à esquerda."); });
+$("btnApagar").addEventListener("click", async () => {
+  if (!await perguntar("Apagar o estudo guardado neste navegador?\n\nIsso remove a cópia automática deste computador. Arquivos que você salvou não são afetados.", {ok:"Apagar", perigo:true})) return;
+  try { localStorage.removeItem(CHAVE_LOCAL); } catch(e){}
+  clearTimeout(timerGuarda);
+  estado = novoEstudo(); autor = ""; irPara("inicio");
+  const a = $("avisoLocal"); a.className = "aviso-local"; a.textContent = "Dados apagados deste navegador. O que você digitar a partir de agora volta a ser guardado automaticamente (só neste computador).";
+});
+
+/* =====================================================================
+   EXEMPLO FICTÍCIO
+   ===================================================================== */
+function figuraExemplo(){
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620" font-family="Comic Sans MS, Segoe Print, cursive" font-size="20">
+  <rect width="1000" height="620" fill="#fffdf6"/>
+  <text x="500" y="40" text-anchor="middle" font-size="26" font-weight="bold">Restaurante Universitário — Universidade do Vale Imaginário (fictício)</text>
+  <g stroke="#333" stroke-width="3" fill="none">
+    <rect x="390" y="230" width="220" height="140" rx="12" fill="#e8f0f8"/>
+    <path d="M410 230 L500 180 L590 230"/>
+  </g>
+  <defs><g id="b"><circle cx="0" cy="0" r="14"/><path d="M0 14 L0 50 M-18 28 L18 28 M0 50 L-14 76 M0 50 L14 76"/></g></defs>
+  <text x="500" y="295" text-anchor="middle" font-weight="bold">Restaurante</text>
+  <text x="500" y="322" text-anchor="middle" font-size="16">equipe + empresa terceirizada</text>
+  <g stroke="#333" stroke-width="3" fill="none">
+    <use href="#b" x="90" y="300"/><use href="#b" x="130" y="300"/><use href="#b" x="170" y="300"/><use href="#b" x="210" y="300"/><use href="#b" x="250" y="300"/><use href="#b" x="290" y="300"/>
+  </g>
+  <text x="190" y="410" text-anchor="middle">Estudantes (fila de 40 min)</text>
+  <rect x="70" y="208" width="240" height="38" rx="19" fill="#fff" stroke="#c2410c" stroke-width="2"/>
+  <text x="190" y="232" text-anchor="middle" fill="#c2410c">“Vou perder a aula!”</text>
+  <g stroke="#333" stroke-width="3" fill="none"><use href="#b" x="800" y="140"/><use href="#b" x="850" y="140"/></g>
+  <text x="825" y="250" text-anchor="middle">Gestão administrativa</text>
+  <rect x="700" y="60" width="250" height="44" rx="20" fill="#fff" stroke="#334155" stroke-width="2"/>
+  <text x="825" y="89" text-anchor="middle" fill="#334155">“Precisamos cortar custos”</text>
+  <g stroke="#333" stroke-width="3" fill="none"><use href="#b" x="800" y="440"/><use href="#b" x="850" y="440"/></g>
+  <text x="825" y="550" text-anchor="middle">Comissão de sustentabilidade</text>
+  <rect x="690" y="575" width="270" height="36" rx="18" fill="#fff" stroke="#15803d" stroke-width="2"/>
+  <text x="825" y="600" text-anchor="middle" fill="#15803d">“Quanta comida no lixo!”</text>
+  <g stroke="#a12626" stroke-width="5"><path d="M640 170 L700 220 M700 170 L640 220"/></g>
+  <text x="670" y="150" text-anchor="middle" fill="#a12626" font-size="16">conflito</text>
+  <path d="M330 330 L385 300" stroke="#333" stroke-width="2" marker-end="url(#s)"/>
+  <path d="M615 330 L760 470" stroke="#333" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="720" y="380" fill="#555" font-size="16">sobras</text>
+  <rect x="420" y="430" width="160" height="60" fill="#f3e8d7" stroke="#8a5a00" stroke-width="2"/>
+  <text x="500" y="466" text-anchor="middle" fill="#8a5a00" font-size="17">Orçamento limitado</text>
+  <defs><marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#333"/></marker></defs>
+</svg>`;
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+function exemplo(){
+  const mk = (nome, v) => Object.assign(novaPerspectiva(nome), v);
+  const ps = [
+    mk("Visão dos estudantes", {P:"oferecer refeições nutritivas a preço acessível", Q:"um cardápio planejado e um atendimento ágil",
+      R:"garantir a permanência dos estudantes na universidade", C:"estudantes, especialmente os de baixa renda", A:"equipe do restaurante e empresa terceirizada",
+      Tin:"estudantes com necessidade de alimentação durante o dia de estudos", Tout:"estudantes alimentados adequadamente e a tempo das aulas",
+      W:"a alimentação faz parte da política de permanência estudantil", O:"reitoria da universidade",
+      E:"orçamento anual limitado, normas sanitárias e espaço físico do refeitório",
+      efic:"percentual de estudantes atendidos com refeição adequada", eficie:"tempo médio de fila e custo por refeição", efetiv:"redução da evasão de estudantes de baixa renda"}),
+    mk("Visão da gestão administrativa", {P:"operar o restaurante dentro do orçamento previsto", Q:"um contrato de terceirização com metas de custo e de qualidade",
+      R:"equilibrar as contas da universidade sem cortar serviços essenciais", C:"administração central e, indiretamente, toda a comunidade universitária",
+      A:"setor de contratos e empresa terceirizada", Tin:"serviço de alimentação com custos sem controle", Tout:"serviço de alimentação com custos controlados e previsíveis",
+      W:"um serviço público deve usar os recursos com a máxima economia", O:"conselho universitário", E:"lei de licitações, teto orçamentário e variação do preço dos alimentos"}),
+    mk("Visão da comissão de sustentabilidade", {P:"reduzir o desperdício de alimentos no restaurante", Q:"planejamento de porções, compostagem e compra de agricultores locais",
+      R:"diminuir o impacto ambiental do campus", C:"comunidade universitária e moradores do entorno",
+      A:"equipe do restaurante, comissão de sustentabilidade e estudantes voluntários", Tin:"alimentos que seriam descartados como lixo",
+      Tout:"alimentos aproveitados ou transformados em adubo", W:"a universidade deve ser exemplo de consumo responsável", O:"reitoria da universidade",
+      E:"hábitos alimentares da comunidade, normas sanitárias e logística de coleta"})];
+  return {formato:"guia-ssm", versao:2,
+    estudo:{titulo:"Restaurante universitário da Universidade do Vale Imaginário (exemplo fictício)", instituicao:"Universidade do Vale Imaginário (fictícia)", versaoRelatorio:"1.0"},
+    e1:{descricao:"As filas no almoço passam de 40 minutos e muitos estudantes chegam atrasados às aulas da tarde. Ao mesmo tempo, sobra muita comida no fim do dia, que vai para o lixo. A administração precisa reduzir custos porque o orçamento do próximo ano será menor, e a empresa terceirizada afirma que já opera no limite.",
+      atores:[{papel:"Estudantes",interesse:"Comer bem, barato e a tempo das aulas"},{papel:"Gestão administrativa",interesse:"Cumprir o orçamento e o contrato"},
+        {papel:"Equipe do restaurante e empresa terceirizada",interesse:"Manter o contrato viável e o trabalho organizado"},{papel:"Comissão de sustentabilidade",interesse:"Reduzir o desperdício e o impacto ambiental"},
+        {papel:"Nutricionista do restaurante",interesse:"Garantir cardápio equilibrado e seguro"}],
+      preocupacoes:"Estudantes perdem o início das aulas da tarde.\nGestão teme estourar o orçamento.\nComissão vê toneladas de comida descartadas por mês.\nEmpresa terceirizada diz que não há margem para mais funcionários.",
+      conflitos:"Reduzir custos (gestão) × ampliar horário e cardápio (estudantes).\nProduzir menos para desperdiçar menos (comissão) × risco de faltar comida no fim da fila (estudantes).",
+      fontes:"Observação das filas em cinco dias; conversas com a equipe do restaurante e com a representação estudantil; relatório de custos do último ano; pesagem das sobras por uma semana."},
+    e2:{imagem:figuraExemplo(), legenda:"Figura rica do restaurante universitário, elaborada em oficina com estudantes e equipe (exemplo fictício)",
+      a1cliente:"pró-reitoria de assuntos estudantis", a1solucionador:"grupo de trabalho de engenharia de produção",
+      a1donos:"estudantes, gestão administrativa, equipe do restaurante e empresa terceirizada, comissão de sustentabilidade",
+      a2papeis:"nutricionista, fiscal do contrato, representante estudantil, coordenador da comissão de sustentabilidade",
+      a2normas:"o fiscal do contrato deve cobrar metas de custo; o representante estudantil deve levar as queixas ao conselho; a nutricionista deve aprovar todo cardápio",
+      a2valores:"bom gestor é quem não estoura o orçamento; bom restaurante é o que não deixa ninguém sem almoço; boa universidade é a que dá o exemplo ambiental",
+      a3poder:"a gestão controla o orçamento e o contrato; os estudantes têm capacidade de mobilização e voz no conselho; a comissão tem prestígio e dados de desperdício",
+      a3uso:"reajustes do contrato só passam com apoio da representação estudantil no conselho; a comissão usa os dados de pesagem para pressionar por mudanças"},
+    e3:{perspectivas:ps, ativa:ps[0].id}};
+}
+
+/* =====================================================================
+   INÍCIO
+   ===================================================================== */
+const guardado = lerLocal();
+if (guardado){ estado = guardado; }
+irPara("inicio");
+</script>
+</body>
+</html>
