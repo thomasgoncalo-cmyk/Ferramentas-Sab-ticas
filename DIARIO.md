@@ -131,7 +131,26 @@
   professor; a autoria fica só no Início (faixa + cartão "Autores e textos
   originais") e, no relatório, nas linhas "Proposto por" e nas referências.
 
+**Etapa C feita (08h30–)**
+- Estágio 6 (mudanças) em 3 passos: candidatas vindas do Estágio 5 (botão
+  "Transformar em mudança", com origem preenchida); cartão por mudança com
+  descrição, origem, tipo (estrutura/processo/atitude), desejável? e
+  viável? (sim/talvez/não + justificativa) e situação calculada
+  (aprovada / em debate / descartada); resumo. "Acomodação" no Saiba mais.
+- Estágio 7 (ação): ações por mudança aprovada (o quê, quem por papel,
+  prazo) e tabela "Plano de ação".
+- Relatório completo com os 7 estágios; exemplo fictício completo (5
+  mudanças: 3 aprovadas, 1 em debate, 1 descartada; 4 ações).
+- Ajuste: conteúdo não alarga a tela em janelas estreitas.
+- Testes: 79/79.
+- `registro/`: descrição técnica, linguagem, campo de aplicação e tipo de
+  programa (descrições; códigos a escolher com o NIT), data de criação,
+  hash SHA-512 do código-fonte e da pasta, e script `gerar-hash.sh` para
+  recalcular.
+
 **Falta**
+- Teste final do professor.
 - Enviar ao GitHub (acesso de escrita negado nesta sessão).
-- Etapa C: estágios 6 (mudanças, a partir das candidatas do Estágio 5) e
-  7 (ação), revisão final e `/registro` para o INPI.
+- Com o NIT: titularidade, criadores e códigos do INPI; recalcular o hash
+  se algo mudar depois do teste.
+- v3: editor de figura rica.

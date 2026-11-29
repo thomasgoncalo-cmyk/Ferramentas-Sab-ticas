@@ -29,6 +29,7 @@
   header button.perigo{color:#ffd6d6;border-color:rgba(255,180,180,.5)}
   .aviso-local{background:#eef5ec;border-bottom:1px solid #cfe3c9;color:#245b1d;font-size:.85rem;padding:6px 20px}
   .aviso-local.erro{background:var(--aviso-fundo);color:var(--aviso);border-color:#f0d58c}
+  #conteudo{min-width:0}
   .layout{display:grid;grid-template-columns:240px 1fr;gap:18px;max-width:1280px;margin:0 auto;padding:18px}
   @media (max-width:820px){.layout{grid-template-columns:170px 1fr;gap:10px;padding:10px} nav button{padding:7px 6px;font-size:.9rem} .breve-txt{display:none}}
   .modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
@@ -138,6 +139,19 @@
   .cont-sim{border-top-color:#1f9d55} .cont-parte{border-top-color:#e0a800} .cont-nao{border-top-color:#c2410c}
   #relatorio .tab-comp{font-size:9pt}
   #relatorio .bloco-fig img{max-height:16cm}
+  .cand{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--borda);border-left:4px solid #e0a800;border-radius:8px;padding:8px 12px;margin:8px 0;background:#fff}
+  .cand > div{flex:1;margin-right:10px}
+  .cand-sub{display:block;color:var(--suave);font-size:.88rem}
+  .cand-ok{color:#1d6b38;font-size:.88rem;white-space:nowrap}
+  @media (max-width:640px){.cand{flex-direction:column;align-items:flex-start} .cand button{margin-top:6px}}
+  .sel{font:inherit;padding:6px 8px;border:1px solid var(--borda);border-radius:6px;background:#fff;max-width:100%;width:100%}
+  .sit{font-size:.8rem;border-radius:12px;padding:2px 10px;margin-left:10px;background:#eef0f3;color:#4b5563;white-space:nowrap}
+  .sit-aprovada{background:#e3f5e9;color:#1d6b38} .sit-debate{background:#fff4d6;color:#8a5a00} .sit-descartada{background:#fde8e1;color:#a12626}
+  .campo.mud-aprovada{border-left-color:#1f9d55} .campo.mud-debate{border-left-color:#e0a800} .campo.mud-descartada{border-left-color:#c2410c} .campo.mud-aberta{border-left-color:#9aa5b4}
+  .mud textarea{margin-top:4px}
+  .acao{background:#fff;border:1px solid var(--borda);border-radius:8px;padding:8px 12px;margin:8px 0 8px 36px}
+  .acao-cab{display:flex;justify-content:space-between;align-items:center}
+  @media (max-width:640px){.acao{margin-left:0}}
   .linha-ator{display:grid;grid-template-columns:1fr 1.6fr auto;gap:10px;margin-bottom:10px;align-items:start}
   details.saiba ul{margin:4px 0 4px 18px;padding:0}
   .figura-box{border:2px dashed var(--borda);border-radius:10px;padding:14px;text-align:center;background:#fbfcfe}
@@ -242,7 +256,7 @@ window.onerror = function(msg, arq, linha){
 </script>
 <script>
 "use strict";
-const VERSAO_APP = "2.0 (etapa B)";
+const VERSAO_APP = "2.0";
 const CHAVE_LOCAL = "guia-ssm-estudo";
 
 /* =====================================================================
@@ -354,9 +368,9 @@ const ESTAGIOS = [
    explica:"Para cada definição-raiz, você lista as atividades mínimas (em geral, de 5 a 9) que um sistema precisaria fazer para ser exatamente o que a definição diz, e indica quais dependem de quais. O guia desenha o modelo sozinho."},
   {id:"e5", n:5, titulo:"Comparação dos modelos com a realidade", curto:"Comparação",
    explica:"Cada atividade do modelo conceitual é colocada ao lado do que acontece no mundo real: existe? como é feita? por quem? como é avaliada? As diferenças alimentam o debate sobre mudanças."},
-  {id:"e6", n:6, titulo:"Mudanças desejáveis e viáveis", curto:"Mudanças", breve:"Etapa C",
+  {id:"e6", n:6, titulo:"Mudanças desejáveis e viáveis", curto:"Mudanças",
    explica:"Do debate surgem mudanças, que precisam ser ao mesmo tempo sistemicamente desejáveis (fazem sentido pelos modelos) e culturalmente viáveis (aceitáveis para as pessoas envolvidas)."},
-  {id:"e7", n:7, titulo:"Ações para melhorar a situação", curto:"Ação", breve:"Etapa C",
+  {id:"e7", n:7, titulo:"Ações para melhorar a situação", curto:"Ação",
    explica:"As mudanças aceitas viram um plano de ação: o quê, quem (por papel) e até quando."}
 ];
 
@@ -378,7 +392,9 @@ function novoEstudo(){
     e2:{imagem:null, legenda:"", a1cliente:"", a1solucionador:"", a1donos:"", a2papeis:"", a2normas:"", a2valores:"", a3poder:"", a3uso:""},
     e3:{perspectivas:[p], ativa:p.id},
     e4:{modelos:{}},
-    e5:{comp:{}}};
+    e5:{comp:{}},
+    e6:{mudancas:[]},
+    e7:{acoes:[]}};
 }
 let estado = novoEstudo();
 let autor = "";            // NUNCA vai para a guarda automática
@@ -457,6 +473,24 @@ function itensEstagio(id){
     estado.e3.perspectivas.forEach(p => { const itens = itensComparacao(p), m = lerModelo(p);
       if (!m || !m.atividades.length){ it.push([p.nome + " — comparação (falta o modelo do Estágio 4)", false]); return; }
       itens.forEach(x => { const r = compDe(p, x.id, false); it.push([p.nome + " — atividade " + x.rot + ": existe no mundo real?", !!(r && r.existe)]); }); });
+    return it;
+  }
+  if (id === "e6"){
+    const muds = estado.e6.mudancas;
+    if (!muds.length) return [["Pelo menos uma mudança proposta", false]];
+    const it = [];
+    muds.forEach((m, i) => { it.push(["Mudança " + (i+1) + " — descrição", preenchido(m.descricao)]);
+      it.push(["Mudança " + (i+1) + " — é desejável?", !!m.desejavel]); it.push(["Mudança " + (i+1) + " — é viável?", !!m.viavel]); });
+    return it;
+  }
+  if (id === "e7"){
+    const aprov = mudancasAprovadas();
+    if (!aprov.length) return [["Pelo menos uma mudança aprovada no Estágio 6", false]];
+    const it = [];
+    aprov.forEach((m, i) => { const acoes = estado.e7.acoes.filter(a => a.mudanca === m.id);
+      it.push(["Mudança aprovada " + (i+1) + " — pelo menos uma ação", acoes.length > 0]);
+      acoes.forEach((a, k) => { const n = (i+1) + "." + (k+1);
+        it.push(["Ação " + n + " — o que será feito", preenchido(a.oque)]); it.push(["Ação " + n + " — responsável", preenchido(a.quem)]); it.push(["Ação " + n + " — prazo", preenchido(a.prazo)]); }); });
     return it;
   }
   return [];
@@ -577,6 +611,8 @@ function desenharPagina(){
   else if (pagina === "e3") paginaE3(c);
   else if (pagina === "e4") paginaE4(c);
   else if (pagina === "e5") paginaE5(c);
+  else if (pagina === "e6") paginaE6(c);
+  else if (pagina === "e7") paginaE7(c);
   else if (pagina === "relatorio") paginaRelatorio(c);
   else paginaEmBreve(c, ESTAGIOS.find(e => e.id === pagina));
   if (pagina === "relatorio") c.insertBefore(navegacaoPassos(pagina), c.querySelector("#relatorio"));
@@ -1259,6 +1295,201 @@ function relatorioE4E5(r, h2, iCap4, iCap5, novaFig, tituloTab, texto){
 }
 
 /* =====================================================================
+   ESTÁGIO 6 — MUDANÇAS DESEJÁVEIS E VIÁVEIS
+   ===================================================================== */
+let contMud = 1;
+function novaMudanca(descricao, origem){
+  return {id:"m" + Date.now().toString(36) + (contMud++), descricao: descricao || "", origem: origem || "", tipo:"",
+    desejavel:"", justDes:"", viavel:"", justVia:""};
+}
+const OPC_SNT = [["","— escolha —"],["sim","Sim"],["talvez","Talvez"],["nao","Não"]];
+const ROT_SNT = {sim:"Sim", talvez:"Talvez", nao:"Não", "":"—"};
+const TIPOS_MUD = [["","— opcional —"],["estrutura","Estrutura (organização, responsabilidades, contratos)"],["processo","Processo (como as coisas são feitas)"],["atitude","Atitude (expectativas, comportamentos, cultura)"]];
+const ROT_TIPO = {estrutura:"Estrutura", processo:"Processo", atitude:"Atitude", "":"—"};
+/* Situação de uma mudança a partir das duas respostas */
+function situacaoMudanca(m){
+  if (m.desejavel === "nao" || m.viavel === "nao") return "descartada";
+  if (m.desejavel === "sim" && m.viavel === "sim") return "aprovada";
+  if (!m.desejavel || !m.viavel) return "aberta";
+  return "debate";
+}
+const ROT_SIT = {aprovada:"Aprovada — segue para o Estágio 7", debate:"Em debate", descartada:"Descartada", aberta:"Falta avaliar"};
+/* Lista de origens possíveis: cada atividade comparada no Estágio 5 */
+function origensPossiveis(){
+  const r = [];
+  estado.e3.perspectivas.forEach(p => itensComparacao(p).forEach(it => {
+    const c = compDe(p, it.id, false);
+    r.push({valor: p.id + "|" + it.id, rotulo: (p.nome || "Perspectiva") + " — " + it.rot + ". " + (limpa(it.texto) || "(sem texto)"),
+      candidata: !!(c && (c.existe === "parte" || c.existe === "nao")), comentario: c ? c.comentario : "", existe: c ? c.existe : ""});
+  }));
+  return r;
+}
+function rotuloOrigem(v){
+  if (v === "debate") return "Debate entre os participantes";
+  const o = origensPossiveis().find(x => x.valor === v);
+  return o ? o.rotulo : "—";
+}
+function paginaE6(c){
+  const est = ESTAGIOS[5];
+  const corpo = el("div");
+  function desenhar(){
+    corpo.innerHTML = "";
+    const muds = estado.e6.mudancas, origens = origensPossiveis(), cand = origens.filter(o => o.candidata);
+    const jaUsadas = muds.map(m => m.origem);
+    // passo 1
+    const p1 = passo(1, "Ponto de partida: o que a comparação revelou", "Estas são as atividades que, no Estágio 5, “não existem” ou existem “em parte” no mundo real, em todas as perspectivas. Transforme as que merecem debate em propostas de mudança.", false, true);
+    if (!cand.length) p1.append(el("div",{class:"avisos"},"Ainda não há candidatas. Elas aparecem quando, no Estágio 5, alguma atividade é marcada como “Não” ou “Em parte”. Você também pode criar mudanças livremente no passo 2."));
+    else p1.append(el("div",{id:"listaCand"}, cand.map(o => el("div",{class:"cand"},
+      el("div",null, el("strong",null, o.rotulo), el("span",{class:"cand-sub"}, ROT_EXISTE[o.existe] + (preenchido(o.comentario) ? " · " + o.comentario.trim() : ""))),
+      jaUsadas.indexOf(o.valor) >= 0 ? el("span",{class:"cand-ok"},"✔ já virou mudança")
+        : el("button",{class:"primario", onclick:()=>{ estado.e6.mudancas.push(novaMudanca(preenchido(o.comentario) ? o.comentario.trim() : "", o.valor)); alterou(); desenhar();
+            const ult = corpo.querySelectorAll(".mud-desc"); if (ult.length) ult[ult.length-1].focus(); }}, "Transformar em mudança")))));
+    // passo 2
+    const p2 = passo(2, "Avalie cada proposta de mudança", "Uma mudança só segue adiante se for, ao mesmo tempo, desejável (faz sentido segundo os modelos) e viável (as pessoas envolvidas aceitam, naquela cultura e naquele momento).", false, true);
+    p2.append(el("details",{class:"saiba"}, el("summary",null,"Saiba mais — desejável e viável"),
+      el("div",null,
+        el("p",null, el("strong",null,"Sistemicamente desejável: "), "a mudança faz sentido à luz dos modelos conceituais? Ela preenche uma lacuna que a comparação mostrou?"),
+        el("p",null, el("strong",null,"Culturalmente viável: "), "as pessoas envolvidas, com seus papéis, normas, valores e relações de poder (Análises 2 e 3 do Estágio 2), aceitariam essa mudança agora?"),
+        el("p",null,"Na SSM, o objetivo não é o consenso total, e sim uma ", el("strong",null,"acomodação"), ": um arranjo com o qual pessoas de visões diferentes conseguem conviver e agir."),
+        el("p",null, el("strong",null,"Tipos de mudança: "), "de estrutura (organização, contratos), de processo (como se faz) ou de atitude (expectativas e comportamentos)."),
+        el("p",null, el("strong",null,"Erro comum: "), "aprovar tudo o que é desejável sem perguntar se é viável — ou descartar uma boa ideia sem registrar a justificativa, que é material para o próximo ciclo."))));
+    if (!muds.length) p2.append(el("p",{class:"dica"},"Nenhuma mudança ainda. Use os botões do passo 1 ou “+ Mudança”."));
+    muds.forEach((m, i) => {
+      const sit = el("span",{class:"sit sit-" + situacaoMudanca(m)}, ROT_SIT[situacaoMudanca(m)]);
+      const cartao = el("div",{class:"campo mud mud-" + situacaoMudanca(m)});
+      const atualizaSit = () => { const s = situacaoMudanca(m); sit.className = "sit sit-" + s; sit.textContent = ROT_SIT[s]; cartao.className = "campo mud mud-" + s; atualizarResumo(); };
+      const desc = el("textarea",{rows:2, class:"mud-desc", placeholder:"Ex.: abrir uma segunda linha de serviço no horário de pico", "aria-label":"Descrição da mudança " + (i+1)});
+      desc.value = m.descricao; desc.addEventListener("input", () => { m.descricao = desc.value; alterou(); atualizarResumo(); });
+      const sOrig = el("select",{class:"sel", "aria-label":"Origem da mudança " + (i+1)},
+        el("option",{value:""},"— escolha —"), el("option",{value:"debate"},"Debate entre os participantes"),
+        origens.map(o => el("option",{value:o.valor}, o.rotulo)));
+      sOrig.value = m.origem; sOrig.addEventListener("change", () => { m.origem = sOrig.value; alterou(); });
+      const sTipo = el("select",{class:"sel", "aria-label":"Tipo da mudança " + (i+1)}, TIPOS_MUD.map(([v,t]) => el("option",{value:v}, t)));
+      sTipo.value = m.tipo; sTipo.addEventListener("change", () => { m.tipo = sTipo.value; alterou(); });
+      const julgamento = (campo, just, titulo, pergunta, ex) => {
+        const sel = el("select",{class:"sel sel-" + campo, "aria-label":titulo + " — mudança " + (i+1)}, OPC_SNT.map(([v,t]) => el("option",{value:v}, t)));
+        sel.value = m[campo]; sel.addEventListener("change", () => { m[campo] = sel.value; alterou(); atualizaSit(); });
+        const ta = el("textarea",{rows:3, placeholder:ex, "aria-label":"Justificativa — " + titulo}); ta.value = m[just];
+        ta.addEventListener("input", () => { m[just] = ta.value; alterou(); });
+        return el("div",{class:"comp-campo"}, el("label",{class:"rotulo"}, titulo, el("span",{class:"pergunta"}, pergunta)), sel, el("div",{style:"margin-top:6px"}, ta));
+      };
+      cartao.append(
+        el("div",{class:"comp-tit"}, el("span",{class:"ativ-num"}, String(i+1)), el("strong",null,"Mudança " + (i+1)), sit,
+          el("button",{class:"perigo", style:"margin-left:auto", onclick:async()=>{
+            if (!await perguntar("Remover esta mudança? As ações ligadas a ela no Estágio 7 também serão removidas.",{ok:"Remover",perigo:true})) return;
+            estado.e7.acoes = estado.e7.acoes.filter(a => a.mudanca !== m.id); estado.e6.mudancas.splice(i,1); alterou(); desenhar(); }},"Remover")),
+        el("label",{class:"rotulo"},"O que mudar?", el("span",{class:"pergunta"},"Descreva a mudança proposta em uma ou duas frases.")), desc,
+        el("div",{class:"grade2"},
+          el("div",{class:"comp-campo"}, el("label",{class:"rotulo"},"De onde veio?", el("span",{class:"pergunta"},"A comparação (Estágio 5) que gerou a ideia.")), sOrig),
+          el("div",{class:"comp-campo"}, el("label",{class:"rotulo"},"Tipo de mudança", el("span",{class:"pergunta"},"Opcional.")), sTipo)),
+        el("div",{class:"grade2"},
+          julgamento("desejavel","justDes","É desejável?","Faz sentido segundo os modelos conceituais?","Por quê? Ex.: preenche a lacuna da atividade 5 do modelo dos estudantes."),
+          julgamento("viavel","justVia","É viável?","As pessoas envolvidas aceitariam, agora?","Por quê? Ex.: a empresa aceita se a universidade ajudar a escalonar horários.")));
+      p2.append(cartao);
+    });
+    p2.append(el("div",{class:"acoes"}, el("button",{class:"primario", id:"btnAddMud", onclick:()=>{ estado.e6.mudancas.push(novaMudanca("", "")); alterou(); desenhar();
+      const ult = corpo.querySelectorAll(".mud-desc"); if (ult.length) ult[ult.length-1].focus(); }}, "+ Mudança")));
+    // passo 3
+    const resumo = el("div",{id:"resumo6"});
+    function atualizarResumo(){
+      resumo.innerHTML = "";
+      const cont = {aprovada:0, debate:0, descartada:0, aberta:0};
+      muds.forEach(m => cont[situacaoMudanca(m)]++);
+      const aprov = muds.filter(m => situacaoMudanca(m) === "aprovada");
+      resumo.append(el("div",{class:"contagem"}, [["aprovada","Aprovadas","sim"],["debate","Em debate","parte"],["descartada","Descartadas","nao"],["aberta","Falta avaliar","vazio"]].map(([k,t,cl]) =>
+          el("div",{class:"cont-item cont-" + cl}, el("b",null,String(cont[k])), t))),
+        el("h3",null,"Aprovadas (seguem para o Estágio 7)"),
+        aprov.length ? el("ul",{id:"aprovadas"}, aprov.map(m => el("li",null, limpa(m.descricao) || "(sem descrição)")))
+          : el("p",{class:"dica"},"Nenhuma ainda. Uma mudança é aprovada quando é desejável E viável."));
+    }
+    const p3 = passo(3, "Resumo", "Mudanças em debate ou descartadas também ficam registradas: são material para a próxima volta do ciclo.");
+    p3.append(resumo);
+    corpo.append(el("section",{class:"cartao"}, p1), el("section",{class:"cartao"}, p2, p3));
+    atualizarResumo();
+  }
+  c.append(el("section",{class:"cartao"}, el("h2",null,"Estágio 6 — " + est.titulo), blocoExplica(est)), corpo);
+  desenhar();
+}
+
+/* =====================================================================
+   ESTÁGIO 7 — AÇÃO PARA MELHORAR A SITUAÇÃO
+   ===================================================================== */
+let contAcao = 1;
+function novaAcao(mudanca){ return {id:"x" + Date.now().toString(36) + (contAcao++), mudanca: mudanca, oque:"", quem:"", prazo:""}; }
+const mudancasAprovadas = () => estado.e6.mudancas.filter(m => situacaoMudanca(m) === "aprovada");
+function paginaE7(c){
+  const est = ESTAGIOS[6];
+  const corpo = el("div");
+  function desenhar(){
+    corpo.innerHTML = "";
+    const aprov = mudancasAprovadas();
+    const p1 = passo(1, "Mudanças aprovadas no Estágio 6", "Só entram aqui as mudanças marcadas como desejáveis E viáveis. Para cada uma, defina uma ou mais ações.", false, true);
+    if (!aprov.length){
+      p1.append(el("div",{class:"avisos"},"Ainda não há mudanças aprovadas. Volte ao ", el("a",{href:"#", onclick:(e)=>{ e.preventDefault(); irPara("e6"); }},"Estágio 6"), " e avalie as propostas."));
+      corpo.append(el("section",{class:"cartao"}, p1)); return;
+    }
+    aprov.forEach(m => {
+      const i = estado.e6.mudancas.indexOf(m), acoes = estado.e7.acoes.filter(a => a.mudanca === m.id);
+      const bloco = el("div",{class:"campo mud mud-aprovada"},
+        el("div",{class:"comp-tit"}, el("span",{class:"ativ-num"}, String(i+1)), el("strong",null, "Mudança " + (i+1) + ": " + (limpa(m.descricao) || "(sem descrição)"))),
+        el("p",{class:"dica", style:"margin:0 0 6px 36px"}, "Origem: " + rotuloOrigem(m.origem) + (m.tipo ? " · Tipo: " + ROT_TIPO[m.tipo] : "")));
+      if (!acoes.length) bloco.append(el("p",{class:"dica", style:"margin-left:36px"},"Nenhuma ação ainda."));
+      acoes.forEach((a, k) => {
+        const campo = (chave, rot, ph) => { const inp = el("input",{type:"text", placeholder:ph, "aria-label":rot + " — ação " + (k+1), class:"acao-" + chave}); inp.value = a[chave];
+          inp.addEventListener("input", () => { a[chave] = inp.value; alterou(); atualizarPlano(); });
+          return el("div",null, el("label",{class:"rotulo", style:"font-size:.9rem"}, rot), inp); };
+        bloco.append(el("div",{class:"acao"},
+          el("div",{class:"acao-cab"}, el("span",{class:"dep-rot"},"Ação " + (i+1) + "." + (k+1)),
+            el("button",{class:"perigo", onclick:()=>{ estado.e7.acoes = estado.e7.acoes.filter(x => x.id !== a.id); alterou(); desenhar(); }},"Remover")),
+          campo("oque","O que será feito?","Ex.: montar a segunda linha de serviço"),
+          el("div",{class:"grade2"}, campo("quem","Quem faz? (papel, nunca nome)","Ex.: empresa terceirizada"), campo("prazo","Até quando?","Ex.: março/2027"))));
+      });
+      bloco.append(el("div",{class:"acoes"}, el("button",{class:"btn-add-acao", onclick:()=>{ estado.e7.acoes.push(novaAcao(m.id)); alterou(); desenhar(); }},"+ Ação para esta mudança")));
+      p1.append(bloco);
+    });
+    const plano = el("div",{id:"plano7", class:"tabela-wrap"});
+    function atualizarPlano(){ plano.innerHTML = ""; plano.append(tabelaPlano()); }
+    const p2 = passo(2, "Plano de ação", "Resumo de todas as ações, pronto para o relatório.", false, true);
+    p2.append(plano, el("div",{class:"explica", style:"margin-top:12px"}, el("p",null, el("strong",null,"E depois? "), "Na SSM, agir muda a situação — e a nova situação pode ser estudada de novo, começando outro ciclo de aprendizagem a partir do Estágio 1.")));
+    corpo.append(el("section",{class:"cartao"}, p1), el("section",{class:"cartao"}, p2));
+    atualizarPlano();
+  }
+  c.append(el("section",{class:"cartao"}, el("h2",null,"Estágio 7 — " + est.titulo), blocoExplica(est),
+    el("details",{class:"saiba"}, el("summary",null,"Saiba mais — como escrever uma boa ação"),
+      el("div",null,
+        el("p",null,"Uma boa ação começa com um verbo, é concreta (dá para saber se foi feita) e tem um responsável e um prazo."),
+        el("p",null, el("strong",null,"Exemplo: "), "“Levantar os horários de pico das aulas com as coordenações de curso” — pró-reitoria de assuntos estudantis — fevereiro/2027."),
+        el("p",null, el("strong",null,"Erro comum: "), "ações vagas (“melhorar o atendimento”) ou com nomes de pessoas. Use o papel: “coordenação do curso”, não o nome de quem coordena.")))),
+    corpo);
+  desenhar();
+}
+function tabelaPlano(){
+  const aprov = mudancasAprovadas(), linhas = [];
+  aprov.forEach(m => { const i = estado.e6.mudancas.indexOf(m), acoes = estado.e7.acoes.filter(a => a.mudanca === m.id);
+    if (!acoes.length) linhas.push([String(i+1), limpa(m.descricao) || "—", "(sem ações)", "—", "—"]);
+    acoes.forEach((a, k) => linhas.push([(i+1) + "." + (k+1), k === 0 ? (limpa(m.descricao) || "—") : "", preenchido(a.oque) ? a.oque.trim() : "—", preenchido(a.quem) ? a.quem.trim() : "—", preenchido(a.prazo) ? a.prazo.trim() : "—"])); });
+  if (!linhas.length) return el("p",{class:"dica"},"Sem ações.");
+  return el("table",{id:"tabPlano"}, el("thead",null, el("tr",null, ["Nº","Mudança","Ação","Responsável (papel)","Prazo"].map(t => el("th",null,t)))),
+    el("tbody",null, linhas.map(l => el("tr",null, l.map(v => el("td",null,v))))));
+}
+/* ---- relatório: estágios 6 e 7 ---- */
+function relatorioE6E7(r, h2, iCap6, iCap7, tituloTab, texto){
+  const muds = estado.e6.mudancas;
+  r.append(h2(iCap6), el("p",{class:"explicacao"}, ESTAGIOS[5].explica), origemRel("e6"));
+  if (!muds.length) r.append(texto("", "Nenhuma mudança registrada."));
+  else r.append(tituloTab("Mudanças propostas e sua avaliação"),
+    el("table",{class:"tab-comp"}, el("thead",null, el("tr",null, ["Nº","Mudança","Origem","Tipo","Desejável?","Viável?","Situação"].map(t => el("th",null,t)))),
+      el("tbody",null, muds.map((m, i) => el("tr",null, el("td",null,String(i+1)), el("td",null, limpa(m.descricao) || "—"), el("td",null, rotuloOrigem(m.origem)),
+        el("td",null, ROT_TIPO[m.tipo || ""]),
+        el("td",null, ROT_SNT[m.desejavel || ""] + (preenchido(m.justDes) ? " — " + m.justDes.trim() : "")),
+        el("td",null, ROT_SNT[m.viavel || ""] + (preenchido(m.justVia) ? " — " + m.justVia.trim() : "")),
+        el("td",null, {aprovada:"Aprovada", debate:"Em debate", descartada:"Descartada", aberta:"Falta avaliar"}[situacaoMudanca(m)]))))));
+  r.append(h2(iCap7), el("p",{class:"explicacao"}, ESTAGIOS[6].explica), origemRel("e7"));
+  if (!mudancasAprovadas().length) r.append(texto("", "Nenhuma mudança aprovada; não há plano de ação."));
+  else r.append(tituloTab("Plano de ação"), tabelaPlano());
+}
+
+/* =====================================================================
    PÁGINA: ESTÁGIOS AINDA NÃO DISPONÍVEIS
    ===================================================================== */
 function paginaEmBreve(c, est){
@@ -1302,7 +1533,7 @@ function montarRelatorio(){
   const capitulos = [
     "Introdução", "Estágio 1 — " + ESTAGIOS[0].titulo, "Estágio 2 — " + ESTAGIOS[1].titulo,
     "Estágio 3 — " + ESTAGIOS[2].titulo, "Estágio 4 — " + ESTAGIOS[3].titulo, "Estágio 5 — " + ESTAGIOS[4].titulo,
-    "Estágios 6 e 7", "Quadro de pendências", "Glossário", "Referências"];
+    "Estágio 6 — " + ESTAGIOS[5].titulo, "Estágio 7 — " + ESTAGIOS[6].titulo, "Quadro de pendências", "Glossário", "Referências"];
   const h2 = i => el("h2",null, (i+1) + ". " + capitulos[i]);
 
   // Capa
@@ -1365,24 +1596,23 @@ function montarRelatorio(){
   // 5 e 6. Estágios 4 e 5
   relatorioE4E5(r, h2, 4, 5, () => ++nFig, tituloTab, texto);
 
-  // 7. Estágios 6 e 7
-  r.append(h2(6), el("p",null,"Os estágios a seguir ainda não estão disponíveis nesta versão da ferramenta e serão incluídos nas próximas versões do relatório:"),
-    el("ul",null, ESTAGIOS.slice(5).map(e => el("li",null, el("strong",null,"Estágio " + e.n + " — " + e.titulo + ": "), e.explica))));
+  // 7 e 8. Estágios 6 e 7
+  relatorioE6E7(r, h2, 6, 7, tituloTab, texto);
 
   // 6. Pendências
   const pend = [];
-  ["e1","e2","e3","e4","e5"].forEach(id => itensEstagio(id).filter(x => !x[1]).forEach(x => pend.push([ESTAGIOS.find(e=>e.id===id).n, x[0]])));
-  r.append(h2(7), el("p",null,"Itens ainda não preenchidos, listados para orientar as próximas rodadas do estudo (a SSM é um processo iterativo)."));
+  ["e1","e2","e3","e4","e5","e6","e7"].forEach(id => itensEstagio(id).filter(x => !x[1]).forEach(x => pend.push([ESTAGIOS.find(e=>e.id===id).n, x[0]])));
+  r.append(h2(8), el("p",null,"Itens ainda não preenchidos, listados para orientar as próximas rodadas do estudo (a SSM é um processo iterativo)."));
   if (pend.length) r.append(tituloTab("Pendências por estágio"),
     el("table",null, el("thead",null, el("tr",null, el("th",null,"Estágio"), el("th",null,"Item"))),
       el("tbody",null, pend.map(([n,t]) => el("tr",null, el("td",null,String(n)), el("td",null,t))))));
   else r.append(el("p",null,"Não há pendências nos estágios disponíveis."));
 
   // 7. Glossário
-  r.append(h2(8), el("dl",{class:"glossario"}, GLOSSARIO.map(([t,d]) => [el("dt",null,t), el("dd",null,d)])));
+  r.append(h2(9), el("dl",{class:"glossario"}, GLOSSARIO.map(([t,d]) => [el("dt",null,t), el("dd",null,d)])));
 
   // 8. Referências
-  r.append(h2(9),
+  r.append(h2(10),
     el("p",null,"A Soft Systems Methodology foi proposta por Peter Checkland (1972) e desenvolvida com colaboradores da Universidade de Lancaster. As fontes originais de cada elemento usado neste relatório são:"),
     el("ul",null, Object.keys(ORIGEM).map(e => ORIGEM[e].map(([o,k]) => el("li",null, o + " — " + REFS[k].curto))).reduce((a,b)=>a.concat(b),[])
       .filter((li,i,arr) => arr.findIndex(x => x.textContent === li.textContent) === i)),
@@ -1432,7 +1662,7 @@ const ORIGEM = {
   e3:[["Definição-raiz e CATWOE","catwoe1976"],["Fórmula PQR","lfa2006"],["Critérios 3E","ssma1990"]],
   e4:[["Modelos conceituais","stsp1981"],["Monitoramento e controle pelos 3E","ssma1990"],["Regra “7 ± 2”","miller1956"]],
   e5:[["Comparação modelo × mundo real","stsp1981"],["Questionamento ordenado","ssma1990"]],
-  e6:[["Mudanças desejáveis e viáveis","stsp1981"]],
+  e6:[["Mudanças desejáveis e viáveis","stsp1981"],["Acomodação entre visões","ssma1990"]],
   e7:[["Ação para melhorar a situação","stsp1981"]]
 };
 function origemRel(idEst){
@@ -1470,6 +1700,8 @@ const GLOSSARIO = [
   ["Subsistema de monitoramento e controle","Parte de todo modelo conceitual que define critérios (3E), acompanha as atividades e corrige o rumo."],
   ["Regra “7 ± 2”","Recomendação de manter cerca de 5 a 9 atividades por modelo, para que ele possa ser discutido."],
   ["Questionamento ordenado","Forma de comparação que percorre cada atividade do modelo perguntando se ela existe no mundo real, como é feita, por quem e como é avaliada."],
+  ["Acomodação","Arranjo com o qual pessoas de visões diferentes conseguem conviver e agir, mesmo sem consenso total."],
+  ["Plano de ação","Lista das ações para implementar as mudanças aprovadas: o quê, quem (papel) e até quando."],
   ["Mudança desejável e viável","Mudança que faz sentido segundo os modelos (desejável) e é aceitável para as pessoas envolvidas (viável)."]
 ];
 function glossario(){
@@ -1519,6 +1751,13 @@ function validar(d){
       base.e5.comp[pid][aid] = {existe: ["sim","parte","nao","naosei"].indexOf(x.existe) >= 0 ? x.existe : "",
         como:txt(x.como), quem:txt(x.quem), avaliacao:txt(x.avaliacao), comentario:txt(x.comentario)}; });
   });
+  const e6 = (d.e6 && Array.isArray(d.e6.mudancas)) ? d.e6.mudancas : [];
+  const snt = v => ["sim","talvez","nao"].indexOf(v) >= 0 ? v : "";
+  base.e6.mudancas = e6.filter(m => m && typeof m.id === "string").map(m => ({id:m.id, descricao:txt(m.descricao), origem:txt(m.origem),
+    tipo: ["estrutura","processo","atitude"].indexOf(m.tipo) >= 0 ? m.tipo : "", desejavel:snt(m.desejavel), justDes:txt(m.justDes), viavel:snt(m.viavel), justVia:txt(m.justVia)}));
+  const idsM = base.e6.mudancas.map(m => m.id);
+  const e7 = (d.e7 && Array.isArray(d.e7.acoes)) ? d.e7.acoes : [];
+  base.e7.acoes = e7.filter(a => a && typeof a.id === "string" && idsM.indexOf(a.mudanca) >= 0).map(a => ({id:a.id, mudanca:a.mudanca, oque:txt(a.oque), quem:txt(a.quem), prazo:txt(a.prazo)}));
   return base;
 }
 $("btnSalvar").addEventListener("click", () => {
@@ -1684,6 +1923,31 @@ function exemplo(){
     ["parte","Custos controlados; sobras não são pesadas.","gerente da unidade","Relatório de custos.","Pesar as sobras diariamente."],
     ["sim","Relatório mensal ao fiscal do contrato.","gerente da unidade","Aceite do fiscal.","Incluir sobras e tempo de fila no relatório."],
     ["parte","Monitoramento só financeiro.","gerente da unidade","Margem mensal.","Acompanhar também a satisfação dos estudantes."]]);
+  // Estágios 6 e 7
+  const orig = (p, i) => p.id + "|" + (i === "mon" ? "mon" : modelos[p.id].atividades[i].id);
+  const mk6 = (descricao, origem, tipo, d, jd, v, jv) => Object.assign(novaMudanca(descricao, origem), {tipo:tipo, desejavel:d, justDes:jd, viavel:v, justVia:jv});
+  const mudancas = [
+    mk6("Abrir uma segunda linha de serviço e escalonar os horários de almoço com as coordenações de curso", orig(ps[0], 4), "processo",
+      "sim","Cria a atividade 5 do modelo dos estudantes (organizar o atendimento para o pico), que hoje não existe.",
+      "sim","A empresa aceita se a universidade ajudar a escalonar os horários; as coordenações já sinalizaram apoio."),
+    mk6("Criar uma avaliação curta de satisfação no fim da fila", orig(ps[0], 6), "processo",
+      "sim","Cria a atividade 7 (ouvir a avaliação dos estudantes) e alimenta o monitoramento.",
+      "sim","Baixo custo; a representação estudantil se ofereceu para divulgar."),
+    mk6("Incluir tempo de fila, satisfação e sobras entre as metas do contrato", orig(ps[1], "mon"), "estrutura",
+      "sim","Completa o monitoramento pelos 3E nos modelos da pró-reitoria e da empresa.",
+      "talvez","Depende de aditivo contratual; a empresa resiste a novas metas sem reajuste."),
+    mk6("Reforçar a equipe da cozinha entre 11h30 e 13h", orig(ps[2], 1), "processo",
+      "sim","Cria a atividade 2 do modelo da empresa (dimensionar a equipe para o pico).",
+      "nao","Sem reajuste do contrato, a empresa não consegue contratar; o orçamento do próximo ano será menor."),
+    mk6("Cruzar, de forma anonimizada, o uso do restaurante com os dados de permanência estudantil", orig(ps[1], 5), "processo",
+      "sim","Cria a atividade 6 do modelo da pró-reitoria e mede a efetividade da política.",
+      "sim","Pode ser feito pela própria pró-reitoria, sem identificar estudantes.")];
+  const acoes = [];
+  const mk7 = (m, oque, quem, prazo) => acoes.push(Object.assign(novaAcao(m.id), {oque:oque, quem:quem, prazo:prazo}));
+  mk7(mudancas[0], "Levantar os horários de pico das aulas com as coordenações de curso", "pró-reitoria de assuntos estudantis", "fevereiro/2027");
+  mk7(mudancas[0], "Montar a segunda linha de serviço", "empresa terceirizada", "março/2027");
+  mk7(mudancas[1], "Instalar urna e QR code de avaliação no fim da fila", "representação estudantil e empresa terceirizada", "março/2027");
+  mk7(mudancas[4], "Definir o procedimento de cruzamento anonimizado dos dados", "pró-reitoria de assuntos estudantis", "1º semestre de 2027");
   return {formato:"guia-ssm", versao:2,
     estudo:{titulo:"Restaurante universitário da Universidade do Vale Imaginário (exemplo fictício)", instituicao:"Universidade do Vale Imaginário (fictícia)", versaoRelatorio:"1.0"},
     e1:{descricao:"As filas no almoço passam de 40 minutos e muitos estudantes chegam atrasados às aulas da tarde. Ao mesmo tempo, sobra muita comida no fim do dia, que vai para o lixo. A pró-reitoria de assuntos estudantis precisa reduzir custos porque o orçamento do próximo ano será menor, e a empresa terceirizada afirma que já opera no limite.",
@@ -1702,7 +1966,7 @@ function exemplo(){
       a3poder:"a pró-reitoria controla o orçamento e fiscaliza o contrato; a empresa detém o conhecimento da operação; os estudantes têm capacidade de mobilização e voz no conselho; a comissão tem prestígio e dados de desperdício",
       a3uso:"reajustes do contrato só passam com apoio da representação estudantil no conselho; a comissão usa os dados de pesagem para pressionar por mudanças"},
     e3:{perspectivas:ps, ativa:ps[0].id},
-    e4:{modelos:modelos}, e5:{comp:comp}};
+    e4:{modelos:modelos}, e5:{comp:comp}, e6:{mudancas:mudancas}, e7:{acoes:acoes}};
 }
 
 /* =====================================================================

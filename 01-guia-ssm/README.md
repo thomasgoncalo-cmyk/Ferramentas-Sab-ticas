@@ -4,9 +4,8 @@ Ferramenta que guia a aplicação da Soft Systems Methodology (SSM, Peter
 Checkland), estágio por estágio, e gera um relatório organizado e bem
 documentado, pronto para salvar em PDF.
 
-Versão: 2.0 — Etapa B (29/11/2026): estágios 1 a 5 + relatório (estágios 6 e 7 na Etapa C).
-Próximas etapas: B (estágios 4 e 5), C (estágios 6 e 7); v3 com editor
-de figura rica.
+Versão: 2.0 (29/11/2026) — os 7 estágios da SSM + relatório.
+Próxima versão (v3): editor de figura rica na própria tela.
 
 ## Como usar
 1. Abra o arquivo `index.html` com dois cliques (Chrome, Edge, Firefox
@@ -18,8 +17,16 @@ de figura rica.
      conflitos e fontes de informação.
    - **Estágio 2**: figura rica (envie a foto de um desenho) e as análises
      1 (intervenção), 2 (sistema social) e 3 (sistema político).
-   - **Estágio 3**: uma definição-raiz por perspectiva, com CATWOE, PQR e 3E,
-     e a tabela de comparação.
+   - **Estágio 3**: uma definição-raiz por perspectiva, em 6 passos com
+     perguntas simples (PQR, CATWOE e 3E), e a comparação entre perspectivas.
+   - **Estágio 4**: um modelo conceitual por definição-raiz: atividades,
+     dependências, monitoramento e controle (M1–M3) e diagrama automático.
+   - **Estágio 5**: comparação de cada atividade com o mundo real
+     (existe? como? quem? como é avaliada?) e lista de candidatas a mudança.
+   - **Estágio 6**: propostas de mudança, avaliadas como desejáveis e
+     viáveis (aprovada, em debate ou descartada).
+   - **Estágio 7**: plano de ação para as mudanças aprovadas (o quê,
+     responsável por papel, prazo).
 4. Na página **Relatório**, preencha autor (opcional), instituição e versão,
    confira a prévia e clique em **Imprimir / Salvar em PDF**. Na janela de
    impressão, escolha “Salvar como PDF”.
@@ -48,6 +55,8 @@ relatório gerado com o exemplo.
 - Os campos são texto livre: descreva atores, clientes e donos por
   **papel ou grupo** (“nutricionista”, “estudantes”), nunca pelo nome de pessoas.
 - O exemplo incluído usa somente dados fictícios.
+- Os links para as obras originais (página Início e relatório) só abrem
+  quando você clica neles; a ferramenta nunca se conecta sozinha.
 - Em computadores compartilhados, use “Apagar dados deste navegador” ao terminar.
 
 ## Ficha técnica

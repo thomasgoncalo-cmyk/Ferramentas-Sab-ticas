@@ -20,5 +20,5 @@
 13b. [x] Testes automáticos (65/65).
 
 ## Etapa C
-14. [ ] Estágios 6 e 7.
-15. [ ] Revisão final e material de registro no INPI.
+14. [x] Estágios 6 e 7 (mudanças desejáveis/viáveis; plano de ação).
+15. [x] Revisão final (79/79 testes) e material de registro no INPI em `registro/`.

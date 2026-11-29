@@ -56,7 +56,7 @@ with sync_playwright() as pw:
     check("apagar dados do navegador", pg.evaluate("localStorage.getItem('guia-ssm-estudo')") is None and pg.evaluate("estado.e1.descricao")=="")
     # exemplo + salvar/abrir com autor
     pg.click("#btnExemplo"); modal()
-    check("exemplo: estágios 1-5 completos", all("completo" in pg.locator(f"nav button[data-pagina={e}] .bola").get_attribute("class") for e in ["e1","e2","e3","e4","e5"]))
+    check("exemplo: estágios 1-7 completos", all("completo" in pg.locator(f"nav button[data-pagina={e}] .bola").get_attribute("class") for e in ["e1","e2","e3","e4","e5","e6","e7"]))
     pg.click("nav >> text=Relatório (PDF)"); pg.fill("#f_autor","Autor Fictício")
     antes = pg.evaluate("JSON.stringify(estado)")
     with pg.expect_download() as dl: pg.click("#btnSalvar")
@@ -72,7 +72,7 @@ with sync_playwright() as pw:
         check("relatório contém: "+parte, parte in rel)
     check("relatório: figura rica aparece", pg.locator("#relatorio img[alt='Figura rica']").count()==1)
     check("relatório: 3 diagramas de modelo conceitual", pg.locator("#relatorio img[alt^='Modelo conceitual']").count()==3)
-    for parte in ["Estágio 4 — Modelos conceituais","Figura 2 — Modelo conceitual","Comparação do modelo com o mundo real","MILLER, G. A.","Questionamento ordenado"]:
+    for parte in ["Estágio 6 — Mudanças desejáveis e viáveis","Mudanças propostas e sua avaliação","Estágio 7 — Ações","Plano de ação","Descartada","Montar a segunda linha de serviço","Estágio 4 — Modelos conceituais","Figura 2 — Modelo conceitual","Comparação do modelo com o mundo real","MILLER, G. A.","Questionamento ordenado"]:
         check("relatório contém: "+parte, parte in rel)
     pg.screenshot(path="tela_relatorio.png", full_page=True)
     pg.emulate_media(media="print"); pg.pdf(path="relatorio_exemplo.pdf", format="A4", print_background=True)
@@ -120,8 +120,28 @@ with sync_playwright() as pw:
     pg.click("nav button[data-pagina=e4]"); pg.fill(".ativ-texto >> nth=0", "Comprar alimentos frescos"); pg.click("nav button[data-pagina=e5]")
     check("estágio 5: resposta mantida após editar a atividade", pg.input_value(".sel-existe >> nth=0")=="nao" and "frescos" in pg.inner_text(".comp-tit >> nth=0"))
     pg.screenshot(path="tela_e5.png", full_page=True)
+    # ---- estágio 6 ----
+    pg.click("nav button[data-pagina=e6]")
+    check("estágio 6: candidata vinda do estágio 5", "Comprar alimentos frescos" in pg.inner_text("#listaCand"))
+    pg.click("#listaCand button:has-text('Transformar em mudança')")
+    check("estágio 6: mudança criada com a origem preenchida", pg.evaluate("estado.e6.mudancas.length===1 && estado.e6.mudancas[0].origem.indexOf('|')>0") and "já virou mudança" in pg.inner_text("#listaCand"))
+    pg.fill(".mud-desc", "Comprar de feirantes locais")
+    pg.select_option(".sel-desejavel", "sim"); pg.select_option(".sel-viavel", "talvez")
+    check("estágio 6: sim + talvez = em debate", "Em debate" in pg.inner_text(".mud .sit"))
+    pg.select_option(".sel-viavel", "sim")
+    check("estágio 6: sim + sim = aprovada", "Aprovada" in pg.inner_text(".mud .sit") and "feirantes" in pg.inner_text("#aprovadas"))
+    check("estágio 6: completo", "completo" in pg.locator("nav button[data-pagina=e6] .bola").get_attribute("class"))
+    # ---- estágio 7 ----
+    pg.click("nav button[data-pagina=e7]")
+    pg.click(".btn-add-acao")
+    pg.fill(".acao-oque", "Cadastrar feirantes"); pg.fill(".acao-quem", "setor de compras"); pg.fill(".acao-prazo", "abril/2027")
+    pg.wait_for_timeout(200)
+    check("estágio 7: plano de ação montado", "Cadastrar feirantes" in pg.inner_text("#tabPlano") and "abril/2027" in pg.inner_text("#tabPlano"))
+    check("estágio 7: completo", "completo" in pg.locator("nav button[data-pagina=e7] .bola").get_attribute("class"))
+    pg.click("nav button[data-pagina=e6]"); pg.click(".mud button.perigo"); modal()
+    check("estágio 6: remover mudança remove as ações ligadas", pg.evaluate("estado.e6.mudancas.length===0 && estado.e7.acoes.length===0"))
     # menu na lateral em tela estreita
-    pg.set_viewport_size({"width":700,"height":900}); pg.wait_for_timeout(200)
+    pg.set_viewport_size({"width":700,"height":900}); pg.evaluate("window.scrollTo(0,0)"); pg.wait_for_timeout(200)
     bn=pg.locator("nav").bounding_box(); bc=pg.locator("#conteudo").bounding_box()
     check("menu na lateral em tela estreita", bn["x"]+bn["width"] <= bc["x"]+1 and abs(bn["y"]-bc["y"])<5)
     pg.screenshot(path="tela_estreita.png", full_page=False)

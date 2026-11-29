@@ -1,6 +1,6 @@
 # Spec v2 — Guia SSM (Soft Systems Methodology completa)
 
-Versão: 2.0 — APROVADA em 28/11/2026
+Versão: 2.0 — APROVADA em 28/11/2026 · CONCLUÍDA em 29/11/2026 (Etapas A, B e C)
 
 ## 1. Objetivo
 Guiar o usuário pelos 7 estágios da SSM (Checkland) e, ao final, gerar
