@@ -227,5 +227,5 @@
 
 **Falta**
 - Professor testar o editor e o restante do guia.
-- Enviar estas mudanças ao GitHub (aguardando autorização nesta sessão).
+- (10h12) Tudo enviado ao GitHub a pedido do professor.
 - Com o NIT: titularidade, criadores e códigos do INPI.
