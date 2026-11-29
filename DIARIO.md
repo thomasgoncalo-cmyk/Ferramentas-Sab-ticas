@@ -73,3 +73,33 @@
 - MCDA: elicitação de pesos (ROC/SWING) → AHP → TOPSIS → PROMETHEE II → PROMSORT.
 - PO soft: AIDA (Escolha Estratégica), VFT (Keeney), mapa cognitivo (SODA);
   v2 do SSM (modelo conceitual).
+
+## Sessão 2 — 29/11/2026 (domingo de manhã)
+
+**Feito (ajustes na Etapa A, antes da Etapa B)**
+- Estágio 1: "Saiba mais — exemplos de atores" (5 tipos de ator, exemplo do
+  restaurante, exemplo de cadeia produtiva, erro comum); cada campo agora fica
+  num bloco próprio, com espaçamento (vale para todos os estágios); colunas da
+  lista de atores com títulos.
+- Estágio 3 reorganizado para leigos em 6 passos numerados: 1 ponto de vista
+  (perspectivas, em bloco separado), 2 frase simples (PQR), 3 coração (T e W),
+  4 envolvidos e limites (C, A, O, E), 5 definição-raiz, 6 como medir (3E,
+  opcional). Perguntas em português comum com a letra da SSM num selo;
+  siglas explicadas num "Saiba mais"; prévia da definição no topo;
+  comparação entre perspectivas recolhida no fim.
+- Passo 1 com exemplo "Como fazer, na prática": estudantes → pró-reitoria →
+  empresa que administra o restaurante.
+- Exemplo fictício refeito para bater com a explicação: perspectivas dos
+  estudantes, da pró-reitoria de assuntos estudantis e da empresa terceirizada
+  (estágios 1 e 2 e figura rica ajustados; comissão de sustentabilidade
+  continua como ator). `relatorio-exemplo.pdf` regenerado.
+- Testes: 44/44 (5 novos).
+
+**Decisões**
+- No relatório em PDF, as siglas tradicionais (CATWOE etc.) continuam.
+
+**Falta**
+- Enviar ao GitHub (acesso de escrita negado nesta sessão; alterações
+  guardadas no Projeto).
+- Etapa B — decidir: um modelo por definição-raiz basta? atividade de
+  monitoramento criada automaticamente? Depois: plano, tarefas e código.

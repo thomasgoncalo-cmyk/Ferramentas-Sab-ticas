@@ -49,6 +49,11 @@
   .dica{color:var(--suave);font-size:.92rem;margin:0 0 10px}
   .explica{background:var(--primaria-clara);border-radius:8px;padding:10px 14px;margin:6px 0 12px;font-size:.95rem}
   .explica p{margin:4px 0}
+  .campo{background:#fbfcfe;border:1px solid var(--borda);border-left:4px solid var(--primaria);border-radius:8px;padding:12px 14px 10px;margin:16px 0}
+  .campo label.rotulo{margin-top:0;font-size:1.02rem}
+  .campo .pergunta{margin:2px 0 8px}
+  .cab-atores{display:grid;grid-template-columns:1fr 1.6fr auto;gap:10px;font-size:.82rem;color:var(--suave);font-weight:600;margin-bottom:4px}
+  .cab-atores span:last-child{width:84px}
   label.rotulo{display:block;font-weight:600;margin-top:10px}
   .pergunta{display:block;color:var(--suave);font-size:.9rem;font-weight:400}
   input[type=text],textarea{width:100%;font:inherit;padding:7px 9px;border:1px solid var(--borda);border-radius:6px;background:#fff}
@@ -87,7 +92,18 @@
   thead th{background:var(--primaria-clara)}
   tbody th{background:#fafbfc;width:170px}
   td.vazio{color:#b0b6bf;font-style:italic}
-  .linha-ator{display:grid;grid-template-columns:1fr 1.6fr auto;gap:8px;margin-bottom:6px;align-items:start}
+  .marca-dir{margin:0 0 0 8px;vertical-align:1px}
+  .passo{border-top:1px solid var(--borda);padding-top:16px;margin-top:22px}
+  .passo-primeiro{border-top:none;margin-top:6px;padding-top:4px}
+  .passo-tit{display:flex;align-items:center;font-size:1.08rem;font-weight:700;color:var(--primaria);margin:0 0 4px}
+  .passo-num{flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:var(--primaria);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.95rem;margin-right:10px}
+  .passo-opc .passo-num{background:#9aa5b4}
+  @media (min-width:900px){.previa{position:sticky;top:0;z-index:5;max-height:5.6em;overflow:auto}}
+  .previa{background:#fffdf3;border:1px solid #eadf9f;border-radius:8px;padding:8px 12px;font-size:.9rem;margin:0 0 10px;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+  .previa b{color:var(--aviso)}
+  details.recolhe > summary{cursor:pointer;font-weight:700;color:var(--primaria);font-size:1.02rem}
+  .linha-ator{display:grid;grid-template-columns:1fr 1.6fr auto;gap:10px;margin-bottom:10px;align-items:start}
+  details.saiba ul{margin:4px 0 4px 18px;padding:0}
   .figura-box{border:2px dashed var(--borda);border-radius:10px;padding:14px;text-align:center;background:#fbfcfe}
   .figura-box img{max-width:100%;max-height:520px;border-radius:6px}
   .etapas7{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0}
@@ -204,11 +220,11 @@ const AJUDA = {
     erro:"Começar já pela solução (“precisamos de um novo sistema de senhas”)."},
   "e1.preocupacoes":{nome:"Preocupações", pergunta:"O que preocupa cada grupo? (uma por linha)",
     explica:"Liste as inquietações, queixas e expectativas que aparecem nas conversas e documentos.",
-    exemplo:"Estudantes perdem o início das aulas da tarde.\nGestão teme estourar o orçamento.",
+    exemplo:"Estudantes perdem o início das aulas da tarde.\nPró-reitoria teme estourar o orçamento.",
     erro:"Misturar preocupações com soluções propostas."},
   "e1.conflitos":{nome:"Conflitos e tensões", pergunta:"Onde os interesses se chocam?",
     explica:"Conflitos são pontos em que o que um grupo quer atrapalha o que outro quer. Eles costumam virar símbolos (espadas cruzadas) na figura rica.",
-    exemplo:"Reduzir custos (gestão) × ampliar o cardápio e o horário (estudantes).",
+    exemplo:"Reduzir custos (pró-reitoria) × ampliar o cardápio e o horário (estudantes).",
     erro:"Esconder conflitos por parecerem “políticos”: na SSM eles são informação valiosa."},
   "e1.fontes":{nome:"Fontes de informação", pergunta:"De onde vieram as informações?",
     explica:"Registre como você conheceu a situação: entrevistas, observação, documentos, reuniões. Isso dá transparência ao estudo.",
@@ -229,7 +245,7 @@ const AJUDA = {
     erro:"Achar que o solucionador é neutro: ele também tem visão de mundo."},
   "e2.a1donos":{nome:"Donos do problema", pergunta:"Quem tem algo a ganhar ou perder com a situação?",
     explica:"Todos os que se sentem afetados ou que poderiam ser consultados. Geralmente viram as perspectivas do estágio 3.",
-    exemplo:"estudantes, gestão administrativa, equipe do restaurante, comissão de sustentabilidade",
+    exemplo:"estudantes, pró-reitoria de assuntos estudantis, empresa terceirizada que administra o restaurante",
     erro:"Listar só quem tem poder formal."},
   "e2.a2papeis":{nome:"Papéis", pergunta:"Que papéis sociais existem na situação?",
     explica:"Na Análise 2 (sistema social), papéis são posições reconhecidas pelo grupo, formais ou informais.",
@@ -245,48 +261,48 @@ const AJUDA = {
     erro:"Confundir valores pessoais com os valores compartilhados pelo grupo."},
   "e2.a3poder":{nome:"Fontes de poder", pergunta:"O que dá poder a quem tem poder?",
     explica:"Na Análise 3 (sistema político), o poder aparece como “mercadorias” que se possuem: cargo, orçamento, informação, prestígio, capacidade de mobilizar pessoas.",
-    exemplo:"a gestão controla o orçamento; os estudantes têm capacidade de mobilização e voz no conselho",
+    exemplo:"a pró-reitoria controla o orçamento; os estudantes têm capacidade de mobilização e voz no conselho",
     erro:"Tratar poder só como hierarquia formal."},
   "e2.a3uso":{nome:"Como o poder é exercido", pergunta:"Como essas fontes de poder são usadas, obtidas ou perdidas?",
     explica:"Descreva como as decisões realmente acontecem: negociações, pressões, alianças.",
     exemplo:"reajustes do contrato só passam com apoio da representação estudantil no conselho",
     erro:"Julgar moralmente em vez de descrever."},
   // Estágio 3 (CATWOE / PQR / 3E)
-  P:{sigla:"P", nome:"P — O que o sistema faz", cor:"--cP", pergunta:"Qual é a atividade principal? Comece com um verbo.",
+  P:{sigla:"P", nome:"O que o sistema faz?", cor:"--cP", pergunta:"A atividade principal, começando com um verbo (ex.: servir, formar, reduzir).",
     explica:"P é o “o quê”: a atividade central do sistema, escrita com um verbo no infinitivo.",
     exemplo:"oferecer refeições nutritivas a preço acessível", erro:"Descrever um problema (“há filas”) em vez de uma atividade (“servir refeições”)."},
-  Q:{sigla:"Q", nome:"Q — Como (por meio de quê)", cor:"--cQ", pergunta:"Por quais meios a atividade será realizada?",
+  Q:{sigla:"Q", nome:"Como ele faz isso?", cor:"--cQ", pergunta:"Os meios, recursos ou processos usados.",
     explica:"Q é o “como”: os meios, recursos ou processos usados para fazer P.",
     exemplo:"um cardápio planejado e um atendimento ágil", erro:"Repetir o P com outras palavras."},
-  R:{sigla:"R", nome:"R — Para quê", cor:"--cR", pergunta:"Qual é o propósito maior? Por que isso importa?",
+  R:{sigla:"R", nome:"Para quê? Qual o objetivo maior?", cor:"--cR", pergunta:"Por que vale a pena fazer isso, a longo prazo.",
     explica:"R é o “para quê”: o objetivo de longo prazo que justifica fazer P.",
     exemplo:"garantir a permanência dos estudantes na universidade", erro:"Escrever um resultado imediato em vez do propósito maior."},
-  C:{sigla:"C", nome:"C — Clientes", cor:"--cC", pergunta:"Quem ganha ou perde com essa transformação?",
+  C:{sigla:"C", nome:"Quem ganha ou perde com o sistema?", cor:"--cC", pergunta:"Quem recebe o efeito — para o bem ou para o mal. Na SSM: os “clientes”.",
     explica:"Clientes são os beneficiários ou as vítimas do sistema — não necessariamente quem paga.",
     exemplo:"estudantes, especialmente os de baixa renda", erro:"Confundir clientes (quem recebe o efeito) com atores (quem faz)."},
-  A:{sigla:"A", nome:"A — Atores", cor:"--cA", pergunta:"Quem executa as atividades do sistema?",
+  A:{sigla:"A", nome:"Quem faz o trabalho?", cor:"--cA", pergunta:"Pessoas ou grupos que executam as atividades (por papel, sem nomes).",
     explica:"Atores são as pessoas ou grupos que realizam a transformação. Use papéis ou grupos, não nomes.",
     exemplo:"equipe do restaurante e empresa terceirizada", erro:"Escrever nomes de pessoas."},
-  Tin:{sigla:"T", nome:"Entrada", cor:"--cT", pergunta:"O que entra, antes de ser transformado?",
+  Tin:{sigla:"T", nome:"O que entra (antes)", cor:"--cT", pergunta:"A “coisa” no estado inicial.",
     explica:"A entrada é o estado inicial da “coisa” que será transformada.",
     exemplo:"estudantes com necessidade de alimentação durante o dia de estudos", erro:"Colocar recursos (dinheiro, insumos) como entrada e um produto diferente como saída."},
-  Tout:{sigla:"T", nome:"Saída", cor:"--cT", pergunta:"O que sai, depois de transformado?",
+  Tout:{sigla:"T", nome:"O que sai (depois)", cor:"--cT", pergunta:"A mesma “coisa”, agora transformada.",
     explica:"A saída é a mesma “coisa” da entrada, agora no estado transformado.",
     exemplo:"estudantes alimentados adequadamente e a tempo das aulas", erro:"A saída ser outra coisa que não a entrada transformada."},
-  W:{sigla:"W", nome:"W — Visão de mundo (Weltanschauung)", cor:"--cW", pergunta:"Que crença faz essa transformação ter sentido?",
+  W:{sigla:"W", nome:"Por que isso faz sentido para quem vê assim?", cor:"--cW", pergunta:"A crença que justifica o sistema. Na SSM: a “visão de mundo”.",
     explica:"W é o ponto de vista que torna o sistema significativo. É o que mais muda de uma perspectiva para outra.",
     exemplo:"a alimentação faz parte da política de permanência estudantil", erro:"Deixar W em branco: sem ele, a definição perde o motivo de existir."},
-  O:{sigla:"O", nome:"O — Donos (Owners)", cor:"--cO", pergunta:"Quem poderia encerrar ou mudar este sistema?",
+  O:{sigla:"O", nome:"Quem pode mudar ou encerrar o sistema?", cor:"--cO", pergunta:"Quem tem autoridade sobre ele. Na SSM: os “donos”.",
     explica:"Donos são quem tem autoridade sobre o sistema: podem interrompê-lo, mudá-lo ou financiá-lo.",
     exemplo:"reitoria da universidade", erro:"Confundir donos com atores: quem opera nem sempre é quem decide."},
-  E:{sigla:"E", nome:"E — Restrições do ambiente", cor:"--cE", pergunta:"O que está fora do controle do sistema e precisa ser aceito como dado?",
+  E:{sigla:"E", nome:"O que limita o sistema e ele não controla?", cor:"--cE", pergunta:"Leis, orçamento, espaço, clima, cultura… Na SSM: as “restrições do ambiente”.",
     explica:"São as condições externas que o sistema não controla: leis, orçamento, clima, mercado, cultura.",
     exemplo:"orçamento anual limitado, normas sanitárias e espaço físico do refeitório", erro:"Listar coisas que o próprio sistema poderia mudar."},
-  efic:{nome:"Eficácia (opcional)", pergunta:"Como saber se a transformação funciona?",
+  efic:{nome:"Funciona? (eficácia)", pergunta:"Como saber se o sistema entrega a saída esperada?",
     explica:"Eficácia: o sistema produz a saída esperada?", exemplo:"percentual de estudantes atendidos com refeição adequada", erro:"Medir custo aqui (isso é eficiência)."},
-  eficie:{nome:"Eficiência (opcional)", pergunta:"Como saber se usa poucos recursos?",
+  eficie:{nome:"Gasta pouco? (eficiência)", pergunta:"Como saber se usa o mínimo de recursos?",
     explica:"Eficiência: a transformação usa o mínimo de recursos necessários?", exemplo:"custo por refeição servida", erro:"Medir o resultado final aqui (isso é eficácia)."},
-  efetiv:{nome:"Efetividade (opcional)", pergunta:"Como saber se atende ao propósito maior (R)?",
+  efetiv:{nome:"Vale a pena? (efetividade)", pergunta:"Como saber se contribui para o objetivo maior?",
     explica:"Efetividade: o sistema contribui para o objetivo de longo prazo?", exemplo:"redução da evasão de estudantes de baixa renda", erro:"Repetir a eficácia; a efetividade olha para além do próprio sistema."}
 };
 
@@ -297,7 +313,7 @@ const ESTAGIOS = [
   {id:"e2", n:2, titulo:"Situação-problema expressa", curto:"Situação expressa (figura rica)",
    explica:"A situação é “desenhada” numa figura rica — um desenho livre com pessoas, processos, preocupações e conflitos — e examinada por três análises: da intervenção (quem estuda e para quem), do sistema social (papéis, normas e valores) e do sistema político (poder)."},
   {id:"e3", n:3, titulo:"Definições-raiz de sistemas relevantes", curto:"Definições-raiz",
-   explica:"Para cada perspectiva relevante, escreve-se uma definição-raiz: uma frase precisa sobre um sistema que faria sentido segundo aquela visão de mundo, construída com os roteiros PQR e CATWOE."},
+   explica:"Aqui você escolhe pontos de vista sobre a situação e, para cada um, escreve uma frase que descreve um sistema “ideal” que faria sentido para quem pensa daquele jeito. Essa frase se chama definição-raiz. O guia monta a frase para você a partir de perguntas simples."},
   {id:"e4", n:4, titulo:"Modelos conceituais", curto:"Modelos conceituais", breve:"Etapa B",
    explica:"Para cada definição-raiz, monta-se o conjunto mínimo de atividades (de 5 a 9, em geral) necessárias para que o sistema faça o que a definição diz, ligadas por dependências lógicas."},
   {id:"e5", n:5, titulo:"Comparação dos modelos com a realidade", curto:"Comparação", breve:"Etapa B",
@@ -419,6 +435,21 @@ function saibaMais(a){
   return el("details",{class:"saiba"}, el("summary",null,"Saiba mais"),
     el("div",null, el("p",null,a.explica), el("p",null,el("strong",null,"Exemplo: "),a.exemplo), el("p",null,el("strong",null,"Erro comum: "),a.erro)));
 }
+function saibaMaisAtores(){
+  const grupo = (t, itens) => el("p",null, el("strong",null,t + ": "), itens);
+  return el("details",{class:"saiba", id:"saibaAtores"}, el("summary",null,"Saiba mais — exemplos de atores"),
+    el("div",null,
+      el("p",null,"Ator é qualquer pessoa, grupo ou organização que participa da situação, é afetado por ela ou tem poder sobre ela. Pense em cinco tipos — quase toda situação tem alguém em cada um:"),
+      el("ul",null,
+        el("li",null, grupo("Quem usa ou sofre as consequências","estudantes, servidores que almoçam no restaurante, pacientes, clientes, moradores do entorno")),
+        el("li",null, grupo("Quem faz o trabalho","equipe da cozinha, empresa terceirizada, técnicos, motoristas, produtores rurais")),
+        el("li",null, grupo("Quem decide ou paga","reitoria, pró-reitoria de assuntos estudantis, diretoria, prefeitura, financiador")),
+        el("li",null, grupo("Quem regula ou fiscaliza","nutricionista responsável técnica, vigilância sanitária, órgão ambiental, auditoria")),
+        el("li",null, grupo("Quem está fora, mas influencia","fornecedores, sindicatos, centro acadêmico, imprensa local, associações"))),
+      el("p",null, el("strong",null,"Exemplo (restaurante universitário): "), "estudantes — querem fila curta e cardápio variado; pró-reitoria de assuntos estudantis — precisa cumprir a assistência estudantil dentro do orçamento; empresa terceirizada que administra o restaurante — quer manter o contrato viável; equipe da cozinha — sobrecarregada no horário de pico."),
+      el("p",null, el("strong",null,"Exemplo (cadeia produtiva): "), "pequenos produtores, cooperativa, atravessadores, indústria beneficiadora, varejo, consumidores, órgão ambiental."),
+      el("p",null, el("strong",null,"Erro comum: "), "listar só quem manda e esquecer quem sofre as consequências sem ter voz — ou usar nomes de pessoas (prefira o papel: “coordenadora do curso”, não o nome dela).")));
+}
 /* Campo ligado ao estado por um "caminho" (ex.: "e1.descricao") */
 function campoTexto(caminho, chaveAjuda, opcoes = {}){
   const a = AJUDA[chaveAjuda || caminho];
@@ -426,7 +457,7 @@ function campoTexto(caminho, chaveAjuda, opcoes = {}){
   const ta = el("textarea",{id, rows: opcoes.linhas || 3, placeholder:"Ex.: " + a.exemplo.split("\n")[0]});
   ta.value = obter(caminho) || "";
   ta.addEventListener("input", () => { definir(caminho, ta.value); alterou(); opcoes.aoMudar && opcoes.aoMudar(); });
-  return el("div",null, el("label",{class:"rotulo",for:id}, a.nome, el("span",{class:"pergunta"},a.pergunta)), ta, saibaMais(a));
+  return el("div",{class:"campo"}, el("label",{class:"rotulo",for:id}, a.nome, el("span",{class:"pergunta"},a.pergunta)), ta, saibaMais(a));
 }
 function blocoExplica(est){
   return el("div",{class:"explica"}, el("p",null, el("strong",null,"O que é este estágio? "), est.explica));
@@ -556,9 +587,12 @@ function paginaE1(c){
   c.append(el("section",{class:"cartao"},
     el("h2",null,"Estágio 1 — " + est.titulo), blocoExplica(est),
     campoTexto("e1.descricao", null, {linhas:5}),
-    el("label",{class:"rotulo"},"Atores envolvidos", el("span",{class:"pergunta"},"Quem participa ou é afetado? Use papéis ou grupos — nunca nomes de pessoas.")),
-    listaAtores,
-    el("button",{class:"primario", onclick:()=>{ estado.e1.atores.push({papel:"",interesse:""}); alterou(); desenharAtores(); const ult = listaAtores.querySelector(".linha-ator:last-child input"); if (ult) ult.focus(); }}, "+ Ator"),
+    el("div",{class:"campo", id:"campoAtores"},
+      el("label",{class:"rotulo"},"Atores envolvidos", el("span",{class:"pergunta"},"Quem participa ou é afetado? Use papéis ou grupos — nunca nomes de pessoas.")),
+      el("div",{class:"cab-atores"}, el("span",null,"Papel ou grupo"), el("span",null,"O que quer / como vê a situação"), el("span")),
+      listaAtores,
+      el("button",{class:"primario", onclick:()=>{ estado.e1.atores.push({papel:"",interesse:""}); alterou(); desenharAtores(); const ult = listaAtores.querySelector(".linha-ator:last-child input"); if (ult) ult.focus(); }}, "+ Ator"),
+      saibaMaisAtores()),
     campoTexto("e1.preocupacoes", null, {linhas:4}),
     campoTexto("e1.conflitos"),
     campoTexto("e1.fontes")
@@ -676,8 +710,8 @@ function campo3(k, aoMudar){
   const ta = el("textarea",{id, rows:2, "data-campo":k, placeholder:"Ex.: " + a.exemplo});
   ta.value = ativa()[k];
   ta.addEventListener("input", () => { ativa()[k] = ta.value; alterou(); aoMudar(); });
-  return el("div",null,
-    el("label",{class:"rotulo",for:id}, a.sigla ? el("span",{class:"marca",style:"background:var("+a.cor+")"},a.sigla) : null, a.nome, el("span",{class:"pergunta"},a.pergunta)),
+  return el("div",{class:"campo"},
+    el("label",{class:"rotulo",for:id}, a.nome, a.sigla ? el("span",{class:"marca marca-dir",style:"background:var("+a.cor+")",title:"Letra usada na SSM"},a.sigla) : null, el("span",{class:"pergunta"},a.pergunta)),
     ta, saibaMais(a));
 }
 function paginaE3(c){
@@ -702,6 +736,8 @@ function paginaE3(c){
       if (!temConteudo(p)) def.append(el("span",{style:"color:#9ca3af"},"Preencha os campos acima e a definição-raiz aparecerá aqui."));
       else partesDefinicao(p).forEach(x => def.append(x.c ? el("span",{class:"trecho",style:"border-color:var("+x.c+")"},x.t) : document.createTextNode(x.t)));
     }
+    previa.innerHTML = "";
+    previa.append(el("b",null,"Prévia da definição: "), temConteudo(p) || p.defManual !== null ? definicaoFinal(p) : "responda às perguntas e a frase vai aparecendo aqui.");
     btnRegerar.disabled = p.defManual === null;
     const lista = avisosDef(p); avisos.innerHTML = "";
     if (!lista.length){ avisos.className = "avisos ok"; avisos.textContent = "Tudo preenchido. Leia a definição-raiz em voz alta: ela faz sentido para quem tem essa visão de mundo?"; }
@@ -715,62 +751,85 @@ function paginaE3(c){
     btnExcluir.disabled = estado.e3.perspectivas.length <= 1;
     $("nomeAtiva") && ($("nomeAtiva").textContent = ativa().nome);
   }
+  function passo(n, titulo, dica, opcional, primeiro){
+    return el("div",{class:"passo" + (opcional ? " passo-opc" : "") + (primeiro ? " passo-primeiro" : "")},
+      el("div",{class:"passo-tit"}, el("span",{class:"passo-num"}, n), titulo),
+      dica ? el("p",{class:"dica"}, dica) : null);
+  }
   function desenharForm(){
     form.innerHTML = "";
-    const det3E = el("details",{class:"grupo"},
-      el("summary",null, el("strong",null,"Critérios 3E (opcional)"), " — como avaliar se o sistema funciona"),
-      el("p",{class:"dica"},"Os 3E indicam como você mediria o desempenho do sistema. Serão usados no modelo conceitual (estágio 4)."),
-      campo3("efic",saidas), campo3("eficie",saidas), campo3("efetiv",saidas));
-    const p = ativa(); if (limpa(p.efic)||limpa(p.eficie)||limpa(p.efetiv)) det3E.open = true;
-    form.append(
-      el("div",{class:"grupo"}, el("h3",null,"PQR — o núcleo da definição"),
-        el("p",{class:"dica"},"Pense numa frase do tipo: fazer P, por meio de Q, a fim de R."),
-        campo3("P",saidas), campo3("Q",saidas), campo3("R",saidas)),
-      el("div",{class:"grupo"}, el("h3",null,"CATWOE — lista de conferência"),
-        el("p",{class:"dica"},"Seis elementos que garantem que a definição está completa. Comece pela Transformação (T) e pela Visão de mundo (W): são o coração da definição."),
-        el("label",{class:"rotulo"}, el("span",{class:"marca",style:"background:var(--cT)"},"T"),"T — Transformação",
-          el("span",{class:"pergunta"},"O que entra e o que sai transformado? A entrada e a saída devem ser a mesma “coisa” em estados diferentes.")),
-        el("div",{class:"seta"}, campo3("Tin",saidas), el("span",{"aria-hidden":"true"},"→"), campo3("Tout",saidas)),
-        campo3("W",saidas),
-        el("div",{class:"grade2"}, campo3("C",saidas), campo3("A",saidas), campo3("O",saidas), campo3("E",saidas))),
-      det3E);
+    const p2 = passo(2, "Descreva o sistema numa frase simples", "Três perguntas: o que faz, como e para quê. Pense num sistema ideal, do ponto de vista escolhido — não na situação atual.");
+    p2.append(campo3("P",saidas), campo3("Q",saidas), campo3("R",saidas));
+    const p3 = passo(3, "O coração da definição", "O que o sistema transforma (a mesma “coisa”, antes e depois) e por que isso faz sentido para quem tem este ponto de vista.");
+    p3.append(el("div",{class:"seta"}, campo3("Tin",saidas), el("span",{"aria-hidden":"true"},"→"), campo3("Tout",saidas)), campo3("W",saidas));
+    const p4 = passo(4, "Quem está envolvido e o que limita", null);
+    p4.append(el("div",{class:"grade2"}, campo3("C",saidas), campo3("A",saidas), campo3("O",saidas), campo3("E",saidas)));
+    form.append(p2, p3, p4);
   }
-  function desenharTudo3(){ editor.hidden = true; desenharAbas(); desenharForm(); saidas(); }
+  function desenharTudo3(){ editor.hidden = true; desenharAbas(); desenharForm(); desenhar3E(); saidas(); }
 
+  const previa = el("div",{class:"previa", id:"previa"});
+  const passo3E = el("div",{id:"passo3E"});
+  function desenhar3E(){
+    passo3E.innerHTML = "";
+    const p = ativa();
+    const det = el("details",{class:"recolhe"},
+      el("summary",null,"Abrir perguntas sobre como medir"),
+      campo3("efic",saidas), campo3("eficie",saidas), campo3("efetiv",saidas));
+    if (limpa(p.efic)||limpa(p.eficie)||limpa(p.efetiv)) det.open = true;
+    const ps = passo(6, "Como saber se o sistema funciona? (opcional)", "Três critérios de desempenho, conhecidos na SSM como “3E”. Serão usados no modelo conceitual (estágio 4).", true);
+    ps.append(det); passo3E.append(ps);
+  }
+  const p1 = passo(1, "De que ponto de vista?", null, false, true);
+  p1.append(
+    el("p",{class:"dica"},"Uma mesma situação pode ser vista de jeitos diferentes. Para os estudantes, o restaurante é “um serviço que ajuda a permanecer na universidade”; para a pró-reitoria, “uma política de assistência a cumprir dentro do orçamento”; para a empresa terceirizada, “um contrato que precisa ser viável”. Cada jeito de ver é uma ",el("strong",null,"perspectiva"),"."),
+    el("p",{class:"dica"},"Crie uma perspectiva para cada ponto de vista importante — boas candidatas são os “donos do problema” do Estágio 2."),
+    el("div",{class:"explica", id:"exemploPerspectivas"},
+      el("p",null,el("strong",null,"Como fazer, na prática — exemplo do restaurante universitário:")),
+      el("ol",{style:"margin:4px 0 4px 20px;padding:0"},
+        el("li",null,el("strong",null,"Visão dos estudantes: "),"crie a perspectiva e responda aos passos 2 a 6 pensando como os estudantes pensam (ex.: o restaurante existe para que eles consigam permanecer na universidade)."),
+        el("li",null,el("strong",null,"Visão da pró-reitoria: "),"volte aqui, clique em “+ Nova perspectiva” e responda tudo de novo, agora pensando como a pró-reitoria (ex.: cumprir a política de assistência estudantil dentro do orçamento)."),
+        el("li",null,el("strong",null,"Visão da empresa que administra o restaurante: "),"repita mais uma vez (ex.: prestar o serviço contratado com margem que mantenha a empresa viável).")),
+      el("p",null,"No fim, você terá três definições-raiz diferentes para a mesma situação. As diferenças entre elas são o material dos próximos estágios — use “Comparar as perspectivas lado a lado”, no fim da página, para vê-las juntas.")),
+    el("p",{class:"dica"},"Clique na perspectiva que vai preencher agora:"),
+    abas,
+    el("div",{class:"acoes"},
+      el("button",{id:"btnAddPersp",class:"primario",onclick:async()=>{
+        const n = estado.e3.perspectivas.length + 1;
+        const nome = await perguntar("Nome da nova perspectiva (ex.: “Visão dos estudantes”):", {entrada:"Perspectiva " + n, ok:"Criar"});
+        if (nome === null) return;
+        const p = novaPerspectiva(nome.trim() || "Perspectiva " + n);
+        estado.e3.perspectivas.push(p); estado.e3.ativa = p.id; alterou(); desenharTudo3(); }},"+ Nova perspectiva"),
+      el("button",{id:"btnRenomear",onclick:async()=>{
+        const p = ativa(), nome = await perguntar("Novo nome da perspectiva:", {entrada:p.nome, ok:"Renomear"});
+        if (nome === null || !nome.trim()) return; p.nome = nome.trim(); alterou(); desenharAbas(); saidas(); $("nomeAtiva").textContent = p.nome; }},"Renomear"),
+      btnExcluir));
+  const p5 = passo(5, "Sua definição-raiz", "A frase abaixo é montada sozinha a partir das suas respostas. Cada trecho sublinhado tem a cor da pergunta de onde veio.");
+  p5.append(def,
+    el("div",{class:"legenda"}, [["O que faz (P)","--cP"],["Como (Q)","--cQ"],["Para quê (R)","--cR"],["Quem ganha/perde (C)","--cC"],["Quem faz (A)","--cA"],["Transformação (T)","--cT"],["Por que faz sentido (W)","--cW"],["Quem pode mudar (O)","--cO"],["Limites (E)","--cE"]]
+      .map(([n,cor]) => el("span",null, el("i",{style:"background:var("+cor+")"}), n))),
+    nota, avisos,
+    el("div",{class:"acoes"}, el("button",{id:"btnEditarDef",onclick:()=>{ txt.value = definicaoFinal(ativa()); editor.hidden = false; txt.focus(); }},"Editar texto final"), btnRegerar),
+    editor);
   c.append(
     el("section",{class:"cartao"},
       el("h2",null,"Estágio 3 — " + est.titulo), blocoExplica(est),
-      el("div",{class:"explica"},
-        el("p",null,el("strong",null,"PQR: "),"fazer ",el("em",null,"P")," (o quê), por meio de ",el("em",null,"Q")," (como), a fim de ",el("em",null,"R")," (para quê)."),
-        el("p",null,el("strong",null,"CATWOE: "),"Clientes, Atores, Transformação, visão de mundo (",el("em",null,"Weltanschauung"),"), donos (",el("em",null,"Owners"),") e restrições do ambiente (",el("em",null,"Environment"),")."),
-        el("p",null,"Crie uma ",el("strong",null,"perspectiva")," para cada ponto de vista relevante — os “donos do problema” do estágio 2 são bons candidatos.")),
-      el("h3",null,"Perspectivas"), abas,
-      el("div",{class:"acoes"},
-        el("button",{id:"btnAddPersp",class:"primario",onclick:async()=>{
-          const n = estado.e3.perspectivas.length + 1;
-          const nome = await perguntar("Nome da nova perspectiva (ex.: “Visão dos estudantes”):", {entrada:"Perspectiva " + n, ok:"Criar"});
-          if (nome === null) return;
-          const p = novaPerspectiva(nome.trim() || "Perspectiva " + n);
-          estado.e3.perspectivas.push(p); estado.e3.ativa = p.id; alterou(); desenharTudo3(); }},"+ Nova perspectiva"),
-        el("button",{id:"btnRenomear",onclick:async()=>{
-          const p = ativa(), nome = await perguntar("Novo nome da perspectiva:", {entrada:p.nome, ok:"Renomear"});
-          if (nome === null || !nome.trim()) return; p.nome = nome.trim(); alterou(); desenharAbas(); saidas(); $("nomeAtiva").textContent = p.nome; }},"Renomear"),
-        btnExcluir)),
+      el("details",{class:"saiba"}, el("summary",null,"Saiba mais — o que significam as letras (PQR, CATWOE, 3E)"),
+        el("div",null,
+          el("p",null,"Cada pergunta deste estágio tem uma letra, usada nos livros de SSM (Checkland). Você não precisa decorá-las: elas aparecem ao lado de cada pergunta e no relatório."),
+          el("p",null,el("strong",null,"PQR: "),"fazer ",el("em",null,"P")," (o quê), por meio de ",el("em",null,"Q")," (como), a fim de ",el("em",null,"R")," (para quê)."),
+          el("p",null,el("strong",null,"CATWOE: "),"C = Clientes (quem ganha ou perde); A = Atores (quem faz); T = Transformação (o que entra → o que sai); W = visão de mundo, do alemão ",el("em",null,"Weltanschauung")," (por que faz sentido); O = donos, do inglês ",el("em",null,"Owners")," (quem pode mudar ou encerrar); E = restrições do ambiente, do inglês ",el("em",null,"Environment")," (o que limita)."),
+          el("p",null,el("strong",null,"3E: "),"eficácia (funciona?), eficiência (gasta pouco?) e efetividade (vale a pena para o objetivo maior?).")))),
+    el("section",{class:"cartao"}, p1),
     el("section",{class:"cartao"},
-      el("h2",null,"Preencher: ", el("span",{id:"nomeAtiva"}, ativa().nome)),
-      form, avisos,
-      el("h3",null,"Definição-raiz desta perspectiva"),
-      el("p",{class:"dica"},"A frase abaixo é montada a partir dos campos. Cada trecho sublinhado tem a cor do elemento de onde veio."),
-      def,
-      el("div",{class:"legenda"}, [["P","--cP"],["Q","--cQ"],["R","--cR"],["C — Clientes","--cC"],["A — Atores","--cA"],["T — Transformação","--cT"],["W — Visão de mundo","--cW"],["O — Donos","--cO"],["E — Restrições","--cE"]]
-        .map(([n,cor]) => el("span",null, el("i",{style:"background:var("+cor+")"}), n))),
-      nota,
-      el("div",{class:"acoes"}, el("button",{id:"btnEditarDef",onclick:()=>{ txt.value = definicaoFinal(ativa()); editor.hidden = false; txt.focus(); }},"Editar texto final"), btnRegerar),
-      editor),
-    el("section",{class:"cartao"},
-      el("h2",null,"Comparar perspectivas"),
-      el("p",{class:"dica"},"Leia linha por linha: onde as perspectivas divergem? Geralmente as maiores diferenças estão na visão de mundo (W) e em quem são os clientes (C)."),
-      el("div",{class:"tabela-wrap"}, tabela))
+      el("h2",null,"Respondendo pela perspectiva: ", el("span",{id:"nomeAtiva"}, ativa().nome)),
+      el("p",{class:"dica"},"As respostas dos passos 2 a 6 valem só para esta perspectiva. Para preencher outra, volte ao passo 1 e clique no nome dela."),
+      previa, form, p5, passo3E),
+    el("section",{class:"cartao nao-imprimir"},
+      el("details",{class:"recolhe", id:"detComparar"},
+        el("summary",null,"Comparar as perspectivas lado a lado"),
+        el("p",{class:"dica"},"Use depois de preencher duas ou mais perspectivas. Leia linha por linha: onde elas divergem? Em geral, as maiores diferenças estão em “por que faz sentido” (W) e em “quem ganha ou perde” (C)."),
+        el("div",{class:"tabela-wrap"}, tabela)))
   );
   editor.append(txt, el("div",{class:"acoes"},
     el("button",{id:"btnSalvarDef",class:"primario",onclick:()=>{
@@ -1030,7 +1089,7 @@ function figuraExemplo(){
   </g>
   <defs><g id="b"><circle cx="0" cy="0" r="14"/><path d="M0 14 L0 50 M-18 28 L18 28 M0 50 L-14 76 M0 50 L14 76"/></g></defs>
   <text x="500" y="295" text-anchor="middle" font-weight="bold">Restaurante</text>
-  <text x="500" y="322" text-anchor="middle" font-size="16">equipe + empresa terceirizada</text>
+  <text x="500" y="322" text-anchor="middle" font-size="16">empresa terceirizada + equipe</text>
   <g stroke="#333" stroke-width="3" fill="none">
     <use href="#b" x="90" y="300"/><use href="#b" x="130" y="300"/><use href="#b" x="170" y="300"/><use href="#b" x="210" y="300"/><use href="#b" x="250" y="300"/><use href="#b" x="290" y="300"/>
   </g>
@@ -1038,7 +1097,7 @@ function figuraExemplo(){
   <rect x="70" y="208" width="240" height="38" rx="19" fill="#fff" stroke="#c2410c" stroke-width="2"/>
   <text x="190" y="232" text-anchor="middle" fill="#c2410c">“Vou perder a aula!”</text>
   <g stroke="#333" stroke-width="3" fill="none"><use href="#b" x="800" y="140"/><use href="#b" x="850" y="140"/></g>
-  <text x="825" y="250" text-anchor="middle">Gestão administrativa</text>
+  <text x="825" y="250" text-anchor="middle">Pró-reitoria (assist. estudantil)</text>
   <rect x="700" y="60" width="250" height="44" rx="20" fill="#fff" stroke="#334155" stroke-width="2"/>
   <text x="825" y="89" text-anchor="middle" fill="#334155">“Precisamos cortar custos”</text>
   <g stroke="#333" stroke-width="3" fill="none"><use href="#b" x="800" y="440"/><use href="#b" x="850" y="440"/></g>
@@ -1065,31 +1124,38 @@ function exemplo(){
       W:"a alimentação faz parte da política de permanência estudantil", O:"reitoria da universidade",
       E:"orçamento anual limitado, normas sanitárias e espaço físico do refeitório",
       efic:"percentual de estudantes atendidos com refeição adequada", eficie:"tempo médio de fila e custo por refeição", efetiv:"redução da evasão de estudantes de baixa renda"}),
-    mk("Visão da gestão administrativa", {P:"operar o restaurante dentro do orçamento previsto", Q:"um contrato de terceirização com metas de custo e de qualidade",
-      R:"equilibrar as contas da universidade sem cortar serviços essenciais", C:"administração central e, indiretamente, toda a comunidade universitária",
-      A:"setor de contratos e empresa terceirizada", Tin:"serviço de alimentação com custos sem controle", Tout:"serviço de alimentação com custos controlados e previsíveis",
-      W:"um serviço público deve usar os recursos com a máxima economia", O:"conselho universitário", E:"lei de licitações, teto orçamentário e variação do preço dos alimentos"}),
-    mk("Visão da comissão de sustentabilidade", {P:"reduzir o desperdício de alimentos no restaurante", Q:"planejamento de porções, compostagem e compra de agricultores locais",
-      R:"diminuir o impacto ambiental do campus", C:"comunidade universitária e moradores do entorno",
-      A:"equipe do restaurante, comissão de sustentabilidade e estudantes voluntários", Tin:"alimentos que seriam descartados como lixo",
-      Tout:"alimentos aproveitados ou transformados em adubo", W:"a universidade deve ser exemplo de consumo responsável", O:"reitoria da universidade",
-      E:"hábitos alimentares da comunidade, normas sanitárias e logística de coleta"})];
+    mk("Visão da pró-reitoria de assuntos estudantis", {P:"assegurar refeições subsidiadas aos estudantes atendidos pela assistência estudantil",
+      Q:"um contrato de terceirização com metas de qualidade e de custo, acompanhado por indicadores",
+      R:"cumprir a política de assistência estudantil dentro do orçamento disponível", C:"estudantes assistidos e a própria universidade",
+      A:"equipe de fiscalização do contrato e empresa terceirizada", Tin:"estudantes em vulnerabilidade sem acesso garantido a refeições",
+      Tout:"estudantes em vulnerabilidade com refeições garantidas a um custo previsível",
+      W:"a assistência estudantil deve chegar a quem precisa, com uso responsável do dinheiro público", O:"reitoria e conselho universitário",
+      E:"teto orçamentário, lei de licitações e variação do preço dos alimentos",
+      efic:"percentual de estudantes assistidos que almoçam no restaurante", eficie:"custo por refeição subsidiada", efetiv:"taxa de permanência dos estudantes assistidos"}),
+    mk("Visão da empresa que administra o restaurante", {P:"produzir e servir as refeições contratadas com qualidade e regularidade",
+      Q:"produção planejada pela demanda diária, equipe dimensionada para o pico e compras em escala",
+      R:"manter o contrato economicamente viável e conseguir renová-lo", C:"estudantes atendidos e a universidade contratante",
+      A:"equipes de cozinha e de atendimento da empresa", Tin:"refeições previstas no contrato, ainda por produzir",
+      Tout:"refeições produzidas e servidas no prazo, na quantidade e no custo combinados",
+      W:"um contrato só se sustenta se cobrir os custos e remunerar quem presta o serviço", O:"diretoria da empresa e, pelo contrato, a universidade",
+      E:"preço fixo por refeição, normas sanitárias, oscilação no número de comensais e custo dos insumos",
+      efic:"percentual de dias sem falta de itens do cardápio", eficie:"custo por refeição e quilos de sobra por dia", efetiv:"margem do contrato e renovação ao fim do período"})];
   return {formato:"guia-ssm", versao:2,
     estudo:{titulo:"Restaurante universitário da Universidade do Vale Imaginário (exemplo fictício)", instituicao:"Universidade do Vale Imaginário (fictícia)", versaoRelatorio:"1.0"},
-    e1:{descricao:"As filas no almoço passam de 40 minutos e muitos estudantes chegam atrasados às aulas da tarde. Ao mesmo tempo, sobra muita comida no fim do dia, que vai para o lixo. A administração precisa reduzir custos porque o orçamento do próximo ano será menor, e a empresa terceirizada afirma que já opera no limite.",
-      atores:[{papel:"Estudantes",interesse:"Comer bem, barato e a tempo das aulas"},{papel:"Gestão administrativa",interesse:"Cumprir o orçamento e o contrato"},
-        {papel:"Equipe do restaurante e empresa terceirizada",interesse:"Manter o contrato viável e o trabalho organizado"},{papel:"Comissão de sustentabilidade",interesse:"Reduzir o desperdício e o impacto ambiental"},
+    e1:{descricao:"As filas no almoço passam de 40 minutos e muitos estudantes chegam atrasados às aulas da tarde. Ao mesmo tempo, sobra muita comida no fim do dia, que vai para o lixo. A pró-reitoria de assuntos estudantis precisa reduzir custos porque o orçamento do próximo ano será menor, e a empresa terceirizada afirma que já opera no limite.",
+      atores:[{papel:"Estudantes",interesse:"Comer bem, barato e a tempo das aulas"},{papel:"Pró-reitoria de assuntos estudantis",interesse:"Cumprir a assistência estudantil dentro do orçamento"},
+        {papel:"Empresa terceirizada que administra o restaurante",interesse:"Manter o contrato viável e renová-lo"},{papel:"Equipe da cozinha",interesse:"Trabalho organizado, sem sobrecarga no horário de pico"},{papel:"Comissão de sustentabilidade",interesse:"Reduzir o desperdício e o impacto ambiental"},
         {papel:"Nutricionista do restaurante",interesse:"Garantir cardápio equilibrado e seguro"}],
-      preocupacoes:"Estudantes perdem o início das aulas da tarde.\nGestão teme estourar o orçamento.\nComissão vê toneladas de comida descartadas por mês.\nEmpresa terceirizada diz que não há margem para mais funcionários.",
-      conflitos:"Reduzir custos (gestão) × ampliar horário e cardápio (estudantes).\nProduzir menos para desperdiçar menos (comissão) × risco de faltar comida no fim da fila (estudantes).",
+      preocupacoes:"Estudantes perdem o início das aulas da tarde.\nPró-reitoria teme estourar o orçamento.\nComissão vê toneladas de comida descartadas por mês.\nEmpresa terceirizada diz que não há margem para mais funcionários.",
+      conflitos:"Reduzir custos (pró-reitoria) × ampliar horário e cardápio (estudantes).\nProduzir menos para desperdiçar menos (comissão) × risco de faltar comida no fim da fila (estudantes).",
       fontes:"Observação das filas em cinco dias; conversas com a equipe do restaurante e com a representação estudantil; relatório de custos do último ano; pesagem das sobras por uma semana."},
     e2:{imagem:figuraExemplo(), legenda:"Figura rica do restaurante universitário, elaborada em oficina com estudantes e equipe (exemplo fictício)",
       a1cliente:"pró-reitoria de assuntos estudantis", a1solucionador:"grupo de trabalho de engenharia de produção",
-      a1donos:"estudantes, gestão administrativa, equipe do restaurante e empresa terceirizada, comissão de sustentabilidade",
+      a1donos:"estudantes, pró-reitoria de assuntos estudantis, empresa terceirizada que administra o restaurante (e, em segundo plano, a comissão de sustentabilidade)",
       a2papeis:"nutricionista, fiscal do contrato, representante estudantil, coordenador da comissão de sustentabilidade",
       a2normas:"o fiscal do contrato deve cobrar metas de custo; o representante estudantil deve levar as queixas ao conselho; a nutricionista deve aprovar todo cardápio",
       a2valores:"bom gestor é quem não estoura o orçamento; bom restaurante é o que não deixa ninguém sem almoço; boa universidade é a que dá o exemplo ambiental",
-      a3poder:"a gestão controla o orçamento e o contrato; os estudantes têm capacidade de mobilização e voz no conselho; a comissão tem prestígio e dados de desperdício",
+      a3poder:"a pró-reitoria controla o orçamento e fiscaliza o contrato; a empresa detém o conhecimento da operação; os estudantes têm capacidade de mobilização e voz no conselho; a comissão tem prestígio e dados de desperdício",
       a3uso:"reajustes do contrato só passam com apoio da representação estudantil no conselho; a comissão usa os dados de pesagem para pressionar por mudanças"},
     e3:{perspectivas:ps, ativa:ps[0].id}};
 }

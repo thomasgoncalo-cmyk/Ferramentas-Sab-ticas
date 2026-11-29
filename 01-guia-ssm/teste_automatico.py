@@ -19,6 +19,8 @@ with sync_playwright() as pw:
     # estágio 1
     pg.click("nav button[data-pagina=e1]")
     pg.fill("#f_e1_descricao","Situação de teste")
+    check("estágio 1: saiba mais com exemplos de atores", "Quem faz o trabalho" in pg.inner_html("#saibaAtores"))
+    check("estágio 1: campos em blocos separados", pg.locator("section.cartao .campo").count()>=5)
     pg.click("button:has-text(\"+ Ator\")"); pg.fill("#listaAtores .linha-ator input >> nth=0","Estudantes")
     pg.wait_for_timeout(500)
     check("status em andamento (amarelo)", "andamento" in pg.locator("nav button[data-pagina=e1] .bola").get_attribute("class"))
@@ -32,6 +34,9 @@ with sync_playwright() as pw:
     pg.click("nav button[data-pagina=e3]")
     pg.fill("#f_P","servir refeições"); pg.fill("#f_A","equipe")
     check("definição-raiz montada", pg.inner_text("#defraiz")=="Um sistema, operado por equipe, para servir refeições.")
+    check("estágio 3 organizado em 6 passos", pg.locator(".passo").count()==6)
+    check("prévia acompanha o preenchimento", "servir refeições" in pg.inner_text("#previa"))
+    check("comparação de perspectivas recolhida", pg.evaluate("!document.getElementById('detComparar').open"))
     check("aviso W vazio", "visão de mundo (W) está vazia" in pg.inner_text("#avisos"))
     pg.click("#btnAddPersp"); modal("Visão teste"); check("nova perspectiva", pg.locator(".aba").count()==2)
     # relatório com autor
