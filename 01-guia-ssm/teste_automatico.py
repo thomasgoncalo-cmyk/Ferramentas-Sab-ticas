@@ -20,7 +20,7 @@ with sync_playwright() as pw:
     # estágio 1
     pg.click("nav button[data-pagina=e1]")
     pg.fill("#f_e1_descricao","Situação de teste")
-    check("estágio 1: quadro 'Quem propôs' com Checkland (1972)", "Checkland (1972)" in pg.inner_text(".origem"))
+    check("estágio 1: sem quadro 'Quem propôs' (fica só no Início)", pg.locator("#conteudo .origem").count()==0)
     check("estágio 1: saiba mais com exemplos de atores", "Quem faz o trabalho" in pg.inner_html("#saibaAtores"))
     check("estágio 1: campos em blocos separados", pg.locator("section.cartao .campo").count()>=5)
     pg.click("button:has-text(\"+ Ator\")"); pg.fill("#listaAtores .linha-ator input >> nth=0","Estudantes")

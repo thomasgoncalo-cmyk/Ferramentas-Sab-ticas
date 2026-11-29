@@ -512,7 +512,7 @@ function campoTexto(caminho, chaveAjuda, opcoes = {}){
   return el("div",{class:"campo"}, el("label",{class:"rotulo",for:id}, a.nome, el("span",{class:"pergunta"},a.pergunta)), ta, saibaMais(a));
 }
 function blocoExplica(est){
-  return el("div",null, blocoOrigem(est.id), el("div",{class:"explica"}, el("p",null, el("strong",null,"O que é este estágio? "), est.explica)));
+  return el("div",null, el("div",{class:"explica"}, el("p",null, el("strong",null,"O que é este estágio? "), est.explica)));
 }
 
 /* =====================================================================

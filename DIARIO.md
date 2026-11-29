@@ -127,6 +127,10 @@
   editável (padrão de Checkland; o professor autorizou seguir "na mesma
   linha").
 
+- 08h27: quadro "Quem propôs" retirado do topo dos estágios, a pedido do
+  professor; a autoria fica só no Início (faixa + cartão "Autores e textos
+  originais") e, no relatório, nas linhas "Proposto por" e nas referências.
+
 **Falta**
 - Enviar ao GitHub (acesso de escrita negado nesta sessão).
 - Etapa C: estágios 6 (mudanças, a partir das candidatas do Estágio 5) e
