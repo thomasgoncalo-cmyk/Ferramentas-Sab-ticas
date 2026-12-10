@@ -2,9 +2,9 @@
 
 Ferramenta que guia a aplicação da Soft Systems Methodology (SSM, Peter
 Checkland), estágio por estágio, e gera um relatório organizado e bem
-documentado, pronto para salvar em PDF.
+documentado, pronto para salvar em PDF ou baixar em Word (.docx).
 
-Versão: 2.2 (10/12/2026): tela inicial enxuta, “Explicação mais detalhada” em cada estágio e textos sem travessões. A 2.1 (29/11/2026) trouxe os 7 estágios, o editor de figura rica e o relatório.
+Versão: 2.3 (10/12/2026): botão “Baixar em Word (.docx)” no relatório, com títulos, tabelas e figuras prontos para copiar para artigos e teses. A 2.2 (10/12/2026) trouxe: tela inicial enxuta, “Explicação mais detalhada” em cada estágio e textos sem travessões. A 2.1 (29/11/2026) trouxe os 7 estágios, o editor de figura rica e o relatório.
 
 ## Como usar
 1. Abra o arquivo `index.html` com dois cliques (Chrome, Edge, Firefox
@@ -65,7 +65,7 @@ relatório gerado com o exemplo.
 
 ## Ficha técnica
 - Linguagem: HTML, CSS e JavaScript (arquivo único, sem dependências).
-- Testes: `teste_automatico.py` (130 verificações com navegador automatizado).
+- Testes: `teste_automatico.py` (140 verificações com navegador automatizado).
 - A versão 1 (só definições-raiz) está guardada na pasta `v1/`.
 
 ## Referências

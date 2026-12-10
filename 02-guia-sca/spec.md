@@ -126,7 +126,8 @@ O usuário deve saber, desde a primeira tela, **quem propôs o método e onde es
 2. Cada item tem responsável **por papel**, não por nome (LGPD), e prazo.
 3. **Resumo**: quantas perguntas têm decisão agora, quantas ficaram para depois e quantas incertezas altas seguem sem investigação.
 
-### 7.5 Relatório em PDF
+### 7.5 Relatório em PDF e em Word
+- Dois botões: **"Imprimir / Salvar em PDF"** e **"Baixar em Word (.docx)"**, como no SSM e no CSH (ver `PADROES.md`, item 4). O Word usa o gerador de `_comum/gerador-word.js`: títulos com Título 1 e Título 2, tabelas de verdade, figuras como imagens e legendas com o estilo Legenda.
 - Capa, sumário, um capítulo por modo, figuras e tabelas numeradas, pendências, glossário e referências em ABNT (com "Proposto por" em cada capítulo).
 - Usa os **nomes técnicos** do método (área de decisão, esquema viável, UE/UV/UR), como no relatório do SSM, com o glossário no final.
 - Mostra **o estado atual** do estudo. O que estiver vazio aparece como pendência, sem impedir a geração.
@@ -149,7 +150,7 @@ O usuário deve saber, desde a primeira tela, **quem propôs o método e onde es
 8. Cada incerteza tem tipo UE/UV/UR e uma sugestão de investigação coerente com o tipo.
 9. O pacote de compromissos tem as 4 colunas e aceita as incertezas.
 10. Apagar algo usado em outro modo gera aviso e confirmação.
-11. O PDF sai com o estudo completo ou incompleto e lista as pendências.
+11. O PDF e o Word saem com o estudo completo ou incompleto e listam as pendências. O Word abre no Word, no LibreOffice e no Google Docs, com tabelas de verdade e figuras como imagens.
 12. A guarda é automática no navegador, e dá para salvar e abrir o estudo em arquivo.
 13. É um único arquivo HTML, que funciona sem internet e em navegadores a partir de 2017 (como no SSM).
 14. Nenhum dado sai do navegador: sem rastreadores, sem bibliotecas externas que enviem dados.

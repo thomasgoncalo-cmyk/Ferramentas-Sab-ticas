@@ -100,6 +100,20 @@ with sync_playwright() as pw:
     ok("Relatório do exemplo sem pendências", "Não há pendências." in rel)
     ok("Relatório: mapa em SVG dentro do PDF", pg.locator("#relatorio svg").count() == 2)
 
+    # ---- relatório em Word (.docx) ----
+    import zipfile
+    with pg.expect_download() as dlw:
+        pg.click("#btnWord")
+    ok("Word: nome do arquivo termina em -relatorio.docx", dlw.value.suggested_filename.endswith("-relatorio.docx"), dlw.value.suggested_filename)
+    zw = zipfile.ZipFile(dlw.value.path())
+    docw = zw.read("word/document.xml").decode("utf-8")
+    ok("Word: arquivo zip íntegro", zw.testzip() is None)
+    ok("Word: títulos com estilos Título 1 e Título 2", 'w:val="Heading1"' in docw and 'w:val="Heading2"' in docw)
+    ok("Word: tabelas de verdade", docw.count("<w:tbl>") == pg.locator("#relatorio table").count(), docw.count("<w:tbl>"))
+    ok("Word: os 2 mapas das fronteiras como imagens", len([n for n in zw.namelist() if n.startswith("word/media/")]) == 2)
+    ok("Word: legendas com o estilo Legenda", 'w:val="Caption"' in docw and "Figura 2: Mapa das fronteiras" in docw)
+    ok("Word: sem travessões", "\u2014" not in docw and "\u2013" not in docw)
+
     # ---- arquivo: ida e volta ----
     with pg.expect_download() as dl:
         pg.click("#btnSalvar")

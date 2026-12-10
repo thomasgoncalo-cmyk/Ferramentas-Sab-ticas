@@ -131,7 +131,7 @@ with sync_playwright() as pw:
     check("perspectivas dos atores: cria 'Visão: Estudantes'", pg.locator(".aba").count()==3 and "Visão: Estudantes" in pg.inner_text("#abas"))
     check("perspectivas dos atores: botão some quando todos têm perspectiva", not pg.is_visible("#btnDosAtores"))
     # relatório com autor
-    pg.click("nav >> text=Relatório (PDF)"); pg.fill("#f_autor","Autor Fictício")
+    pg.click("nav >> text=Relatório (PDF e Word)"); pg.fill("#f_autor","Autor Fictício")
     pg.wait_for_timeout(500)
     guardado = pg.evaluate("localStorage.getItem('guia-ssm-estudo')") or ""
     check("guarda automática funcionou", "Situação de teste" in guardado)
@@ -150,7 +150,7 @@ with sync_playwright() as pw:
     pg.click("nav button[data-pagina=e2]"); pg.click("#btnApresentar"); pg.wait_for_timeout(200)
     check("apresentação: também a partir do Estágio 2", pg.is_visible("#apresentacao")); pg.click("#apresSair")
     check("exemplo: estágios 1-7 completos", all("completo" in pg.locator(f"nav button[data-pagina={e}] .bola").get_attribute("class") for e in ["e1","e2","e3","e4","e5","e6","e7"]))
-    pg.click("nav >> text=Relatório (PDF)"); pg.fill("#f_autor","Autor Fictício")
+    pg.click("nav >> text=Relatório (PDF e Word)"); pg.fill("#f_autor","Autor Fictício")
     antes = pg.evaluate("JSON.stringify(estado)")
     with pg.expect_download() as dl: pg.click("#btnSalvar")
     caminho = dl.value.path(); salvo = json.load(open(caminho, encoding="utf-8"))
@@ -160,7 +160,7 @@ with sync_playwright() as pw:
     check("salvar e reabrir idêntico (com imagem)", json.loads(antes)==json.loads(pg.evaluate("JSON.stringify(estado)")))
     check("autor recuperado do arquivo", pg.evaluate("autor")=="Autor Fictício")
     # relatório
-    pg.click("nav >> text=Relatório (PDF)"); rel = pg.inner_text("#relatorio")
+    pg.click("nav >> text=Relatório (PDF e Word)"); rel = pg.inner_text("#relatorio")
     for parte in ["Relatório de aplicação da Soft Systems Methodology","Autor(es): Autor Fictício","Sumário","1. Introdução","Figura 1:","Tabela 1:","Quadro de pendências","Glossário","Referências","CHECKLAND","SMYTH, D. S.","https://doi.org/10.1002"]:
         check("relatório contém: "+parte, parte in rel)
     check("relatório: tabela de atores com coluna de preocupações", "Atores envolvidos, seus interesses e preocupações" in rel and "Estourar o orçamento do próximo ano" in rel and "Preocupações gerais ou compartilhadas" in rel)
@@ -168,6 +168,20 @@ with sync_playwright() as pw:
     check("relatório: 3 diagramas de modelo conceitual", pg.locator("#relatorio img[alt^='Modelo conceitual']").count()==3)
     for parte in ["Estágio 6: Mudanças desejáveis e viáveis","Mudanças propostas e sua avaliação","Estágio 7: Ações","Plano de ação","Descartada","Montar a segunda linha de serviço","Estágio 4: Modelos conceituais","Figura 2: Modelo conceitual","Comparação do modelo com o mundo real","MILLER, G. A.","Questionamento ordenado"]:
         check("relatório contém: "+parte, parte in rel)
+    # relatório em Word (.docx)
+    import zipfile
+    check("relatório: botão Baixar em Word", pg.is_visible("#btnWord"))
+    with pg.expect_download() as dlw: pg.click("#btnWord")
+    check("Word: nome do arquivo termina em -relatorio.docx", dlw.value.suggested_filename.endswith("-relatorio.docx"))
+    zw = zipfile.ZipFile(dlw.value.path()); check("Word: arquivo zip íntegro", zw.testzip() is None)
+    docw = zw.read("word/document.xml").decode("utf-8")
+    check("Word: títulos com estilos Título 1 e Título 2", 'w:val="Heading1"' in docw and 'w:val="Heading2"' in docw)
+    check("Word: tabelas de verdade (uma para cada tabela do relatório)", docw.count("<w:tbl>")==pg.locator("#relatorio table").count())
+    check("Word: figura rica e 3 modelos conceituais como imagens", len([n for n in zw.namelist() if n.startswith("word/media/")])==4)
+    check("Word: legendas com o estilo Legenda", docw.count('w:val="Caption"')>=12 and "Figura 1:" in docw)
+    check("Word: autor e referências", "Autor Fictício" in docw and "CHECKLAND" in docw)
+    check("Word: sem travessões", "\u2014" not in docw and "\u2013" not in docw)
+    check("Word: botão volta ao normal", pg.inner_text("#btnWord")=="Baixar em Word (.docx)")
     pg.screenshot(path="tela_relatorio.png", full_page=True)
     pg.emulate_media(media="print"); pg.pdf(path="relatorio_exemplo.pdf", format="A4", print_background=True)
     pg.emulate_media(media="screen")

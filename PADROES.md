@@ -30,6 +30,31 @@ ferramentas. Definidos pelo professor Thomas em 10/12/2026.
 - Em células vazias de tabelas: "-".
 - Um teste automático confere que o arquivo não tem esses caracteres.
 
-## 4. Sempre
+## 4. Relatório em PDF e em Word
+- Na página do relatório, dois botões lado a lado:
+  **"Imprimir / Salvar em PDF"** e **"Baixar em Word (.docx)"**.
+- O Word é o mesmo relatório, editável, para copiar para artigos,
+  dissertações e teses:
+  - títulos dos capítulos com o estilo **Título 1** e das seções com
+    **Título 2** (o Word monta o sumário automático e o painel de navegação);
+  - tabelas como **tabelas de verdade** (com cabeçalho que se repete
+    quando a tabela passa de uma página para outra);
+  - figuras (figura rica, modelos, mapas) como **imagens PNG** em boa
+    resolução;
+  - "Tabela N:" e "Figura N:" com o estilo **Legenda**;
+  - página A4 com margens da ABNT (3 cm em cima e à esquerda, 2 cm embaixo
+    e à direita), Times New Roman 12, espaço 1,5, número da página no
+    rodapé (sem número na capa), idioma português do Brasil.
+- Tudo é feito no navegador, sem internet e sem enviar nada a servidor.
+- Como fazer numa ferramenta nova: copiar o bloco de
+  `_comum/gerador-word.js` para dentro do `index.html` (num `<script>`
+  próprio) e chamar `GeradorWord.baixar(relatorio, nome, titulo)` no botão.
+  O gerador lê a prévia do relatório, então basta seguir as mesmas classes
+  do SSM e do CSH (`capa`, `sumario`, `quebra`, `titulo-tab`,
+  `legenda-fig`, `explicacao`, `ref`, `rodape-rel`).
+- Teste automático: baixar o .docx e conferir os estilos, o número de
+  tabelas e de imagens.
+
+## 5. Sempre
 - Textos em português, em linguagem simples, pensando no usuário mais leigo.
 - Toda versão nova vai para o GitHub.

@@ -2,12 +2,13 @@
 
 Ferramenta que guia a aplicação da Heurística Crítica de Sistemas
 (*Critical Systems Heuristics*, CSH, de Werner Ulrich), passo a passo, e
-gera um relatório organizado e bem documentado, pronto para salvar em PDF.
+gera um relatório organizado e bem documentado, pronto para salvar em PDF
+ou baixar em Word (.docx).
 
 O método torna visíveis as escolhas que todo projeto faz sem dizer: a quem
 ele serve, quem decide, que conhecimento conta e quem fala pelos afetados.
 
-Versão: 1.1 (10/12/2026). A versão 1.0 é de 29/11/2026.
+Versão: 1.2 (10/12/2026): botão “Baixar em Word (.docx)” no relatório. A 1.1 é de 10/12/2026 e a 1.0, de 29/11/2026.
 
 ## Como usar
 1. Abra o arquivo `index.html` com dois cliques (Chrome, Edge, Firefox ou
@@ -70,8 +71,8 @@ comum). O **Glossário** (botão “?”) explica todos os termos. O arquivo
 ## Ficha técnica
 - Linguagem: HTML, CSS e JavaScript (arquivo único, sem dependências),
   compatível com navegadores a partir de 2017.
-- Testes: `testes/teste_etapa_a.py` (54 verificações) e
-  `testes/teste_etapa_b.py` (46 verificações), com navegador automatizado.
+- Testes: `testes/teste_etapa_a.py` (60 verificações) e
+  `testes/teste_etapa_b.py` (53 verificações), com navegador automatizado.
 - As perguntas em português e suas traduções foram elaboradas para esta
   ferramenta a partir de Ulrich e Reynolds (2010).
 

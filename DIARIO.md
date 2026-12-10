@@ -327,3 +327,19 @@
 - Guia SCA: spec, plano e tarefas atualizados com os padrões (sem app).
 - `PADROES.md`: os padrões como regra para todas as próximas ferramentas.
 - A branch `guia-csh` foi levada para a `main`.
+
+## Sessão 6 (continuação): relatório também em Word
+
+**Feito**
+- Pedido do professor: os usuários acadêmicos copiam partes do relatório
+  para artigos, então o PDF sozinho não basta. Decisão: manter o PDF e
+  acrescentar o botão "Baixar em Word (.docx)".
+- Gerador de Word próprio, sem bibliotecas externas e sem internet
+  (`_comum/gerador-word.js`, embutido nos dois guias): Título 1 e 2,
+  tabelas de verdade, figuras em PNG, legendas, A4 com margens da ABNT,
+  número de página.
+- Guia SSM 2.3 (140/140 testes) e Guia CSH 1.2 (60 + 53 testes).
+- Testado com o caso da cooperativa de castanha de caju (SSM) e com o
+  exemplo do porto (CSH), abrindo o .docx no LibreOffice.
+- `PADROES.md` (item 4) e spec do SCA atualizados.
+- Hashes do INPI não refeitos (só no final).

@@ -11,9 +11,9 @@ Para usar, baixe o `index.html` da ferramenta e abra com dois cliques.
 ## Ferramentas
 | Pasta | Ferramenta | Situação |
 |---|---|---|
-| `01-guia-ssm/` | Guia SSM: Soft Systems Methodology (7 estágios + relatório em PDF) | Versão 2.2 pronta |
+| `01-guia-ssm/` | Guia SSM: Soft Systems Methodology (7 estágios + relatório em PDF e Word) | Versão 2.3 pronta |
 | `02-guia-sca/` | Guia da Escolha Estratégica: SCA (4 modos + relatório em PDF) | Spec, plano e tarefas prontos; Etapa A a fazer |
-| `03-guia-csh/` | Guia CSH: Heurística Crítica de Sistemas (Ulrich; 5 passos + relatório em PDF) | Versão 1.1 pronta (106 testes) |
+| `03-guia-csh/` | Guia CSH: Heurística Crítica de Sistemas (Ulrich; 5 passos + relatório em PDF e Word) | Versão 1.2 pronta (113 testes) |
 
 ## Ideias na fila
 - `_ideias/matriz-de-riscos/`: Matriz de riscos (spec pronta)
