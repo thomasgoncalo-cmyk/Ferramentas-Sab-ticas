@@ -373,3 +373,20 @@
 - O pacote mostra as perguntas do foco, depois as outras e uma linha
   "Geral".
 - Com mais de 5.000 combinações a ferramenta pede para reduzir o foco.
+
+## Sessão 8: 10/12/2026, spec do Guia VFT
+
+**Feito**
+- Pedido do professor: "fazer o do VFT nesses mesmos moldes", começando
+  pelas specs. Pasta `04-guia-vft/` com `spec.md`, `plano.md` e `tarefas.md`,
+  no modelo do Guia SCA e seguindo o `PADROES.md`.
+- Base: Keeney (1992), com Keeney e Raiffa (1976), Keeney (1994, 1996),
+  Keeney e Gregory (2005) e Bond, Carlson e Keeney (2008).
+- 7 etapas em abas livres: contexto de decisão, valores (as dez perguntas
+  de Keeney), fins e meios (teste do por quê), hierarquia e rede,
+  atributos, criar alternativas (e oportunidades de decisão) e tabela de
+  consequências.
+
+**Em aberto**
+- Etapa 7 com ou sem pesos (proposta: sem pesos na v1).
+- Exemplo fictício (proposta: evasão na Faculdade Serra Azul).
