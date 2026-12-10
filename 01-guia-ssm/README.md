@@ -4,7 +4,7 @@ Ferramenta que guia a aplicação da Soft Systems Methodology (SSM, Peter
 Checkland), estágio por estágio, e gera um relatório organizado e bem
 documentado, pronto para salvar em PDF.
 
-Versão: 2.1 (29/11/2026) — os 7 estágios da SSM, editor de figura rica e relatório.
+Versão: 2.2 (10/12/2026): os 7 estágios da SSM, editor de figura rica e relatório. Tela inicial enxuta e explicação detalhada em cada estágio.
 
 ## Como usar
 1. Abra o arquivo `index.html` com dois cliques (Chrome, Edge, Firefox
