@@ -387,6 +387,7 @@
   atributos, criar alternativas (e oportunidades de decisão) e tabela de
   consequências.
 
+**Decidido:** etapa 7 sem pesos na v1 (pesos ficam para a v2).
+
 **Em aberto**
-- Etapa 7 com ou sem pesos (proposta: sem pesos na v1).
 - Exemplo fictício (proposta: evasão na Faculdade Serra Azul).

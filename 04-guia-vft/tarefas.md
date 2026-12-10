@@ -1,7 +1,7 @@
 # Tarefas: 04 · Guia do Pensamento Focado em Valores (VFT)
 
 ## Antes de começar
-0. [ ] Professor aprova a spec e decide a etapa 7 (com ou sem pesos; ver spec, seção 12).
+0. [ ] Professor aprova a spec. (Etapa 7 decidida: sem pesos na v1.)
 
 ## Etapa A
 1. [ ] Estrutura copiada do SCA: cabeçalho, abas livres com status, glossário, caixas de confirmação, mensagem de erro ao abrir.
@@ -23,7 +23,7 @@
 
 ## Etapa C
 13. [ ] Etapa 6: alternativas iniciais, ideias por objetivo, combinar ideias, lista final com origem, oportunidades de decisão.
-14. [ ] Etapa 7: tabela de consequências (conforme a decisão da tarefa 0), "como melhorar", conclusão.
+14. [ ] Etapa 7: tabela de consequências (sem pesos nem soma), "como melhorar", conclusão.
 15. [ ] Relatório completo em PDF e Word, exemplo completo, teste de ponta a ponta com um caso novo, revisão final.
 16. [ ] README com "Como usar" e "Privacidade"; linha na tabela do README da raiz.
 17. [ ] `registro/` para o INPI (só no final do projeto).

@@ -147,7 +147,7 @@ Para cada objetivo fundamental "da ponta" da hierarquia (os que não têm subobj
 
 ### 7.7 Como as alternativas se saem? (Consequências)
 1. **Tabela de consequências**: objetivos fundamentais nas linhas e alternativas nas colunas. Em cada célula, a consequência esperada na medida da etapa 5 (número, nível ou frase curta).
-2. **Leitura em palavras**: cada célula também recebe uma marcação verbal de 5 pontos (muito ruim / ruim / regular / bom / muito bom), com cor suave, **sem pesos nem soma** (ver seção 12, decisão em aberto).
+2. **Leitura em palavras**: cada célula também recebe uma marcação verbal de 5 pontos (muito ruim / ruim / regular / bom / muito bom), com cor suave, **sem pesos nem soma** (decisão do professor, seção 12).
 3. **Como melhorar**: para cada alternativa, um campo "O que tornaria esta alternativa melhor nos pontos fracos?", que pode gerar uma alternativa nova na etapa 6.
 4. **O que o grupo aprendeu**: campo livre com a conclusão (ex.: alternativa preferida, empates, o que ainda falta saber).
 
@@ -212,5 +212,5 @@ Para cada objetivo fundamental "da ponta" da hierarquia (os que não têm subobj
 ## 12. Decisões do professor
 
 - **10/12/2026:** pedido do professor: "fazer o do VFT nesses mesmos moldes", começando pela spec. Pasta `04-guia-vft/` (próximo número livre). Padrões do `PADROES.md` aplicados desde o início.
-- **Em aberto:** a etapa 7 deve ter avaliação multiatributo com pesos e nota final? Proposta desta spec: **não na v1**. A v1 fica com a tabela de consequências em palavras, sem pesos nem soma (como o modo 3 do SCA), porque o foco do livro de Keeney é pensar os valores e criar alternativas, e pesos mal feitos são o erro mais comum de quem começa. A avaliação com pesos fica anotada para a v2.
+- **10/12/2026, 18h47:** etapa 7 **sem pesos na v1** ✔. Tabela de consequências em palavras (muito ruim a muito bom), sem soma, como no modo 3 do SCA. A avaliação multiatributo com pesos fica para a v2.
 - **Em aberto (sem urgência):** exemplo fictício da Faculdade Serra Azul (evasão). Pode ser trocado por outro caso.
