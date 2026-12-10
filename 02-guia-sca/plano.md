@@ -1,4 +1,4 @@
-# Plano — 02 · Guia da Escolha Estratégica (SCA)
+# Plano: 02 · Guia da Escolha Estratégica (SCA)
 
 ## Em uma frase
 Um único arquivo `index.html`, que roda no navegador. Ele tem quatro abas

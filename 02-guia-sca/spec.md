@@ -1,4 +1,4 @@
-# Spec — 02 · Guia da Escolha Estratégica (SCA)
+# Spec: 02 · Guia da Escolha Estratégica (SCA)
 
 **Status:** aguardando aprovação · 29/11/2026
 (pontos em aberto decididos às 11h53; revisão para leigos e texto-base às 12h04)
@@ -54,20 +54,30 @@ As lições aprendidas no Guia SSM valem desde o começo:
 2. **Passos numerados dentro de cada modo**, cada um num bloco próprio, com espaço entre os campos.
 3. **Perguntas em português comum.** O termo técnico vai num selo pequeno (ex.: a pergunta "Quais perguntas o grupo precisa responder?" leva o selo *área de decisão*).
 4. **"Como fazer, na prática"** em cada passo: um exemplo curto tirado do caso de Vila Serena.
-5. **"Saiba mais" recolhido** com a explicação técnica e o **erro comum** de cada passo (ex.: escrever uma área de decisão como solução — "construir ecoponto no centro" — em vez de pergunta — "onde instalar o ecoponto?").
+5. **"Saiba mais" recolhido** com a explicação técnica e o **erro comum** de cada passo (ex.: escrever uma área de decisão como solução ("construir ecoponto no centro") em vez de pergunta ("onde instalar o ecoponto?")).
 6. **Não poluir a tela:** cada recurso aparece só quando faz sentido (ex.: a tabela de incompatibilidades só aparece quando há opções em pelo menos duas áreas ligadas; a sugestão de foco só aparece quando há 3 ou mais áreas).
 7. **Mensagens de aviso explicam o que fazer**, e não só o que está errado (ex.: "Nenhum caminho viável. Experimente marcar algum par como 'duvidoso' em vez de 'incompatível', ou acrescente uma opção.").
 8. **Glossário** acessível em todos os modos e também no relatório.
 9. **Siglas explicadas na primeira vez que aparecem**: UE, UV, UR e AIDA.
-10. Ao começar, um cartão **"Como você quer começar?"** oferece: ver o exemplo de Vila Serena, ou começar em branco pelo modo 1.
+10. **Tela inicial enxuta** (padrão de todas as ferramentas, desde 10/12/2026): só boas-vindas curtas, título do estudo e botão **"Começar pelo modo 1 →"**. Sem frase de efeito no cabeçalho. O exemplo de Vila Serena fica no botão **Carregar exemplo** do alto da página.
+11. **"O que é esta etapa?" e "Explicação mais detalhada"** (padrão de todas as ferramentas): cada modo abre com uma caixa curta "O que é esta etapa?" (uma ou duas frases). Logo abaixo dela, um link **"Explicação mais detalhada"**, fechado por padrão, com quatro pontos: **Para que serve**, **Como fazer**, **um ponto próprio do modo** e **Cuidado** (o erro mais comum), com base em Friend e Hickling. Conteúdo previsto:
+
+    | Modo | Ponto próprio | Cuidado (erro mais comum) |
+    |---|---|---|
+    | 1 · Moldar | Urgência, importância e ligações ajudam a escolher um foco pequeno (2 a 4 áreas); o método avança aos poucos, não resolve tudo de uma vez. | Escrever uma área de decisão como solução, em vez de pergunta; ou querer colocar todas as decisões no foco. |
+    | 2 · Desenhar | Dentro de cada área, as opções se excluem: escolhe-se uma só. A AIDA monta os caminhos combinando uma opção de cada área. | Marcar como "não combina" o que é só indesejável (isso é assunto do modo 3); ou listar opções que podem acontecer juntas. |
+    | 3 · Comparar | Os três tipos de incerteza (UE, UV, UR) e o que fazer com cada um. | Procurar uma nota final ou somar pontos; ou ignorar o que ainda não se sabe. |
+    | 4 · Escolher | O pacote de compromissos mistura decidir agora, investigar, adiar e prever contingências: é um passo à frente, não um plano final. | Tentar decidir tudo agora, ou adiar tudo por medo da incerteza. |
+
+12. **Nenhum travessão nos textos** (padrão de todas as ferramentas): usar vírgula, ponto, parênteses ou dois-pontos (nos títulos, como "Modo 1: Quais decisões temos?"). Em células vazias de tabelas, usar "-".
 
 ## 6. Autoria e texto-base do método
 
 O usuário deve saber, desde a primeira tela, **quem propôs o método e onde está o texto original**:
 
-- **Faixa no Início:** *"Método proposto por John Friend e Neil Jessop (1969) e desenvolvido por John Friend e Allen Hickling (1987). A técnica central, AIDA, vem do artigo de John Luckman (1967)."*
-- **Cartão "Autores e textos originais do método"** no Início, com uma frase sobre o que cada obra trouxe:
-  - **Artigo original (base):** LUCKMAN, J. An approach to the management of design. *Operational Research Quarterly*, v. 18, n. 4, p. 345–358, 1967. DOI: 10.1057/jors.1967.68. Aqui nasce a AIDA (Análise de Áreas de Decisão Interligadas): áreas de decisão, opções, incompatibilidades e esquemas viáveis.
+- **Faixa de autoria** (dentro do bloco fechado "O que é a SCA?" do Início): *"Método proposto por John Friend e Neil Jessop (1969) e desenvolvido por John Friend e Allen Hickling (1987). A técnica central, AIDA, vem do artigo de John Luckman (1967)."*
+- **Bloco "Autores e textos originais do método"** no Início, fechado até o usuário clicar, com uma frase sobre o que cada obra trouxe:
+  - **Artigo original (base):** LUCKMAN, J. An approach to the management of design. *Operational Research Quarterly*, v. 18, n. 4, p. 345-358, 1967. DOI: 10.1057/jors.1967.68. Aqui nasce a AIDA (Análise de Áreas de Decisão Interligadas): áreas de decisão, opções, incompatibilidades e esquemas viáveis.
   - **Livro fundador:** FRIEND, J. K.; JESSOP, W. N. *Local government and strategic choice*. London: Tavistock, 1969. Apresenta a escolha estratégica e os três tipos de incerteza (UE, UV, UR).
   - **Livro de referência:** FRIEND, J.; HICKLING, A. *Planning under pressure: the strategic choice approach*. Oxford: Pergamon, 1987 (3. ed. Elsevier, 2005). Apresenta os 4 modos e o pacote de compromissos.
   - **Síntese:** FRIEND, J. The strategic choice approach. In: ROSENHEAD, J.; MINGERS, J. (ed.). *Rational analysis for a problematic world revisited*. Chichester: Wiley, 2001.
@@ -78,7 +88,8 @@ O usuário deve saber, desde a primeira tela, **quem propôs o método e onde es
 ## 7. O que a ferramenta faz
 
 ### 7.0 Início
-- O cartão "Como você quer começar?", uma explicação curta do método com a figura dos 4 modos em ciclo, a faixa de autoria e o cartão "Autores e textos originais".
+- **Aberto:** só o cartão de boas-vindas: "Bem-vindo ao Guia SCA", uma frase ("Um passo a passo para aplicar a Escolha Estratégica, método de John Friend e colaboradores."), o campo **Título do estudo** e o botão **"Começar pelo modo 1 →"**.
+- **Fechados, abrem com um clique:** "O que é a SCA?" (explicação curta, figura dos 4 modos em ciclo e faixa de autoria), "Como usar", "Autores e textos originais do método" e "Glossário".
 - Botões: **Carregar exemplo**, **Resetar**, **Salvar arquivo**, **Abrir arquivo**, **Apagar dados deste navegador**.
 - Título do estudo e nome do autor (o nome é opcional e fica fora da guarda automática, como no SSM).
 
@@ -145,7 +156,11 @@ O usuário deve saber, desde a primeira tela, **quem propôs o método e onde es
 15. O exemplo preenche os 4 modos.
 16. Toda a interface está em português.
 17. **Para leigos:** cada modo tem nome comum e pergunta-guia; cada passo tem pergunta em português comum, selo com o termo técnico, "Como fazer, na prática" e "Saiba mais" recolhido; as siglas são explicadas na primeira aparição; os avisos dizem o que fazer.
-18. **Autoria:** a faixa e o cartão "Autores e textos originais" aparecem no Início, com o artigo de Luckman (1967) indicado como texto-base da AIDA e acessível pelo DOI; o relatório traz "Proposto por" e as referências completas.
+18. **Autoria:** a faixa e o bloco "Autores e textos originais" aparecem no Início (fechados, abrem com um clique), com o artigo de Luckman (1967) indicado como texto-base da AIDA e acessível pelo DOI; o relatório traz "Proposto por" e as referências completas.
+
+19. **Tela inicial enxuta:** o Início mostra aberto só boas-vindas, título do estudo e "Começar"; os demais blocos ficam fechados (conferido por teste).
+20. **Explicação por etapa:** cada um dos 4 modos tem "O que é esta etapa?" e o link "Explicação mais detalhada", fechado, com Para que serve, Como fazer, ponto próprio e Cuidado (conferido por teste).
+21. **Sem travessões:** o arquivo não contém os caracteres "—" nem "–" (conferido por teste).
 
 ## 9. Desenvolvimento por etapas
 
@@ -175,3 +190,4 @@ O usuário deve saber, desde a primeira tela, **quem propôs o método e onde es
 
 - **11h53:** exemplo de Vila Serena (coleta seletiva) ✔; foco com no máximo 4 áreas, como recomendam os autores ✔; escala de comparação de 5 pontos ✔.
 - **12h04:** a ferramenta deve ser amigável para leigos e indicar o artigo original (base) → seções 5 e 6 e critérios 17 e 18 acrescentados.
+- **10/12/2026:** os padrões aplicados ao Guia SSM (2.2) e ao Guia CSH (1.1) passam a valer para todas as ferramentas: tela inicial enxuta, "O que é esta etapa?" com "Explicação mais detalhada" e nenhum travessão → itens 10 a 12 da seção 5, seções 6 e 7.0 e critérios 19 a 21.

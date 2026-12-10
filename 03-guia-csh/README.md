@@ -1,4 +1,4 @@
-# Guia CSH — Heurística Crítica de Sistemas
+# Guia CSH: Heurística Crítica de Sistemas
 
 Ferramenta que guia a aplicação da Heurística Crítica de Sistemas
 (*Critical Systems Heuristics*, CSH, de Werner Ulrich), passo a passo, e
@@ -7,32 +7,37 @@ gera um relatório organizado e bem documentado, pronto para salvar em PDF.
 O método torna visíveis as escolhas que todo projeto faz sem dizer: a quem
 ele serve, quem decide, que conhecimento conta e quem fala pelos afetados.
 
-Versão: 1.0 (29/11/2026).
+Versão: 1.1 (10/12/2026). A versão 1.0 é de 29/11/2026.
 
 ## Como usar
 1. Abra o arquivo `index.html` com dois cliques (Chrome, Edge, Firefox ou
    Safari). Não precisa de internet nem de instalação.
-2. Na página **Início**, escolha **Ver o exemplo de Enseada Azul** (estudo
-   fictício já preenchido) ou **Começar em branco pelo passo 1**.
+2. Na página **Início**, dê um título ao estudo e clique em **Começar pelo
+   passo 1**. Para ver antes um estudo fictício já preenchido (Enseada Azul),
+   use **Carregar exemplo** no alto da página. O que é a CSH, como usar,
+   autores e glossário ficam em blocos fechados que abrem com um clique.
 3. Siga os passos pelo menu à esquerda. A bolinha indica a situação:
    cinza (vazio), amarela (em andamento), verde (completo).
-   - **Passo 1 — O que estamos olhando, e para quê?** O sistema em análise,
+   - **Passo 1: O que estamos olhando, e para quê?** O sistema em análise,
      o uso do método (construir uma visão, avaliar, repensar o recorte ou
      contestar uma proposta) e de 1 a 3 pontos de vista.
-   - **Passo 2 — Como deveria ser?** As 12 perguntas de Ulrich no modo ideal
+   - **Passo 2: Como deveria ser?** As 12 perguntas de Ulrich no modo ideal
      (os autores recomendam começar por ele).
-   - **Passo 3 — Como é?** As mesmas 12 perguntas descrevendo a realidade
+   - **Passo 3: Como é?** As mesmas 12 perguntas descrevendo a realidade
      (no uso “contestar”, o que a proposta assume).
-   - **Passo 4 — Os modos coincidem?** Para cada pergunta, “coincidem” ou
+   - **Passo 4: Os modos coincidem?** Para cada pergunta, “coincidem” ou
      “não coincidem”; quando não coincidem, a questão de fronteira em aberto.
      Um mapa colorido mostra onde estão as diferenças. Com mais de um ponto de
      vista, as respostas aparecem lado a lado.
-   - **Passo 5 — Conforme o uso.** Síntese da visão, decisão sobre rever o
+   - **Passo 5: Conforme o uso.** Síntese da visão, decisão sobre rever o
      “é”, recorte alternativo ou argumentos de contestação (com modelo de frase).
 4. Na página **Relatório**, preencha autor (opcional), instituição e versão,
    confira a prévia e clique em **Imprimir / Salvar em PDF**. Na janela de
    impressão, escolha “Salvar como PDF”.
 
+Cada passo começa com a caixa **O que é esta etapa?** e, logo abaixo, o link
+**Explicação mais detalhada** (fechado), com para que serve, como fazer, um
+ponto próprio do passo e o erro mais comum, com base em Ulrich.
 Cada pergunta tem **Como fazer, na prática** (exemplo) e **Saiba mais**
 (explicação, tradução fiel da pergunta de Ulrich, termo original e erro
 comum). O **Glossário** (botão “?”) explica todos os termos. O arquivo

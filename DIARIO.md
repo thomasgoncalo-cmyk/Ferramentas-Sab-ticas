@@ -309,3 +309,21 @@
 - Com o NIT: titularidade, criadores e códigos do INPI.
 - Etapa A da SCA continua pendente.
 - VFT e Teoria do Drama ficam na fila de PO soft.
+
+## Sessão 6: 10/12/2026, padrões para todas as ferramentas
+
+**Feito**
+- Guia SSM 2.2: tela inicial enxuta (boas-vindas, título do estudo e
+  "Começar"; o resto fechado), "Explicação mais detalhada" nos 7 estágios
+  e nenhum travessão. Testes: 130/130 (teste atualizado para os novos
+  títulos com dois-pontos).
+- Guia CSH 1.1: os mesmos três ajustes. Sem frase de efeito no cabeçalho;
+  "O que é a CSH?", "Como usar", "Autores e textos originais" e "Glossário"
+  fechados; nos 5 passos, "O que é esta etapa?" e "Explicação mais
+  detalhada" (para que serve, como fazer, ponto próprio e cuidado, com base
+  em Ulrich 1983/1987 e Ulrich e Reynolds 2010); travessões trocados por
+  vírgula, parênteses, dois-pontos ou "-" nas células vazias.
+  Testes: 106/106 (Etapa A 60, com 6 novos; Etapa B 46).
+- Guia SCA: spec, plano e tarefas atualizados com os padrões (sem app).
+- `PADROES.md`: os padrões como regra para todas as próximas ferramentas.
+- A branch `guia-csh` foi levada para a `main`.

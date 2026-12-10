@@ -11,12 +11,21 @@ Para usar, baixe o `index.html` da ferramenta e abra com dois cliques.
 ## Ferramentas
 | Pasta | Ferramenta | Situação |
 |---|---|---|
-| `01-guia-ssm/` | Guia SSM — Soft Systems Methodology (7 estágios + relatório em PDF) | Etapa A pronta (estágios 1–3); Etapas B e C a fazer |
-| `02-guia-sca/` | Guia da Escolha Estratégica — SCA (4 modos + relatório em PDF) | Spec, plano e tarefas prontos; Etapa A a fazer |
-| `03-guia-csh/` | Guia CSH — Heurística Crítica de Sistemas (Ulrich; 5 passos + relatório em PDF) | Versão 1.0 pronta (100 testes); falta o teste do professor |
+| `01-guia-ssm/` | Guia SSM: Soft Systems Methodology (7 estágios + relatório em PDF) | Versão 2.2 pronta |
+| `02-guia-sca/` | Guia da Escolha Estratégica: SCA (4 modos + relatório em PDF) | Spec, plano e tarefas prontos; Etapa A a fazer |
+| `03-guia-csh/` | Guia CSH: Heurística Crítica de Sistemas (Ulrich; 5 passos + relatório em PDF) | Versão 1.1 pronta (106 testes) |
 
 ## Ideias na fila
-- `_ideias/matriz-de-riscos/` — Matriz de riscos (spec pronta)
+- `_ideias/matriz-de-riscos/`: Matriz de riscos (spec pronta)
+
+## Padrões para todas as ferramentas
+Valem para as ferramentas atuais e para as próximas. Detalhes em
+`PADROES.md`.
+- Tela inicial enxuta: boas-vindas curtas, título do estudo e botão
+  "Começar". Textos longos ficam fechados e abrem com um clique.
+- Em cada etapa: caixa curta "O que é esta etapa?" e, embaixo, o link
+  "Explicação mais detalhada" (fechado).
+- Nenhum travessão nos textos.
 
 ## Histórico
 Ver `DIARIO.md`.

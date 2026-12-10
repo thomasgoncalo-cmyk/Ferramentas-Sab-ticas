@@ -1,10 +1,10 @@
-# Guia SSM — Soft Systems Methodology
+# Guia SSM: Soft Systems Methodology
 
 Ferramenta que guia a aplicação da Soft Systems Methodology (SSM, Peter
 Checkland), estágio por estágio, e gera um relatório organizado e bem
 documentado, pronto para salvar em PDF.
 
-Versão: 2.1 (29/11/2026) — os 7 estágios da SSM, editor de figura rica e relatório.
+Versão: 2.2 (10/12/2026): tela inicial enxuta, “Explicação mais detalhada” em cada estágio e textos sem travessões. A 2.1 (29/11/2026) trouxe os 7 estágios, o editor de figura rica e o relatório.
 
 ## Como usar
 1. Abra o arquivo `index.html` com dois cliques (Chrome, Edge, Firefox
@@ -14,17 +14,17 @@ Versão: 2.1 (29/11/2026) — os 7 estágios da SSM, editor de figura rica e rel
    cinza (vazio), amarela (em andamento), verde (completo).
    - **Estágio 1**: descrição da situação, atores (por papel) com o que cada
      um quer e o que o preocupa, preocupações gerais, conflitos e fontes.
-   - **Estágio 2**: figura rica — desenhe no **editor** da própria página
+   - **Estágio 2**: figura rica: desenhe no **editor** da própria página
      (86 elementos em 9 grupos, com busca, setas, caneta livre, texto, cores, desfazer/refazer,
      modelos prontos, "Trazer atores do Estágio 1", conferência da figura,
      modo apresentação, baixar PNG) ou envie a foto de um desenho
-     feito à mão — e as análises 1 (intervenção), 2 (sistema social) e
+     feito à mão, e as análises 1 (intervenção), 2 (sistema social) e
      3 (sistema político).
    - **Estágio 3**: uma definição-raiz por perspectiva (dá para criar as
      perspectivas a partir dos atores do Estágio 1), em 6 passos com
      perguntas simples (PQR, CATWOE e 3E), e a comparação entre perspectivas.
    - **Estágio 4**: um modelo conceitual por definição-raiz: atividades,
-     dependências, monitoramento e controle (M1–M3) e diagrama automático.
+     dependências, monitoramento e controle (M1 a M3) e diagrama automático.
    - **Estágio 5**: comparação de cada atividade com o mundo real
      (existe? como? quem? como é avaliada?) e lista de candidatas a mudança.
    - **Estágio 6**: propostas de mudança, avaliadas como desejáveis e

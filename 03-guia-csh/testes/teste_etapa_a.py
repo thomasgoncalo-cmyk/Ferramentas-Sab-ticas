@@ -21,15 +21,20 @@ with sync_playwright() as pw:
 
     # 1. Início
     ok("Página abre sem erros de JavaScript", not erros, erros)
-    ok("Faixa de autoria no Início", "Werner Ulrich" in pg.inner_text("#faixaAutoria"))
-    art = pg.inner_text("#artigoOriginal")
+    ok("Faixa de autoria no Início", "Werner Ulrich" in pg.text_content("#faixaAutoria"))
+    art = pg.text_content("#artigoOriginal")
     ok("Artigo original (Ulrich 1987, EJOR) destacado no Início",
        "ARTIGO ORIGINAL" in art and "European Journal of Operational Research" in art and "1987" in art)
     ok("Artigo original acessível pelo DOI",
        pg.locator('#artigoOriginal a[href="https://doi.org/10.1016/0377-2217(87)90036-1"]').count() == 1)
     ok("Links abrem em nova aba sem enviar referência",
        all(a.get_attribute("rel") == "noopener noreferrer" for a in pg.locator("#cartaoAutores a").all()))
-    ok("Cartão 'Como você quer começar?' com estudo vazio", "Como você quer começar?" in pg.inner_text("#cartaoComecar"))
+    ok("Tela inicial enxuta: boas-vindas, título e botão Começar", "Bem-vindo ao Guia CSH" in pg.inner_text("#cartaoComecar")
+       and pg.locator("#cartaoComecar #f_titulo").count() == 1 and "Começar" in pg.inner_text("#btnEmBranco"))
+    ok("Sem frase de efeito no cabeçalho", pg.locator("header .sub").count() == 0)
+    ok("Textos longos do Início ficam fechados", pg.locator("main details.recolhe").count() == 4 and
+       all(d.get_attribute("open") is None for d in pg.locator("main details.recolhe").all()))
+    ok("Nenhum travessão no arquivo", not re.search("[\u2014\u2013]", ARQ.read_text(encoding="utf-8")))
     ok("Figura dos 4 grupos com 12 categorias", pg.locator("#figQuatro li").count() == 12)
 
     # 2. Menu: ordem dos modos
@@ -39,8 +44,16 @@ with sync_playwright() as pw:
     ok("'Como deveria ser' vem antes de 'Como é' no menu", i2 < i3, menu)
 
     # 3. Começar em branco → passo 1
+    pg.locator("main details.recolhe summary").first.click()
+    ok("Bloco 'O que é a CSH?' abre com um clique", pg.locator("#figQuatro").is_visible())
     pg.click("#btnEmBranco")
     ok("Começar em branco leva ao passo 1", "Passo 1" in pg.inner_text("main h2"))
+    ok("Passo 1: caixa 'O que é esta etapa?' com explicação detalhada fechada",
+       "O que é esta etapa?" in pg.inner_text("main .explica") and pg.locator("#mais_p1").count() == 1
+       and pg.get_attribute("#mais_p1", "open") is None)
+    pg.click("#mais_p1 summary")
+    det = pg.inner_text("#mais_p1")
+    ok("Explicação detalhada tem Para que serve, Como fazer e Cuidado", all(t in det for t in ["Para que serve:", "Como fazer:", "Cuidado:"]))
     ok("4 usos com as perguntas-guia dos autores", pg.locator("[data-uso]").count() == 4 and
        all(g in pg.inner_text(".usos") for g in ["Qual é a nossa visão?", "Onde estamos?", "Qual é o contexto relevante?", "Você não está afirmando demais?"]))
     pg.fill("#f_sistema", "Sistema fictício de teste")
@@ -143,7 +156,7 @@ with sync_playwright() as pw:
     pg.click('nav button[data-pagina="relatorio"]')
     rel = pg.inner_text("#relatorio")
     ok("Relatório do exemplo sem pendências", "Não há pendências" in rel)
-    ok("Relatório do exemplo com as duas tabelas", rel.count("Perguntas de fronteira —") == 2)
+    ok("Relatório do exemplo com as duas tabelas", rel.count("Perguntas de fronteira:") == 2)
 
     # 9. Recarregar mantém o trabalho
     pg.reload()
