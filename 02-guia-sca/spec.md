@@ -1,6 +1,6 @@
 # Spec: 02 · Guia da Escolha Estratégica (SCA)
 
-**Status:** aguardando aprovação · 29/11/2026
+**Status:** implementada na versão 1.0 (10/12/2026) · spec de 29/11/2026
 (pontos em aberto decididos às 11h53; revisão para leigos e texto-base às 12h04)
 **Pasta:** `/02-guia-sca/`
 

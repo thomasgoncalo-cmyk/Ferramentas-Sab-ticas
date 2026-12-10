@@ -343,3 +343,33 @@
   exemplo do porto (CSH), abrindo o .docx no LibreOffice.
 - `PADROES.md` (item 4) e spec do SCA atualizados.
 - Hashes do INPI não refeitos (só no final).
+
+## Sessão 7: Guia SCA 1.0
+
+**Feito**
+- Pedido do professor: "faça o app do SCA". As etapas A, B e C da spec
+  foram feitas de uma vez (versão 1.0), seguindo o `PADROES.md`.
+- Os 4 modos em abas livres, com bolinha de situação; mapa das decisões
+  desenhado sozinho; sugestão de foco (urgente +2, importante +2, +1 por
+  ligação); caminhos possíveis montados pela ferramenta (AIDA), com
+  "talvez" marcado com "?" e aviso quando não sobra nenhum caminho;
+  avaliação em 5 palavras sem pesos nem soma; frente a frente; incertezas
+  UE, UV e UR com sugestão por tipo; pacote de compromissos em 4 colunas,
+  com botão que traz as incertezas do modo 3.
+- Apagar algo usado em outro modo mostra o que será afetado e pede
+  confirmação.
+- Relatório em PDF e Word (mesmo gerador do SSM e do CSH), com 2 figuras
+  (ciclo dos 4 modos e grafo de decisão) e capítulos dos modos começando
+  em página nova.
+- Testes: `teste_sca.py` (115/115) e `teste_ponta_a_ponta.py` (15/15, caso
+  novo da cooperativa de castanha de caju digitado do zero).
+- Referências conferidas (Luckman 1967 com DOI; capítulo de Friend 2001,
+  p. 115-149).
+- Hashes do INPI não gerados (só no final).
+
+**Decisões tomadas na implementação (podem ser revistas)**
+- Incompatibilidades só valem entre perguntas ligadas, como na AIDA.
+- Responsável e prazo ficam por linha do pacote (pergunta), não por item.
+- O pacote mostra as perguntas do foco, depois as outras e uma linha
+  "Geral".
+- Com mais de 5.000 combinações a ferramenta pede para reduzir o foco.

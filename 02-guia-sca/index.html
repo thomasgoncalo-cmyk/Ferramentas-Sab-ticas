@@ -1,0 +1,2354 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia SCA: Abordagem da Escolha Estratégica</title>
+<style>
+  :root{
+    --fundo:#f6f7f9; --papel:#fff; --texto:#1f2937; --suave:#6b7280; --borda:#d8dce3;
+    --primaria:#0f5e55; --primaria-clara:#e6f3f1; --aviso:#8a5a00; --aviso-fundo:#fff6e0; --perigo:#a12626;
+    --m1:#1f6feb; --m2:#c2410c; --m3:#7c3aed; --m4:#15803d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.5}
+  header{background:var(--primaria);color:#fff;padding:12px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  header > div{margin:4px 0}
+  header h1{font-size:1.2rem;margin:0}
+  .barra{display:flex;flex-wrap:wrap;margin:-3px}
+  .barra > *{margin:3px}
+  button{font:inherit;cursor:pointer;border:1px solid var(--borda);background:#fff;color:var(--texto);padding:6px 12px;border-radius:6px}
+  button:hover{background:#f0f2f5}
+  button:disabled{opacity:.5;cursor:default}
+  header button{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.35)}
+  header button:hover{background:rgba(255,255,255,.25)}
+  button.primario{background:var(--primaria);color:#fff;border-color:var(--primaria)}
+  button.perigo{color:var(--perigo);border-color:#e6b8b8}
+  header button.perigo{color:#ffd6d6;border-color:rgba(255,180,180,.5)}
+  button.grande{font-size:1.05rem;padding:10px 18px}
+  a{color:var(--primaria)}
+  .aviso-local{background:#eef5ec;border-bottom:1px solid #cfe3c9;color:#245b1d;font-size:.85rem;padding:6px 20px}
+  .aviso-local.erro{background:var(--aviso-fundo);color:var(--aviso);border-color:#f0d58c}
+  .layout{display:grid;grid-template-columns:240px minmax(0,1fr);max-width:1280px;margin:0 auto;padding:18px}
+  .layout > nav{margin-right:18px}
+  @media (max-width:820px){.layout{grid-template-columns:150px minmax(0,1fr);padding:10px} .layout > nav{margin-right:10px} nav button{padding:7px 6px;font-size:.88rem} .breve-txt{display:none}}
+  nav{background:var(--papel);border:1px solid var(--borda);border-radius:10px;padding:8px;align-self:start;position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto}
+  nav button{display:flex;align-items:center;width:100%;text-align:left;border:none;background:none;padding:8px 10px;border-radius:6px}
+  nav button.ativo{background:var(--primaria-clara);color:var(--primaria);font-weight:600}
+  nav .grupo-nav{font-size:.75rem;color:var(--suave);text-transform:uppercase;letter-spacing:.04em;margin:10px 10px 2px}
+  .bola{flex:0 0 10px;width:10px;margin-right:8px;height:10px;border-radius:50%;background:#cbd2db}
+  .bola.andamento{background:#e0a800} .bola.completo{background:#1f9d55} .bola.breve{background:none;border:1px dashed #b8bfc9}
+  .breve-txt{font-size:.72rem;color:var(--suave);margin-left:auto;padding-left:6px}
+  .modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+  .modal[hidden]{display:none}
+  .caixa-modal{background:#fff;border-radius:12px;padding:18px 20px;max-width:480px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .caixa-modal p{margin:0 0 12px}
+  .caixa-modal .acoes{justify-content:flex-end;margin-top:12px}
+  section.cartao{background:var(--papel);border:1px solid var(--borda);border-radius:10px;padding:16px 18px;margin-bottom:18px}
+  h2{font-size:1.15rem;margin:0 0 6px;color:var(--primaria)}
+  h3{font-size:1rem;margin:16px 0 6px}
+  .nomeTec{font-size:.8rem;font-weight:400;color:var(--suave);margin-left:6px}
+  .guia{font-style:italic;color:var(--suave);margin:0 0 10px}
+  .dica{color:var(--suave);font-size:.92rem;margin:0 0 10px}
+  .explica{background:var(--primaria-clara);border-radius:8px;padding:10px 14px;margin:6px 0 12px;font-size:.95rem}
+  .explica p{margin:4px 0}
+  .faixa{background:#0b3d37;color:#fff;border-radius:8px;padding:10px 14px;margin:10px 0;font-size:.95rem}
+  .faixa a{color:#b8f0e6}
+  .bloco{border:1px solid var(--borda);border-radius:8px;padding:12px 14px;margin:14px 0;background:#fcfcfd}
+  .bloco > .num{display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:var(--primaria);color:#fff;font-weight:700;margin-right:8px;font-size:.9rem}
+  .bloco > h3{display:inline;margin:0}
+  label.rotulo{display:block;font-weight:600;margin-top:10px}
+  .pergunta{display:block;color:var(--suave);font-size:.9rem;font-weight:400}
+  input[type=text],textarea{width:100%;font:inherit;padding:7px 9px;border:1px solid var(--borda);border-radius:6px;background:#fff}
+  textarea{min-height:52px;resize:vertical}
+  details.saiba{margin:6px 0 2px;font-size:.88rem}
+  details.saiba summary{cursor:pointer;color:var(--primaria)}
+  details.saiba > div{background:var(--primaria-clara);border-radius:6px;padding:8px 10px;margin-top:4px}
+  details.saiba p{margin:4px 0}
+  details.pratica summary{color:#1d6b38}
+  details.pratica > div{background:#eef7f0}
+  .selo{display:inline-block;font-size:.75rem;font-weight:600;border:1px solid currentColor;border-radius:10px;padding:0 8px;margin-left:6px;vertical-align:middle;white-space:nowrap}
+  .acoes{display:flex;flex-wrap:wrap;margin:3px -3px}
+  .acoes > *{margin:3px}
+  .passos{display:flex;justify-content:space-between;align-items:center;margin:0 0 18px;flex-wrap:wrap}
+  .passos > *{margin:3px 0}
+  .avisos{background:var(--aviso-fundo);border:1px solid #f0d58c;color:var(--aviso);border-radius:8px;padding:8px 12px;margin-top:14px;font-size:.92rem}
+  .avisos ul{margin:4px 0 0 18px;padding:0}
+  .avisos.ok{background:#eaf7ee;border-color:#b6e0c2;color:#1d6b38}
+  .tab-rel{overflow-x:auto}
+  @media print{.tab-rel{overflow:visible}}
+  .q{border-top:1px dashed var(--borda);padding:10px 0 6px}
+  .refs li{margin:6px 0}
+  .artigo{border:2px solid var(--primaria);border-radius:10px;padding:10px 14px;margin:10px 0;background:#fff}
+  .artigo .tag{display:inline-block;background:var(--primaria);color:#fff;font-size:.75rem;font-weight:700;border-radius:4px;padding:1px 8px;margin-bottom:4px}
+  details.recolhe > summary{cursor:pointer;font-weight:700;color:var(--primaria);font-size:1.02rem}
+  .inicio-extra{padding-top:12px;padding-bottom:12px}
+  .recolhe-corpo{margin-top:10px}
+  details.explica-mais{font-size:.93rem;margin-top:6px}
+  details.explica-mais > div{background:#fff;padding:8px 12px}
+  details.explica-mais > div p{margin:6px 0}
+  .tabela-wrap{overflow-x:auto}
+  button.escolha{border-width:2px}
+  button.escolha[aria-pressed="true"].bsim{background:#15803d;color:#fff;border-color:#15803d}
+  button.escolha[aria-pressed="true"].bnao{background:#b91c1c;color:#fff;border-color:#b91c1c}
+  button.escolha[aria-pressed="true"].bneu{background:var(--primaria);color:#fff;border-color:var(--primaria)}
+  .mapa{overflow-x:auto;margin:6px 0}
+  .mapa svg{max-width:100%;height:auto;display:block}
+  table{border-collapse:collapse;width:100%;font-size:.92rem}
+  th,td{border:1px solid var(--borda);padding:7px 9px;vertical-align:top;text-align:left}
+  thead th{background:var(--primaria-clara)}
+  td.vazio{color:#b0b6bf;font-style:italic}
+  dl.glossario dt{font-weight:700;margin-top:8px}
+  dl.glossario dd{margin:0}
+  .pre{white-space:pre-wrap}
+  footer{max-width:1280px;margin:0 auto 30px;padding:0 18px;color:var(--suave);font-size:.85rem}
+  @media (max-width:620px){#relatorio{padding:14px 12px} #relatorio table{font-size:9pt} #relatorio td, #relatorio th{padding:4px 5px;word-break:break-word}}
+  /* ---------- Guia SCA ---------- */
+  .area{border:1px solid var(--borda);border-left:6px solid var(--primaria);border-radius:8px;padding:10px 12px;margin:10px 0;background:#fff}
+  .area .linha{display:grid;grid-template-columns:175px minmax(0,1fr) auto;align-items:end;margin:0 -4px}
+  .area .linha > *{margin:0 4px}
+  @media (max-width:620px){.area .linha{grid-template-columns:minmax(0,1fr)} .area .linha > *{margin:4px}}
+  .area .marcas{display:flex;flex-wrap:wrap;margin:8px -8px 0;font-size:.92rem}
+  .area .marcas label{margin:2px 8px;white-space:nowrap}
+  .rot{display:inline-block;font-weight:700;font-size:.8rem;letter-spacing:.03em;border-radius:4px;padding:0 6px;background:var(--primaria);color:#fff;margin-right:6px}
+  .chips{display:flex;flex-wrap:wrap;margin:4px -3px}
+  .chips > *{margin:3px}
+  button.chip{border-radius:16px;padding:4px 12px;border-width:2px}
+  button.chip[aria-pressed="true"]{background:var(--primaria);color:#fff;border-color:var(--primaria)}
+  .lig-linha{display:flex;flex-wrap:wrap;align-items:center;padding:6px 0;border-top:1px dashed var(--borda)}
+  .lig-linha:first-child{border-top:none}
+  .lig-linha > b{min-width:130px;margin-right:6px}
+  .opcao{display:flex;align-items:center;margin:4px 0}
+  .opcao input{flex:1;margin-right:6px}
+  .opcao .letra{width:26px;font-weight:700;color:var(--suave)}
+  table.incomp td, table.incomp th{text-align:center;vertical-align:middle}
+  table.incomp th[scope=row]{text-align:left}
+  button.cel{width:100%;min-width:92px;border-width:2px;font-size:.85rem;padding:5px 6px}
+  button.cel.combina{background:#eaf7ee;border-color:#9bd3ae;color:#1d6b38}
+  button.cel.nao{background:#b91c1c;border-color:#b91c1c;color:#fff}
+  button.cel.talvez{background:#fff6e0;border-color:#e0a800;color:#8a5a00}
+  .contagem{font-size:1.05rem;font-weight:600;margin:6px 0}
+  tr.duvida td{background:#fffaf0}
+  .marca-duvida{display:inline-block;background:#e0a800;color:#fff;font-weight:700;border-radius:50%;width:20px;height:20px;line-height:20px;text-align:center;font-size:.8rem}
+  .crit{display:flex;align-items:center;margin:4px 0}
+  .crit input{margin-right:6px}
+  .crit select{flex:1;min-width:0}
+  .crit input.nome{flex:0 0 38%}
+  .crit input.desc{flex:1}
+  @media (max-width:620px){.crit{flex-wrap:wrap} .crit input.nome, .crit input.desc{flex:1 1 100%;margin:2px 0}}
+  .aval{border:1px solid var(--borda);border-radius:8px;padding:8px 12px;margin:10px 0;background:#fff}
+  .aval .fin{display:grid;grid-template-columns:minmax(0,2fr) 150px minmax(0,2fr);align-items:center;margin:4px -4px;padding:4px 0;border-top:1px dashed var(--borda)}
+  .aval .fin > *{margin:0 4px}
+  @media (max-width:720px){.aval .fin{grid-template-columns:minmax(0,1fr)} .aval .fin > *{margin:3px 4px}}
+  select{font:inherit;padding:6px 8px;border:1px solid var(--borda);border-radius:6px;background:#fff;max-width:100%}
+  .nota-1{color:#b91c1c} .nota-2{color:#c2410c} .nota-3{color:#6b7280} .nota-4{color:#15803d} .nota-5{color:#0f5e55;font-weight:700}
+  .tipos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:6px -4px}
+  .tipos > button{margin:4px;text-align:left;border-width:2px;border-radius:8px;padding:8px 10px}
+  .tipos > button[aria-pressed="true"]{border-color:var(--primaria);background:var(--primaria-clara)}
+  .tipos b{display:block;color:var(--primaria)}
+  .tipos small{display:block;color:var(--suave)}
+  @media (max-width:720px){.tipos{grid-template-columns:minmax(0,1fr)}}
+  .incerteza{border:1px solid var(--borda);border-left:6px solid #7c3aed;border-radius:8px;padding:10px 12px;margin:10px 0;background:#fff}
+  .sugestao{background:#f5f3ff;border-radius:6px;padding:6px 10px;font-size:.9rem;margin:6px 0}
+  .pacote-area{border:1px solid var(--borda);border-radius:8px;padding:10px 12px;margin:12px 0;background:#fff}
+  .quatro-col{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:8px -4px 0}
+  .quatro-col > div{margin:0 4px;border-top:5px solid;border-radius:6px;padding:6px 8px;background:#fafafa}
+  .quatro-col b{display:block;font-size:.9rem}
+  .quatro-col small{display:block;color:var(--suave);font-size:.78rem;margin-bottom:4px}
+  @media (max-width:900px){.quatro-col{grid-template-columns:repeat(2,minmax(0,1fr))} .quatro-col > div{margin:4px}}
+  @media (max-width:560px){.quatro-col{grid-template-columns:minmax(0,1fr)}}
+  .resumo-num{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:8px -5px}
+  .resumo-num > div{margin:5px;border:1px solid var(--borda);border-radius:8px;padding:10px;text-align:center;background:#fff}
+  .resumo-num b{display:block;font-size:1.6rem;color:var(--primaria)}
+  @media (max-width:560px){.resumo-num{grid-template-columns:minmax(0,1fr)}}
+  .ciclo{max-width:420px;margin:6px auto}
+  /* ---------- Relatório ---------- */
+  #relatorio{background:#fff;border:1px solid var(--borda);border-radius:10px;padding:30px 40px;font-family:Georgia,"Times New Roman",serif;font-size:11.5pt;line-height:1.55;color:#111}
+  #relatorio h1{font-size:20pt;margin:0 0 8px;color:#111}
+  #relatorio h2{font-size:14pt;color:#111;border-bottom:1px solid #999;padding-bottom:3px;margin:26px 0 8px}
+  #relatorio h3{font-size:12pt;margin:14px 0 4px}
+  #relatorio table{font-size:10pt;margin:6px 0 4px}
+  #relatorio th, #relatorio td{border-color:#999}
+  #relatorio thead th{background:#eee}
+  #relatorio .grupo-linha td{background:#f3f3f3;font-weight:bold}
+  #relatorio .titulo-tab{font-size:10pt;margin:12px 0 2px;font-weight:bold}
+  #relatorio .explicacao{font-style:italic;color:#333}
+  #relatorio .proposto{font-size:10pt;color:#333;margin:-2px 0 8px}
+  .capa{min-height:24cm;display:flex;flex-direction:column;justify-content:center;text-align:center}
+  .capa .sub{font-size:13pt;margin-bottom:40px}
+  .capa .meta{font-size:11.5pt;line-height:1.9}
+  .sumario ol{padding-left:22px} .sumario li{margin:2px 0}
+  .quebra{break-after:page;page-break-after:always}
+  .rodape-rel{font-size:9pt;color:#555;margin-top:30px;border-top:1px solid #ccc;padding-top:6px}
+  @page{size:A4;margin:2cm}
+  @media print{
+    body{background:#fff}
+    header, nav, footer, .aviso-local, .nao-imprimir{display:none !important}
+    .layout{display:block;padding:0;max-width:none}
+    #conteudo > :not(#relatorio){display:none !important}
+    #relatorio{border:none;padding:0;border-radius:0}
+    #relatorio h2, #relatorio h3, #relatorio .titulo-tab{break-after:avoid;page-break-after:avoid}
+    #relatorio tr{break-inside:avoid;page-break-inside:avoid}
+    #relatorio thead{display:table-header-group}
+    #relatorio h2.novo-cap{break-before:page;page-break-before:always;margin-top:0}
+    #relatorio .proposto{break-after:avoid;page-break-after:avoid}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Guia SCA: Abordagem da Escolha Estratégica</h1>
+  </div>
+  <div class="barra">
+    <button id="btnNovo" title="Apagar todos os campos e recomeçar pelo modo 1">Resetar</button>
+    <button id="btnAbrir" title="Abrir um arquivo salvo antes">Abrir arquivo</button>
+    <button id="btnSalvar" title="Baixar um arquivo com todo o estudo (cópia de segurança)">Salvar arquivo</button>
+    <button id="btnExemplo" title="Carregar um estudo fictício para aprender">Carregar exemplo</button>
+    <button id="btnApagar" class="perigo" title="Apagar o estudo guardado neste navegador">Apagar dados deste navegador</button>
+    <button id="btnGlossario" title="Abrir o glossário: o significado de cada termo">? Glossário</button>
+    <input type="file" id="arquivo" accept=".json,application/json" hidden>
+  </div>
+</header>
+<div class="aviso-local" id="avisoLocal">Seu trabalho é guardado automaticamente <strong>apenas neste navegador, neste computador</strong>. Nada é enviado pela internet. Para levar a outro computador ou ter uma cópia de segurança, use “Salvar arquivo”.</div>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalMsg">
+  <div class="caixa-modal">
+    <p id="modalMsg" class="pre"></p>
+    <div class="acoes"><button id="modalCancelar">Cancelar</button><button id="modalOk" class="primario">OK</button></div>
+  </div>
+</div>
+
+<div class="layout">
+  <nav id="menu" aria-label="Modos"></nav>
+  <main id="conteudo"></main>
+</div>
+
+<footer>
+  <strong>Privacidade:</strong> nada é coletado nem enviado. O estudo fica guardado só neste navegador (botão “Apagar dados deste navegador” para remover)
+  e no arquivo que você decidir salvar. O nome do autor nunca é guardado automaticamente. Indique responsáveis sempre por papel ou setor (“Secretaria de Meio Ambiente”), nunca pelo nome de pessoas.
+</footer>
+
+<script>
+/* Se algo der errado, mostra uma mensagem na própria página (JavaScript antigo, roda em qualquer navegador) */
+window.onerror = function(msg, arq, linha){
+  var c = document.getElementById("conteudo");
+  if (c && !document.getElementById("caixaErro")){
+    var d = document.createElement("section");
+    d.id = "caixaErro"; d.className = "cartao"; d.style.borderColor = "#e6b8b8";
+    d.innerHTML = "<h2 style='color:#a12626'>Ocorreu um erro na ferramenta</h2>" +
+      "<p>Tente atualizar o navegador (no Chrome: menu ⋮ → Ajuda → Sobre o Google Chrome) ou abrir em outro navegador (Firefox, Edge).</p>" +
+      "<p>Se o problema continuar, envie a mensagem abaixo para quem desenvolveu a ferramenta:</p>";
+    var pre = document.createElement("pre");
+    pre.style.whiteSpace = "pre-wrap"; pre.style.background = "#f6f7f9"; pre.style.padding = "8px";
+    pre.textContent = String(msg) + " (linha " + linha + ")\nNavegador: " + navigator.userAgent;
+    d.appendChild(pre); c.insertBefore(d, c.firstChild); window.scrollTo(0,0);
+  }
+};
+window.onunhandledrejection = function(ev){
+  var r = ev && ev.reason; window.onerror((r && r.message) || String(r), "", "?");
+};
+</script>
+<script>
+/* =====================================================================
+   GERADOR DE WORD (.docx), versão 1.0
+   Transforma o relatório que está na tela (a mesma prévia usada para o
+   PDF) em um documento do Word editável: títulos com os estilos
+   "Título 1" e "Título 2", tabelas de verdade, figuras como imagens e
+   legendas com o estilo "Legenda". Tudo acontece no navegador, sem
+   internet e sem enviar nada a servidor.
+   Este bloco é igual em todas as ferramentas. A cópia de referência fica
+   em _comum/gerador-word.js no repositório.
+   Uso: GeradorWord.baixar(elementoDoRelatorio, "nome-do-arquivo", "Título")
+        devolve uma Promise.
+   ===================================================================== */
+var GeradorWord = (function(){
+  "use strict";
+  // Página A4 com margens da ABNT (3 cm em cima e à esquerda, 2 cm embaixo e à direita)
+  var PAG_L = 11906, PAG_A = 16838, M_SUP = 1701, M_ESQ = 1701, M_DIR = 1134, M_INF = 1134;
+  var LARG_TEXTO = PAG_L - M_ESQ - M_DIR;            // 9071 (16 cm), em vigésimos de ponto
+  var CM_EMU = 360000, LARG_FIG_CM = 16, ALT_FIG_CM = 14;
+  var BLOCOS = {P:1,DIV:1,SECTION:1,ARTICLE:1,H1:1,H2:1,H3:1,H4:1,H5:1,H6:1,TABLE:1,UL:1,OL:1,DL:1,DT:1,DD:1,LI:1,FIGURE:1,FIGCAPTION:1,IMG:1,svg:1,SVG:1,PRE:1,BLOCKQUOTE:1};
+
+  /* ---------- pequenas ferramentas ---------- */
+  function xml(t){
+    return String(t).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]/g, "")
+      .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+  function utf8(t){ return new TextEncoder().encode(t); }
+  function temClasse(e, c){ return e.classList && e.classList.contains(c); }
+  function dentroDe(e, c){ while (e){ if (temClasse(e, c)) return true; e = e.parentNode; } return false; }
+  function corHex(css){
+    var m = /rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/.exec(css || "");
+    if (!m || (m[4] !== undefined && parseFloat(m[4]) < 0.1)) return null;
+    return [m[1],m[2],m[3]].map(function(n){ return ("0" + (+n).toString(16)).slice(-2); }).join("").toUpperCase();
+  }
+  function quaseCor(hex, minimo){        // true se a cor é clara (fundo) ou escura (texto) demais para valer a pena
+    var r = parseInt(hex.substr(0,2),16), g = parseInt(hex.substr(2,2),16), b = parseInt(hex.substr(4,2),16);
+    return minimo ? (r > 250 && g > 250 && b > 250) : (r < 70 && g < 70 && b < 70);
+  }
+
+  /* ---------- ZIP (o .docx é um arquivo zip), sem compressão ---------- */
+  var TAB_CRC = (function(){ var t = [], c, n, k; for (n = 0; n < 256; n++){ c = n; for (k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  function crc32(b){ var c = 0xFFFFFFFF; for (var i = 0; i < b.length; i++) c = TAB_CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+  function zip(arquivos){
+    var partes = [], central = [], pos = 0;
+    function cab(n){ return new DataView(new ArrayBuffer(n)); }
+    arquivos.forEach(function(a){
+      var nome = utf8(a.nome), dados = typeof a.dados === "string" ? utf8(a.dados) : a.dados, crc = crc32(dados);
+      var h = cab(30);
+      h.setUint32(0,0x04034b50,true); h.setUint16(4,20,true); h.setUint16(6,0x0800,true); h.setUint16(8,0,true);
+      h.setUint16(10,0,true); h.setUint16(12,0x5921,true); h.setUint32(14,crc,true);
+      h.setUint32(18,dados.length,true); h.setUint32(22,dados.length,true); h.setUint16(26,nome.length,true); h.setUint16(28,0,true);
+      partes.push(new Uint8Array(h.buffer), nome, dados);
+      var c = cab(46);
+      c.setUint32(0,0x02014b50,true); c.setUint16(4,20,true); c.setUint16(6,20,true); c.setUint16(8,0x0800,true); c.setUint16(10,0,true);
+      c.setUint16(12,0,true); c.setUint16(14,0x5921,true); c.setUint32(16,crc,true); c.setUint32(20,dados.length,true); c.setUint32(24,dados.length,true);
+      c.setUint16(28,nome.length,true); c.setUint32(42,pos,true);
+      central.push(new Uint8Array(c.buffer), nome);
+      pos += 30 + nome.length + dados.length;
+    });
+    var tam = 0; central.forEach(function(p){ tam += p.length; });
+    var fim = cab(22);
+    fim.setUint32(0,0x06054b50,true); fim.setUint16(8,arquivos.length,true); fim.setUint16(10,arquivos.length,true);
+    fim.setUint32(12,tam,true); fim.setUint32(16,pos,true);
+    return new Blob(partes.concat(central, [new Uint8Array(fim.buffer)]), {type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"});
+  }
+
+  /* ---------- figuras: cada imagem ou desenho vira um PNG ---------- */
+  function dataUrlParaBytes(url){
+    var b = atob(url.split(",")[1]), u = new Uint8Array(b.length);
+    for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+    return u;
+  }
+  function prepararFigura(e){
+    return new Promise(function(ok){
+      var caixa = e.getBoundingClientRect(), src;
+      if (e.tagName.toLowerCase() === "svg"){
+        var copia = e.cloneNode(true);
+        if (!copia.getAttribute("xmlns")) copia.setAttribute("xmlns","http://www.w3.org/2000/svg");
+        src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(copia));
+      } else src = e.currentSrc || e.src;
+      var vb = e.viewBox && e.viewBox.baseVal;
+      var img = new Image();
+      img.onload = function(){
+        var w = img.naturalWidth || (vb && vb.width) || caixa.width || 600;
+        var h = img.naturalHeight || (vb && vb.height) || caixa.height || 400;
+        if (caixa.width > 0 && caixa.height > 0) h = w * caixa.height / caixa.width;   // mantém a proporção vista na tela
+        var escala = Math.min(4, 1800 / w);                                            // boa resolução para impressão
+        var cv = document.createElement("canvas");
+        cv.width = Math.round(w * escala); cv.height = Math.round(h * escala);
+        var ctx = cv.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, cv.width, cv.height);
+        try {
+          ctx.drawImage(img, 0, 0, cv.width, cv.height);
+          ok({bytes: dataUrlParaBytes(cv.toDataURL("image/png")), w: cv.width, h: cv.height, alt: e.getAttribute("alt") || e.getAttribute("aria-label") || "Figura"});
+        } catch(err){ ok(null); }
+      };
+      img.onerror = function(){ ok(null); };
+      img.src = src;
+    });
+  }
+
+  /* ---------- montagem do documento ---------- */
+  function Montador(figuras){
+    this.figuras = figuras; this.corpo = []; this.links = []; this.imagens = []; this.idFig = 0;
+  }
+  Montador.prototype.estiloDe = function(e){
+    var t = e.tagName.toUpperCase();
+    if (t === "H1") return "Title";
+    if (t === "H2") return dentroDe(e, "sumario") ? "TituloSumario" : "Heading1";
+    if (t === "H3") return "Heading2";
+    if (t === "H4" || t === "H5" || t === "H6") return "Heading3";
+    if (temClasse(e,"titulo-tab") || temClasse(e,"legenda-fig") || t === "FIGCAPTION") return "Caption";
+    if (temClasse(e,"sub") && dentroDe(e,"capa")) return "Subtitle";
+    if (temClasse(e,"explicacao")) return "Explicacao";
+    if (temClasse(e,"rodape-rel")) return "Rodape";
+    if (temClasse(e,"ref")) return "Referencia";
+    if (t === "P" && /^(Figura|Tabela|Quadro) \d+:/.test((e.textContent || "").trim())) return "Caption";
+    if (t === "DT") return "Termo";
+    if (t === "DD") return "Definicao";
+    return null;
+  };
+  // Pedaços de texto (com negrito, itálico, cor e links) de um elemento
+  Montador.prototype.trechos = function(no, lista){
+    var self = this;
+    lista = lista || [];
+    Array.prototype.forEach.call(no.childNodes, function(f){
+      if (f.nodeType === 3){
+        var pai = f.parentNode, cs = getComputedStyle(pai), txt = f.nodeValue;
+        var pre = /pre/.test(cs.whiteSpace);
+        if (!pre) txt = txt.replace(/\s+/g, " ");
+        if (!txt) return;
+        var cor = corHex(cs.color);
+        var link = null, p = pai;
+        while (p && p !== no.ownerDocument.body){ if (p.tagName === "A" && /^https?:/.test(p.getAttribute("href") || "")){ link = p.href; break; } p = p.parentNode; }
+        lista.push({t: txt, b: parseInt(cs.fontWeight,10) >= 600, i: cs.fontStyle === "italic",
+          cor: cor && !quaseCor(cor) ? cor : null, link: link, pre: pre});
+      } else if (f.nodeType === 1){
+        if (getComputedStyle(f).display === "none") return;
+        if (f.tagName === "BR") lista.push({br: true});
+        else self.trechos(f, lista);
+      }
+    });
+    return lista;
+  };
+  Montador.prototype.runs = function(lista, base){
+    var self = this, saida = "", linkAtual = null, buf = "";
+    // tira espaços do começo e do fim do parágrafo
+    while (lista.length && !lista[0].br && !lista[0].pre && !(lista[0].t = lista[0].t.replace(/^\s+/,""))) lista.shift();
+    while (lista.length && !lista[lista.length-1].br && !lista[lista.length-1].pre && !(lista[lista.length-1].t = lista[lista.length-1].t.replace(/\s+$/,""))) lista.pop();
+    function fechaLink(){ if (linkAtual !== null){ saida += buf + "</w:hyperlink>"; buf = ""; linkAtual = null; } }
+    lista.forEach(function(x){
+      if (x.br){ fechaLink(); saida += "<w:r><w:br/></w:r>"; return; }
+      var rpr = "";
+      if (x.link) rpr += '<w:rStyle w:val="Hyperlink"/>';
+      if (x.b && !(base && base.b)) rpr += "<w:b/>";
+      if (x.i && !(base && base.i)) rpr += "<w:i/>";
+      if (x.cor && !x.link) rpr += '<w:color w:val="' + x.cor + '"/>';
+      var partes = x.t.split("\n"), r = "";
+      partes.forEach(function(p, k){
+        if (k) r += "<w:br/>";
+        if (p) r += '<w:t xml:space="preserve">' + xml(p) + "</w:t>";
+      });
+      r = "<w:r>" + (rpr ? "<w:rPr>" + rpr + "</w:rPr>" : "") + r + "</w:r>";
+      if (x.link){
+        if (linkAtual !== x.link){ fechaLink(); self.links.push(x.link); linkAtual = x.link; buf = '<w:hyperlink r:id="rIdL' + self.links.length + '" w:history="1">'; }
+        buf += r;
+      } else { fechaLink(); saida += r; }
+    });
+    fechaLink();
+    return saida;
+  };
+  Montador.prototype.paragrafo = function(estilo, conteudo, extra){
+    // texto com quebras de linha não fica justificado (evita linhas esticadas)
+    if (conteudo.indexOf("<w:br/>") >= 0 && !/<w:jc /.test(extra || "")) extra = (extra || "") + '<w:jc w:val="left"/>';
+    var ppr = (estilo ? '<w:pStyle w:val="' + estilo + '"/>' : "") + (extra || "");
+    return "<w:p>" + (ppr ? "<w:pPr>" + ppr + "</w:pPr>" : "") + conteudo + "</w:p>";
+  };
+  Montador.prototype.alinhamento = function(e){
+    var a = getComputedStyle(e).textAlign;
+    return a === "center" ? '<w:jc w:val="center"/>' : a === "right" || a === "end" ? '<w:jc w:val="right"/>' : "";
+  };
+  Montador.prototype.figura = function(e, emTabela){
+    var f = this.figuras.get(e);
+    if (!f) return this.paragrafo(null, '<w:r><w:t>[figura não disponível]</w:t></w:r>');
+    var maxL = emTabela ? 7 : LARG_FIG_CM, cmL = maxL, cmA = cmL * f.h / f.w;
+    if (cmA > ALT_FIG_CM){ cmA = ALT_FIG_CM; cmL = cmA * f.w / f.h; }
+    var cx = Math.round(cmL * CM_EMU), cy = Math.round(cmA * CM_EMU), id = ++this.idFig;
+    this.imagens.push(f.bytes);
+    var rid = "rIdI" + this.imagens.length;
+    var d = '<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="' + cx + '" cy="' + cy + '"/>' +
+      '<wp:docPr id="' + id + '" name="Figura ' + id + '" descr="' + xml(f.alt) + '"/>' +
+      '<wp:cNvGraphicFramePr><a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/></wp:cNvGraphicFramePr>' +
+      '<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
+      '<pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="' + id + '" name="imagem' + id + '.png"/><pic:cNvPicPr/></pic:nvPicPr>' +
+      '<pic:blipFill><a:blip r:embed="' + rid + '"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>' +
+      '<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="' + cx + '" cy="' + cy + '"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic>' +
+      '</a:graphicData></a:graphic></wp:inline></w:drawing></w:r>';
+    return this.paragrafo("Figura", d);
+  };
+  Montador.prototype.tabela = function(t){
+    var self = this, linhas = Array.prototype.slice.call(t.rows);
+    if (!linhas.length) return "";
+    // largura das colunas: a linha com mais células, medida na tela
+    var nCols = 0, ref = null;
+    linhas.forEach(function(l){
+      var n = 0; Array.prototype.forEach.call(l.cells, function(c){ n += c.colSpan || 1; });
+      if (n > nCols) nCols = n;
+      if (!ref && l.cells.length === n && n === nCols) ref = l;
+    });
+    linhas.forEach(function(l){ if (l.cells.length === nCols && !ref) ref = l; });
+    var largs = [], total = 0;
+    for (var k = 0; k < nCols; k++){ var w = ref && ref.cells[k] ? ref.cells[k].getBoundingClientRect().width : 1; largs.push(w || 1); total += w || 1; }
+    var pequena = parseFloat(getComputedStyle(t).fontSize) < 12.5;   // 9 pt na tela
+    // largura mínima: a maior palavra da coluna precisa caber sem ser quebrada no meio
+    var minimos = [];
+    for (k = 0; k < nCols; k++) minimos.push(420);
+    linhas.forEach(function(l){
+      var c0 = 0;
+      Array.prototype.forEach.call(l.cells, function(c){
+        if ((c.colSpan || 1) === 1){
+          var maior = 0; (c.textContent || "").split(/\s+/).forEach(function(p){ if (p.length > maior) maior = p.length; });
+          var bold = c.tagName === "TH" || parseInt(getComputedStyle(c).fontWeight, 10) >= 600;
+          minimos[c0] = Math.max(minimos[c0], Math.min(1700, Math.round(maior * (pequena ? 92 : 102) * (bold ? 1.08 : 1)) + 200));
+        }
+        c0 += c.colSpan || 1;
+      });
+    });
+    largs = largs.map(function(w){ return w / total * LARG_TEXTO; });
+    for (var volta = 0; volta < 4; volta++){
+      var falta = 0, folga = 0;
+      largs.forEach(function(w, j){ if (w < minimos[j]) falta += minimos[j] - w; else folga += w - minimos[j]; });
+      if (falta <= 0 || folga <= 0) break;
+      var fator = Math.min(1, falta / folga);
+      largs = largs.map(function(w, j){ return w < minimos[j] ? minimos[j] : w - (w - minimos[j]) * fator; });
+    }
+    largs = largs.map(function(w){ return Math.round(w); });
+    var soma = largs.reduce(function(a,b){ return a+b; }, 0);
+    largs[largs.length-1] += LARG_TEXTO - soma;
+    var borda = 'w:val="single" w:sz="4" w:space="0" w:color="999999"';
+    var s = '<w:tbl><w:tblPr><w:tblStyle w:val="TabelaRelatorio"/><w:tblW w:w="' + LARG_TEXTO + '" w:type="dxa"/>' +
+      '<w:tblBorders><w:top ' + borda + '/><w:left ' + borda + '/><w:bottom ' + borda + '/><w:right ' + borda + '/><w:insideH ' + borda + '/><w:insideV ' + borda + '/></w:tblBorders>' +
+      '<w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar><w:tblLook w:val="04A0" w:firstRow="1" w:lastRow="0" w:firstColumn="0" w:lastColumn="0" w:noHBand="0" w:noVBand="1"/></w:tblPr><w:tblGrid>';
+    largs.forEach(function(w){ s += '<w:gridCol w:w="' + w + '"/>'; });
+    s += "</w:tblGrid>";
+    linhas.forEach(function(l){
+      var cabecalho = l.parentNode && l.parentNode.tagName === "THEAD";
+      s += "<w:tr><w:trPr><w:cantSplit/>" + (cabecalho ? "<w:tblHeader/>" : "") + "</w:trPr>";
+      var col = 0;
+      Array.prototype.forEach.call(l.cells, function(c){
+        var span = c.colSpan || 1, w = 0;
+        for (var j = col; j < col + span && j < largs.length; j++) w += largs[j];
+        col += span;
+        var fundo = corHex(getComputedStyle(c).backgroundColor);
+        if (!fundo || quaseCor(fundo, true)) fundo = corHex(getComputedStyle(l).backgroundColor);
+        var tcpr = '<w:tcW w:w="' + w + '" w:type="dxa"/>' + (span > 1 ? '<w:gridSpan w:val="' + span + '"/>' : "") +
+          (fundo && !quaseCor(fundo, true) ? '<w:shd w:val="clear" w:color="auto" w:fill="' + fundo + '"/>' : "");
+        var dentro = self.blocos(c, {estiloTexto: pequena ? "TextoTabelaPequeno" : "TextoTabela", emTabela: true});
+        if (!/<\/w:p>$/.test(dentro)) dentro += self.paragrafo(pequena ? "TextoTabelaPequeno" : "TextoTabela", "");
+        s += "<w:tc><w:tcPr>" + tcpr + "</w:tcPr>" + dentro + "</w:tc>";
+      });
+      s += "</w:tr>";
+    });
+    return s + "</w:tbl>" + this.paragrafo("Espaco", "");
+  };
+  // Percorre um elemento e devolve o XML dos parágrafos, tabelas e figuras que ele contém
+  Montador.prototype.blocos = function(raiz, ctx){
+    var self = this, saida = "", soltos = [];
+    ctx = ctx || {};
+    function descarregar(){
+      if (!soltos.length) return;
+      var lista = [], tem = false, falso = {childNodes: soltos, ownerDocument: raiz.ownerDocument};
+      self.trechos(falso, lista);
+      lista.forEach(function(x){ if (x.br || /\S/.test(x.t)) tem = true; });
+      if (tem) saida += self.paragrafo(ctx.estiloTexto || null, self.runs(lista), dentroDe(raiz,"capa") ? '<w:spacing w:after="0"/><w:jc w:val="center"/>' : self.alinhamento(raiz));
+      soltos = [];
+    }
+    Array.prototype.forEach.call(raiz.childNodes, function(f){
+      if (f.nodeType === 3){ soltos.push(f); return; }
+      if (f.nodeType !== 1) return;
+      var nome = f.tagName, NOME = nome.toUpperCase();
+      if (getComputedStyle(f).display === "none" || temClasse(f, "nao-imprimir") || temClasse(f, "nao-word")) return;
+      if (!BLOCOS[nome] && !BLOCOS[NOME]){ soltos.push(f); return; }
+      descarregar();
+      if (NOME === "IMG" || NOME === "SVG"){ saida += self.figura(f, ctx.emTabela); return; }
+      if (NOME === "TABLE"){ saida += self.tabela(f); return; }
+      if (NOME === "UL" || NOME === "OL"){
+        var n = 0;
+        Array.prototype.forEach.call(f.children, function(li){
+          if (li.tagName !== "LI") return;
+          n++;
+          var marca = NOME === "OL" ? n + "." : "•";
+          saida += self.paragrafo(ctx.estiloTexto ? ctx.estiloTexto : "ItemLista",
+            '<w:r><w:t xml:space="preserve">' + marca + '</w:t></w:r><w:r><w:tab/></w:r>' + self.runs(self.trechos(li)));
+        });
+        return;
+      }
+      var estilo = self.estiloDe(f);
+      var temBloco = Array.prototype.some.call(f.children, function(c){ return BLOCOS[c.tagName] || BLOCOS[c.tagName.toUpperCase()]; });
+      if (temBloco){
+        saida += self.blocos(f, ctx);
+      } else {
+        var lista = self.trechos(f), tem = false;
+        lista.forEach(function(x){ if (x.br || /\S/.test(x.t)) tem = true; });
+        if (tem || estilo){
+          var base = estilo === "Termo" || /^Heading|Title|TituloSumario/.test(estilo || "") ? {b:true} : estilo === "Explicacao" ? {i:true} : null;
+          var extra = dentroDe(f, "capa") && !estilo ? '<w:spacing w:after="0"/><w:jc w:val="center"/>' : self.alinhamento(f);
+          if (ctx.emTabela && !estilo) estilo = ctx.estiloTexto;
+          saida += self.paragrafo(estilo || ctx.estiloTexto || null, self.runs(lista, base), extra);
+        }
+      }
+      if (temClasse(f, "quebra")) saida += '<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
+    });
+    descarregar();
+    return saida;
+  };
+
+  /* ---------- partes fixas do .docx ---------- */
+  var NS = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+  var FONTE = '<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>';
+  function estilo(tipo, id, nome, ppr, rpr, extra){
+    return '<w:style w:type="' + tipo + '" w:styleId="' + id + '"' + (id === "Normal" ? ' w:default="1"' : "") + '><w:name w:val="' + nome + '"/>' +
+      (id !== "Normal" && tipo === "paragraph" ? '<w:basedOn w:val="Normal"/>' : "") + (extra || "") + '<w:qFormat/>' +
+      (ppr ? "<w:pPr>" + ppr + "</w:pPr>" : "") + (rpr ? "<w:rPr>" + rpr + "</w:rPr>" : "") + "</w:style>";
+  }
+  function estilos(){
+    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles ' + NS + '>' +
+      '<w:docDefaults><w:rPrDefault><w:rPr>' + FONTE + '<w:sz w:val="24"/><w:szCs w:val="24"/><w:lang w:val="pt-BR" w:eastAsia="pt-BR" w:bidi="ar-SA"/></w:rPr></w:rPrDefault>' +
+      '<w:pPrDefault><w:pPr><w:spacing w:after="120" w:line="360" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>' +
+      estilo("paragraph","Normal","Normal","<w:jc w:val=\"both\"/>","") +
+      estilo("paragraph","Title","Title",'<w:keepNext/><w:spacing w:before="3600" w:after="240" w:line="240" w:lineRule="auto"/><w:jc w:val="center"/>','<w:b/><w:sz w:val="40"/><w:szCs w:val="40"/>',"<w:next w:val=\"Normal\"/>") +
+      estilo("paragraph","Subtitle","Subtitle",'<w:spacing w:after="1200"/><w:jc w:val="center"/>','<w:sz w:val="26"/><w:szCs w:val="26"/>',"<w:next w:val=\"Normal\"/>") +
+      estilo("paragraph","Heading1","heading 1",'<w:keepNext/><w:keepLines/><w:pBdr><w:bottom w:val="single" w:sz="4" w:space="1" w:color="999999"/></w:pBdr><w:spacing w:before="480" w:after="160" w:line="240" w:lineRule="auto"/><w:jc w:val="left"/><w:outlineLvl w:val="0"/>','<w:b/><w:sz w:val="28"/><w:szCs w:val="28"/>',"<w:next w:val=\"Normal\"/>") +
+      estilo("paragraph","Heading2","heading 2",'<w:keepNext/><w:keepLines/><w:spacing w:before="280" w:after="80" w:line="240" w:lineRule="auto"/><w:jc w:val="left"/><w:outlineLvl w:val="1"/>','<w:b/><w:sz w:val="24"/><w:szCs w:val="24"/>',"<w:next w:val=\"Normal\"/>") +
+      estilo("paragraph","Heading3","heading 3",'<w:keepNext/><w:keepLines/><w:spacing w:before="200" w:after="60" w:line="240" w:lineRule="auto"/><w:jc w:val="left"/><w:outlineLvl w:val="2"/>','<w:b/><w:i/>',"<w:next w:val=\"Normal\"/>") +
+      estilo("paragraph","TituloSumario","Título do sumário",'<w:keepNext/><w:spacing w:after="240"/><w:jc w:val="center"/>','<w:b/><w:sz w:val="28"/><w:szCs w:val="28"/>') +
+      estilo("paragraph","Caption","caption",'<w:keepNext/><w:spacing w:before="200" w:after="80" w:line="240" w:lineRule="auto"/><w:jc w:val="left"/>','<w:b/><w:sz w:val="20"/><w:szCs w:val="20"/>') +
+      estilo("paragraph","Figura","Figura",'<w:keepNext/><w:spacing w:before="160" w:after="0" w:line="240" w:lineRule="auto"/><w:jc w:val="center"/>',"") +
+      estilo("paragraph","Explicacao","Explicação do método",'',"<w:i/><w:color w:val=\"333333\"/>") +
+      estilo("paragraph","TextoTabela","Texto de tabela",'<w:spacing w:before="20" w:after="20" w:line="240" w:lineRule="auto"/><w:jc w:val="left"/>','<w:sz w:val="20"/><w:szCs w:val="20"/>') +
+      estilo("paragraph","TextoTabelaPequeno","Texto de tabela pequena",'<w:spacing w:before="20" w:after="20" w:line="240" w:lineRule="auto"/><w:jc w:val="left"/>','<w:sz w:val="18"/><w:szCs w:val="18"/>') +
+      estilo("paragraph","ItemLista","Item de lista",'<w:tabs><w:tab w:val="left" w:pos="426"/></w:tabs><w:spacing w:after="60"/><w:ind w:left="426" w:hanging="426"/><w:jc w:val="left"/>',"") +
+      estilo("paragraph","Termo","Termo do glossário",'<w:keepNext/><w:spacing w:before="120" w:after="0"/><w:jc w:val="left"/>',"<w:b/>") +
+      estilo("paragraph","Definicao","Definição do glossário",'<w:ind w:left="426"/>',"") +
+      estilo("paragraph","Referencia","Referência",'<w:spacing w:after="160" w:line="240" w:lineRule="auto"/><w:jc w:val="left"/>',"") +
+      estilo("paragraph","Rodape","Nota final",'<w:pBdr><w:top w:val="single" w:sz="4" w:space="4" w:color="CCCCCC"/></w:pBdr><w:spacing w:before="480" w:line="240" w:lineRule="auto"/><w:jc w:val="left"/>','<w:color w:val="555555"/><w:sz w:val="18"/><w:szCs w:val="18"/>') +
+      estilo("paragraph","Espaco","Espaço depois de tabela",'<w:spacing w:after="120" w:line="240" w:lineRule="auto"/>','<w:sz w:val="12"/><w:szCs w:val="12"/>') +
+      estilo("paragraph","Footer","footer",'<w:jc w:val="right"/><w:spacing w:after="0" w:line="240" w:lineRule="auto"/>','<w:sz w:val="20"/>') +
+      '<w:style w:type="character" w:styleId="Hyperlink"><w:name w:val="Hyperlink"/><w:rPr><w:color w:val="1F4E79"/><w:u w:val="single"/></w:rPr></w:style>' +
+      '<w:style w:type="table" w:styleId="TabelaRelatorio"><w:name w:val="Tabela do relatório"/><w:tblPr><w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr></w:style>' +
+      "</w:styles>";
+  }
+  function documento(corpo){
+    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ' + NS +
+      ' xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><w:body>' + corpo +
+      '<w:sectPr><w:footerReference w:type="default" r:id="rIdRodape"/><w:pgSz w:w="' + PAG_L + '" w:h="' + PAG_A + '"/>' +
+      '<w:pgMar w:top="' + M_SUP + '" w:right="' + M_DIR + '" w:bottom="' + M_INF + '" w:left="' + M_ESQ + '" w:header="709" w:footer="567" w:gutter="0"/><w:titlePg/></w:sectPr></w:body></w:document>';
+  }
+  var RODAPE = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:ftr ' + NS + '><w:p><w:pPr><w:pStyle w:val="Footer"/></w:pPr>' +
+    '<w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>1</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r></w:p></w:ftr>';
+
+  function gerar(raiz, titulo){
+    var lista = Array.prototype.slice.call(raiz.querySelectorAll("img, svg")).filter(function(e){
+      return !(e.parentNode && e.parentNode.closest && e.parentNode.closest("svg"));   // só o desenho de fora
+    });
+    return Promise.all(lista.map(prepararFigura)).then(function(prontas){
+      var figuras = new Map(); lista.forEach(function(e, i){ figuras.set(e, prontas[i]); });
+      var m = new Montador(figuras);
+      var corpo = m.blocos(raiz);
+      var rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+        '<Relationship Id="rIdEstilos" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
+        '<Relationship Id="rIdAjustes" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings" Target="settings.xml"/>' +
+        '<Relationship Id="rIdRodape" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/>';
+      m.links.forEach(function(u, i){ rels += '<Relationship Id="rIdL' + (i+1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="' + xml(u) + '" TargetMode="External"/>'; });
+      m.imagens.forEach(function(b, i){ rels += '<Relationship Id="rIdI' + (i+1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/imagem' + (i+1) + '.png"/>'; });
+      rels += "</Relationships>";
+      var agora = new Date().toISOString().replace(/\.\d+Z$/, "Z");
+      var arquivos = [
+        {nome: "[Content_Types].xml", dados: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+          '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/>' +
+          '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
+          '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>' +
+          '<Override PartName="/word/settings.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml"/>' +
+          '<Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/>' +
+          '<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>'},
+        {nome: "_rels/.rels", dados: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+          '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
+          '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>'},
+        {nome: "docProps/core.xml", dados: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">' +
+          '<dc:title>' + xml(titulo || "Relatório") + '</dc:title><dc:language>pt-BR</dc:language><dcterms:created xsi:type="dcterms:W3CDTF">' + agora + '</dcterms:created></cp:coreProperties>'},
+        {nome: "word/document.xml", dados: documento(corpo)},
+        {nome: "word/styles.xml", dados: estilos()},
+        {nome: "word/settings.xml", dados: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:settings ' + NS + '><w:defaultTabStop w:val="709"/><w:characterSpacingControl w:val="doNotCompress"/><w:compat><w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="15"/></w:compat></w:settings>'},
+        {nome: "word/footer1.xml", dados: RODAPE},
+        {nome: "word/_rels/document.xml.rels", dados: rels}
+      ];
+      m.imagens.forEach(function(b, i){ arquivos.push({nome: "word/media/imagem" + (i+1) + ".png", dados: b}); });
+      return zip(arquivos);
+    });
+  }
+  function baixar(raiz, nomeArquivo, titulo){
+    return gerar(raiz, titulo).then(function(blob){
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = (nomeArquivo || "relatorio") + ".docx";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+      return blob;
+    });
+  }
+  return {gerar: gerar, baixar: baixar};
+})();
+</script>
+<script>
+"use strict";
+var VERSAO_APP = "1.0";
+var CHAVE_LOCAL = "guia-sca-estudo";
+var MAX_OPCOES = 5, MAX_FINALISTAS = 5, LIMITE_COMB = 5000;
+
+/* =====================================================================
+   O MÉTODO: os 4 modos da SCA (Friend e Hickling, 1987)
+   Os textos do método ficam aqui, separados do que o usuário escreve.
+   ===================================================================== */
+var MODOS = [
+  {id:"m1", n:1, curto:"Quais decisões temos?", tec:"Moldar (Shaping)", tecRel:"Moldar o problema", guia:"O que precisamos decidir, e o que está ligado a quê?", cor:"#1f6feb"},
+  {id:"m2", n:2, curto:"Quais caminhos são possíveis?", tec:"Desenhar (Designing)", tecRel:"Desenhar os esquemas viáveis (AIDA)", guia:"Que combinações de escolhas fazem sentido juntas?", cor:"#c2410c"},
+  {id:"m3", n:3, curto:"Qual caminho parece melhor?", tec:"Comparar (Comparing)", tecRel:"Comparar os esquemas e registrar as incertezas", guia:"Como os caminhos se saem, e o que ainda não sabemos?", cor:"#7c3aed"},
+  {id:"m4", n:4, curto:"O que fazemos agora?", tec:"Escolher (Choosing)", tecRel:"Escolher: o pacote de compromissos", guia:"O que decidimos já, o que investigamos e o que fica para depois?", cor:"#15803d"}
+];
+function modoPorId(id){ for (var i = 0; i < MODOS.length; i++) if (MODOS[i].id === id) return MODOS[i]; return null; }
+var NOTAS = ["", "muito ruim", "ruim", "regular", "bom", "muito bom"];
+var CONFIANCA = [["certeza","certeza"],["alguma","alguma dúvida"],["muita","muita dúvida"]];
+function nomeConf(v){ for (var i = 0; i < CONFIANCA.length; i++) if (CONFIANCA[i][0] === v) return CONFIANCA[i][1]; return ""; }
+var IMPORTANCIA = {alta:"alta", media:"média", baixa:"baixa"};
+var TIPOS_INC = {
+  UE:{sigla:"UE", nome:"Falta informação", tec:"incerteza sobre o ambiente",
+      explica:"Não sabemos fatos, dados ou previsões: custos, demanda, prazos, como as pessoas vão reagir.",
+      sugestao:"Pesquisar ou levantar dados: pedir orçamentos, fazer uma pesquisa rápida, consultar quem entende do assunto ou rodar um teste piloto."},
+  UV:{sigla:"UV", nome:"Falta clareza sobre prioridades", tec:"incerteza sobre valores",
+      explica:"Não está claro o que pesa mais para quem decide ou para os afetados: os objetivos, a política, o que é aceitável.",
+      sugestao:"Consultar quem decide ou os afetados: levar a pergunta à direção, ao conselho ou à comunidade e pedir que digam o que pesa mais."},
+  UR:{sigla:"UR", nome:"Depende de outras decisões", tec:"incerteza sobre decisões relacionadas",
+      explica:"A escolha depende de decisões de outros setores, de outras organizações ou de decisões que só serão tomadas no futuro.",
+      sugestao:"Conversar e coordenar com os outros decisores: marcar uma reunião com o outro setor e acompanhar o calendário da decisão deles."}
+};
+var ORDEM_TIPOS = ["UE","UV","UR"];
+
+/* =====================================================================
+   ESTADO (os dados do estudo)
+   areas: as perguntas (áreas de decisão), cada uma com um número de
+   identidade fixo; as opções, as ligações e o pacote ficam presos a ele.
+   ===================================================================== */
+var contador = 1;
+function novoId(p){ return p + Date.now().toString(36) + (contador++); }
+function novoEstudo(){
+  return {formato:"guia-sca", versao:1,
+    estudo:{titulo:"", instituicao:"", versaoRelatorio:"1.0"},
+    areas:[], ligacoes:[], foco:[],
+    compat:{},
+    criterios:[], finalistas:[], notas:{}, frente:{a:"", b:"", pares:{}},
+    incertezas:[], pacote:{}};
+}
+function novaArea(){ return {id:novoId("a"), rotulo:"", pergunta:"", urgente:false, importante:false, controle:false, opcoes:[]}; }
+var estado = novoEstudo();
+var autor = "";            // NUNCA vai para a guarda automática
+var pagina = "inicio";
+
+function preenchido(t){ return !!(t && String(t).trim()); }
+function esc(t){ return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function areaPorId(id){ for (var i = 0; i < estado.areas.length; i++) if (estado.areas[i].id === id) return estado.areas[i]; return null; }
+function idxArea(a){ return estado.areas.indexOf(a); }
+function temTexto(a){ return preenchido(a.rotulo) || preenchido(a.pergunta); }
+function rotulo(a){ var i = idxArea(a); return (preenchido(a.rotulo) ? a.rotulo.trim() : "P" + (i + 1)).toUpperCase(); }
+function nomeArea(a){ return rotulo(a) + (preenchido(a.pergunta) ? ": " + a.pergunta.trim() : ""); }
+function parLig(a, b){ return a < b ? a + "|" + b : b + "|" + a; }
+function ligadas(a, b){ return estado.ligacoes.indexOf(parLig(a, b)) >= 0; }
+function nLigacoes(id){ return estado.ligacoes.filter(function(k){ return k.split("|").indexOf(id) >= 0; }).length; }
+function areasFoco(){ return estado.foco.map(areaPorId).filter(Boolean); }
+function noFoco(a){ return estado.foco.indexOf(a.id) >= 0; }
+function opcoesValidas(a){ return a.opcoes.filter(function(o){ return preenchido(o.texto); }); }
+function opcaoPorId(id){
+  for (var i = 0; i < estado.areas.length; i++) for (var j = 0; j < estado.areas[i].opcoes.length; j++)
+    if (estado.areas[i].opcoes[j].id === id) return {area:estado.areas[i], opcao:estado.areas[i].opcoes[j], j:j};
+  return null;
+}
+function letra(j){ return String.fromCharCode(65 + j); }
+
+/* =====================================================================
+   O CORAÇÃO DA AIDA: os caminhos possíveis (esquemas viáveis)
+   Monta todas as combinações (uma resposta por pergunta) e descarta as
+   que têm algum par marcado como "não combina". Pares "talvez" ficam
+   marcados com "?". Só valem incompatibilidades entre perguntas ligadas.
+   ===================================================================== */
+function parOp(a, b){ return a < b ? a + "|" + b : b + "|" + a; }
+function gerarCaminhos(areas, compat, ligFn){
+  ligFn = ligFn || function(){ return true; };
+  var usadas = areas.filter(function(a){ return a.opcoes.length > 0; });
+  var total = usadas.length ? 1 : 0;
+  usadas.forEach(function(a){ total *= a.opcoes.length; });
+  var r = {total:total, caminhos:[], usadas:usadas, demais:false};
+  if (!usadas.length) return r;
+  if (total > LIMITE_COMB){ r.demais = true; return r; }
+  (function montar(k, escolha, duvida){
+    if (k === usadas.length){
+      var ids = escolha.map(function(o){ return o.id; });
+      r.caminhos.push({opcoes:ids, duvida:duvida, chave:ids.slice().sort().join("+")});
+      return;
+    }
+    usadas[k].opcoes.forEach(function(o){
+      var d = duvida, pode = true;
+      for (var i = 0; i < escolha.length; i++){
+        if (!ligFn(usadas[i].id, usadas[k].id)) continue;
+        var c = compat[parOp(escolha[i].id, o.id)];
+        if (c === "nao"){ pode = false; break; }
+        if (c === "talvez") d = true;
+      }
+      if (pode) montar(k + 1, escolha.concat([o]), d);
+    });
+  })(0, [], false);
+  return r;
+}
+function caminhosAtuais(){
+  var areas = areasFoco().map(function(a){ return {id:a.id, opcoes:opcoesValidas(a)}; });
+  var r = gerarCaminhos(areas, estado.compat, ligadas);
+  r.caminhos.forEach(function(c, i){ c.n = i + 1; });
+  return r;
+}
+function caminhoPorChave(chave, lista){
+  lista = lista || caminhosAtuais().caminhos;
+  for (var i = 0; i < lista.length; i++) if (lista[i].chave === chave) return lista[i];
+  return null;
+}
+function textoOpcoes(chave){
+  return chave.split("+").map(function(id){ var x = opcaoPorId(id); return x ? x.opcao.texto.trim() : "(resposta apagada)"; }).join(" + ");
+}
+function descreverChave(chave, lista){
+  var c = caminhoPorChave(chave, lista);
+  // na ordem das perguntas do foco
+  var ids = chave.split("+"), partes = [];
+  areasFoco().forEach(function(a){ ids.forEach(function(id){ var x = opcaoPorId(id); if (x && x.area === a) partes.push(x.opcao.texto.trim()); }); });
+  var texto = partes.length === ids.length ? partes.join(" + ") : textoOpcoes(chave);
+  return {nome: c ? "Caminho " + c.n + (c.duvida ? " (?)" : "") : "Caminho fora da lista", texto: texto, existe: !!c};
+}
+
+/* Sugestão de foco: +2 se urgente, +2 se importante, +1 por ligação;
+   as 3 de maior pontuação que estejam ligadas entre si */
+function pontos(a){ return (a.urgente ? 2 : 0) + (a.importante ? 2 : 0) + nLigacoes(a.id); }
+function sugerirFoco(){
+  var as = estado.areas.filter(temTexto);
+  if (as.length < 3) return [];
+  var ord = as.slice().sort(function(x, y){ return pontos(y) - pontos(x) || idxArea(x) - idxArea(y); });
+  var esc = [ord[0]];
+  while (esc.length < 3){
+    var prox = null;
+    for (var i = 0; i < ord.length; i++){
+      if (esc.indexOf(ord[i]) >= 0) continue;
+      if (esc.some(function(b){ return ligadas(b.id, ord[i].id); })){ prox = ord[i]; break; }
+    }
+    if (!prox) break;
+    esc.push(prox);
+  }
+  if (esc.length < 2) esc = ord.slice(0, 3);
+  return esc.sort(function(x, y){ return idxArea(x) - idxArea(y); });
+}
+function avisosFoco(){
+  var f = areasFoco(), av = [];
+  if (f.length > 4) av.push("O foco tem " + f.length + " perguntas. Friend e Hickling recomendam de 2 a 4: com mais, o número de combinações cresce rápido e o grupo se perde. Tire as menos urgentes e trate delas numa próxima rodada.");
+  if (f.length >= 2) f.forEach(function(a){
+    if (!f.some(function(b){ return b !== a && ligadas(a.id, b.id); }))
+      av.push("A pergunta " + rotulo(a) + " não está ligada a nenhuma outra do foco. Ligue-a no passo 2 (se a escolha dela interfere nas outras) ou tire-a do foco e decida-a à parte.");
+  });
+  return av;
+}
+
+/* Incertezas e pacote */
+function textoIncerteza(inc){
+  return "(" + inc.tipo + (inc.imp ? ", importância " + IMPORTANCIA[inc.imp] : "") + ") " + inc.descricao.trim() + (preenchido(inc.como) ? " Como: " + inc.como.trim() : "");
+}
+function incertezaNoPacote(inc){
+  if (!preenchido(inc.descricao)) return false;
+  var d = inc.descricao.trim();
+  return Object.keys(estado.pacote).some(function(k){ return (estado.pacote[k].investigar || "").indexOf(d) >= 0; });
+}
+var CAMPOS_PACOTE = ["agora","investigar","depois","rever","contingencia","resp","prazo"];
+function linhaPacote(id){
+  if (!estado.pacote[id]){ var l = {}; CAMPOS_PACOTE.forEach(function(c){ l[c] = ""; }); estado.pacote[id] = l; }
+  return estado.pacote[id];
+}
+function linhaTemConteudo(id){
+  var l = estado.pacote[id]; if (!l) return false;
+  return ["agora","investigar","depois","contingencia"].some(function(c){ return preenchido(l[c]); });
+}
+function linhasPacote(){   // as perguntas do foco primeiro, depois as outras, e por fim "Geral"
+  var r = [];
+  areasFoco().forEach(function(a){ r.push({id:a.id, area:a}); });
+  estado.areas.forEach(function(a){ if (!noFoco(a) && temTexto(a)) r.push({id:a.id, area:a}); });
+  r.push({id:"_geral", area:null});
+  return r;
+}
+function nomeLinha(l){ return l.area ? nomeArea(l.area) : "Geral (sem pergunta específica)"; }
+function rotLinha(l){ return l.area ? rotulo(l.area) : "GERAL"; }
+
+/* =====================================================================
+   GUARDA AUTOMÁTICA (armazenamento local do navegador)
+   ===================================================================== */
+var timerGuarda = null;
+function alterou(){
+  clearTimeout(timerGuarda);
+  timerGuarda = setTimeout(guardarLocal, 300);
+  desenharMenu();
+}
+function guardarLocal(){
+  try { localStorage.setItem(CHAVE_LOCAL, JSON.stringify(estado)); mostrarAvisoLocal(true); }   // "estado" não contém o autor
+  catch(e){ mostrarAvisoLocal(false); }
+}
+var timerNotif = null;
+function notificar(msg){
+  var a = $("avisoLocal");
+  a.className = "aviso-local"; a.textContent = "✔ " + msg; a.style.fontWeight = "600";
+  clearTimeout(timerNotif);
+  timerNotif = setTimeout(function(){ a.style.fontWeight = ""; mostrarAvisoLocal(true); }, 4000);
+}
+function mostrarAvisoLocal(ok){
+  var a = $("avisoLocal");
+  if (ok){ a.className = "aviso-local"; a.innerHTML = "Seu trabalho é guardado automaticamente <strong>apenas neste navegador, neste computador</strong>. Nada é enviado pela internet. Para levar a outro computador ou ter uma cópia de segurança, use “Salvar arquivo”."; }
+  else { a.className = "aviso-local erro"; a.innerHTML = "<strong>Atenção:</strong> não foi possível guardar automaticamente (o navegador bloqueou). Use “Salvar arquivo” para não perder o trabalho."; }
+}
+function lerLocal(){
+  try { var t = localStorage.getItem(CHAVE_LOCAL); return t ? validar(JSON.parse(t)) : null; }
+  catch(e){ return null; }
+}
+
+/* =====================================================================
+   SITUAÇÃO DE CADA MODO (vazio / em andamento / completo)
+   ===================================================================== */
+function itensModo(id){
+  var it = [];
+  if (id === "m1"){
+    it.push(["Pelo menos 2 perguntas (áreas de decisão)", estado.areas.filter(temTexto).length >= 2]);
+    it.push(["Pelo menos 1 ligação entre perguntas", estado.ligacoes.length >= 1]);
+    it.push(["Foco com 2 a 4 perguntas", estado.foco.length >= 2 && estado.foco.length <= 4]);
+  }
+  if (id === "m2"){
+    var f = areasFoco();
+    if (!f.length) it.push(["Foco escolhido no modo 1", false]);
+    f.forEach(function(a){ it.push([rotulo(a) + ": pelo menos 2 respostas possíveis (opções)", opcoesValidas(a).length >= 2]); });
+    if (f.length) it.push(["Pelo menos 1 caminho possível (esquema viável)", caminhosAtuais().caminhos.length >= 1]);
+  }
+  if (id === "m3"){
+    var crits = estado.criterios.filter(function(c){ return preenchido(c.nome); });
+    var lista = caminhosAtuais().caminhos;
+    var fins = estado.finalistas.filter(function(k){ return caminhoPorChave(k, lista); });
+    it.push(["Pelo menos 1 critério (área de comparação)", crits.length >= 1]);
+    it.push(["Lista curta com 2 a 5 caminhos", fins.length >= 2]);
+    crits.forEach(function(c){ fins.forEach(function(k){
+      it.push(["Avaliação de " + descreverChave(k, lista).nome + " em “" + c.nome.trim() + "”", nota(k, c.id).n > 0]);
+    }); });
+    it.push(["Pelo menos 1 incerteza registrada", estado.incertezas.some(function(x){ return preenchido(x.descricao); })]);
+    estado.incertezas.forEach(function(x, i){ if (preenchido(x.descricao)) it.push(["Incerteza " + (i + 1) + ": tipo (UE, UV ou UR)", !!TIPOS_INC[x.tipo]]); });
+  }
+  if (id === "m4"){
+    var f4 = areasFoco();
+    if (!f4.length) it.push(["Foco escolhido no modo 1", false]);
+    f4.forEach(function(a){ it.push([rotulo(a) + ": algum compromisso no pacote", linhaTemConteudo(a.id)]); });
+    linhasPacote().forEach(function(l){ if (linhaTemConteudo(l.id)) it.push([rotLinha(l) + ": quem cuida (responsável)", preenchido(estado.pacote[l.id].resp)]); });
+  }
+  return it;
+}
+function situacao(id){
+  var it = itensModo(id); if (!it.length) return "vazio";
+  var n = it.filter(function(x){ return x[1]; }).length;
+  return n === 0 ? "vazio" : (n === it.length ? "completo" : "andamento");
+}
+function nota(chave, critId){
+  var n = estado.notas[chave] && estado.notas[chave][critId];
+  return n || {n:0, c:""};
+}
+
+/* =====================================================================
+   FERRAMENTAS DE DESENHO DA TELA
+   ===================================================================== */
+function $(id){ return document.getElementById(id); }
+function el(tag, attrs){
+  var e = document.createElement(tag);
+  if (attrs) Object.keys(attrs).forEach(function(k){
+    var v = attrs[k];
+    if (v === null || v === undefined || v === false) return;
+    if (k === "class") e.className = v; else if (k === "style") e.setAttribute("style", v);
+    else if (k.indexOf("on") === 0) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? "" : v);
+  });
+  var filhos = Array.prototype.slice.call(arguments, 2);
+  (function anexar(lista){
+    lista.forEach(function(f){
+      if (f === null || f === undefined || f === false) return;
+      if (Array.isArray(f)) anexar(f);
+      else e.appendChild(f.nodeType ? f : document.createTextNode(String(f)));
+    });
+  })(filhos);
+  return e;
+}
+function trocarFilhos(alvo, origem){ alvo.innerHTML = ""; Array.prototype.slice.call(origem.childNodes).forEach(function(n){ alvo.appendChild(n); }); }
+function saiba(titulo){ return el("details",{class:"saiba"}, el("summary",null,titulo || "Saiba mais"), el.apply(null, ["div", null].concat(Array.prototype.slice.call(arguments,1)))); }
+function pratica(){ return el.apply(null, ["details",{class:"saiba pratica"}, el("summary",null,"Como fazer, na prática"), el.apply(null, ["div", null].concat(Array.prototype.slice.call(arguments)))]); }
+function selo(texto){ return el("span",{class:"selo", style:"color:var(--primaria)", title:"Termo técnico do método"}, texto); }
+function bloco(n, titulo, pergunta, termo){
+  return el("div",{class:"bloco"}, el("span",{class:"num"}, String(n)), el("h3",null,titulo), termo ? selo(termo) : null,
+    pergunta ? el("p",{class:"guia", style:"margin-top:6px"}, pergunta) : null);
+}
+function caixaTexto(id, valor, placeholder, aoMudar, linhas){
+  var ta = el("textarea",{id:id, rows: linhas || 2, placeholder: placeholder || ""});
+  ta.value = valor || "";
+  // a caixa cresce para mostrar todo o texto
+  function ajustar(){ if (!ta.scrollHeight) return; ta.style.height = "auto"; ta.style.height = (ta.scrollHeight + 2) + "px"; }
+  ta.addEventListener("input", function(){ aoMudar(ta.value); alterou(); ajustar(); });
+  setTimeout(ajustar, 0);
+  return ta;
+}
+function campo(id, valor, placeholder, aoMudar, attrs){
+  var a = {type:"text", id:id, placeholder: placeholder || ""};
+  if (attrs) Object.keys(attrs).forEach(function(k){ a[k] = attrs[k]; });
+  var i = el("input", a); i.value = valor || "";
+  i.addEventListener("input", function(){ aoMudar(i.value); alterou(); });
+  return i;
+}
+function redesenharMantendo(){ var y = window.pageYOffset; desenharPagina(); window.scrollTo(0, y); }
+
+/* =====================================================================
+   CAIXAS DE DIÁLOGO (substituem as janelinhas do navegador)
+   ===================================================================== */
+function perguntar(msg, op){
+  op = op || {};
+  return new Promise(function(resolver){
+    var m = $("modal"), bOk = $("modalOk"), bCan = $("modalCancelar");
+    $("modalMsg").textContent = msg;
+    bOk.textContent = op.ok || "OK";
+    bCan.hidden = !!op.soAviso; bCan.textContent = op.cancelar || "Cancelar";
+    bOk.style.background = op.perigo ? "var(--perigo)" : "";
+    bOk.style.borderColor = op.perigo ? "var(--perigo)" : "";
+    m.hidden = false;
+    try { bOk.focus(); } catch(e){}
+    function fechar(v){ m.hidden = true; bOk.onclick = bCan.onclick = null; document.removeEventListener("keydown", teclas, true); resolver(v); }
+    function teclas(ev){ if (ev.key === "Escape"){ ev.preventDefault(); fechar(false); } else if (ev.key === "Enter"){ ev.preventDefault(); fechar(true); } }
+    bOk.onclick = function(){ fechar(true); };
+    bCan.onclick = function(){ fechar(false); };
+    document.addEventListener("keydown", teclas, true);
+  });
+}
+function avisar(msg){ return perguntar(msg, {soAviso:true}); }
+
+/* =====================================================================
+   MENU E NAVEGAÇÃO (abas livres: nenhum modo fica bloqueado)
+   ===================================================================== */
+function desenharMenu(){
+  var m = $("menu"); m.innerHTML = "";
+  m.appendChild(el("button",{class: pagina === "inicio" ? "ativo" : "", "data-pagina":"inicio", onclick:function(){ irPara("inicio"); }}, "Início: como usar"));
+  m.appendChild(el("div",{class:"grupo-nav"},"Modos da SCA"));
+  MODOS.forEach(function(md){
+    var b = situacao(md.id);
+    m.appendChild(el("button",{class: pagina === md.id ? "ativo" : "", "data-pagina":md.id, onclick:function(){ irPara(md.id); }},
+      el("span",{class:"bola " + b, title:{vazio:"vazio",andamento:"em andamento",completo:"preenchido"}[b]}), md.n + ". " + md.curto));
+  });
+  m.appendChild(el("div",{class:"grupo-nav"},"Resultado"));
+  m.appendChild(el("button",{class: pagina === "relatorio" ? "ativo" : "", "data-pagina":"relatorio", onclick:function(){ irPara("relatorio"); }}, "Relatório (PDF e Word)"));
+  m.appendChild(el("button",{class: pagina === "glossario" ? "ativo" : "", "data-pagina":"glossario", onclick:function(){ irPara("glossario"); }}, "Glossário"));
+}
+function irPara(p){ pagina = p; desenharMenu(); desenharPagina(); window.scrollTo(0,0); }
+var ORDEM = ["inicio","m1","m2","m3","m4","relatorio"];
+function nomePagina(id){
+  if (id === "inicio") return "Início";
+  if (id === "relatorio") return "Relatório";
+  var md = modoPorId(id); return "Modo " + md.n;
+}
+function navegacaoModos(atual){
+  var i = ORDEM.indexOf(atual); if (i < 0) return el("span");
+  var ant = ORDEM[i-1], prox = ORDEM[i+1];
+  return el("div",{class:"passos nao-imprimir"},
+    ant ? el("button",{onclick:function(){ irPara(ant); }}, "← " + nomePagina(ant)) : el("span"),
+    prox ? el("button",{class:"primario", onclick:function(){ irPara(prox); }}, "Próximo: " + nomePagina(prox) + " →") : el("span"));
+}
+function desenharPagina(){
+  var c = $("conteudo"); c.innerHTML = "";
+  if (pagina === "inicio") paginaInicio(c);
+  else if (pagina === "m1") paginaM1(c);
+  else if (pagina === "m2") paginaM2(c);
+  else if (pagina === "m3") paginaM3(c);
+  else if (pagina === "m4") paginaM4(c);
+  else if (pagina === "relatorio") paginaRelatorio(c);
+  else if (pagina === "glossario") c.appendChild(cartaoGlossario());
+  if (pagina === "relatorio") c.insertBefore(navegacaoModos(pagina), $("relatorio"));
+  else if (pagina !== "inicio" && pagina !== "glossario") c.appendChild(navegacaoModos(pagina));
+  document.title = (estado.estudo.titulo ? estado.estudo.titulo + " | " : "") + "Guia SCA";
+}
+function cabecalhoModo(id){
+  var md = modoPorId(id);
+  return [el("h2",null,"Modo " + md.n + ": " + md.curto, el("span",{class:"nomeTec"}, md.tec)),
+          el("p",{class:"guia"},"“" + md.guia + "”"),
+          blocoExplica(id)];
+}
+
+/* =====================================================================
+   AUTORIA E REFERÊNCIAS
+   ===================================================================== */
+function busca(t){ return "https://scholar.google.com/scholar?q=" + encodeURIComponent(t); }
+var REFS = {
+  luckman:{abnt:["LUCKMAN, J. An approach to the management of design. ", el, "Operational Research Quarterly", ", v. 18, n. 4, p. 345-358, 1967."],
+    doi:"10.1057/jors.1967.68"},
+  fj1969:{abnt:["FRIEND, J. K.; JESSOP, W. N. ", el, "Local government and strategic choice: an operational research approach to the processes of public planning", ". London: Tavistock, 1969."],
+    busca:"Friend Jessop 1969 Local government and strategic choice"},
+  fh1987:{abnt:["FRIEND, J.; HICKLING, A. ", el, "Planning under pressure: the strategic choice approach", ". Oxford: Pergamon, 1987. 3. ed. Oxford: Elsevier Butterworth-Heinemann, 2005."],
+    busca:"Friend Hickling Planning under pressure the strategic choice approach"},
+  friend2001:{abnt:["FRIEND, J. The strategic choice approach. In: ROSENHEAD, J.; MINGERS, J. (ed.). ", el, "Rational analysis for a problematic world revisited: problem structuring methods for complexity, uncertainty and conflict", ". 2. ed. Chichester: Wiley, 2001. p. 115-149."],
+    busca:"Friend 2001 The strategic choice approach Rational analysis for a problematic world revisited"}
+};
+var ORDEM_REFS = ["fj1969","fh1987","friend2001","luckman"];
+function refABNT(id){
+  var r = REFS[id], partes = [];
+  r.abnt.forEach(function(x, i){ if (x === el) return; partes.push(r.abnt[i-1] === el ? el("em",null,x) : x); });
+  var link = r.doi ? el("a",{href:"https://doi.org/" + r.doi, target:"_blank", rel:"noopener noreferrer"}, "DOI: " + r.doi)
+                   : el("a",{href:busca(r.busca), target:"_blank", rel:"noopener noreferrer"}, "buscar no Google Acadêmico");
+  return el("span",{class:"ref"}, partes, " ", link, ".");
+}
+function faixaAutoria(){
+  return el("div",{class:"faixa", id:"faixaAutoria"},
+    "Método proposto por ", el("strong",null,"John Friend e Neil Jessop"), " (1969) e desenvolvido por ", el("strong",null,"John Friend e Allen Hickling"),
+    " (1987). A técnica central, AIDA, vem do ",
+    el("a",{href:"https://doi.org/" + REFS.luckman.doi, target:"_blank", rel:"noopener noreferrer"},"artigo de John Luckman (1967)"), ".");
+}
+function conteudoAutores(){
+  return el("div",null,
+    el("p",{class:"dica"},"Os links só abrem quando você clica. A ferramenta não faz nenhuma conexão sozinha."),
+    el("div",{class:"artigo", id:"artigoOriginal"},
+      el("span",{class:"tag"},"ARTIGO ORIGINAL (BASE)"),
+      el("p",{style:"margin:4px 0"}, refABNT("luckman")),
+      el("p",{class:"dica", style:"margin:4px 0 0"},"Aqui nasce a AIDA (Análise de Áreas de Decisão Interligadas): áreas de decisão, opções, incompatibilidades e esquemas viáveis. É o texto-base do modo 2 desta ferramenta.")),
+    el("ul",{class:"refs"},
+      el("li",null, el("strong",null,"Livro fundador: "), refABNT("fj1969"),
+        el("div",{class:"dica"},"Apresenta a escolha estratégica e os três tipos de incerteza (UE, UV e UR), a partir de pesquisas com o planejamento de uma cidade inglesa.")),
+      el("li",null, el("strong",null,"Livro de referência (base desta ferramenta): "), refABNT("fh1987"),
+        el("div",{class:"dica"},"Apresenta os 4 modos (moldar, desenhar, comparar e escolher) e o pacote de compromissos, com muitos exemplos de oficinas.")),
+      el("li",null, el("strong",null,"Síntese: "), refABNT("friend2001"),
+        el("div",{class:"dica"},"Um capítulo curto que resume o método. Boa leitura para começar."))));
+}
+
+/* Figura: os 4 modos em ciclo */
+function cicloSVG(){
+  var pos = [[210,52],[358,150],[210,248],[62,150]];
+  var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" width="420" role="img" aria-label="Os quatro modos da SCA em ciclo" font-family="Arial, sans-serif">';
+  s += '<defs><marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>';
+  s += '<circle cx="210" cy="150" r="98" fill="none" stroke="#cbd2db" stroke-width="2" stroke-dasharray="5 4"/>';
+  var arcos = [["M262,70","Q330,85 345,112"],["M345,190","Q330,215 262,232"],["M158,232","Q90,215 75,190"],["M75,112","Q90,85 158,70"]];
+  arcos.forEach(function(a){ s += '<path d="' + a[0] + ' ' + a[1] + '" fill="none" stroke="#6b7280" stroke-width="2" marker-end="url(#seta)"/>'; });
+  MODOS.forEach(function(md, i){
+    var p = pos[i];
+    s += '<rect x="' + (p[0]-58) + '" y="' + (p[1]-26) + '" width="116" height="52" rx="10" fill="' + md.cor + '"/>';
+    s += '<text x="' + p[0] + '" y="' + (p[1]-5) + '" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">' + md.n + '. ' + esc(md.tec.split(" (")[0]) + '</text>';
+    s += '<text x="' + p[0] + '" y="' + (p[1]+13) + '" text-anchor="middle" font-size="10" fill="#fff">' + esc(md.tec.split(" (")[1].replace(")","")) + '</text>';
+  });
+  s += '<text x="210" y="146" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f5e55">SCA</text>';
+  s += '<text x="210" y="164" text-anchor="middle" font-size="10" fill="#374151">vai e volta entre os modos</text>';
+  s += '</svg>';
+  return s;
+}
+function cicloEl(){ var d = el("div",{class:"mapa ciclo", id:"figCiclo"}); d.innerHTML = cicloSVG(); return d; }
+
+/* =====================================================================
+   PÁGINA: INÍCIO (enxuta: o resto fica fechado)
+   ===================================================================== */
+function estudoVazio(){
+  return !preenchido(estado.estudo.titulo) && !preenchido(estado.estudo.instituicao) && !preenchido(autor) &&
+    !estado.areas.length && !estado.criterios.length && !estado.incertezas.length &&
+    !Object.keys(estado.pacote).some(linhaTemConteudo);
+}
+function carregarExemplo(){
+  confirmaTroca("Carregar o exemplo fictício de Vila Serena?").then(function(ok){
+    if (!ok) return; estado = exemplo(); autor = ""; guardarLocal(); irPara("m1");
+    notificar("Exemplo fictício carregado. Percorra os modos 1 a 4 pelo menu à esquerda.");
+  });
+}
+function paginaInicio(c){
+  var tit = el("input",{type:"text", id:"f_titulo", placeholder:"Ex.: Coleta seletiva em Vila Serena"});
+  tit.value = estado.estudo.titulo;
+  tit.addEventListener("input", function(){ estado.estudo.titulo = tit.value; alterou(); });
+  var vazio = estudoVazio();
+  function recolhido(titulo, id){
+    var filhos = Array.prototype.slice.call(arguments, 2);
+    return el("section",{class:"cartao inicio-extra", id:id},
+      el("details",{class:"recolhe"}, el("summary",null,titulo), el.apply(null, ["div",{class:"recolhe-corpo"}].concat(filhos))));
+  }
+  c.appendChild(el("section",{class:"cartao", id:"cartaoComecar"},
+    el("h2",null,"Bem-vindo ao Guia SCA"),
+    el("p",null,"Um passo a passo para aplicar a Escolha Estratégica, método de ", el("strong",null,"John Friend"), " e colaboradores."),
+    el("label",{class:"rotulo",for:"f_titulo"},"Título do estudo", el("span",{class:"pergunta"},"Um nome curto para o estudo. Aparece no relatório.")),
+    tit,
+    el("div",{style:"margin-top:14px"}, el("button",{class:"primario grande", id:"btnEmBranco", onclick:function(){ irPara("m1"); }},
+      vazio ? "Começar pelo modo 1 →" : "Continuar pelo modo 1 →")),
+    el("p",{class:"dica", id:"avisoCiclo", style:"margin:12px 0 0"},"A SCA não é um passo a passo. Volte a qualquer modo quando o grupo descobrir algo novo.")));
+  c.appendChild(recolhido("O que é a SCA?", "sobreSCA",
+    faixaAutoria(),
+    el("p",null,"A ", el("strong",null,"Abordagem da Escolha Estratégica"), " (em inglês, ", el("em",null,"Strategic Choice Approach"), ", SCA) é um método para ",
+      el("strong",null,"decidir em grupo quando há várias decisões ligadas entre si e muita incerteza"), ", e não dá para resolver tudo de uma vez."),
+    el("p",null,"O resultado não é “a solução ótima”. É um ", el("strong",null,"pacote de compromissos"), ": o que o grupo decide agora, o que investiga antes de decidir e o que deixa para depois."),
+    el("h3",null,"Os 4 modos"),
+    el("p",{class:"dica"},"Friend e Hickling chamam as etapas de modos, porque o grupo vai e volta entre eles, sem ordem obrigatória."),
+    cicloEl(),
+    el("ol",null, MODOS.map(function(md){ return el("li",null, el("strong",null, md.curto + " "), "(" + md.tec + "). “" + md.guia + "”"); })),
+    el("div",{class:"explica"},
+      el("p",null, el("strong",null,"A ideia central, em uma frase: "), "em vez de procurar a melhor resposta para tudo, o grupo avança aos poucos, decidindo o que já dá para decidir e tratando a incerteza de frente."))));
+  c.appendChild(recolhido("Como usar", "comoUsar",
+    el("ol",null,
+      el("li",null,"Os 4 modos ficam no menu à esquerda e ", el("strong",null,"podem ser abertos a qualquer momento"), ". A bolinha mostra a situação: ", el("strong",null,"cinza"), " = vazio, ", el("strong",null,"amarela"), " = em andamento, ", el("strong",null,"verde"), " = preenchido. É só informação: nada fica bloqueado."),
+      el("li",null,"Para aprender antes, clique em ", el("strong",null,"Carregar exemplo"), " no alto da página: abre um estudo fictício já preenchido (a coleta seletiva no município de Vila Serena)."),
+      el("li",null,"Em cada modo, a caixa “O que é esta etapa?” resume o modo. Abra “Explicação mais detalhada” para saber mais."),
+      el("li",null,"Cada modo tem passos numerados. Em cada passo, abra “Como fazer, na prática” para ver um exemplo e “Saiba mais” para ver a explicação técnica e o erro mais comum."),
+      el("li",null,"Os termos técnicos aparecem num selo ao lado de cada passo. O significado de todos está no ", el("strong",null,"Glossário"), " (botão “?” no alto)."),
+      el("li",null,"A parte trabalhosa é feita pela ferramenta: ela desenha o mapa das decisões e monta sozinha todos os caminhos possíveis."),
+      el("li",null,"Seu trabalho é guardado sozinho neste navegador. Use ", el("strong",null,"Salvar arquivo"), " para ter uma cópia de segurança ou levar a outro computador."),
+      el("li",null,"Ao final, vá em ", el("strong",null,"Relatório"), " e clique em ", el("strong",null,"Imprimir / Salvar em PDF"), " ou em ", el("strong",null,"Baixar em Word (.docx)"), ".")),
+    el("p",{class:"dica"},"Privacidade: indique responsáveis sempre por papel ou setor (“Secretaria de Meio Ambiente”), nunca pelo nome de pessoas.")));
+  c.appendChild(recolhido("Autores e textos originais do método", "cartaoAutores", conteudoAutores()));
+  c.appendChild(recolhido("Glossário", "glossarioInicio",
+    el("dl",{class:"glossario"}, GLOSSARIO.map(function(x){ return [el("dt",null,x[0]), el("dd",null,x[1])]; }))));
+}
+
+/* =====================================================================
+   "O QUE É ESTA ETAPA?" E EXPLICAÇÃO MAIS DETALHADA DE CADA MODO
+   (a explicação detalhada fica fechada e abre com um clique)
+   ===================================================================== */
+var BREVE_MODO = {
+  m1:"O grupo lista as decisões que precisa tomar, em forma de pergunta, mostra quais estão ligadas entre si e escolhe de 2 a 4 para começar.",
+  m2:"Para cada pergunta escolhida, o grupo escreve as respostas possíveis e marca as que não combinam. A ferramenta monta sozinha todos os caminhos possíveis.",
+  m3:"O grupo compara alguns caminhos com o que lhe importa e anota o que ainda não sabe.",
+  m4:"O grupo decide o que fazer agora, o que investigar, o que deixar para depois e o que fazer se algo der errado."
+};
+var DETALHE_MODO = {
+  m1:[
+    ["Para que serve", "Transformar uma situação confusa num conjunto de perguntas claras (as áreas de decisão), ver quais estão ligadas e escolher por onde começar. Friend e Hickling chamam isso de moldar o problema."],
+    ["Como fazer", "Liste as decisões que o grupo precisa tomar, sempre em forma de pergunta (“Onde instalar o ecoponto?”), e dê a cada uma um rótulo curto. Marque as urgentes e as importantes. Depois ligue as perguntas em que a escolha de uma interfere na outra e, por fim, escolha de 2 a 4 perguntas para o foco."],
+    ["Um foco pequeno", "Urgência, importância e ligações ajudam a escolher um foco pequeno, de 2 a 4 áreas. A SCA avança aos poucos: o grupo trabalha um pedaço do problema de cada vez e volta depois para ampliar o foco, em vez de tentar resolver tudo de uma vez."],
+    ["Cuidado", "O erro mais comum é escrever uma área de decisão como solução (“construir ecoponto no centro”) em vez de pergunta (“onde instalar o ecoponto?”). A solução fecha a discussão; a pergunta abre as opções. Outro erro é querer colocar todas as decisões no foco: o número de combinações cresce rápido e o grupo se perde."]
+  ],
+  m2:[
+    ["Para que serve", "Descobrir quais combinações de respostas fazem sentido juntas. É a AIDA (Análise de Áreas de Decisão Interligadas), técnica criada por John Luckman (1967). A ferramenta faz a parte trabalhosa: monta todas as combinações e descarta as impossíveis, uma conta que à mão é demorada e sujeita a erro."],
+    ["Como fazer", "Para cada pergunta do foco, escreva de 2 a 5 respostas possíveis. Depois, na tabela, marque os pares de respostas que não podem acontecer juntos (“não combina”) e os que o grupo ainda não sabe (“talvez”). A ferramenta monta os caminhos e descarta os que têm algum par que não combina."],
+    ["Uma resposta por pergunta", "Dentro de cada pergunta, as respostas se excluem: escolhe-se uma só. Por isso cada caminho (esquema viável) tem exatamente uma resposta de cada pergunta do foco. Se duas respostas podem acontecer juntas, elas ainda não são opções de verdade: junte-as numa só (“A e B”) ou crie outra pergunta."],
+    ["Cuidado", "O erro mais comum é marcar como “não combina” o que é só indesejável ou caro. “Não combina” é para o que é impossível ou proibido. Se é só ruim, deixe “combina”: dizer se um caminho é bom ou ruim é tarefa do modo 3. Outro erro é listar respostas que podem acontecer juntas."]
+  ],
+  m3:[
+    ["Para que serve", "Comparar os caminhos possíveis com o que importa para o grupo e, ao mesmo tempo, registrar o que ainda não se sabe. Na SCA, comparar não serve para achar uma nota final, e sim para entender as vantagens de cada caminho e as incertezas que impedem uma escolha segura."],
+    ["Como fazer", "Escreva os critérios (custo, impacto social, prazo). Escolha de 2 a 5 caminhos finalistas. Dê a cada um uma avaliação em palavras (de muito ruim a muito bom) em cada critério. Se ajudar, compare dois caminhos frente a frente. Por fim, anote as incertezas que apareceram na conversa."],
+    ["Os três tipos de incerteza", "Friend e Jessop (1969) separam a incerteza em três tipos. UE (incerteza sobre o ambiente): falta informação. UV (incerteza sobre valores): falta clareza sobre prioridades. UR (incerteza sobre decisões relacionadas): depende de outras decisões. Cada tipo pede uma resposta diferente: pesquisar, consultar quem decide ou coordenar com os outros decisores."],
+    ["Cuidado", "O erro mais comum é procurar uma nota final ou somar pontos para “dar o vencedor”. A avaliação em palavras existe para provocar a conversa, não para substituí-la. Outro erro é ignorar o que ainda não se sabe: a incerteza que não é registrada volta depois como surpresa."]
+  ],
+  m4:[
+    ["Para que serve", "Transformar a conversa em compromissos: o que o grupo decide agora, o que vai investigar antes de decidir, o que deixa para depois e o que fará se algo der errado. Friend e Hickling chamam isso de pacote de compromissos."],
+    ["Como fazer", "Para cada pergunta, preencha só as colunas que fazem sentido. Use o botão para trazer as incertezas do modo 3 para a coluna “Investigar antes”. Depois indique quem cuida de cada linha (por papel ou setor, nunca pelo nome) e até quando."],
+    ["Um passo à frente", "O pacote mistura decidir agora, investigar, adiar e prever contingências. Ele não é um plano final: é um passo à frente, que deixa caminhos abertos onde a incerteza ainda é grande. Na rodada seguinte, o grupo volta aos outros modos com o que aprendeu."],
+    ["Cuidado", "O erro mais comum é tentar decidir tudo agora, como se a incerteza não existisse, ou o contrário: adiar tudo por medo da incerteza. Um bom pacote decide o que já dá para decidir e diz com clareza o que falta para decidir o resto."]
+  ]
+};
+function blocoExplica(id){
+  var extras = Array.prototype.slice.call(arguments, 1);
+  return el.apply(null, ["div",{class:"explica"},
+    el("p",null, el("strong",null,"O que é esta etapa? "), BREVE_MODO[id])].concat(extras, [
+    el("details",{class:"saiba explica-mais", id:"mais_" + id}, el("summary",null,"Explicação mais detalhada"),
+      el("div",null, DETALHE_MODO[id].map(function(x){ return el("p",null, el("strong",null, x[0] + ": "), x[1]); })))]));
+}
+
+/* =====================================================================
+   MAPA DAS DECISÕES (grafo de decisão), desenhado automaticamente
+   ===================================================================== */
+function mapaSVG(){
+  var as = estado.areas.filter(temTexto), n = as.length;
+  var W = 560, H = n > 6 ? 440 : 380, cx = W / 2, cy = (H - 40) / 2 + 6, R = n <= 1 ? 0 : (n === 2 ? 150 : Math.min(150, 66 + n * 14)), r = 42;
+  var pos = {};
+  as.forEach(function(a, i){
+    var ang = -Math.PI / 2 + 2 * Math.PI * i / Math.max(n, 1);
+    if (n === 2) ang = i === 0 ? Math.PI : 0;
+    pos[a.id] = [cx + R * Math.cos(ang), cy + R * Math.sin(ang)];
+  });
+  var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" role="img" aria-label="Mapa das decisões" font-family="Arial, sans-serif">';
+  s += '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#fff"/>';
+  if (!n) s += '<text x="' + cx + '" y="' + cy + '" text-anchor="middle" font-size="14" fill="#6b7280">Escreva as perguntas no passo 1 para ver o mapa.</text>';
+  estado.ligacoes.forEach(function(k){
+    var p = k.split("|"), a = pos[p[0]], b = pos[p[1]];
+    if (!a || !b) return;
+    var foco = estado.foco.indexOf(p[0]) >= 0 && estado.foco.indexOf(p[1]) >= 0;
+    s += '<line class="lig" x1="' + a[0].toFixed(1) + '" y1="' + a[1].toFixed(1) + '" x2="' + b[0].toFixed(1) + '" y2="' + b[1].toFixed(1) + '" stroke="' + (foco ? "#0f5e55" : "#9ca3af") + '" stroke-width="' + (foco ? 3 : 2) + '"/>';
+  });
+  as.forEach(function(a){
+    var p = pos[a.id], x = p[0].toFixed(1), y = p[1].toFixed(1);
+    if (noFoco(a)) s += '<circle class="foco" cx="' + x + '" cy="' + y + '" r="' + (r + 8) + '" fill="#fff6d6" stroke="#e0a800" stroke-width="3" stroke-dasharray="6 3"/>';
+    var fundo = a.importante ? "#1f6feb" : "#e8f0fe", texto = a.importante ? "#fff" : "#1f2937";
+    s += '<circle class="no' + (a.urgente ? ' urgente' : '') + (a.importante ? ' importante' : '') + '" cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + fundo + '" stroke="#0b2f6b" stroke-width="' + (a.urgente ? 5 : 1.5) + '"/>';
+    var t = rotulo(a); if (t.length > 14) t = t.slice(0, 13) + "…";
+    s += '<text x="' + x + '" y="' + (p[1] + 4).toFixed(1) + '" text-anchor="middle" font-size="' + (t.length > 11 ? 9 : (t.length > 8 ? 10 : 12)) + '" font-weight="bold" fill="' + texto + '">' + esc(t) + '</text>';
+  });
+  var yl = H - 18;
+  s += '<circle cx="18" cy="' + yl + '" r="8" fill="#1f6feb" stroke="#0b2f6b" stroke-width="1.5"/><text x="32" y="' + (yl + 4) + '" font-size="11" fill="#374151">importante</text>';
+  s += '<circle cx="118" cy="' + yl + '" r="8" fill="#e8f0fe" stroke="#0b2f6b" stroke-width="4"/><text x="132" y="' + (yl + 4) + '" font-size="11" fill="#374151">urgente (borda grossa)</text>';
+  s += '<circle cx="282" cy="' + yl + '" r="9" fill="#fff6d6" stroke="#e0a800" stroke-width="2.5" stroke-dasharray="4 2"/><text x="296" y="' + (yl + 4) + '" font-size="11" fill="#374151">no foco</text>';
+  s += '<line x1="360" y1="' + yl + '" x2="390" y2="' + yl + '" stroke="#9ca3af" stroke-width="2"/><text x="396" y="' + (yl + 4) + '" font-size="11" fill="#374151">ligação</text>';
+  s += '</svg>';
+  return s;
+}
+function mapaEl(id){ var d = el("div",{class:"mapa", id:id || null}); d.innerHTML = mapaSVG(); return d; }
+
+/* Apagar algo usado em outro modo: avisa e pede confirmação */
+function efeitosArea(a){
+  var ef = [];
+  var ops = opcoesValidas(a).length;
+  if (ops) ef.push("as " + ops + " respostas possíveis dela (modo 2) e as marcações de “não combina” e “talvez”");
+  if (noFoco(a)) ef.push("o lugar dela no foco");
+  if (nLigacoes(a.id)) ef.push(nLigacoes(a.id) + " ligação(ões) com outras perguntas");
+  var ids = a.opcoes.map(function(o){ return o.id; });
+  var fins = estado.finalistas.filter(function(k){ return k.split("+").some(function(id){ return ids.indexOf(id) >= 0; }); }).length;
+  if (fins) ef.push(fins + " caminho(s) da lista curta e as avaliações deles (modo 3)");
+  if (linhaTemConteudo(a.id)) ef.push("a linha dela no pacote de compromissos (modo 4)");
+  var incs = estado.incertezas.filter(function(x){ return x.area === a.id; }).length;
+  if (incs) ef.push(incs + " incerteza(s) ligada(s) a ela, que passam a ficar “sem pergunta específica” (não são apagadas)");
+  return ef;
+}
+function tirarFinalistasCom(ids){
+  estado.finalistas = estado.finalistas.filter(function(k){
+    var sai = k.split("+").some(function(id){ return ids.indexOf(id) >= 0; });
+    if (sai) delete estado.notas[k];
+    return !sai;
+  });
+}
+function limparCompat(ids){
+  Object.keys(estado.compat).forEach(function(k){ if (k.split("|").some(function(id){ return ids.indexOf(id) >= 0; })) delete estado.compat[k]; });
+}
+function removerArea(a){
+  var ef = efeitosArea(a);
+  var p = ef.length || temTexto(a)
+    ? perguntar("Apagar a pergunta “" + nomeArea(a) + "”?" + (ef.length ? "\n\nIsso também afeta:\n• " + ef.join(";\n• ") + "." : ""), {ok:"Apagar", perigo:true})
+    : Promise.resolve(true);
+  p.then(function(ok){
+    if (!ok) return;
+    var ids = a.opcoes.map(function(o){ return o.id; });
+    tirarFinalistasCom(ids); limparCompat(ids);
+    estado.ligacoes = estado.ligacoes.filter(function(k){ return k.split("|").indexOf(a.id) < 0; });
+    estado.foco = estado.foco.filter(function(id){ return id !== a.id; });
+    delete estado.pacote[a.id];
+    estado.incertezas.forEach(function(x){ if (x.area === a.id) x.area = ""; });
+    estado.areas.splice(idxArea(a), 1);
+    alterou(); redesenharMantendo();
+  });
+}
+function pareceSolucao(t){
+  t = String(t || "").trim();
+  return t.length > 3 && t.indexOf("?") < 0;
+}
+
+/* =====================================================================
+   MODO 1: Quais decisões temos? (Moldar)
+   ===================================================================== */
+function paginaM1(c){
+  var cart = el.apply(null, ["section",{class:"cartao"}].concat(cabecalhoModo("m1")));
+  var contLig = el("div",{id:"ligacoes"}), contMapa = el("div",{id:"mapaM1"}), contFoco = el("div",{id:"focoM1"});
+  function atualizarDependentes(){ desenharLigacoes(); contMapa.innerHTML = ""; contMapa.appendChild(mapaEl()); desenharFoco(); }
+
+  // Passo 1: perguntas
+  var b1 = bloco(1, "Quais perguntas o grupo precisa responder?", "Escreva cada decisão em forma de pergunta, com um rótulo curto.", "área de decisão");
+  var lista = el("div",{id:"listaAreas"});
+  estado.areas.forEach(function(a, i){
+    var n = i + 1;
+    var aviso = el("div",{class:"dica", id:"avisoSol_" + n});
+    function verAviso(){
+      aviso.innerHTML = "";
+      if (pareceSolucao(a.pergunta)) aviso.appendChild(el("div",{class:"avisos", style:"margin-top:6px"},
+        "Isto parece uma solução, e não uma pergunta. Experimente reescrever em forma de pergunta, deixando as respostas em aberto. Por exemplo, em vez de “Construir ecoponto no centro”, escreva “Onde instalar o ecoponto?”."));
+    }
+    function marca(campoNome, texto, idc){
+      var cb = el("input",{type:"checkbox", id:idc}); cb.checked = !!a[campoNome];
+      cb.addEventListener("change", function(){ a[campoNome] = cb.checked; alterou(); atualizarDependentes(); });
+      return el("label",{for:idc}, cb, " " + texto);
+    }
+    var inRot = campo("a_rot_" + n, a.rotulo, "Ex.: LOCAL", function(v){ a.rotulo = v; atualizarDependentes(); }, {maxlength:"14", "aria-label":"Rótulo curto da pergunta " + n});
+    var inPerg = campo("a_perg_" + n, a.pergunta, "Ex.: Onde instalar o ecoponto?", function(v){ a.pergunta = v; verAviso(); atualizarDependentes(); }, {"aria-label":"Pergunta " + n});
+    lista.appendChild(el("div",{class:"area", "data-area":String(n)},
+      el("div",{class:"linha"},
+        el("div",null, el("label",{class:"rotulo", for:"a_rot_" + n, style:"margin-top:0"},"Rótulo"), inRot),
+        el("div",null, el("label",{class:"rotulo", for:"a_perg_" + n, style:"margin-top:0"},"Pergunta " + n), inPerg),
+        el("button",{class:"perigo", "data-remover-area":String(n), title:"Apagar esta pergunta", onclick:function(){ removerArea(a); }},"Apagar")),
+      el("div",{class:"marcas"},
+        marca("urgente","é urgente?","a_urg_" + n), marca("importante","é importante?","a_imp_" + n), marca("controle","depende só de nós?","a_ctl_" + n)),
+      aviso));
+    verAviso();
+  });
+  b1.appendChild(lista);
+  if (!estado.areas.length) b1.appendChild(el("p",{class:"dica"},"Ainda não há perguntas. Clique no botão abaixo para escrever a primeira."));
+  b1.appendChild(el("div",{class:"acoes"}, el("button",{class:"primario", id:"btnAddArea", onclick:function(){
+    estado.areas.push(novaArea()); alterou(); redesenharMantendo();
+    var n = estado.areas.length; var e = $("a_rot_" + n); if (e) e.focus();
+  }},"+ Acrescentar pergunta")));
+  b1.appendChild(pratica(
+    el("p",null,"Em Vila Serena (município fictício), o grupo quer implantar a coleta seletiva. Algumas perguntas: ", el("strong",null,"LOCAL"), ": “Onde instalar o ecoponto?”; ", el("strong",null,"MODELO"), ": “Como fazer a coleta?”; ", el("strong",null,"PARCERIA"), ": “Com quem operar a coleta?”."),
+    el("p",null,"Marque “é urgente?” quando a decisão não pode esperar, “é importante?” quando ela pesa muito no resultado e “depende só de nós?” quando o grupo pode decidir sem outros setores.")));
+  b1.appendChild(saiba(null,
+    el("p",null,"Friend e Hickling chamam cada pergunta de área de decisão: um ponto em que é preciso escolher entre respostas diferentes. O rótulo curto (em maiúsculas, como LOCAL) facilita desenhar o mapa e montar os caminhos."),
+    el("p",null, el("strong",null,"Erro comum: "), "escrever a área de decisão como solução (“construir ecoponto no centro”) em vez de pergunta (“onde instalar o ecoponto?”). A solução já escolhe uma resposta e esconde as outras.")));
+
+  // Passo 2: ligações
+  var b2 = bloco(2, "O que está ligado a quê?", "Quando escolher uma resposta numa pergunta interfere na escolha da outra, as duas estão ligadas.", "ligação");
+  function desenharLigacoes(){
+    contLig.innerHTML = "";
+    var as = estado.areas.filter(temTexto);
+    if (as.length < 2){ contLig.appendChild(el("p",{class:"dica"},"As ligações aparecem quando houver pelo menos 2 perguntas.")); return; }
+    as.forEach(function(a){
+      var i = idxArea(a) + 1;
+      contLig.appendChild(el("div",{class:"lig-linha"}, el("b",null, rotulo(a)), el("span",{class:"dica", style:"margin-right:6px"},"está ligada a:"),
+        el("div",{class:"chips"}, as.filter(function(b){ return b !== a; }).map(function(b){
+          var j = idxArea(b) + 1, on = ligadas(a.id, b.id);
+          return el("button",{class:"chip", "aria-pressed": on ? "true" : "false", "data-lig": i + "-" + j, title:(on ? "Desfazer" : "Marcar") + " a ligação entre " + rotulo(a) + " e " + rotulo(b),
+            onclick:function(){
+              var k = parLig(a.id, b.id), p = estado.ligacoes.indexOf(k);
+              if (p >= 0) estado.ligacoes.splice(p, 1); else estado.ligacoes.push(k);
+              alterou(); atualizarDependentes();
+            }}, rotulo(b));
+        }))));
+    });
+    contLig.appendChild(el("p",{class:"dica", id:"contaLig"}, estado.ligacoes.length + (estado.ligacoes.length === 1 ? " ligação marcada." : " ligações marcadas.") + " Clicar de novo desfaz a ligação."));
+  }
+  b2.appendChild(contLig);
+  b2.appendChild(pratica(el("p",null,"LOCAL e PARCERIA estão ligadas: o galpão da cooperativa não cabe no terreno do centro. Já PRAZO e LOCAL podem ser decididas separadamente, então não precisam de ligação.")));
+  b2.appendChild(saiba(null,
+    el("p",null,"Uma ligação de decisão diz que duas áreas devem ser pensadas juntas, porque certas respostas de uma não combinam com certas respostas da outra. As ligações formam o mapa das decisões do passo 3."),
+    el("p",null, el("strong",null,"Erro comum: "), "ligar tudo com tudo “porque no fundo está tudo relacionado”. Ligue só quando a escolha de uma realmente muda as respostas possíveis da outra.")));
+
+  // Passo 3: mapa
+  var b3 = bloco(3, "Mapa das decisões", "Desenhado pela ferramenta a cada mudança.", "grafo de decisão");
+  b3.appendChild(contMapa);
+  b3.appendChild(saiba(null,
+    el("p",null,"Círculos são perguntas e linhas são ligações. Perguntas importantes ficam com cor forte e as urgentes, com borda grossa. As perguntas do foco ganham um anel amarelo, e as ligações entre elas ficam verdes."),
+    el("p",null,"No livro de Friend e Hickling o mapa é desenhado à mão, no flip-chart. Aqui ele é automático: a posição dos círculos não tem significado.")));
+
+  // Passo 4: foco
+  var b4 = bloco(4, "Por onde começar?", "Escolha de 2 a 4 perguntas para trabalhar agora. As outras ficam para as próximas rodadas.", "foco do problema");
+  function desenharFoco(){
+    contFoco.innerHTML = "";
+    var as = estado.areas.filter(temTexto);
+    if (!as.length){ contFoco.appendChild(el("p",{class:"dica"},"Escreva as perguntas no passo 1.")); return; }
+    var sug = sugerirFoco();
+    if (sug.length){
+      var igual = sug.length === estado.foco.length && sug.every(function(a){ return noFoco(a); });
+      contFoco.appendChild(el("div",{class:"avisos ok", id:"sugestaoFoco"},
+        el("strong",null,"Sugestão da ferramenta: "), sug.map(rotulo).join(", ") + ".",
+        el("span",{class:"dica", style:"display:block"},"Cada pergunta ganha 2 pontos se for urgente, 2 se for importante e 1 por ligação. A sugestão junta as de maior pontuação que estejam ligadas entre si. É só uma sugestão: o grupo decide."),
+        igual ? null : el("div",{class:"acoes"}, el("button",{class:"primario", id:"btnSugestao", onclick:function(){
+          estado.foco = sug.map(function(a){ return a.id; }); alterou(); atualizarDependentes();
+          notificar("Foco definido com a sugestão: " + sug.map(rotulo).join(", ") + ".");
+        }},"Usar esta sugestão"))));
+    }
+    var grade = el("div",{class:"chips", style:"margin-top:8px"});
+    as.forEach(function(a){
+      var i = idxArea(a) + 1;
+      var cb = el("input",{type:"checkbox", id:"foco_" + i}); cb.checked = noFoco(a);
+      cb.addEventListener("change", function(){
+        if (cb.checked) estado.foco.push(a.id);
+        else {
+          estado.foco = estado.foco.filter(function(id){ return id !== a.id; });
+          if (opcoesValidas(a).length) notificar("“" + rotulo(a) + "” saiu do foco. As respostas dela no modo 2 continuam guardadas, caso ela volte.");
+        }
+        alterou(); atualizarDependentes();
+      });
+      grade.appendChild(el("label",{for:"foco_" + i, class:"bloco", style:"margin:3px;padding:6px 10px;display:inline-block"}, cb, " ", el("strong",null, rotulo(a)), " ", el("span",{class:"dica"}, "(" + pontos(a) + " pts)")));
+    });
+    contFoco.appendChild(grade);
+    var av = avisosFoco(), nf = estado.foco.length;
+    var caixa = el("div",{id:"avisosFoco"});
+    if (av.length) caixa.appendChild(el("div",{class:"avisos"}, el("strong",null,"Atenção:"), el("ul",null, av.map(function(t){ return el("li",null,t); }))));
+    else if (nf < 2) caixa.appendChild(el("p",{class:"dica"},"Marque pelo menos 2 perguntas para o foco."));
+    else caixa.appendChild(el("div",{class:"avisos ok"},"Foco pronto: " + nf + " perguntas ligadas entre si. Siga para o modo 2 para escrever as respostas possíveis."));
+    contFoco.appendChild(caixa);
+  }
+  b4.appendChild(contFoco);
+  b4.appendChild(pratica(el("p",null,"Em Vila Serena, o grupo começou por LOCAL, MODELO e PARCERIA: são as mais urgentes ou importantes e estão ligadas entre si. PRAZO e FINANCIAMENTO ficaram para a rodada seguinte.")));
+  b4.appendChild(saiba(null,
+    el("p",null,"Friend e Hickling chamam de foco do problema o pequeno grupo de áreas de decisão que o grupo vai trabalhar agora. Eles recomendam de 2 a 4 áreas, escolhidas pela urgência, pela importância e pelas ligações."),
+    el("p",null, el("strong",null,"Erro comum: "), "colocar todas as perguntas no foco. Com 6 perguntas de 4 respostas, são 4.096 combinações. A SCA avança aos poucos: decida um pedaço, depois amplie.")));
+
+  [b1, b2, b3, b4].forEach(function(b){ cart.appendChild(b); });
+  c.appendChild(cart);
+  atualizarDependentes();
+}
+
+/* =====================================================================
+   MODO 2: Quais caminhos são possíveis? (Desenhar, a AIDA)
+   ===================================================================== */
+function semFoco(c, id){
+  c.appendChild(el("div",{class:"avisos", id:"semFoco"},"Ainda não há perguntas no foco. Este modo trabalha só com as perguntas escolhidas no passo 4 do modo 1.",
+    el("div",{class:"acoes"}, el("button",{class:"primario", onclick:function(){ irPara("m1"); }},"Escolher o foco no modo 1"))));
+}
+function paginaM2(c){
+  var cart = el.apply(null, ["section",{class:"cartao"}].concat(cabecalhoModo("m2")));
+  c.appendChild(cart);
+  var foco = areasFoco();
+  if (!foco.length){ semFoco(cart); return; }
+  var contInc = el("div",{id:"incompat"}), contCam = el("div",{id:"caminhos"});
+  function atualizar(){ desenharIncompat(); desenharCaminhos(); }
+
+  // Passo 1: respostas possíveis
+  var b1 = bloco(1, "Quais são as respostas possíveis para cada pergunta?", "De 2 a 5 respostas por pergunta. Escolhe-se uma só: elas não podem acontecer juntas.", "opções");
+  foco.forEach(function(a, ai){
+    var na = ai + 1;
+    var avisoOp = el("div",{id:"avisoOp_" + na});
+    function verAviso(){
+      avisoOp.innerHTML = "";
+      var k = opcoesValidas(a).length;
+      if (k < 2) avisoOp.appendChild(el("p",{class:"dica", style:"color:var(--aviso)"}, k === 0 ? "Escreva pelo menos 2 respostas possíveis." : "Escreva mais uma resposta: com uma só, não há escolha."));
+    }
+    var caixa = el("div",{class:"area", "data-foco":String(na)},
+      el("div",null, el("span",{class:"rot"}, rotulo(a)), el("strong",null, preenchido(a.pergunta) ? a.pergunta.trim() : "(pergunta sem texto)")));
+    a.opcoes.forEach(function(o, oi){
+      var no = oi + 1;
+      caixa.appendChild(el("div",{class:"opcao"}, el("span",{class:"letra"}, letra(oi)),
+        campo("op_" + na + "_" + no, o.texto, "Resposta " + letra(oi), function(v){ o.texto = v; verAviso(); atualizar(); }, {"aria-label":"Resposta " + letra(oi) + " de " + rotulo(a)}),
+        el("button",{class:"perigo", "data-remover-op": na + "_" + no, title:"Apagar esta resposta", onclick:function(){ removerOpcao(a, o); }},"Apagar")));
+    });
+    caixa.appendChild(el("div",{class:"acoes"}, el("button",{"data-add-op":String(na), disabled: a.opcoes.length >= MAX_OPCOES,
+      title: a.opcoes.length >= MAX_OPCOES ? "Máximo de 5 respostas por pergunta" : "", onclick:function(){
+        a.opcoes.push({id:novoId("o"), texto:""}); alterou(); redesenharMantendo();
+        var e = $("op_" + na + "_" + a.opcoes.length); if (e) e.focus();
+      }}, a.opcoes.length >= MAX_OPCOES ? "Máximo de 5 respostas" : "+ Acrescentar resposta")));
+    caixa.appendChild(avisoOp);
+    verAviso();
+    b1.appendChild(caixa);
+  });
+  b1.appendChild(pratica(el("p",null,"Para MODELO (“Como fazer a coleta?”): A. porta a porta; B. pontos de entrega voluntária. Para LOCAL: A. centro; B. Bairro Jardim; C. distrito industrial.")));
+  b1.appendChild(saiba(null,
+    el("p",null,"Na AIDA (Análise de Áreas de Decisão Interligadas, de Luckman, 1967), as respostas de uma área de decisão são chamadas de opções. Elas se excluem: um caminho escolhe exatamente uma opção de cada área."),
+    el("p",null, el("strong",null,"Erro comum: "), "listar respostas que podem acontecer juntas (“porta a porta” e “campanha educativa”). Se podem acontecer juntas, não são opções da mesma pergunta.")));
+
+  // Passo 2: o que não combina
+  var b2 = bloco(2, "O que não combina?", "Para cada par de respostas de perguntas ligadas, clique para marcar: combina, não combina ou talvez.", "incompatibilidades");
+  function desenharIncompat(){
+    contInc.innerHTML = "";
+    var pares = [];
+    foco.forEach(function(a, i){ foco.forEach(function(b, j){
+      if (j <= i || !ligadas(a.id, b.id)) return;
+      if (opcoesValidas(a).length && opcoesValidas(b).length) pares.push([a, b, i + 1, j + 1]);
+    }); });
+    if (!pares.length){
+      contInc.appendChild(el("p",{class:"dica"},"A tabela aparece quando duas perguntas ligadas do foco tiverem respostas escritas. Perguntas do foco que não estão ligadas não precisam de tabela: qualquer resposta de uma combina com qualquer resposta da outra."));
+      return;
+    }
+    contInc.appendChild(el("p",{class:"dica"},"Cada célula começa em “combina”. Clique para trocar: combina → não combina → talvez → combina."));
+    pares.forEach(function(p){
+      var a = p[0], b = p[1];
+      var ta = el("table",{class:"incomp", "data-par": p[2] + "-" + p[3]},
+        el("thead",null, el("tr",null, el("th",null, rotulo(a) + " × " + rotulo(b)),
+          a.opcoes.length ? b.opcoes.map(function(ob, oj){ return preenchido(ob.texto) ? el("th",{scope:"col"}, letra(oj) + ". " + ob.texto.trim()) : null; }) : null)),
+        el("tbody",null, a.opcoes.map(function(oa, oi){
+          if (!preenchido(oa.texto)) return null;
+          return el("tr",null, el("th",{scope:"row"}, letra(oi) + ". " + oa.texto.trim()),
+            b.opcoes.map(function(ob, oj){
+              if (!preenchido(ob.texto)) return null;
+              var k = parOp(oa.id, ob.id), v = estado.compat[k] || "combina";
+              return el("td",null, el("button",{class:"cel " + v, "data-cel": p[2] + "." + (oi + 1) + "-" + p[3] + "." + (oj + 1),
+                title: oa.texto.trim() + " com " + ob.texto.trim(),
+                onclick:function(){
+                  var prox = {combina:"nao", nao:"talvez", talvez:"combina"}[estado.compat[k] || "combina"];
+                  if (prox === "combina") delete estado.compat[k]; else estado.compat[k] = prox;
+                  alterou(); desenharIncompat(); desenharCaminhos();
+                }}, {combina:"✓ combina", nao:"✗ não combina", talvez:"? talvez"}[v]));
+            }));
+        })));
+      contInc.appendChild(el("h3",null, rotulo(a) + " e " + rotulo(b)));
+      contInc.appendChild(el("div",{class:"tabela-wrap"}, ta));
+    });
+  }
+  b2.appendChild(contInc);
+  b2.appendChild(pratica(el("p",null,"“Distrito industrial” não combina com “pontos de entrega voluntária”: o distrito fica longe das casas e ninguém levaria o material até lá. “Bairro Jardim” com “porta a porta” ficou como talvez: as ruas estreitas podem não comportar o caminhão.")));
+  b2.appendChild(saiba(null,
+    el("p",null,"Luckman (1967) chama de incompatibilidade (option bar) o par de opções que não pode fazer parte do mesmo caminho. O “talvez” não exclui o caminho: ele aparece no passo 3 marcado com “?”, para o grupo investigar."),
+    el("p",null, el("strong",null,"Erro comum: "), "marcar “não combina” para o que é só indesejável ou caro. Isso é assunto do modo 3, que compara os caminhos.")));
+
+  // Passo 3: caminhos possíveis
+  var b3 = bloco(3, "Caminhos possíveis", "Montados pela ferramenta: todas as combinações com uma resposta por pergunta, sem nenhum par que não combina.", "esquemas viáveis");
+  function desenharCaminhos(){
+    contCam.innerHTML = "";
+    var r = caminhosAtuais();
+    var faltam = foco.filter(function(a){ return !opcoesValidas(a).length; });
+    if (!r.usadas.length){ contCam.appendChild(el("p",{class:"dica"},"Escreva as respostas possíveis no passo 1.")); return; }
+    if (faltam.length) contCam.appendChild(el("div",{class:"avisos"},"A pergunta " + faltam.map(rotulo).join(", ") + " ainda não tem respostas e ficou de fora dos caminhos. Escreva as respostas dela no passo 1."));
+    if (r.demais){
+      contCam.appendChild(el("div",{class:"avisos", id:"contagem"},"São " + r.total.toLocaleString("pt-BR") + " combinações: demais para comparar. Tire perguntas do foco (o recomendado é de 2 a 4) ou reduza as respostas."));
+      return;
+    }
+    var nd = r.caminhos.filter(function(x){ return x.duvida; }).length;
+    contCam.appendChild(el("p",{class:"contagem", id:"contagem"}, r.total + (r.total === 1 ? " combinação" : " combinações") + " no total → " + r.caminhos.length + (r.caminhos.length === 1 ? " possível" : " possíveis") + " (" + nd + " com dúvida)"));
+    if (!r.caminhos.length){
+      contCam.appendChild(el("div",{class:"avisos", id:"semCaminho"},"Nenhum caminho possível: todas as combinações têm algum par que não combina. Experimente marcar algum par como “talvez” em vez de “não combina”, ou acrescente uma resposta a alguma pergunta."));
+      return;
+    }
+    contCam.appendChild(el("div",{class:"tabela-wrap"}, el("table",{id:"tabCaminhos"},
+      el("thead",null, el("tr",null, el("th",{style:"width:40px"},"Nº"), r.usadas.map(function(u){ return el("th",null, rotulo(areaPorId(u.id))); }), el("th",{style:"width:60px"},"Dúvida"))),
+      el("tbody",null, r.caminhos.map(function(x){
+        return el("tr",{class: x.duvida ? "duvida" : null}, el("td",null, String(x.n)),
+          x.opcoes.map(function(id){ var o = opcaoPorId(id); return el("td",null, o.opcao.texto.trim()); }),
+          el("td",{style:"text-align:center"}, x.duvida ? el("span",{class:"marca-duvida", title:"Tem um par marcado como talvez"},"?") : ""));
+      })))));
+    if (nd) contCam.appendChild(el("p",{class:"dica"},"Os caminhos com “?” têm algum par marcado como “talvez”. Eles continuam na lista; vale registrar essa dúvida como incerteza no modo 3."));
+  }
+  b3.appendChild(contCam);
+  b3.appendChild(saiba(null,
+    el("p",null,"Na AIDA, cada combinação viável é um esquema de decisão (esquema viável). No flip-chart, os autores desenham uma árvore; aqui a ferramenta mostra a lista completa numa tabela, sem esquecer nenhum."),
+    el("p",null, el("strong",null,"Erro comum: "), "eliminar caminhos “de cabeça”, antes de comparar. Se um caminho é ruim, mas possível, ele fica: o modo 3 é o lugar de compará-lo.")));
+
+  [b1, b2, b3].forEach(function(b){ cart.appendChild(b); });
+  atualizar();
+}
+function removerOpcao(a, o){
+  var ef = [];
+  var ncompat = Object.keys(estado.compat).filter(function(k){ return k.split("|").indexOf(o.id) >= 0; }).length;
+  if (ncompat) ef.push(ncompat + " marcação(ões) de “não combina” ou “talvez”");
+  var fins = estado.finalistas.filter(function(k){ return k.split("+").indexOf(o.id) >= 0; }).length;
+  if (fins) ef.push(fins + " caminho(s) da lista curta e as avaliações deles (modo 3)");
+  var p = preenchido(o.texto)
+    ? perguntar("Apagar a resposta “" + o.texto.trim() + "” da pergunta " + rotulo(a) + "?" + (ef.length ? "\n\nIsso também apaga:\n• " + ef.join(";\n• ") + "." : ""), {ok:"Apagar", perigo:true})
+    : Promise.resolve(true);
+  p.then(function(ok){
+    if (!ok) return;
+    tirarFinalistasCom([o.id]); limparCompat([o.id]);
+    a.opcoes.splice(a.opcoes.indexOf(o), 1);
+    alterou(); redesenharMantendo();
+  });
+}
+
+/* =====================================================================
+   MODO 3: Qual caminho parece melhor? (Comparar)
+   ===================================================================== */
+function criteriosValidos(){ return estado.criterios.filter(function(c){ return preenchido(c.nome); }); }
+function finalistasValidos(lista){ lista = lista || caminhosAtuais().caminhos; return estado.finalistas.filter(function(k){ return caminhoPorChave(k, lista); }); }
+function seletorNota(id, chave, critId, aoMudar){
+  var s = el("select",{id:id, "aria-label":"Avaliação"});
+  NOTAS.forEach(function(t, i){ var o = el("option",{value:String(i)}, i === 0 ? "(sem avaliação)" : t); s.appendChild(o); });
+  s.value = String(nota(chave, critId).n);
+  s.addEventListener("change", function(){
+    var n = parseInt(s.value, 10) || 0;
+    if (!estado.notas[chave]) estado.notas[chave] = {};
+    var atual = estado.notas[chave][critId] || {n:0, c:""};
+    estado.notas[chave][critId] = {n:n, c:atual.c};
+    alterou(); if (aoMudar) aoMudar();
+  });
+  return s;
+}
+function paginaM3(c){
+  var cart = el.apply(null, ["section",{class:"cartao"}].concat(cabecalhoModo("m3")));
+  c.appendChild(cart);
+  var r = caminhosAtuais(), lista = r.caminhos;
+  var contAval = el("div",{id:"avaliacao"}), contFrente = el("div",{id:"frente"}), contQuadro = el("div",{id:"quadroAval"});
+
+  // Passo 1: critérios
+  var b1 = bloco(1, "O que importa para o grupo?", "Os critérios que o grupo vai usar para comparar os caminhos.", "áreas de comparação");
+  estado.criterios.forEach(function(cr, i){
+    var n = i + 1;
+    b1.appendChild(el("div",{class:"crit", "data-crit":String(n)},
+      el("span",{class:"letra", style:"width:24px;font-weight:700;color:var(--suave)"}, n + "."),
+      campo("cr_nome_" + n, cr.nome, "Ex.: Custo para a prefeitura", function(v){ cr.nome = v; desenharAval(); desenharFrente(); }, {class:"nome", "aria-label":"Critério " + n}),
+      campo("cr_desc_" + n, cr.descricao, "O que observar (opcional)", function(v){ cr.descricao = v; }, {class:"desc", "aria-label":"Descrição do critério " + n}),
+      el("button",{class:"perigo", "data-remover-crit":String(n), onclick:function(){
+        var tem = Object.keys(estado.notas).some(function(k){ return estado.notas[k][cr.id] && (estado.notas[k][cr.id].n || preenchido(estado.notas[k][cr.id].c)); });
+        var p = preenchido(cr.nome) ? perguntar("Apagar o critério “" + cr.nome.trim() + "”?" + (tem ? "\n\nIsso também apaga as avaliações feitas com ele (passos 3 e 4)." : ""), {ok:"Apagar", perigo:true}) : Promise.resolve(true);
+        p.then(function(ok){ if (!ok) return;
+          Object.keys(estado.notas).forEach(function(k){ delete estado.notas[k][cr.id]; });
+          Object.keys(estado.frente.pares).forEach(function(k){ delete estado.frente.pares[k].linhas[cr.id]; });
+          estado.criterios.splice(estado.criterios.indexOf(cr), 1); alterou(); redesenharMantendo(); });
+      }},"Apagar")));
+  });
+  b1.appendChild(el("div",{class:"acoes"}, el("button",{class:"primario", id:"btnAddCrit", onclick:function(){
+    estado.criterios.push({id:novoId("c"), nome:"", descricao:""}); alterou(); redesenharMantendo();
+    var e = $("cr_nome_" + estado.criterios.length); if (e) e.focus();
+  }},"+ Acrescentar critério")));
+  b1.appendChild(pratica(el("p",null,"Em Vila Serena: custo para a prefeitura; renda para as catadoras; adesão dos moradores. Três a cinco critérios costumam bastar.")));
+  b1.appendChild(saiba(null,
+    el("p",null,"Friend e Hickling chamam os critérios de áreas de comparação: aspectos em que os caminhos podem ser melhores ou piores, como custo, efeito sobre as pessoas, prazo ou risco."),
+    el("p",null, el("strong",null,"Erro comum: "), "usar só critérios fáceis de medir, como dinheiro, e esquecer os efeitos sobre as pessoas.")));
+
+  // Passo 2: finalistas
+  var b2 = bloco(2, "Quais caminhos vão para a final?", "Escolha de 2 a 5 caminhos possíveis para comparar com cuidado.", "lista curta");
+  if (!lista.length){
+    b2.appendChild(el("div",{class:"avisos"}, "Ainda não há caminhos possíveis. Eles são montados no modo 2.",
+      el("div",{class:"acoes"}, el("button",{onclick:function(){ irPara("m2"); }},"Ir ao modo 2"))));
+  } else {
+    var nfin = finalistasValidos(lista).length;
+    b2.appendChild(el("p",{class:"dica", id:"contaFin"}, nfin + (nfin === 1 ? " caminho escolhido" : " caminhos escolhidos") + " (de 2 a 5)." + (nfin >= MAX_FINALISTAS ? " Para trocar, desmarque um antes." : "")));
+    var tab = el("tbody");
+    lista.forEach(function(x){
+      var marcado = estado.finalistas.indexOf(x.chave) >= 0;
+      var cb = el("input",{type:"checkbox", id:"fin_" + x.n, "aria-label":"Caminho " + x.n + " na lista curta"});
+      cb.checked = marcado; cb.disabled = !marcado && nfin >= MAX_FINALISTAS;
+      cb.addEventListener("change", function(){
+        if (cb.checked) estado.finalistas.push(x.chave);
+        else {
+          var tem = estado.notas[x.chave] && Object.keys(estado.notas[x.chave]).some(function(k){ return estado.notas[x.chave][k].n; });
+          estado.finalistas = estado.finalistas.filter(function(k){ return k !== x.chave; });
+          if (tem) notificar("Caminho " + x.n + " saiu da lista curta. As avaliações dele continuam guardadas, caso ele volte.");
+        }
+        alterou(); redesenharMantendo();
+      });
+      tab.appendChild(el("tr",{class: x.duvida ? "duvida" : null}, el("td",{style:"width:36px;text-align:center"}, cb),
+        el("td",null, el("label",{for:"fin_" + x.n}, el("strong",null,"Caminho " + x.n), x.duvida ? el("span",{class:"marca-duvida", style:"margin-left:6px"},"?") : null)),
+        el("td",null, descreverChave(x.chave, lista).texto)));
+    });
+    b2.appendChild(el("div",{class:"tabela-wrap"}, el("table",{id:"tabFinalistas"}, el("thead",null, el("tr",null, el("th",null,"Final?"), el("th",null,"Caminho"), el("th",null,"Respostas"))), tab)));
+    var orf = estado.finalistas.filter(function(k){ return !caminhoPorChave(k, lista); });
+    if (orf.length) b2.appendChild(el("div",{class:"avisos", id:"orfaos"},
+      orf.length + " caminho(s) da lista curta deixaram de ser possíveis por mudanças no modo 2 (" + orf.map(textoOpcoes).join("; ") + "). Eles não aparecem na comparação.",
+      el("div",{class:"acoes"}, el("button",{onclick:function(){ tirarFinalistasCom([]); estado.finalistas = finalistasValidos(lista); orf.forEach(function(k){ delete estado.notas[k]; }); alterou(); redesenharMantendo(); }},"Tirar da lista curta"))));
+    if (nfin < 2) b2.appendChild(el("p",{class:"dica", style:"color:var(--aviso)"},"Marque pelo menos 2 caminhos para comparar."));
+  }
+  b2.appendChild(pratica(el("p",null,"Dos 6 caminhos possíveis de Vila Serena, o grupo levou 3 para a final: dois com a cooperativa no Bairro Jardim e um com a empresa no distrito industrial.")));
+  b2.appendChild(saiba(null,
+    el("p",null,"A lista curta (shortlist) junta os caminhos que merecem uma comparação mais cuidadosa. Os outros não são apagados e podem voltar numa próxima rodada."),
+    el("p",null, el("strong",null,"Erro comum: "), "levar para a final só caminhos parecidos. Inclua pelo menos um bem diferente, para ver o que se ganha e o que se perde.")));
+
+  // Passo 3: avaliação
+  var b3 = bloco(3, "Como cada caminho se sai?", "Para cada critério, uma avaliação em palavras, de muito ruim a muito bom. Sem pesos e sem soma.", "avaliação em escala verbal");
+  function desenharQuadro(){
+    contQuadro.innerHTML = "";
+    var crits = criteriosValidos(), fins = finalistasValidos(lista);
+    if (!crits.length || !fins.length) return;
+    contQuadro.appendChild(el("h3",null,"Quadro da avaliação"));
+    contQuadro.appendChild(el("div",{class:"tabela-wrap"}, el("table",null,
+      el("thead",null, el("tr",null, el("th",null,"Critério"), fins.map(function(k){ return el("th",null, descreverChave(k, lista).nome); }))),
+      el("tbody",null, crits.map(function(cr){
+        return el("tr",null, el("td",null, cr.nome.trim()), fins.map(function(k){ var n = nota(k, cr.id).n; return el("td",{class: n ? "nota-" + n : "vazio"}, n ? NOTAS[n] : "-"); }));
+      })))));
+    contQuadro.appendChild(el("p",{class:"dica"},"O quadro não soma nem dá vencedor: ele mostra onde cada caminho é forte e onde é fraco, para a conversa do grupo."));
+  }
+  function desenharAval(){
+    contAval.innerHTML = "";
+    var crits = criteriosValidos(), fins = finalistasValidos(lista);
+    if (!crits.length || fins.length < 1){ contAval.appendChild(el("p",{class:"dica"},"A avaliação aparece quando houver pelo menos um critério (passo 1) e caminhos na lista curta (passo 2).")); desenharQuadro(); return; }
+    crits.forEach(function(cr){
+      var ci = estado.criterios.indexOf(cr) + 1;
+      var bx = el("div",{class:"aval", "data-aval":String(ci)}, el("strong",null, ci + ". " + cr.nome.trim()), preenchido(cr.descricao) ? el("span",{class:"dica"}, " (" + cr.descricao.trim() + ")") : null);
+      fins.forEach(function(k){
+        var d = descreverChave(k, lista), cam = caminhoPorChave(k, lista);
+        var com = el("input",{type:"text", id:"com_" + ci + "_" + cam.n, placeholder:"Comentário (opcional)", "aria-label":"Comentário"});
+        com.value = nota(k, cr.id).c;
+        com.addEventListener("input", function(){
+          if (!estado.notas[k]) estado.notas[k] = {};
+          var atual = estado.notas[k][cr.id] || {n:0, c:""};
+          estado.notas[k][cr.id] = {n:atual.n, c:com.value}; alterou();
+        });
+        bx.appendChild(el("div",{class:"fin"}, el("div",null, el("strong",null, d.nome + ": "), el("span",{class:"dica"}, d.texto)),
+          seletorNota("nota_" + ci + "_" + cam.n, k, cr.id, function(){ desenharQuadro(); desenharFrente(); }), com));
+      });
+      contAval.appendChild(bx);
+    });
+    desenharQuadro();
+  }
+  b3.appendChild(contAval);
+  b3.appendChild(contQuadro);
+  b3.appendChild(pratica(el("p",null,"Em “renda para as catadoras”, os dois caminhos com a cooperativa ficaram “muito bom”; o da empresa, “ruim”. Use o comentário para registrar o porquê: “a empresa traria funcionários de fora”.")));
+  b3.appendChild(saiba(null,
+    el("p",null,"A escala verbal de 5 pontos (muito ruim, ruim, regular, bom, muito bom) ajuda o grupo a dizer como cada caminho se sai, sem fingir uma precisão que não existe. Por decisão de método, a ferramenta não usa pesos nem soma as avaliações."),
+    el("p",null, el("strong",null,"Erro comum: "), "transformar as palavras em números e somar para achar o vencedor. A comparação serve para entender as vantagens e as dúvidas, não para fechar a conta.")));
+
+  // Passo 4: frente a frente
+  var b4 = bloco(4, "Frente a frente", "Compare dois caminhos, critério por critério: qual é melhor, e com que confiança?", "vantagem comparativa");
+  function desenharFrente(){
+    contFrente.innerHTML = "";
+    var crits = criteriosValidos(), fins = finalistasValidos(lista);
+    if (fins.length < 2 || !crits.length){ contFrente.appendChild(el("p",{class:"dica"},"O frente a frente aparece quando houver pelo menos 2 caminhos na lista curta e um critério.")); return; }
+    var fr = estado.frente;
+    if (fins.indexOf(fr.a) < 0) fr.a = fins[0];
+    if (fins.indexOf(fr.b) < 0 || fr.b === fr.a) fr.b = fins.filter(function(k){ return k !== fr.a; })[0];
+    function seletor(id, lado){
+      var s = el("select",{id:id});
+      fins.forEach(function(k){ s.appendChild(el("option",{value:k}, descreverChave(k, lista).nome + ": " + descreverChave(k, lista).texto)); });
+      s.value = fr[lado];
+      s.addEventListener("change", function(){
+        fr[lado] = s.value;
+        if (fr.a === fr.b){ var outro = lado === "a" ? "b" : "a"; fr[outro] = fins.filter(function(k){ return k !== s.value; })[0]; }
+        alterou(); desenharFrente();
+      });
+      return s;
+    }
+    var chave = fr.a + "~" + fr.b;
+    if (!fr.pares[chave]) fr.pares[chave] = {linhas:{}, conclusao:""};
+    var par = fr.pares[chave];
+    var nA = descreverChave(fr.a, lista).nome, nB = descreverChave(fr.b, lista).nome;
+    contFrente.appendChild(el("div",{class:"crit"}, el("label",{for:"frA", style:"margin-right:6px;font-weight:600"},"Caminho X:"), seletor("frA","a")));
+    contFrente.appendChild(el("div",{class:"crit"}, el("label",{for:"frB", style:"margin-right:6px;font-weight:600"},"Caminho Y:"), seletor("frB","b")));
+    var corpo = el("tbody");
+    crits.forEach(function(cr){
+      var ci = estado.criterios.indexOf(cr) + 1;
+      var l = par.linhas[cr.id] || {m:"", conf:""};
+      function marcar(v){ var at = par.linhas[cr.id] || {m:"", conf:""}; par.linhas[cr.id] = {m: at.m === v ? "" : v, conf: at.conf}; alterou(); desenharFrente(); }
+      var conf = el("select",{id:"conf_" + ci, "aria-label":"Confiança"}, el("option",{value:""},"(confiança)"), CONFIANCA.map(function(x){ return el("option",{value:x[0]}, x[1]); }));
+      conf.value = l.conf || "";
+      conf.addEventListener("change", function(){ var at = par.linhas[cr.id] || {m:"", conf:""}; par.linhas[cr.id] = {m:at.m, conf:conf.value}; alterou(); });
+      var na = nota(fr.a, cr.id).n, nb = nota(fr.b, cr.id).n;
+      corpo.appendChild(el("tr",{"data-fr":String(ci)},
+        el("td",null, el("strong",null, cr.nome.trim()), el("div",{class:"dica"}, "No passo 3: X " + (na ? NOTAS[na] : "sem avaliação") + "; Y " + (nb ? NOTAS[nb] : "sem avaliação"))),
+        el("td",null, el("div",{class:"acoes"},
+          [["a","X é melhor"],["igual","Empate"],["b","Y é melhor"]].map(function(o){
+            return el("button",{class:"escolha bneu", "aria-pressed": l.m === o[0] ? "true" : "false", "data-melhor":o[0], onclick:function(){ marcar(o[0]); }}, o[1]); }))),
+        el("td",null, conf)));
+    });
+    contFrente.appendChild(el("p",{class:"dica"},"X = " + nA + "; Y = " + nB + "."));
+    contFrente.appendChild(el("div",{class:"tabela-wrap"}, el("table",{id:"tabFrente"}, el("thead",null, el("tr",null, el("th",null,"Critério"), el("th",null,"Qual é melhor?"), el("th",null,"Com que confiança?"))), corpo)));
+    contFrente.appendChild(el("label",{class:"rotulo", for:"frConclusao"},"Em resumo, o que o grupo concluiu? (opcional)"));
+    contFrente.appendChild(caixaTexto("frConclusao", par.conclusao, "Ex.: X parece melhor, mas depende do custo do caminhão, que ainda não sabemos.", function(v){ par.conclusao = v; }, 2));
+  }
+  b4.appendChild(contFrente);
+  b4.appendChild(pratica(el("p",null,"Caminho 2 (porta a porta) contra caminho 3 (pontos de entrega): em adesão dos moradores, o 2 parece melhor, mas com muita dúvida. Essa dúvida vira uma incerteza no passo 5.")));
+  b4.appendChild(saiba(null,
+    el("p",null,"Friend e Hickling sugerem comparar os caminhos aos pares, dizendo qual tem vantagem em cada área de comparação e com que confiança. Uma vantagem incerta aponta para algo que vale investigar."),
+    el("p",null, el("strong",null,"Erro comum: "), "marcar “certeza” em tudo. Se o grupo tem dúvida, registre: é justamente aí que estão as incertezas do passo 5.")));
+
+  // Passo 5: incertezas
+  var b5 = bloco(5, "O que ainda não sabemos?", "As dúvidas que impedem uma escolha segura, em três tipos.", "incertezas (UE, UV, UR)");
+  b5.appendChild(el("div",{class:"explica", style:"margin-top:8px"},
+    ORDEM_TIPOS.map(function(t){ var x = TIPOS_INC[t]; return el("p",null, el("strong",null, x.sigla + ": “" + x.nome + "”"), " (" + x.tec + "). " + x.explica); })));
+  var contInc = el("div",{id:"listaIncertezas"});
+  estado.incertezas.forEach(function(inc, i){
+    var n = i + 1;
+    var sug = el("div",{class:"sugestao", id:"sug_" + n});
+    function verSug(){ sug.innerHTML = ""; var t = TIPOS_INC[inc.tipo]; sug.hidden = !t; if (t) sug.appendChild(el("span",null, el("strong",null,"Sugestão para o tipo " + t.sigla + ": "), t.sugestao)); }
+    var como = caixaTexto("inc_como_" + n, inc.como, "Como vamos investigar?", function(v){ inc.como = v; }, 2);
+    var tipos = el("div",{class:"tipos", role:"radiogroup", "aria-label":"Tipo da incerteza"},
+      ORDEM_TIPOS.map(function(t){ var x = TIPOS_INC[t];
+        return el("button",{"data-tipo":t, role:"radio", "aria-pressed": inc.tipo === t ? "true" : "false", "aria-checked": inc.tipo === t ? "true" : "false", onclick:function(ev){
+          inc.tipo = t; alterou();
+          Array.prototype.forEach.call(tipos.children, function(b){ var on = b.getAttribute("data-tipo") === t; b.setAttribute("aria-pressed", on ? "true" : "false"); b.setAttribute("aria-checked", on ? "true" : "false"); });
+          verSug(); como.placeholder = x.sugestao;
+        }}, el("b",null, x.sigla + ": " + x.nome), el("small",null, x.tec)); }));
+    if (TIPOS_INC[inc.tipo]) como.placeholder = TIPOS_INC[inc.tipo].sugestao;
+    var selArea = el("select",{id:"inc_area_" + n}, el("option",{value:""},"(nenhuma específica)"),
+      estado.areas.filter(temTexto).map(function(a){ return el("option",{value:a.id}, nomeArea(a)); }));
+    selArea.value = areaPorId(inc.area) ? inc.area : "";
+    selArea.addEventListener("change", function(){ inc.area = selArea.value; alterou(); });
+    var selImp = el("select",{id:"inc_imp_" + n}, el("option",{value:""},"(escolha)"), Object.keys(IMPORTANCIA).map(function(k){ return el("option",{value:k}, IMPORTANCIA[k]); }));
+    selImp.value = inc.imp || "";
+    selImp.addEventListener("change", function(){ inc.imp = selImp.value; alterou(); });
+    contInc.appendChild(el("div",{class:"incerteza", "data-inc":String(n)},
+      el("div",{style:"display:flex;justify-content:space-between;align-items:center"}, el("strong",null,"Incerteza " + n),
+        el("button",{class:"perigo", "data-remover-inc":String(n), onclick:function(){
+          var p = preenchido(inc.descricao) ? perguntar("Apagar a incerteza “" + inc.descricao.trim() + "”?" + (incertezaNoPacote(inc) ? "\n\nEla já está no pacote de compromissos (modo 4). O texto que está lá não é apagado." : ""), {ok:"Apagar", perigo:true}) : Promise.resolve(true);
+          p.then(function(ok){ if (!ok) return; estado.incertezas.splice(estado.incertezas.indexOf(inc), 1); alterou(); redesenharMantendo(); });
+        }},"Apagar")),
+      el("label",{class:"rotulo"},"De que tipo é?"), tipos,
+      el("label",{class:"rotulo", for:"inc_desc_" + n},"O que não sabemos?"),
+      caixaTexto("inc_desc_" + n, inc.descricao, "Ex.: Quanto custa por mês a coleta porta a porta?", function(v){ inc.descricao = v; }, 2),
+      el("div",{class:"crit", style:"margin-top:8px;flex-wrap:wrap"},
+        el("label",{for:"inc_area_" + n, style:"margin-right:6px;font-weight:600"},"Pergunta relacionada:"), selArea,
+        el("label",{for:"inc_imp_" + n, style:"margin:0 6px 0 12px;font-weight:600"},"Importância:"), selImp),
+      sug,
+      el("label",{class:"rotulo", for:"inc_como_" + n},"Como vamos investigar?", el("span",{class:"pergunta"},"O que fazer para reduzir esta incerteza. Vai para o pacote de compromissos no modo 4.")),
+      como));
+    verSug();
+  });
+  if (!estado.incertezas.length) contInc.appendChild(el("p",{class:"dica"},"Nenhuma incerteza registrada ainda."));
+  b5.appendChild(contInc);
+  b5.appendChild(el("div",{class:"acoes"}, el("button",{class:"primario", id:"btnAddInc", onclick:function(){
+    estado.incertezas.push({id:novoId("i"), tipo:"", descricao:"", area:"", imp:"", como:""}); alterou(); redesenharMantendo();
+  }},"+ Acrescentar incerteza")));
+  b5.appendChild(pratica(el("p",null,"UE: “Quanto custa por mês a coleta porta a porta?” (pedir orçamentos). UV: “A prioridade é gerar renda para as catadoras ou gastar menos?” (levar ao conselho). UR: “O governo do estado vai abrir o edital do fundo de saneamento este ano?” (conversar com a secretaria estadual).")));
+  b5.appendChild(saiba(null,
+    el("p",null,"Friend e Jessop (1969) mostraram que tratar toda incerteza do mesmo jeito leva a respostas erradas: não adianta pesquisar dados (resposta para UE) quando o que falta é decidir prioridades (UV), nem esperar consenso interno quando a resposta depende de outro órgão (UR)."),
+    el("p",null, el("strong",null,"Erro comum: "), "chamar tudo de “falta informação”. Pergunte: mais dados resolveriam? Se não, talvez seja UV ou UR.")));
+
+  [b1, b2, b3, b4, b5].forEach(function(b){ cart.appendChild(b); });
+  desenharAval(); desenharFrente();
+}
+
+/* =====================================================================
+   MODO 4: O que fazemos agora? (Escolher)
+   ===================================================================== */
+var COLUNAS = [
+  {c:"agora", nome:"Decidir agora", tec:"ações", cor:"#15803d", ph:"O que o grupo decide já."},
+  {c:"investigar", nome:"Investigar antes", tec:"explorações", cor:"#7c3aed", ph:"O que precisa ser descoberto antes de decidir."},
+  {c:"depois", nome:"Deixar para depois", tec:"decisões adiadas", cor:"#c2410c", ph:"O que fica para decidir mais tarde."},
+  {c:"contingencia", nome:"Se algo der errado", tec:"planos de contingência", cor:"#a12626", ph:"O que fazer se o plano falhar."}
+];
+function puxarIncertezas(){
+  var n = 0;
+  estado.incertezas.forEach(function(inc){
+    if (!preenchido(inc.descricao) || incertezaNoPacote(inc)) return;
+    var alvo = areaPorId(inc.area) && temTexto(areaPorId(inc.area)) ? inc.area : "_geral";
+    var l = linhaPacote(alvo);
+    l.investigar = (preenchido(l.investigar) ? l.investigar.replace(/\s+$/,"") + "\n" : "") + "• " + textoIncerteza(inc);
+    n++;
+  });
+  return n;
+}
+function paginaM4(c){
+  var cart = el.apply(null, ["section",{class:"cartao"}].concat(cabecalhoModo("m4")));
+  c.appendChild(cart);
+  var contResp = el("div",{id:"responsaveis"}), contResumo = el("div",{id:"resumoM4"});
+  function atualizar(){ desenharResp(); desenharResumo(); }
+  var linhas = linhasPacote();
+
+  // Passo 1: pacote
+  var b1 = bloco(1, "O pacote de compromissos", "Para cada pergunta, preencha só as colunas que fazem sentido.", "pacote de compromissos");
+  var faltam = estado.incertezas.filter(function(x){ return preenchido(x.descricao) && !incertezaNoPacote(x); }).length;
+  b1.appendChild(el("div",{class:"acoes"},
+    el("button",{class:"primario", id:"btnPuxar", disabled: !faltam, onclick:function(){
+      var n = puxarIncertezas(); alterou(); redesenharMantendo();
+      notificar(n + (n === 1 ? " incerteza trazida" : " incertezas trazidas") + " do modo 3 para a coluna “Investigar antes”.");
+    }}, faltam ? "Trazer " + faltam + (faltam === 1 ? " incerteza" : " incertezas") + " do modo 3" : "Todas as incertezas do modo 3 já estão no pacote"),
+    el("span",{class:"dica", style:"align-self:center"},"Cada incerteza vai para a linha da pergunta relacionada.")));
+  if (!estado.areas.filter(temTexto).length) b1.appendChild(el("p",{class:"dica"},"Ainda não há perguntas (modo 1). Você pode usar a linha “Geral” abaixo."));
+  linhas.forEach(function(l, ri){
+    var r = ri + 1, d = linhaPacote(l.id);
+    var ops = l.area ? opcoesValidas(l.area).map(function(o){ return o.texto.trim(); }) : [];
+    var caixa = el("div",{class:"pacote-area", "data-linha":String(r)},
+      el("div",null, l.area ? el("span",{class:"rot"}, rotulo(l.area)) : el("span",{class:"rot", style:"background:#6b7280"},"GERAL"),
+        el("strong",null, l.area ? (preenchido(l.area.pergunta) ? l.area.pergunta.trim() : "") : "Compromissos que não são de uma pergunta específica"),
+        l.area && noFoco(l.area) ? el("span",{class:"selo", style:"color:#8a5a00"},"no foco") : null),
+      ops.length ? el("div",{class:"dica"},"Respostas consideradas no modo 2: " + ops.join("; ") + ".") : null);
+    var grade = el("div",{class:"quatro-col"});
+    COLUNAS.forEach(function(col){
+      var box = el("div",{style:"border-top-color:" + col.cor},
+        el("label",{for:"pk_" + col.c + "_" + r}, el("b",{style:"color:" + col.cor}, col.nome), el("small",null, col.tec)),
+        caixaTexto("pk_" + col.c + "_" + r, d[col.c], col.ph, function(v){ d[col.c] = v; atualizar(); }, 3));
+      if (col.c === "depois"){
+        var dt = el("input",{type:"date", id:"pk_rever_" + r, "aria-label":"Data para revisitar", style:"margin-top:4px;width:100%"});
+        dt.value = d.rever || "";
+        dt.addEventListener("change", function(){ d.rever = dt.value; alterou(); });
+        dt.addEventListener("input", function(){ d.rever = dt.value; alterou(); });
+        box.appendChild(el("small",{style:"margin-top:4px"},"Revisitar em:")); box.appendChild(dt);
+      }
+      grade.appendChild(box);
+    });
+    caixa.appendChild(grade);
+    b1.appendChild(caixa);
+  });
+  b1.appendChild(pratica(el("p",null,"LOCAL: decidir agora “reservar o galpão do Bairro Jardim”; se algo der errado, “usar o terreno do distrito industrial”. FINANCIAMENTO: deixar para depois “escolher a fonte quando sair o edital estadual”, revisitar em março.")));
+  b1.appendChild(saiba(null,
+    el("p",null,"Friend e Hickling organizam o pacote de compromissos em quatro colunas: ações (decisões tomadas agora), explorações (o que investigar para reduzir as incertezas), decisões adiadas (com data para voltar a elas) e planos de contingência (o que fazer se algo der errado)."),
+    el("p",null, el("strong",null,"Erro comum: "), "preencher “decidir agora” em todas as linhas. Onde a incerteza é alta, é melhor investigar ou adiar, deixando a escolha em aberto.")));
+
+  // Passo 2: quem cuida e até quando
+  var b2 = bloco(2, "Quem cuida e até quando?", "Para cada linha preenchida, o responsável (por papel ou setor, nunca pelo nome) e o prazo.", "responsáveis e prazos");
+  function desenharResp(){
+    contResp.innerHTML = "";
+    var com = linhas.map(function(l, ri){ return {l:l, r:ri + 1}; }).filter(function(x){ return linhaTemConteudo(x.l.id); });
+    if (!com.length){ contResp.appendChild(el("p",{class:"dica"},"Preencha o pacote no passo 1. As linhas aparecem aqui.")); return; }
+    var corpo = el("tbody");
+    com.forEach(function(x){
+      var d = linhaPacote(x.l.id);
+      corpo.appendChild(el("tr",null, el("td",null, el("strong",null, rotLinha(x.l))),
+        el("td",null, campo("pk_resp_" + x.r, d.resp, "Ex.: Secretaria de Meio Ambiente", function(v){ d.resp = v; desenharResumo(); }, {"aria-label":"Responsável por " + rotLinha(x.l)})),
+        el("td",null, campo("pk_prazo_" + x.r, d.prazo, "Ex.: 60 dias", function(v){ d.prazo = v; }, {"aria-label":"Prazo de " + rotLinha(x.l)}))));
+    });
+    contResp.appendChild(el("div",{class:"tabela-wrap"}, el("table",null, el("thead",null, el("tr",null, el("th",{style:"width:20%"},"Pergunta"), el("th",null,"Responsável (papel ou setor)"), el("th",{style:"width:25%"},"Prazo"))), corpo)));
+  }
+  // só redesenha a tabela de responsáveis quando uma linha passa a ter (ou deixa de ter) conteúdo
+  var assinatura = "";
+  var desenharRespOriginal = desenharResp;
+  desenharResp = function(){
+    var a = linhas.map(function(l){ return linhaTemConteudo(l.id) ? "1" : "0"; }).join("");
+    if (a === assinatura && contResp.childNodes.length) return;
+    assinatura = a; desenharRespOriginal();
+  };
+  b2.appendChild(contResp);
+  b2.appendChild(saiba(null,
+    el("p",null,"Por privacidade (LGPD), a ferramenta pede o papel (“Secretaria de Obras”, “coordenação da cooperativa”), e não o nome da pessoa. Assim o relatório pode circular sem expor ninguém."),
+    el("p",null, el("strong",null,"Erro comum: "), "deixar o compromisso sem dono. Sem responsável e prazo, a decisão fica só no papel.")));
+
+  // Passo 3: resumo
+  var b3 = bloco(3, "Resumo", "Como ficou o pacote.");
+  function desenharResumo(){
+    contResumo.innerHTML = "";
+    var areas = estado.areas.filter(temTexto);
+    var agora = areas.filter(function(a){ return estado.pacote[a.id] && preenchido(estado.pacote[a.id].agora); }).length;
+    var depois = areas.filter(function(a){ return estado.pacote[a.id] && preenchido(estado.pacote[a.id].depois); }).length;
+    var altas = estado.incertezas.filter(function(x){ return x.imp === "alta" && preenchido(x.descricao) && !incertezaNoPacote(x); });
+    contResumo.appendChild(el("div",{class:"resumo-num"},
+      el("div",{id:"resAgora"}, el("b",null,String(agora)), (agora === 1 ? "pergunta tem" : "perguntas têm") + " decisão agora"),
+      el("div",{id:"resDepois"}, el("b",null,String(depois)), (depois === 1 ? "pergunta ficou" : "perguntas ficaram") + " para depois"),
+      el("div",{id:"resAltas"}, el("b",{style: altas.length ? "color:var(--perigo)" : null}, String(altas.length)), (altas.length === 1 ? "incerteza alta segue" : "incertezas altas seguem") + " sem investigação")));
+    if (altas.length) contResumo.appendChild(el("div",{class:"avisos"},"Incertezas de importância alta que ainda não estão no pacote: ",
+      el("ul",null, altas.map(function(x){ return el("li",null, x.descricao.trim()); })), "Use o botão do passo 1 para trazê-las para a coluna “Investigar antes”."));
+    else contResumo.appendChild(el("p",{class:"dica"},"Lembre: o pacote é um passo à frente, não um plano final. Na próxima rodada, volte aos outros modos com o que o grupo aprendeu."));
+  }
+  b3.appendChild(contResumo);
+
+  [b1, b2, b3].forEach(function(b){ cart.appendChild(b); });
+  atualizar();
+}
+
+/* =====================================================================
+   GLOSSÁRIO
+   ===================================================================== */
+var GLOSSARIO = [
+  ["SCA (Abordagem da Escolha Estratégica)","Método de John Friend e colaboradores para decidir em grupo quando há várias decisões interligadas e muita incerteza. Em inglês, Strategic Choice Approach."],
+  ["Modos","As quatro atividades da SCA: moldar, desenhar, comparar e escolher. O grupo vai e volta entre eles, sem ordem obrigatória."],
+  ["Área de decisão","Uma pergunta que o grupo precisa responder, em que há respostas diferentes à escolha (ex.: “Onde instalar o ecoponto?”)."],
+  ["Ligação (de decisão)","Indica que duas áreas de decisão devem ser pensadas juntas, porque a escolha numa interfere na outra."],
+  ["Grafo de decisão","O mapa das decisões: círculos para as áreas e linhas para as ligações."],
+  ["Foco do problema","O pequeno grupo de áreas de decisão (de 2 a 4) que o grupo trabalha numa rodada."],
+  ["AIDA","Análise de Áreas de Decisão Interligadas (Analysis of Interconnected Decision Areas), técnica de John Luckman (1967) para montar as combinações viáveis de opções."],
+  ["Opção","Uma resposta possível para uma área de decisão. As opções de uma mesma área se excluem."],
+  ["Incompatibilidade","Par de opções de áreas diferentes que não pode fazer parte do mesmo caminho (“não combina”). Em inglês, option bar."],
+  ["Esquema viável","Um caminho possível: uma opção de cada área do foco, sem nenhum par incompatível. Em inglês, feasible decision scheme."],
+  ["Área de comparação","Um critério usado para comparar os esquemas (ex.: custo, efeito social, prazo)."],
+  ["Lista curta","Os esquemas viáveis escolhidos para uma comparação mais cuidadosa (de 2 a 5). Em inglês, shortlist."],
+  ["Escala verbal","Avaliação em palavras (muito ruim, ruim, regular, bom, muito bom), sem números, sem pesos e sem soma."],
+  ["Vantagem comparativa (frente a frente)","Comparação de dois esquemas, critério por critério, dizendo qual é melhor e com que confiança."],
+  ["UE (incerteza sobre o ambiente)","Falta informação: fatos, dados, previsões. Responde-se com pesquisa e levantamento de dados."],
+  ["UV (incerteza sobre valores)","Falta clareza sobre prioridades e objetivos. Responde-se consultando quem decide ou os afetados."],
+  ["UR (incerteza sobre decisões relacionadas)","A escolha depende de outras decisões, de outros setores ou do futuro. Responde-se coordenando com os outros decisores."],
+  ["Exploração","Ação para reduzir uma incerteza antes de decidir (coluna “Investigar antes”)."],
+  ["Pacote de compromissos","O resultado da SCA: ações decididas agora, explorações, decisões adiadas e planos de contingência."],
+  ["Decisão adiada","Escolha deixada para depois, com data para voltar a ela."],
+  ["Plano de contingência","O que fazer se algo der errado."]
+];
+function cartaoGlossario(){
+  return el("section",{class:"cartao", id:"glossario"}, el("h2",null,"Glossário"),
+    el("p",{class:"dica"},"O significado dos termos técnicos usados neste guia."),
+    el("dl",{class:"glossario"}, GLOSSARIO.map(function(x){ return [el("dt",null,x[0]), el("dd",null,x[1])]; })));
+}
+
+/* =====================================================================
+   PÁGINA: RELATÓRIO
+   ===================================================================== */
+function nomeArquivo(){
+  var nome = (estado.estudo.titulo || "estudo-sca").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-zA-Z0-9]+/g,"-").replace(/^-|-$/g,"").toLowerCase().slice(0,50) || "estudo-sca";
+  return nome.replace(/-+$/, "");
+}
+function baixarWord(botao, rel){
+  var nome = nomeArquivo();
+  var textoBotao = botao.textContent;
+  botao.disabled = true; botao.textContent = "Gerando o arquivo do Word...";
+  GeradorWord.baixar(rel, nome + "-relatorio", estado.estudo.titulo.trim() || "Relatório").then(function(){
+    notificar("Arquivo “" + nome + "-relatorio.docx” baixado. Ele abre no Word, no LibreOffice e no Google Docs.");
+  }, function(e){
+    avisar("Não foi possível gerar o arquivo do Word neste navegador. O relatório em PDF continua disponível. Detalhe: " + (e && e.message ? e.message : e));
+  }).then(function(){ botao.disabled = false; botao.textContent = textoBotao; });
+}
+function paginaRelatorio(c){
+  var inAutor = el("input",{type:"text", id:"f_autor", placeholder:"Opcional"}); inAutor.value = autor;
+  inAutor.addEventListener("input", function(){ autor = inAutor.value; montar(); });   // não chama alterou(): não vai para a guarda automática
+  var inInst = el("input",{type:"text", id:"f_inst", placeholder:"Opcional"}); inInst.value = estado.estudo.instituicao;
+  inInst.addEventListener("input", function(){ estado.estudo.instituicao = inInst.value; alterou(); montar(); });
+  var inVer = el("input",{type:"text", id:"f_versao"}); inVer.value = estado.estudo.versaoRelatorio;
+  inVer.addEventListener("input", function(){ estado.estudo.versaoRelatorio = inVer.value; alterou(); montar(); });
+  var rel = el("div",{id:"relatorio"});
+  function montar(){ trocarFilhos(rel, montarRelatorio()); }
+  c.appendChild(el("section",{class:"cartao nao-imprimir"},
+    el("h2",null,"Relatório da aplicação da SCA"),
+    el("p",{class:"dica"},"Confira os dados da capa e revise a prévia abaixo. Depois escolha: “Imprimir / Salvar em PDF” (na janela de impressão, escolha “Salvar como PDF”) ou “Baixar em Word (.docx)”, um arquivo editável, com títulos, tabelas e figuras prontos para copiar para o seu artigo, dissertação ou tese. O relatório sai mesmo com o estudo incompleto: o que faltar aparece como pendência."),
+    el("label",{class:"rotulo", for:"f_autor"},"Autor(es)", el("span",{class:"pergunta"},"Opcional. Por privacidade, o nome não é guardado automaticamente: só vai para o relatório e para o arquivo que você salvar.")), inAutor,
+    el("label",{class:"rotulo", for:"f_inst"},"Instituição", el("span",{class:"pergunta"},"Opcional.")), inInst,
+    el("label",{class:"rotulo", for:"f_versao"},"Versão do relatório", el("span",{class:"pergunta"},"Ex.: 1.0, 1.1. Ajuda a controlar revisões.")), inVer,
+    el("div",{class:"acoes", style:"margin-top:12px"}, el("button",{class:"primario", id:"btnImprimir", onclick:function(){ window.print(); }},"Imprimir / Salvar em PDF"),
+      el("button",{class:"primario", id:"btnWord", onclick:function(ev){ baixarWord(ev.currentTarget, rel); }},"Baixar em Word (.docx)"))));
+  c.appendChild(rel);
+  montar();
+}
+function montarRelatorio(){
+  var r = el("div");
+  var hoje = new Date().toLocaleDateString("pt-BR",{day:"2-digit",month:"long",year:"numeric"});
+  var nTab = 0, nFig = 0;
+  function tituloTab(t){ return el("p",{class:"titulo-tab"}, "Tabela " + (++nTab) + ": " + t); }
+  function texto(t, vazio){ return preenchido(t) ? el("p",{class:"pre"}, String(t).trim()) : el("p",{style:"color:#777;font-style:italic"}, vazio || "Não preenchido."); }
+  function vazioP(t){ return el("p",{style:"color:#777;font-style:italic"}, t); }
+  function cel(t){ return el("td",{class:"pre"}, preenchido(t) ? String(t).trim() : "-"); }
+  function tabela(cabs, linhas, larguras){
+    return el("div",{class:"tab-rel"}, el("table",null,
+      el("thead",null, el("tr",null, cabs.map(function(t, i){ return el("th", larguras && larguras[i] ? {style:"width:" + larguras[i]} : null, t); }))),
+      el("tbody",null, linhas)));
+  }
+  var PROPOSTO = {
+    m1:"John Friend e Allen Hickling (1987), a partir de Friend e Jessop (1969).",
+    m2:"John Luckman (1967), técnica AIDA; incorporada à SCA por Friend e Jessop (1969) e Friend e Hickling (1987).",
+    m3:"John Friend e Allen Hickling (1987); tipos de incerteza de Friend e Jessop (1969).",
+    m4:"John Friend e Allen Hickling (1987)."
+  };
+  function proposto(id){ return el("p",{class:"proposto"}, el("strong",null,"Proposto por: "), PROPOSTO[id] || "John Friend e Neil Jessop (1969); John Friend e Allen Hickling (1987)."); }
+  var capitulos = ["Introdução", "Moldar: as áreas de decisão", "Desenhar: os esquemas viáveis (AIDA)", "Comparar: avaliação e incertezas", "Escolher: o pacote de compromissos", "Quadro de pendências", "Glossário", "Referências"];
+  function h2(i){ return el("h2",{class: i >= 1 && i <= 4 ? "novo-cap" : null}, (i+1) + ". " + capitulos[i]); }
+  var areas = estado.areas.filter(temTexto), foco = areasFoco();
+  var cam = caminhosAtuais(), lista = cam.caminhos;
+
+  // Capa
+  r.appendChild(el("div",{class:"capa quebra"},
+    el("h1",null, estado.estudo.titulo.trim() || "Estudo sem título"),
+    el("div",{class:"sub"},"Relatório de aplicação da Abordagem da Escolha Estratégica (SCA)"),
+    el("div",{class:"meta"},
+      preenchido(autor) ? el("div",null, el("strong",null,"Autor(es): "), autor.trim()) : null,
+      preenchido(estado.estudo.instituicao) ? el("div",null, el("strong",null,"Instituição: "), estado.estudo.instituicao.trim()) : null,
+      el("div",null, el("strong",null,"Data: "), hoje),
+      el("div",null, el("strong",null,"Versão do relatório: "), estado.estudo.versaoRelatorio.trim() || "1.0"))));
+  // Sumário
+  r.appendChild(el("div",{class:"sumario quebra"}, el("h2",null,"Sumário"), el("ol",null, capitulos.map(function(t){ return el("li",null,t); }))));
+
+  // 1. Introdução
+  r.appendChild(h2(0)); r.appendChild(proposto());
+  r.appendChild(el("p",null,"Este relatório registra a aplicação da Abordagem da Escolha Estratégica (Strategic Choice Approach, SCA) ao estudo “" + (estado.estudo.titulo.trim() || "estudo sem título") + "”. A SCA é um método de estruturação de problemas voltado a situações com várias decisões interligadas e incerteza elevada, em que não é possível resolver tudo de uma vez. O método foi proposto por Friend e Jessop (1969) e desenvolvido por Friend e Hickling (1987); sua técnica central, a Análise de Áreas de Decisão Interligadas (AIDA), vem de Luckman (1967)."));
+  r.appendChild(el("p",null,"A aplicação percorre quatro modos, revisitados de forma cíclica: moldar (identificar as áreas de decisão, suas ligações e o foco do problema), desenhar (gerar os esquemas viáveis), comparar (avaliar os esquemas e registrar as incertezas) e escolher (montar o pacote de compromissos). O resultado não é uma solução ótima, e sim um pacote de compromissos que combina ações imediatas, explorações, decisões adiadas e planos de contingência."));
+  r.appendChild(el("div",{class:"bloco-fig", style:"break-inside:avoid"}, cicloEl(),
+    el("p",{class:"legenda-fig", style:"font-size:10pt;text-align:center;margin:4px 0 12px"}, "Figura " + (++nFig) + ": Os quatro modos da SCA (adaptado de Friend e Hickling, 1987).")));
+
+  // 2. Moldar
+  r.appendChild(h2(1)); r.appendChild(proposto("m1"));
+  r.appendChild(el("h3",null,"Áreas de decisão"));
+  if (areas.length){
+    r.appendChild(tituloTab("Áreas de decisão identificadas"));
+    r.appendChild(tabela(["Rótulo","Área de decisão","Urgente","Importante","Depende só do grupo","No foco"],
+      areas.map(function(a){ return el("tr",null, el("td",null, el("strong",null, rotulo(a))), cel(a.pergunta),
+        el("td",null, a.urgente ? "sim" : "-"), el("td",null, a.importante ? "sim" : "-"), el("td",null, a.controle ? "sim" : "-"), el("td",null, noFoco(a) ? "sim" : "-")); }),
+      ["18%", null, "10%", "11%", "12%", "8%"]));
+  } else r.appendChild(vazioP("Nenhuma área de decisão registrada."));
+  r.appendChild(el("h3",null,"Ligações e grafo de decisão"));
+  var ligs = estado.ligacoes.map(function(k){ var p = k.split("|"); return [areaPorId(p[0]), areaPorId(p[1])]; }).filter(function(x){ return x[0] && x[1] && temTexto(x[0]) && temTexto(x[1]); });
+  r.appendChild(el("p",null, ligs.length ? "Foram identificadas " + ligs.length + " ligação(ões) de decisão: " + ligs.map(function(x){ return rotulo(x[0]) + " e " + rotulo(x[1]); }).join("; ") + "." : "Nenhuma ligação de decisão registrada."));
+  if (areas.length) r.appendChild(el("div",{class:"bloco-fig", style:"break-inside:avoid"}, mapaEl(),
+    el("p",{class:"legenda-fig", style:"font-size:10pt;text-align:center;margin:4px 0 12px"}, "Figura " + (++nFig) + ": Grafo de decisão. Cor forte: área importante; borda grossa: urgente; anel amarelo: foco do problema.")));
+  r.appendChild(el("h3",null,"Foco do problema"));
+  r.appendChild(foco.length ? el("p",null, "O grupo escolheu " + foco.length + " área(s) de decisão para esta rodada: " + foco.map(nomeArea).join("; ") + ".") : vazioP("O foco do problema não foi definido."));
+  avisosFoco().forEach(function(t){ r.appendChild(el("p",{class:"explicacao"}, "Observação: " + t)); });
+
+  // 3. Desenhar
+  r.appendChild(h2(2)); r.appendChild(proposto("m2"));
+  r.appendChild(el("p",{class:"explicacao"},"Para cada área de decisão do foco, foram listadas opções mutuamente exclusivas. Entre áreas ligadas, os pares de opções foram classificados como compatíveis, incompatíveis ou duvidosos. Os esquemas viáveis são todas as combinações de uma opção por área sem nenhum par incompatível; os que contêm um par duvidoso estão marcados com “?”."));
+  r.appendChild(el("h3",null,"Opções por área de decisão"));
+  if (foco.length){
+    r.appendChild(tituloTab("Opções das áreas de decisão do foco"));
+    r.appendChild(tabela(["Área de decisão","Opções"], foco.map(function(a){
+      var ops = opcoesValidas(a);
+      return el("tr",null, el("td",null, el("strong",null, rotulo(a)), el("br"), preenchido(a.pergunta) ? a.pergunta.trim() : ""),
+        el("td",null, ops.length ? ops.map(function(o, j){ return [j ? el("br") : null, letra(a.opcoes.indexOf(o)) + ". " + o.texto.trim()]; }) : "-"));
+    }), ["35%", null]));
+  } else r.appendChild(vazioP("Sem foco definido, não há opções a registrar."));
+  r.appendChild(el("h3",null,"Incompatibilidades"));
+  var marc = [];
+  Object.keys(estado.compat).forEach(function(k){
+    var p = k.split("|"), x = opcaoPorId(p[0]), y = opcaoPorId(p[1]);
+    if (!x || !y || !noFoco(x.area) || !noFoco(y.area) || !ligadas(x.area.id, y.area.id) || !preenchido(x.opcao.texto) || !preenchido(y.opcao.texto)) return;
+    if (foco.indexOf(x.area) > foco.indexOf(y.area)){ var t = x; x = y; y = t; }
+    marc.push([x, y, estado.compat[k]]);
+  });
+  marc.sort(function(a, b){ return a[2] === b[2] ? 0 : (a[2] === "nao" ? -1 : 1); });
+  if (marc.length){
+    r.appendChild(tituloTab("Pares de opções incompatíveis e duvidosos"));
+    r.appendChild(tabela(["Opção","Opção","Classificação"], marc.map(function(m){
+      return el("tr",null, el("td",null, rotulo(m[0].area) + ": " + m[0].opcao.texto.trim()), el("td",null, rotulo(m[1].area) + ": " + m[1].opcao.texto.trim()),
+        el("td",null, m[2] === "nao" ? "incompatível" : "duvidoso (talvez)"));
+    }), ["38%","38%", null]));
+    r.appendChild(el("p",null,"Os demais pares de opções de áreas ligadas foram considerados compatíveis."));
+  } else r.appendChild(el("p",null, foco.length ? "Nenhum par de opções foi marcado como incompatível ou duvidoso." : "-"));
+  r.appendChild(el("h3",null,"Esquemas viáveis"));
+  if (cam.demais) r.appendChild(el("p",null,"Foram geradas " + cam.total + " combinações, número grande demais para listar. Recomenda-se reduzir o foco."));
+  else if (cam.usadas.length){
+    var nd = lista.filter(function(x){ return x.duvida; }).length;
+    r.appendChild(el("p",null, cam.total + " combinações no total, das quais " + lista.length + " são viáveis (" + nd + " com dúvida)."));
+    if (lista.length){
+      r.appendChild(tituloTab("Esquemas viáveis"));
+      r.appendChild(tabela(["Nº"].concat(cam.usadas.map(function(u){ return rotulo(areaPorId(u.id)); }), ["?"]),
+        lista.map(function(x){ return el("tr",null, el("td",null, String(x.n)), x.opcoes.map(function(id){ return el("td",null, opcaoPorId(id).opcao.texto.trim()); }), el("td",null, x.duvida ? "?" : "-")); }),
+        ["8%"]));
+    } else r.appendChild(el("p",null,"Nenhum esquema viável: todas as combinações contêm algum par incompatível."));
+  } else r.appendChild(vazioP("Não há opções registradas."));
+
+  // 4. Comparar
+  r.appendChild(h2(3)); r.appendChild(proposto("m3"));
+  var crits = criteriosValidos(), fins = finalistasValidos(lista);
+  r.appendChild(el("h3",null,"Áreas de comparação"));
+  if (crits.length) r.appendChild(el("ol",null, crits.map(function(cr){ return el("li",null, el("strong",null, cr.nome.trim()), preenchido(cr.descricao) ? ": " + cr.descricao.trim() : ""); })));
+  else r.appendChild(vazioP("Nenhuma área de comparação registrada."));
+  r.appendChild(el("h3",null,"Lista curta"));
+  if (fins.length){
+    r.appendChild(tituloTab("Esquemas da lista curta"));
+    r.appendChild(tabela(["Esquema","Opções"], fins.map(function(k){ var d = descreverChave(k, lista); return el("tr",null, el("td",null, d.nome), el("td",null, d.texto)); }), ["22%", null]));
+  } else r.appendChild(vazioP("Nenhum esquema na lista curta."));
+  r.appendChild(el("h3",null,"Avaliação dos esquemas"));
+  if (crits.length && fins.length){
+    r.appendChild(el("p",{class:"explicacao"},"Escala verbal de cinco pontos (muito ruim, ruim, regular, bom, muito bom), sem pesos e sem soma, como apoio à discussão do grupo."));
+    r.appendChild(tituloTab("Avaliação dos esquemas da lista curta"));
+    r.appendChild(tabela(["Área de comparação"].concat(fins.map(function(k){ return descreverChave(k, lista).nome; })),
+      crits.map(function(cr){ return el("tr",null, el("td",null, el("strong",null, cr.nome.trim())), fins.map(function(k){
+        var n = nota(k, cr.id); return el("td",null, n.n ? NOTAS[n.n] : "-", preenchido(n.c) ? [el("br"), el("span",{style:"font-size:9pt;color:#444"}, n.c.trim())] : null); })); }), ["24%"]));
+  } else r.appendChild(vazioP("A avaliação não foi feita."));
+  r.appendChild(el("h3",null,"Comparação frente a frente"));
+  var fr = estado.frente, parF = fr.pares[fr.a + "~" + fr.b];
+  var temFrente = parF && fins.indexOf(fr.a) >= 0 && fins.indexOf(fr.b) >= 0 && crits.some(function(cr){ return parF.linhas[cr.id] && parF.linhas[cr.id].m; });
+  if (temFrente){
+    var nA = descreverChave(fr.a, lista).nome, nB = descreverChave(fr.b, lista).nome;
+    r.appendChild(tituloTab(nA + " (X) e " + nB + " (Y)"));
+    r.appendChild(tabela(["Área de comparação","Vantagem","Confiança"], crits.map(function(cr){
+      var l = parF.linhas[cr.id] || {};
+      return el("tr",null, el("td",null, cr.nome.trim()), el("td",null, {a:"X (" + nA + ")", b:"Y (" + nB + ")", igual:"empate"}[l.m] || "-"), el("td",null, nomeConf(l.conf) || "-"));
+    }), ["34%", null, "22%"]));
+    if (preenchido(parF.conclusao)) r.appendChild(el("p",null, el("strong",null,"Conclusão do grupo: "), parF.conclusao.trim()));
+  } else r.appendChild(el("p",null,"Não foi feita comparação frente a frente."));
+  r.appendChild(el("h3",null,"Incertezas"));
+  var incs = estado.incertezas.filter(function(x){ return preenchido(x.descricao); });
+  if (incs.length){
+    r.appendChild(el("p",{class:"explicacao"},"Tipos de incerteza segundo Friend e Jessop (1969): UE, incerteza sobre o ambiente; UV, incerteza sobre valores; UR, incerteza sobre decisões relacionadas."));
+    r.appendChild(tituloTab("Incertezas registradas"));
+    r.appendChild(tabela(["Tipo","Incerteza","Área relacionada","Importância","Investigação proposta"], incs.map(function(x){
+      var a = areaPorId(x.area);
+      return el("tr",null, el("td",null, x.tipo || "-"), cel(x.descricao), el("td",null, a ? rotulo(a) : "-"), el("td",null, IMPORTANCIA[x.imp] || "-"),
+        cel(preenchido(x.como) ? x.como : (TIPOS_INC[x.tipo] ? "Sugestão: " + TIPOS_INC[x.tipo].sugestao : "")));
+    }), ["8%", "30%", "13%", "12%", null]));
+  } else r.appendChild(vazioP("Nenhuma incerteza registrada."));
+
+  // 5. Escolher
+  r.appendChild(h2(4)); r.appendChild(proposto("m4"));
+  r.appendChild(el("p",{class:"explicacao"},"O pacote de compromissos segue o formato de Friend e Hickling (1987): ações decididas agora, explorações para reduzir incertezas, decisões adiadas (com data para revisitar) e planos de contingência."));
+  var linhas = linhasPacote().filter(function(l){ return linhaTemConteudo(l.id); });
+  if (linhas.length){
+    r.appendChild(tituloTab("Pacote de compromissos"));
+    r.appendChild(tabela(["Área","Ações (decidir agora)","Explorações (investigar)","Decisões adiadas","Contingências"], linhas.map(function(l){
+      var d = estado.pacote[l.id];
+      var dep = preenchido(d.depois) ? d.depois.trim() + (d.rever ? "\nRevisitar em: " + dataBR(d.rever) : "") : "";
+      return el("tr",null, el("td",null, el("strong",null, rotLinha(l))), cel(d.agora), cel(d.investigar), cel(dep), cel(d.contingencia));
+    }), ["17%"]));
+    r.appendChild(tituloTab("Responsáveis e prazos"));
+    r.appendChild(tabela(["Área","Responsável (papel ou setor)","Prazo"], linhas.map(function(l){ var d = estado.pacote[l.id]; return el("tr",null, el("td",null, rotLinha(l)), cel(d.resp), cel(d.prazo)); }), ["20%", null, "25%"]));
+    var agora = areas.filter(function(a){ return estado.pacote[a.id] && preenchido(estado.pacote[a.id].agora); }).length;
+    var depois = areas.filter(function(a){ return estado.pacote[a.id] && preenchido(estado.pacote[a.id].depois); }).length;
+    var altas = estado.incertezas.filter(function(x){ return x.imp === "alta" && preenchido(x.descricao) && !incertezaNoPacote(x); }).length;
+    r.appendChild(el("p",null, el("strong",null,"Resumo: "), agora + " área(s) de decisão com ação imediata, " + depois + " com decisão adiada e " + altas + " incerteza(s) de importância alta ainda sem exploração no pacote."));
+  } else r.appendChild(vazioP("O pacote de compromissos ainda não foi preenchido."));
+
+  // 6. Pendências
+  var pend = [];
+  MODOS.forEach(function(md){ itensModo(md.id).filter(function(x){ return !x[1]; }).forEach(function(x){ pend.push([md.n, x[0]]); }); });
+  r.appendChild(h2(5));
+  r.appendChild(el("p",null,"Itens ainda não preenchidos, listados para orientar as próximas rodadas do estudo."));
+  if (pend.length){ r.appendChild(tituloTab("Pendências por modo"));
+    r.appendChild(tabela(["Modo","Item"], pend.map(function(x){ return el("tr",null, el("td",null,String(x[0])), el("td",null,x[1])); }), ["12%"])); }
+  else r.appendChild(el("p",null,"Não há pendências."));
+
+  // 7. Glossário
+  r.appendChild(h2(6));
+  r.appendChild(el("dl",{class:"glossario"}, GLOSSARIO.map(function(x){ return [el("dt",null,x[0]), el("dd",null,x[1])]; })));
+  // 8. Referências
+  r.appendChild(h2(7));
+  ORDEM_REFS.forEach(function(id){ r.appendChild(el("p",{class:"ref"}, refABNT(id))); });
+  r.appendChild(el("div",{class:"rodape-rel"}, "Relatório gerado em " + hoje + " pelo Guia SCA, versão " + VERSAO_APP + ". Processamento realizado inteiramente no navegador do usuário."));
+  return r;
+}
+function dataBR(iso){ var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ""); return m ? m[3] + "/" + m[2] + "/" + m[1] : String(iso || ""); }
+
+/* =====================================================================
+   ARQUIVO: SALVAR / ABRIR / VALIDAR
+   ===================================================================== */
+function validar(d){
+  if (!d || d.formato !== "guia-sca") throw new Error("este arquivo não foi criado pelo Guia SCA.");
+  function txt(v){ return typeof v === "string" ? v : ""; }
+  function idOk(v){ return typeof v === "string" && /^[a-z0-9_]{1,40}$/i.test(v); }
+  function lista(v){ return Array.isArray(v) ? v : []; }
+  function obj(v){ return v && typeof v === "object" && !Array.isArray(v) ? v : {}; }
+  var b = novoEstudo(), es = obj(d.estudo);
+  b.estudo = {titulo:txt(es.titulo), instituicao:txt(es.instituicao), versaoRelatorio:txt(es.versaoRelatorio) || "1.0"};
+  var vistos = {};
+  b.areas = lista(d.areas).filter(function(a){ return a && idOk(a.id) && !vistos[a.id] && (vistos[a.id] = true); }).map(function(a){
+    return {id:a.id, rotulo:txt(a.rotulo), pergunta:txt(a.pergunta), urgente:a.urgente === true, importante:a.importante === true, controle:a.controle === true,
+      opcoes: lista(a.opcoes).filter(function(o){ return o && idOk(o.id) && !vistos[o.id] && (vistos[o.id] = true); }).slice(0, MAX_OPCOES).map(function(o){ return {id:o.id, texto:txt(o.texto)}; })};
+  });
+  var ids = {}; b.areas.forEach(function(a){ ids[a.id] = "a"; a.opcoes.forEach(function(o){ ids[o.id] = "o"; }); });
+  b.ligacoes = [];
+  lista(d.ligacoes).forEach(function(k){ if (typeof k !== "string") return; var p = k.split("|"); if (p.length === 2 && ids[p[0]] === "a" && ids[p[1]] === "a" && p[0] !== p[1]){ var kk = parLig(p[0], p[1]); if (b.ligacoes.indexOf(kk) < 0) b.ligacoes.push(kk); } });
+  b.foco = []; lista(d.foco).forEach(function(id){ if (ids[id] === "a" && b.foco.indexOf(id) < 0) b.foco.push(id); });
+  var cp = obj(d.compat);
+  Object.keys(cp).forEach(function(k){ var p = k.split("|"); if (p.length === 2 && ids[p[0]] === "o" && ids[p[1]] === "o" && (cp[k] === "nao" || cp[k] === "talvez")) b.compat[parOp(p[0], p[1])] = cp[k]; });
+  b.criterios = lista(d.criterios).filter(function(c){ return c && idOk(c.id); }).map(function(c){ return {id:c.id, nome:txt(c.nome), descricao:txt(c.descricao)}; });
+  var cids = {}; b.criterios.forEach(function(c){ cids[c.id] = true; });
+  function chaveOk(k){ return typeof k === "string" && k.split("+").every(function(id){ return ids[id] === "o"; }); }
+  b.finalistas = []; lista(d.finalistas).forEach(function(k){ if (chaveOk(k) && b.finalistas.indexOf(k) < 0 && b.finalistas.length < MAX_FINALISTAS) b.finalistas.push(k); });
+  var nt = obj(d.notas);
+  Object.keys(nt).forEach(function(k){ if (!chaveOk(k)) return; var por = obj(nt[k]); Object.keys(por).forEach(function(c){
+    if (!cids[c]) return; var v = obj(por[c]); var n = parseInt(v.n, 10);
+    if (!b.notas[k]) b.notas[k] = {};
+    b.notas[k][c] = {n: n >= 1 && n <= 5 ? n : 0, c: txt(v.c)};
+  }); });
+  var fr = obj(d.frente);
+  b.frente = {a: chaveOk(fr.a) ? fr.a : "", b: chaveOk(fr.b) ? fr.b : "", pares:{}};
+  var pr = obj(fr.pares);
+  Object.keys(pr).forEach(function(k){ var p = k.split("~"); if (p.length !== 2 || !chaveOk(p[0]) || !chaveOk(p[1])) return;
+    var x = obj(pr[k]), linhas = obj(x.linhas), novo = {linhas:{}, conclusao:txt(x.conclusao)};
+    Object.keys(linhas).forEach(function(c){ if (!cids[c]) return; var l = obj(linhas[c]);
+      novo.linhas[c] = {m: ["a","b","igual"].indexOf(l.m) >= 0 ? l.m : "", conf: ["certeza","alguma","muita"].indexOf(l.conf) >= 0 ? l.conf : ""}; });
+    b.frente.pares[k] = novo; });
+  b.incertezas = lista(d.incertezas).filter(function(x){ return x && idOk(x.id); }).map(function(x){
+    return {id:x.id, tipo: TIPOS_INC[x.tipo] ? x.tipo : "", descricao:txt(x.descricao), area: ids[x.area] === "a" ? x.area : "", imp: IMPORTANCIA[x.imp] ? x.imp : "", como:txt(x.como)};
+  });
+  var pc = obj(d.pacote);
+  Object.keys(pc).forEach(function(k){ if (k !== "_geral" && ids[k] !== "a") return; var x = obj(pc[k]), l = {};
+    CAMPOS_PACOTE.forEach(function(c){ l[c] = txt(x[c]); });
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(l.rever)) l.rever = "";
+    b.pacote[k] = l; });
+  return b;
+}
+function confirmaTroca(msg){
+  if (estudoVazio()) return Promise.resolve(true);
+  return perguntar(msg + "\n\nO estudo atual será substituído. Se quiser mantê-lo, cancele e use “Salvar arquivo” antes.", {ok:"Continuar"});
+}
+$("btnSalvar").addEventListener("click", function(){
+  var dados = JSON.parse(JSON.stringify(estado));
+  if (preenchido(autor)) dados.autor = autor;
+  var blob = new Blob([JSON.stringify(dados, null, 2)], {type:"application/json"});
+  var nome = nomeArquivo();
+  var a = el("a",{href:URL.createObjectURL(blob), download: nome + ".sca.json"});
+  document.body.appendChild(a); a.click(); a.parentNode.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  notificar("Arquivo “" + nome + ".sca.json” baixado. Guarde-o em local seguro.");
+});
+$("btnAbrir").addEventListener("click", function(){ $("arquivo").value = ""; $("arquivo").click(); });
+$("arquivo").addEventListener("change", function(ev){
+  var f = ev.target.files[0]; if (!f) return;
+  confirmaTroca("Abrir o arquivo “" + f.name + "”?").then(function(ok){
+    if (!ok) return;
+    var r = new FileReader();
+    r.onload = function(){
+      try { var d = JSON.parse(r.result); estado = validar(d); autor = typeof d.autor === "string" ? d.autor : ""; guardarLocal(); irPara("inicio"); notificar("Arquivo “" + f.name + "” aberto."); }
+      catch(err){ avisar("Não foi possível abrir o arquivo: " + err.message); }
+    };
+    r.readAsText(f, "utf-8");
+  });
+});
+$("btnNovo").addEventListener("click", function(){
+  if (estudoVazio()){ irPara("m1"); notificar("O estudo já está em branco, pronto para preencher. Comece pelo modo 1, abaixo."); return; }
+  perguntar("Resetar o estudo? Todos os campos serão apagados e você voltará ao modo 1.\n\nSe quiser manter o estudo atual, cancele e use “Salvar arquivo” antes.", {ok:"Resetar", perigo:true}).then(function(ok){
+    if (!ok) return; estado = novoEstudo(); autor = ""; guardarLocal(); irPara("m1");
+    notificar("Estudo resetado. Comece pelo modo 1, abaixo.");
+  });
+});
+$("btnExemplo").addEventListener("click", carregarExemplo);
+$("btnGlossario").addEventListener("click", function(){ irPara("glossario"); });
+$("btnApagar").addEventListener("click", function(){
+  perguntar("Apagar o estudo guardado neste navegador?\n\nIsso remove a cópia automática deste computador. Arquivos que você salvou não são afetados.", {ok:"Apagar", perigo:true}).then(function(ok){
+    if (!ok) return;
+    try { localStorage.removeItem(CHAVE_LOCAL); } catch(e){}
+    clearTimeout(timerGuarda);
+    estado = novoEstudo(); autor = ""; irPara("inicio");
+    var a = $("avisoLocal"); a.className = "aviso-local"; a.textContent = "Dados apagados deste navegador. O que você digitar a partir de agora volta a ser guardado automaticamente (só neste computador).";
+  });
+});
+
+/* =====================================================================
+   EXEMPLO FICTÍCIO: coleta seletiva no município de Vila Serena
+   ===================================================================== */
+function exemplo(){
+  var e = novoEstudo();
+  e.estudo = {titulo:"Coleta seletiva em Vila Serena (exemplo fictício)", instituicao:"Universidade do Vale Imaginário (fictícia)", versaoRelatorio:"1.0"};
+  function area(id, rot, perg, u, i, c, ops){
+    return {id:id, rotulo:rot, pergunta:perg, urgente:u, importante:i, controle:c, opcoes: ops.map(function(t, j){ return {id:id + "o" + (j + 1), texto:t}; })};
+  }
+  e.areas = [
+    area("aLOC","LOCAL","Onde instalar o ecoponto (galpão de triagem)?", true, true, true, ["Centro (terreno da prefeitura)","Bairro Jardim (galpão alugado)","Distrito industrial"]),
+    area("aMOD","MODELO","Como fazer a coleta?", false, true, true, ["Porta a porta","Pontos de entrega voluntária"]),
+    area("aPAR","PARCERIA","Com quem operar a coleta e a triagem?", false, true, false, ["Cooperativa Recicla Serena (fictícia)","Empresa contratada","Prefeitura sozinha"]),
+    area("aPRA","PRAZO","Quando começar?", true, false, true, ["Em 6 meses","Em 1 ano"]),
+    area("aFIN","FINANCIAMENTO","Como pagar a implantação?", false, false, false, ["Orçamento municipal","Fundo estadual de saneamento (fictício)","Taxa de coleta"])
+  ];
+  e.ligacoes = [["aLOC","aMOD"],["aMOD","aPAR"],["aLOC","aPAR"],["aPAR","aFIN"],["aPRA","aFIN"],["aMOD","aPRA"]].map(function(p){ return parLig(p[0], p[1]); });
+  e.foco = ["aLOC","aMOD","aPAR"];
+  var C = "aLOCo1", J = "aLOCo2", D = "aLOCo3", PP = "aMODo1", PE = "aMODo2", COOP = "aPARo1", EMP = "aPARo2", PREF = "aPARo3";
+  [[C,COOP],[C,EMP],[J,EMP],[D,PE],[D,PREF],[PP,PREF]].forEach(function(p){ e.compat[parOp(p[0], p[1])] = "nao"; });
+  [[J,PP],[D,COOP]].forEach(function(p){ e.compat[parOp(p[0], p[1])] = "talvez"; });
+  e.criterios = [
+    {id:"cCUS", nome:"Custo para a prefeitura", descricao:"implantação e operação no primeiro ano"},
+    {id:"cREN", nome:"Renda para as catadoras", descricao:"inclusão das famílias que já vivem da reciclagem"},
+    {id:"cADE", nome:"Adesão dos moradores", descricao:"quanto material separado deve chegar"}
+  ];
+  function k(ids){ return ids.slice().sort().join("+"); }
+  var c2 = k([J,PP,COOP]), c3 = k([J,PE,COOP]), c6 = k([D,PP,EMP]);
+  e.finalistas = [c2, c3, c6];
+  function nt(ch, cus, ren, ade, coms){ e.notas[ch] = {cCUS:{n:cus, c:coms[0] || ""}, cREN:{n:ren, c:coms[1] || ""}, cADE:{n:ade, c:coms[2] || ""}}; }
+  nt(c2, 3, 5, 5, ["caminhão próprio da cooperativa, com apoio da prefeitura", "", "porta a porta facilita para os moradores"]);
+  nt(c3, 4, 5, 3, ["só os contêineres dos pontos de entrega", "", "depende de os moradores levarem o material"]);
+  nt(c6, 2, 2, 4, ["contrato mensal com a empresa", "a empresa traria funcionários de fora", ""]);
+  e.frente = {a:c2, b:c3, pares:{}};
+  e.frente.pares[c2 + "~" + c3] = {linhas:{cCUS:{m:"b", conf:"alguma"}, cREN:{m:"igual", conf:"certeza"}, cADE:{m:"a", conf:"muita"}},
+    conclusao:"O porta a porta (X) parece melhor para a adesão, mas custa mais e ainda não sabemos quanto. A decisão entre os dois depende das incertezas sobre custo e adesão."};
+  e.incertezas = [
+    {id:"i1", tipo:"UE", descricao:"Quanto custa por mês a coleta porta a porta no Bairro Jardim?", area:"aMOD", imp:"alta", como:"Pedir orçamento a duas transportadoras e ao consórcio regional (fictício)."},
+    {id:"i2", tipo:"UE", descricao:"Quantos moradores separariam o material em casa?", area:"aMOD", imp:"media", como:"Pesquisa rápida com 100 domicílios do Bairro Jardim."},
+    {id:"i3", tipo:"UV", descricao:"A prioridade é gerar renda para as catadoras ou gastar menos?", area:"aPAR", imp:"alta", como:"Levar a pergunta ao Conselho Municipal de Meio Ambiente."},
+    {id:"i4", tipo:"UR", descricao:"O governo do estado vai abrir o edital do fundo de saneamento este ano?", area:"aFIN", imp:"media", como:"Reunião com a Secretaria Estadual de Infraestrutura (fictícia)."}
+  ];
+  function lin(o){ var l = {}; CAMPOS_PACOTE.forEach(function(c){ l[c] = o[c] || ""; }); return l; }
+  function inv(i){ return "• " + textoIncerteza(e.incertezas[i]); }
+  e.pacote = {
+    aLOC: lin({agora:"Reservar o galpão do Bairro Jardim para o ecoponto.", contingencia:"Se o galpão não for liberado, usar o terreno do distrito industrial.", resp:"Secretaria de Obras", prazo:"30 dias"}),
+    aMOD: lin({agora:"Começar com pontos de entrega voluntária no Bairro Jardim.", investigar: inv(0) + "\n" + inv(1), depois:"Decidir se o bairro passa para o porta a porta, com os dados do piloto.", rever:"2027-06-30", resp:"Secretaria de Meio Ambiente", prazo:"6 meses"}),
+    aPAR: lin({agora:"Firmar termo de parceria com a Cooperativa Recicla Serena (fictícia).", investigar: inv(2), contingencia:"Se a cooperativa não tiver capacidade, contratar uma empresa só para o transporte.", resp:"Secretaria de Meio Ambiente", prazo:"60 dias"}),
+    aPRA: lin({agora:"Iniciar a fase piloto em 6 meses.", resp:"Gabinete do prefeito", prazo:"6 meses"}),
+    aFIN: lin({investigar: inv(3), depois:"Escolher a fonte de financiamento quando sair o edital estadual.", rever:"2027-03-31", resp:"Secretaria de Finanças", prazo:"até março de 2027"})
+  };
+  return e;
+}
+
+/* Para os testes automáticos (não muda nada na tela) */
+window.SCA_TESTE = {gerarCaminhos:gerarCaminhos, sugerirFoco:sugerirFoco};
+
+/* =====================================================================
+   INÍCIO
+   ===================================================================== */
+var guardado = lerLocal();
+if (guardado) estado = guardado;
+irPara("inicio");
+</script>
+</body>
+</html>

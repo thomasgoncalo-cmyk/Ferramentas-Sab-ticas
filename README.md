@@ -12,7 +12,7 @@ Para usar, baixe o `index.html` da ferramenta e abra com dois cliques.
 | Pasta | Ferramenta | Situação |
 |---|---|---|
 | `01-guia-ssm/` | Guia SSM: Soft Systems Methodology (7 estágios + relatório em PDF e Word) | Versão 2.3 pronta |
-| `02-guia-sca/` | Guia da Escolha Estratégica: SCA (4 modos + relatório em PDF) | Spec, plano e tarefas prontos; Etapa A a fazer |
+| `02-guia-sca/` | Guia SCA: Abordagem da Escolha Estratégica (Friend e Hickling; 4 modos + relatório em PDF e Word) | Versão 1.0 pronta (115 + 15 testes) |
 | `03-guia-csh/` | Guia CSH: Heurística Crítica de Sistemas (Ulrich; 5 passos + relatório em PDF e Word) | Versão 1.2 pronta (113 testes) |
 
 ## Ideias na fila
