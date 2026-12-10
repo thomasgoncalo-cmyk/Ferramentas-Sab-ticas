@@ -190,7 +190,7 @@ with sync_playwright() as pw:
     # ---- Etapa B: estágio 4 ----
     pg.click("nav button[data-pagina=e4]")
     check("estágio 4: 5 passos", pg.locator(".passo").count()==5)
-    check("estágio 4: monitoramento criado automaticamente (M1–M3)", pg.input_value("#f_mon1").startswith("Definir critérios"))
+    check("estágio 4: monitoramento criado automaticamente (M1 a M3)", pg.input_value("#f_mon1").startswith("Definir critérios"))
     for t in ["Planejar o cardápio","Comprar alimentos","Servir refeições"]:
         pg.click("#btnAddAtiv"); pg.fill(".ativ-texto >> nth=-1", t)
     pg.wait_for_timeout(200)
