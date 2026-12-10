@@ -128,7 +128,7 @@ with sync_playwright() as pw:
     pg.click("#btnAddPersp"); modal("Visão teste"); check("nova perspectiva", pg.locator(".aba").count()==2)
     check("perspectivas dos atores: botão aparece quando há ator sem perspectiva", pg.is_visible("#btnDosAtores"))
     pg.click("#btnDosAtores"); modal()
-    check("perspectivas dos atores: cria 'Visão — Estudantes'", pg.locator(".aba").count()==3 and "Visão — Estudantes" in pg.inner_text("#abas"))
+    check("perspectivas dos atores: cria 'Visão: Estudantes'", pg.locator(".aba").count()==3 and "Visão: Estudantes" in pg.inner_text("#abas"))
     check("perspectivas dos atores: botão some quando todos têm perspectiva", not pg.is_visible("#btnDosAtores"))
     # relatório com autor
     pg.click("nav >> text=Relatório (PDF)"); pg.fill("#f_autor","Autor Fictício")
@@ -161,18 +161,18 @@ with sync_playwright() as pw:
     check("autor recuperado do arquivo", pg.evaluate("autor")=="Autor Fictício")
     # relatório
     pg.click("nav >> text=Relatório (PDF)"); rel = pg.inner_text("#relatorio")
-    for parte in ["Relatório de aplicação da Soft Systems Methodology","Autor(es): Autor Fictício","Sumário","1. Introdução","Figura 1 —","Tabela 1 —","Quadro de pendências","Glossário","Referências","CHECKLAND","SMYTH, D. S.","https://doi.org/10.1002"]:
+    for parte in ["Relatório de aplicação da Soft Systems Methodology","Autor(es): Autor Fictício","Sumário","1. Introdução","Figura 1:","Tabela 1:","Quadro de pendências","Glossário","Referências","CHECKLAND","SMYTH, D. S.","https://doi.org/10.1002"]:
         check("relatório contém: "+parte, parte in rel)
     check("relatório: tabela de atores com coluna de preocupações", "Atores envolvidos, seus interesses e preocupações" in rel and "Estourar o orçamento do próximo ano" in rel and "Preocupações gerais ou compartilhadas" in rel)
     check("relatório: figura rica aparece", pg.locator("#relatorio img[alt='Figura rica']").count()==1)
     check("relatório: 3 diagramas de modelo conceitual", pg.locator("#relatorio img[alt^='Modelo conceitual']").count()==3)
-    for parte in ["Estágio 6 — Mudanças desejáveis e viáveis","Mudanças propostas e sua avaliação","Estágio 7 — Ações","Plano de ação","Descartada","Montar a segunda linha de serviço","Estágio 4 — Modelos conceituais","Figura 2 — Modelo conceitual","Comparação do modelo com o mundo real","MILLER, G. A.","Questionamento ordenado"]:
+    for parte in ["Estágio 6: Mudanças desejáveis e viáveis","Mudanças propostas e sua avaliação","Estágio 7: Ações","Plano de ação","Descartada","Montar a segunda linha de serviço","Estágio 4: Modelos conceituais","Figura 2: Modelo conceitual","Comparação do modelo com o mundo real","MILLER, G. A.","Questionamento ordenado"]:
         check("relatório contém: "+parte, parte in rel)
     pg.screenshot(path="tela_relatorio.png", full_page=True)
     pg.emulate_media(media="print"); pg.pdf(path="relatorio_exemplo.pdf", format="A4", print_background=True)
     pg.emulate_media(media="screen")
     for p in ["e1","e2","e3","inicio"]:
-        pg.click(f"nav button[data-pagina={p}]" if p!="inicio" else "text=Início — como usar"); pg.screenshot(path=f"tela_{p}.png", full_page=True)
+        pg.click(f"nav button[data-pagina={p}]" if p!="inicio" else "text=Início: como usar"); pg.screenshot(path=f"tela_{p}.png", full_page=True)
     # cancelar não apaga nada
     pg.click("#btnNovo"); pg.wait_for_selector("#modal:not([hidden])"); pg.click("#modalCancelar")
     check("cancelar em Resetar mantém o estudo", pg.evaluate("estado.e1.descricao")!="")
@@ -183,14 +183,14 @@ with sync_playwright() as pw:
     check("Resetar com estudo vazio: vai ao Estágio 1 sem perguntar", pg.locator("#modal").is_hidden() and "Estágio 1" in pg.inner_text("#conteudo h2") and "pronto para preencher" in pg.inner_text("#avisoLocal"))
     pg.click("button:has-text('Próximo: Estágio 2')")
     check("botão Próximo leva ao Estágio 2", "Estágio 2" in pg.inner_text("#conteudo h2"))
-    pg.click("text=Início — como usar"); pg.click("button.grande")
+    pg.click("text=Início: como usar"); pg.click("button.grande")
     check("Início: botão Começar leva ao Estágio 1", "Estágio 1" in pg.inner_text("#conteudo h2"))
     check("Resetar: estudo em branco, estágios cinza", all(pg.locator(f"nav button[data-pagina={e}] .bola").get_attribute("class")=="bola vazio" for e in ["e1","e2","e3"]))
     pg.screenshot(path="tela_novo.png", full_page=False)
     # ---- Etapa B: estágio 4 ----
     pg.click("nav button[data-pagina=e4]")
     check("estágio 4: 5 passos", pg.locator(".passo").count()==5)
-    check("estágio 4: monitoramento criado automaticamente (M1–M3)", pg.input_value("#f_mon1").startswith("Definir critérios"))
+    check("estágio 4: monitoramento criado automaticamente (M1 a M3)", pg.input_value("#f_mon1").startswith("Definir critérios"))
     for t in ["Planejar o cardápio","Comprar alimentos","Servir refeições"]:
         pg.click("#btnAddAtiv"); pg.fill(".ativ-texto >> nth=-1", t)
     pg.wait_for_timeout(200)
