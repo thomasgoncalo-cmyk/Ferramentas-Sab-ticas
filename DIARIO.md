@@ -391,3 +391,29 @@
 
 **Em aberto**
 - Exemplo fictício (proposta: evasão na Faculdade Serra Azul).
+
+## Sessão 9: 10/12/2026, Guia VFT 1.0
+
+**Feito**
+- Pedido do professor (spec aprovada, com o exemplo da evasão): "consegue
+  construir a versão?". As etapas A, B e C foram feitas de uma vez
+  (versão 1.0), seguindo o `PADROES.md`.
+- As 7 etapas em abas livres: contexto de decisão (problema ou
+  oportunidade), valores com as dez perguntas de Keeney, teste do por quê
+  (com bloqueio de ligações em círculo), hierarquia e rede meios-fins
+  desenhadas pela ferramenta, atributos (natural, construído, indireto),
+  criação e combinação de alternativas, oportunidades de decisão e tabela
+  de consequências em palavras, sem pesos.
+- Relatório em PDF e Word (3 figuras, tabelas de verdade), exemplo da
+  Faculdade Serra Azul (fictícia).
+- Testes: `teste_vft.py` (89/89) e `teste_ponta_a_ponta.py` com um caso
+  novo, a cooperativa Caju Forte (18/18). O Word abre no LibreOffice.
+
+**Decisões de implementação a confirmar com o professor**
+- Na etapa 4, cada fim escolhe numa lista qual objetivo ele detalha (em
+  vez de botões "subir/descer nível").
+- A tabela de consequências usa só os fins da ponta da hierarquia.
+- Ao marcar um objetivo como fim, as ligações dele como meio são desfeitas.
+
+**Em aberto**
+- `registro/` para o INPI, só no final do projeto.

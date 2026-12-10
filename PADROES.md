@@ -1,6 +1,6 @@
 # Padrões para todas as ferramentas
 
-Valem para o Guia SSM, o Guia CSH, o Guia SCA e todas as próximas
+Valem para o Guia SSM, o Guia CSH, o Guia SCA, o Guia VFT e todas as próximas
 ferramentas. Definidos pelo professor Thomas em 10/12/2026.
 
 ## 1. Tela inicial enxuta

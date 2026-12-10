@@ -1,6 +1,6 @@
 # Spec: 04 · Guia do Pensamento Focado em Valores (VFT)
 
-**Status:** rascunho para aprovação (10/12/2026) · ainda não implementada
+**Status:** implementada na versão 1.0 (10/12/2026) · spec de 10/12/2026
 **Pasta:** `/04-guia-vft/`
 
 ---
@@ -125,7 +125,7 @@ O usuário deve saber, desde a primeira tela, **quem propôs o método e onde es
 4. Aviso quando não há nenhum fundamental, ou quando há mais de 10 (sugere agrupar na etapa 4).
 
 ### 7.4 Como os objetivos se ligam? (Hierarquia e rede)
-1. **Hierarquia de objetivos fundamentais**: o usuário escolhe o **objetivo geral** (o topo) e coloca os fundamentais embaixo dele, podendo detalhar cada um em subobjetivos ("o que você quer dizer com isso?"). Edição por listas com botões "subir nível / descer nível", sem arrastar.
+1. **Hierarquia de objetivos fundamentais**: o usuário escolhe o **objetivo geral** (o topo) e coloca os fundamentais embaixo dele, podendo detalhar cada um em subobjetivos ("o que você quer dizer com isso?"). Edição sem arrastar: em cada fim, uma lista para escolher qual objetivo ele detalha, e um campo "Detalhar" para criar subobjetivos.
 2. **Figura da hierarquia**, desenhada automaticamente (árvore em SVG).
 3. **Rede meios-fins**, desenhada automaticamente a partir das ligações da etapa 3: caixas para os meios, setas para os fins que eles ajudam. Um meio pode apontar para mais de um fim.
 4. **Lista de conferência** das propriedades de Keeney (essencial, controlável, completo, mensurável, operacional, decomponível, sem repetição, conciso, compreensível), com caixas para marcar e uma frase explicando cada uma. Só informativa.
@@ -213,4 +213,4 @@ Para cada objetivo fundamental "da ponta" da hierarquia (os que não têm subobj
 
 - **10/12/2026:** pedido do professor: "fazer o do VFT nesses mesmos moldes", começando pela spec. Pasta `04-guia-vft/` (próximo número livre). Padrões do `PADROES.md` aplicados desde o início.
 - **10/12/2026, 18h47:** etapa 7 **sem pesos na v1** ✔. Tabela de consequências em palavras (muito ruim a muito bom), sem soma, como no modo 3 do SCA. A avaliação multiatributo com pesos fica para a v2.
-- **Em aberto (sem urgência):** exemplo fictício da Faculdade Serra Azul (evasão). Pode ser trocado por outro caso.
+- **10/12/2026, 18h55:** spec aprovada pelo professor, com o exemplo da Faculdade Serra Azul (evasão) ✔. Pedido: construir a versão 1.0.

@@ -1,0 +1,2433 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia VFT: Pensamento Focado em Valores</title>
+<style>
+  :root{
+    --fundo:#f6f7f9; --papel:#fff; --texto:#1f2937; --suave:#6b7280; --borda:#d8dce3;
+    --primaria:#0f5e55; --primaria-clara:#e6f3f1; --aviso:#8a5a00; --aviso-fundo:#fff6e0; --perigo:#a12626;
+    --m1:#1f6feb; --m2:#c2410c; --m3:#7c3aed; --m4:#15803d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.5}
+  header{background:var(--primaria);color:#fff;padding:12px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  header > div{margin:4px 0}
+  header h1{font-size:1.2rem;margin:0}
+  .barra{display:flex;flex-wrap:wrap;margin:-3px}
+  .barra > *{margin:3px}
+  button{font:inherit;cursor:pointer;border:1px solid var(--borda);background:#fff;color:var(--texto);padding:6px 12px;border-radius:6px}
+  button:hover{background:#f0f2f5}
+  button:disabled{opacity:.5;cursor:default}
+  header button{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.35)}
+  header button:hover{background:rgba(255,255,255,.25)}
+  button.primario{background:var(--primaria);color:#fff;border-color:var(--primaria)}
+  button.perigo{color:var(--perigo);border-color:#e6b8b8}
+  header button.perigo{color:#ffd6d6;border-color:rgba(255,180,180,.5)}
+  button.grande{font-size:1.05rem;padding:10px 18px}
+  a{color:var(--primaria)}
+  .aviso-local{background:#eef5ec;border-bottom:1px solid #cfe3c9;color:#245b1d;font-size:.85rem;padding:6px 20px}
+  .aviso-local.erro{background:var(--aviso-fundo);color:var(--aviso);border-color:#f0d58c}
+  .layout{display:grid;grid-template-columns:240px minmax(0,1fr);max-width:1280px;margin:0 auto;padding:18px}
+  .layout > nav{margin-right:18px}
+  @media (max-width:820px){.layout{grid-template-columns:150px minmax(0,1fr);padding:10px} .layout > nav{margin-right:10px} nav button{padding:7px 6px;font-size:.88rem} .breve-txt{display:none}}
+  nav{background:var(--papel);border:1px solid var(--borda);border-radius:10px;padding:8px;align-self:start;position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto}
+  nav button{display:flex;align-items:center;width:100%;text-align:left;border:none;background:none;padding:8px 10px;border-radius:6px}
+  nav button.ativo{background:var(--primaria-clara);color:var(--primaria);font-weight:600}
+  nav .grupo-nav{font-size:.75rem;color:var(--suave);text-transform:uppercase;letter-spacing:.04em;margin:10px 10px 2px}
+  .bola{flex:0 0 10px;width:10px;margin-right:8px;height:10px;border-radius:50%;background:#cbd2db}
+  .bola.andamento{background:#e0a800} .bola.completo{background:#1f9d55} .bola.breve{background:none;border:1px dashed #b8bfc9}
+  .breve-txt{font-size:.72rem;color:var(--suave);margin-left:auto;padding-left:6px}
+  .modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+  .modal[hidden]{display:none}
+  .caixa-modal{background:#fff;border-radius:12px;padding:18px 20px;max-width:480px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .caixa-modal p{margin:0 0 12px}
+  .caixa-modal .acoes{justify-content:flex-end;margin-top:12px}
+  section.cartao{background:var(--papel);border:1px solid var(--borda);border-radius:10px;padding:16px 18px;margin-bottom:18px}
+  h2{font-size:1.15rem;margin:0 0 6px;color:var(--primaria)}
+  h3{font-size:1rem;margin:16px 0 6px}
+  .nomeTec{font-size:.8rem;font-weight:400;color:var(--suave);margin-left:6px}
+  .guia{font-style:italic;color:var(--suave);margin:0 0 10px}
+  .dica{color:var(--suave);font-size:.92rem;margin:0 0 10px}
+  .explica{background:var(--primaria-clara);border-radius:8px;padding:10px 14px;margin:6px 0 12px;font-size:.95rem}
+  .explica p{margin:4px 0}
+  .faixa{background:#0b3d37;color:#fff;border-radius:8px;padding:10px 14px;margin:10px 0;font-size:.95rem}
+  .faixa a{color:#b8f0e6}
+  .bloco{border:1px solid var(--borda);border-radius:8px;padding:12px 14px;margin:14px 0;background:#fcfcfd}
+  .bloco > .num{display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:var(--primaria);color:#fff;font-weight:700;margin-right:8px;font-size:.9rem}
+  .bloco > h3{display:inline;margin:0}
+  label.rotulo{display:block;font-weight:600;margin-top:10px}
+  .pergunta{display:block;color:var(--suave);font-size:.9rem;font-weight:400}
+  input[type=text],textarea{width:100%;font:inherit;padding:7px 9px;border:1px solid var(--borda);border-radius:6px;background:#fff}
+  textarea{min-height:52px;resize:vertical}
+  details.saiba{margin:6px 0 2px;font-size:.88rem}
+  details.saiba summary{cursor:pointer;color:var(--primaria)}
+  details.saiba > div{background:var(--primaria-clara);border-radius:6px;padding:8px 10px;margin-top:4px}
+  details.saiba p{margin:4px 0}
+  details.pratica summary{color:#1d6b38}
+  details.pratica > div{background:#eef7f0}
+  .selo{display:inline-block;font-size:.75rem;font-weight:600;border:1px solid currentColor;border-radius:10px;padding:0 8px;margin-left:6px;vertical-align:middle;white-space:nowrap}
+  .acoes{display:flex;flex-wrap:wrap;margin:3px -3px}
+  .acoes > *{margin:3px}
+  .passos{display:flex;justify-content:space-between;align-items:center;margin:0 0 18px;flex-wrap:wrap}
+  .passos > *{margin:3px 0}
+  .avisos{background:var(--aviso-fundo);border:1px solid #f0d58c;color:var(--aviso);border-radius:8px;padding:8px 12px;margin-top:14px;font-size:.92rem}
+  .avisos ul{margin:4px 0 0 18px;padding:0}
+  .avisos.ok{background:#eaf7ee;border-color:#b6e0c2;color:#1d6b38}
+  .tab-rel{overflow-x:auto}
+  @media print{.tab-rel{overflow:visible}}
+  .q{border-top:1px dashed var(--borda);padding:10px 0 6px}
+  .refs li{margin:6px 0}
+  .artigo{border:2px solid var(--primaria);border-radius:10px;padding:10px 14px;margin:10px 0;background:#fff}
+  .artigo .tag{display:inline-block;background:var(--primaria);color:#fff;font-size:.75rem;font-weight:700;border-radius:4px;padding:1px 8px;margin-bottom:4px}
+  details.recolhe > summary{cursor:pointer;font-weight:700;color:var(--primaria);font-size:1.02rem}
+  .inicio-extra{padding-top:12px;padding-bottom:12px}
+  .recolhe-corpo{margin-top:10px}
+  details.explica-mais{font-size:.93rem;margin-top:6px}
+  details.explica-mais > div{background:#fff;padding:8px 12px}
+  details.explica-mais > div p{margin:6px 0}
+  .tabela-wrap{overflow-x:auto}
+  button.escolha{border-width:2px}
+  button.escolha[aria-pressed="true"].bsim{background:#15803d;color:#fff;border-color:#15803d}
+  button.escolha[aria-pressed="true"].bnao{background:#b91c1c;color:#fff;border-color:#b91c1c}
+  button.escolha[aria-pressed="true"].bneu{background:var(--primaria);color:#fff;border-color:var(--primaria)}
+  .mapa{overflow-x:auto;margin:6px 0}
+  .mapa svg{max-width:100%;height:auto;display:block}
+  table{border-collapse:collapse;width:100%;font-size:.92rem}
+  th,td{border:1px solid var(--borda);padding:7px 9px;vertical-align:top;text-align:left}
+  thead th{background:var(--primaria-clara)}
+  td.vazio{color:#b0b6bf;font-style:italic}
+  dl.glossario dt{font-weight:700;margin-top:8px}
+  dl.glossario dd{margin:0}
+  .pre{white-space:pre-wrap}
+  footer{max-width:1280px;margin:0 auto 30px;padding:0 18px;color:var(--suave);font-size:.85rem}
+  @media (max-width:620px){#relatorio{padding:14px 12px} #relatorio table{font-size:9pt} #relatorio td, #relatorio th{padding:4px 5px;word-break:break-word}}
+  /* ---------- Guia VFT ---------- */
+  .linha-add{display:flex;align-items:center;margin:4px -3px}
+  .linha-add > *{margin:3px}
+  .linha-add input[type=text]{flex:1;min-width:0}
+  .linha-add button{white-space:nowrap}
+  @media (max-width:620px){.linha-add{flex-wrap:wrap} .linha-add input[type=text]{flex:1 1 100%}}
+  .etiqueta{font-size:.75rem;color:var(--suave);background:#f0f2f5;border-radius:10px;padding:1px 8px;white-space:nowrap}
+  @media (max-width:620px){.etiqueta{white-space:normal}}
+  .carrossel{border:2px solid var(--primaria);border-radius:10px;padding:10px 14px;background:#fff;margin:8px 0}
+  .perg-grande{font-size:1.08rem;font-weight:600;margin:6px 0}
+  .chips{display:flex;flex-wrap:wrap;margin:4px -3px}
+  .chips > *{margin:3px}
+  button.chip{border-radius:16px;padding:4px 12px;border-width:2px;font-size:.88rem;text-align:left}
+  button.chip[aria-pressed="true"]{background:var(--primaria);color:#fff;border-color:var(--primaria)}
+  .chip-txt{display:inline-block;border-radius:14px;background:#fce7f3;color:#831843;padding:2px 10px;font-size:.86rem}
+  .val-obj{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1.3fr);align-items:start;padding:6px 0;border-top:1px dashed var(--borda)}
+  .val-obj .val{padding-top:7px}
+  .val-obj .seta-txt{padding-top:7px;color:var(--suave);text-align:center}
+  @media (max-width:620px){.val-obj{grid-template-columns:minmax(0,1fr)} .val-obj .seta-txt{display:none}}
+  h4{margin:14px 0 4px;font-size:.95rem}
+  .obj-card{border:1px solid var(--borda);border-left:6px solid #9ca3af;border-radius:8px;padding:8px 12px;margin:10px 0;background:#fff}
+  .obj-card.fim{border-left-color:#0f766e} .obj-card.meio{border-left-color:#c2410c} .obj-card.estr{border-left-color:#1f6feb}
+  .rot{display:inline-block;font-weight:700;font-size:.8rem;letter-spacing:.03em;border-radius:4px;padding:0 6px;background:#9ca3af;color:#fff;margin-right:6px}
+  .rot-fim{background:#0f766e} .rot-meio{background:#c2410c}
+  .tipos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:6px -4px}
+  .tipos.tipos2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tipos > button{margin:4px;text-align:left;border-width:2px;border-radius:8px;padding:8px 10px}
+  .tipos > button[aria-pressed="true"]{border-color:var(--primaria);background:var(--primaria-clara)}
+  .tipos b{display:block;color:var(--primaria)}
+  .tipos small{display:block;color:var(--suave)}
+  @media (max-width:720px){.tipos, .tipos.tipos2{grid-template-columns:minmax(0,1fr)}}
+  .duas-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0 -6px}
+  .duas-col > div{margin:0 6px;border-radius:8px;padding:6px 12px}
+  .col-fim{background:#e6f3f1} .col-meio{background:#fff4e6}
+  .duas-col ul{margin:4px 0;padding-left:20px}
+  @media (max-width:620px){.duas-col{grid-template-columns:minmax(0,1fr)} .duas-col > div{margin:4px 6px}}
+  .hier-linha{border-left:3px solid #0f766e;padding:2px 0 2px 8px;margin:8px 0}
+  .hier-linha select{max-width:55%}
+  @media (max-width:620px){.hier-linha{margin-left:0 !important} .hier-linha .linha-add{flex-wrap:wrap} .hier-linha select{max-width:100%;flex:1 1 100%}}
+  .props label{display:block;margin:5px 0}
+  .grade2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);margin:0 -4px}
+  .grade3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 -4px}
+  .grade2 > div, .grade3 > div{margin:0 4px}
+  .grade3 select{width:100%}
+  @media (max-width:620px){.grade2, .grade3{grid-template-columns:minmax(0,1fr)}}
+  .opcao{display:flex;align-items:center;margin:4px 0}
+  .opcao input{flex:1;margin-right:6px}
+  .opcao .letra{width:26px;font-weight:700;color:var(--suave)}
+  .alt-card{border:1px solid var(--borda);border-radius:8px;padding:8px 12px;margin:10px 0;background:#fff}
+  .alt-card.final{border-color:#be185d;box-shadow:inset 4px 0 0 #be185d}
+  .final-lbl{white-space:nowrap;font-size:.88rem}
+  .contagem{font-size:1.05rem;font-weight:600;margin:8px 0}
+  select{font:inherit;padding:6px 8px;border:1px solid var(--borda);border-radius:6px;background:#fff;max-width:100%}
+  .aval{border:1px solid var(--borda);border-radius:8px;padding:8px 12px;margin:10px 0;background:#fff}
+  .aval .fin{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,2fr) 140px;align-items:center;margin:4px -4px;padding:4px 0;border-top:1px dashed var(--borda)}
+  .aval .fin > *{margin:0 4px}
+  @media (max-width:720px){.aval .fin{grid-template-columns:minmax(0,1fr)} .aval .fin > *{margin:3px 4px}}
+  .nota-1{color:#b91c1c} .nota-2{color:#c2410c} .nota-3{color:#6b7280} .nota-4{color:#15803d} .nota-5{color:#0f5e55;font-weight:700}
+  .nota-fundo-1{background:#fde8e8} .nota-fundo-2{background:#fff1e6} .nota-fundo-3{background:#f3f4f6} .nota-fundo-4{background:#e8f6ec} .nota-fundo-5{background:#d7efe9}
+  table.tab-cons td, table.tab-cons th{min-width:110px}
+  table.tab-cons td:first-child{min-width:160px}
+  @media (max-width:620px){table.tab-cons td, table.tab-cons th{min-width:70px}}
+  .fig-vft{max-width:560px;margin:8px auto}
+  @media (max-width:620px){.selo{white-space:normal}}
+  /* ---------- Relatório ---------- */
+  #relatorio{background:#fff;border:1px solid var(--borda);border-radius:10px;padding:30px 40px;font-family:Georgia,"Times New Roman",serif;font-size:11.5pt;line-height:1.55;color:#111}
+  #relatorio h1{font-size:20pt;margin:0 0 8px;color:#111}
+  #relatorio h2{font-size:14pt;color:#111;border-bottom:1px solid #999;padding-bottom:3px;margin:26px 0 8px}
+  #relatorio h3{font-size:12pt;margin:14px 0 4px}
+  #relatorio table{font-size:10pt;margin:6px 0 4px}
+  #relatorio th, #relatorio td{border-color:#999}
+  #relatorio thead th{background:#eee}
+  #relatorio .grupo-linha td{background:#f3f3f3;font-weight:bold}
+  #relatorio .titulo-tab{font-size:10pt;margin:12px 0 2px;font-weight:bold}
+  #relatorio .explicacao{font-style:italic;color:#333}
+  #relatorio .proposto{font-size:10pt;color:#333;margin:-2px 0 8px}
+  .capa{min-height:24cm;display:flex;flex-direction:column;justify-content:center;text-align:center}
+  .capa .sub{font-size:13pt;margin-bottom:40px}
+  .capa .meta{font-size:11.5pt;line-height:1.9}
+  .sumario ol{padding-left:22px} .sumario li{margin:2px 0}
+  .quebra{break-after:page;page-break-after:always}
+  .rodape-rel{font-size:9pt;color:#555;margin-top:30px;border-top:1px solid #ccc;padding-top:6px}
+  @page{size:A4;margin:2cm}
+  @media print{
+    body{background:#fff}
+    header, nav, footer, .aviso-local, .nao-imprimir{display:none !important}
+    .layout{display:block;padding:0;max-width:none}
+    #conteudo > :not(#relatorio){display:none !important}
+    #relatorio{border:none;padding:0;border-radius:0}
+    #relatorio h2, #relatorio h3, #relatorio .titulo-tab{break-after:avoid;page-break-after:avoid}
+    #relatorio tr{break-inside:avoid;page-break-inside:avoid}
+    #relatorio thead{display:table-header-group}
+    #relatorio h2.novo-cap{break-before:page;page-break-before:always;margin-top:0}
+    #relatorio .proposto{break-after:avoid;page-break-after:avoid}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Guia VFT: Pensamento Focado em Valores</h1>
+  </div>
+  <div class="barra">
+    <button id="btnNovo" title="Apagar todos os campos e recomeçar pela etapa 1">Resetar</button>
+    <button id="btnAbrir" title="Abrir um arquivo salvo antes">Abrir arquivo</button>
+    <button id="btnSalvar" title="Baixar um arquivo com todo o estudo (cópia de segurança)">Salvar arquivo</button>
+    <button id="btnExemplo" title="Carregar um estudo fictício para aprender">Carregar exemplo</button>
+    <button id="btnApagar" class="perigo" title="Apagar o estudo guardado neste navegador">Apagar dados deste navegador</button>
+    <button id="btnGlossario" title="Abrir o glossário: o significado de cada termo">? Glossário</button>
+    <input type="file" id="arquivo" accept=".json,application/json" hidden>
+  </div>
+</header>
+<div class="aviso-local" id="avisoLocal">Seu trabalho é guardado automaticamente <strong>apenas neste navegador, neste computador</strong>. Nada é enviado pela internet. Para levar a outro computador ou ter uma cópia de segurança, use “Salvar arquivo”.</div>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalMsg">
+  <div class="caixa-modal">
+    <p id="modalMsg" class="pre"></p>
+    <div class="acoes"><button id="modalCancelar">Cancelar</button><button id="modalOk" class="primario">OK</button></div>
+  </div>
+</div>
+
+<div class="layout">
+  <nav id="menu" aria-label="Etapas"></nav>
+  <main id="conteudo"></main>
+</div>
+
+<footer>
+  <strong>Privacidade:</strong> nada é coletado nem enviado. O estudo fica guardado só neste navegador (botão “Apagar dados deste navegador” para remover)
+  e no arquivo que você decidir salvar. O nome do autor nunca é guardado automaticamente. Indique decisores e afetados sempre por papel ou setor (“Coordenação do curso”), nunca pelo nome de pessoas.
+</footer>
+
+<script>
+/* Se algo der errado, mostra uma mensagem na própria página (JavaScript antigo, roda em qualquer navegador) */
+window.onerror = function(msg, arq, linha){
+  var c = document.getElementById("conteudo");
+  if (c && !document.getElementById("caixaErro")){
+    var d = document.createElement("section");
+    d.id = "caixaErro"; d.className = "cartao"; d.style.borderColor = "#e6b8b8";
+    d.innerHTML = "<h2 style='color:#a12626'>Ocorreu um erro na ferramenta</h2>" +
+      "<p>Tente atualizar o navegador (no Chrome: menu ⋮ → Ajuda → Sobre o Google Chrome) ou abrir em outro navegador (Firefox, Edge).</p>" +
+      "<p>Se o problema continuar, envie a mensagem abaixo para quem desenvolveu a ferramenta:</p>";
+    var pre = document.createElement("pre");
+    pre.style.whiteSpace = "pre-wrap"; pre.style.background = "#f6f7f9"; pre.style.padding = "8px";
+    pre.textContent = String(msg) + " (linha " + linha + ")\nNavegador: " + navigator.userAgent;
+    d.appendChild(pre); c.insertBefore(d, c.firstChild); window.scrollTo(0,0);
+  }
+};
+window.onunhandledrejection = function(ev){
+  var r = ev && ev.reason; window.onerror((r && r.message) || String(r), "", "?");
+};
+</script>
+<script>
+/* =====================================================================
+   GERADOR DE WORD (.docx), versão 1.0
+   Transforma o relatório que está na tela (a mesma prévia usada para o
+   PDF) em um documento do Word editável: títulos com os estilos
+   "Título 1" e "Título 2", tabelas de verdade, figuras como imagens e
+   legendas com o estilo "Legenda". Tudo acontece no navegador, sem
+   internet e sem enviar nada a servidor.
+   Este bloco é igual em todas as ferramentas. A cópia de referência fica
+   em _comum/gerador-word.js no repositório.
+   Uso: GeradorWord.baixar(elementoDoRelatorio, "nome-do-arquivo", "Título")
+        devolve uma Promise.
+   ===================================================================== */
+var GeradorWord = (function(){
+  "use strict";
+  // Página A4 com margens da ABNT (3 cm em cima e à esquerda, 2 cm embaixo e à direita)
+  var PAG_L = 11906, PAG_A = 16838, M_SUP = 1701, M_ESQ = 1701, M_DIR = 1134, M_INF = 1134;
+  var LARG_TEXTO = PAG_L - M_ESQ - M_DIR;            // 9071 (16 cm), em vigésimos de ponto
+  var CM_EMU = 360000, LARG_FIG_CM = 16, ALT_FIG_CM = 14;
+  var BLOCOS = {P:1,DIV:1,SECTION:1,ARTICLE:1,H1:1,H2:1,H3:1,H4:1,H5:1,H6:1,TABLE:1,UL:1,OL:1,DL:1,DT:1,DD:1,LI:1,FIGURE:1,FIGCAPTION:1,IMG:1,svg:1,SVG:1,PRE:1,BLOCKQUOTE:1};
+
+  /* ---------- pequenas ferramentas ---------- */
+  function xml(t){
+    return String(t).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]/g, "")
+      .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+  function utf8(t){ return new TextEncoder().encode(t); }
+  function temClasse(e, c){ return e.classList && e.classList.contains(c); }
+  function dentroDe(e, c){ while (e){ if (temClasse(e, c)) return true; e = e.parentNode; } return false; }
+  function corHex(css){
+    var m = /rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/.exec(css || "");
+    if (!m || (m[4] !== undefined && parseFloat(m[4]) < 0.1)) return null;
+    return [m[1],m[2],m[3]].map(function(n){ return ("0" + (+n).toString(16)).slice(-2); }).join("").toUpperCase();
+  }
+  function quaseCor(hex, minimo){        // true se a cor é clara (fundo) ou escura (texto) demais para valer a pena
+    var r = parseInt(hex.substr(0,2),16), g = parseInt(hex.substr(2,2),16), b = parseInt(hex.substr(4,2),16);
+    return minimo ? (r > 250 && g > 250 && b > 250) : (r < 70 && g < 70 && b < 70);
+  }
+
+  /* ---------- ZIP (o .docx é um arquivo zip), sem compressão ---------- */
+  var TAB_CRC = (function(){ var t = [], c, n, k; for (n = 0; n < 256; n++){ c = n; for (k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  function crc32(b){ var c = 0xFFFFFFFF; for (var i = 0; i < b.length; i++) c = TAB_CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+  function zip(arquivos){
+    var partes = [], central = [], pos = 0;
+    function cab(n){ return new DataView(new ArrayBuffer(n)); }
+    arquivos.forEach(function(a){
+      var nome = utf8(a.nome), dados = typeof a.dados === "string" ? utf8(a.dados) : a.dados, crc = crc32(dados);
+      var h = cab(30);
+      h.setUint32(0,0x04034b50,true); h.setUint16(4,20,true); h.setUint16(6,0x0800,true); h.setUint16(8,0,true);
+      h.setUint16(10,0,true); h.setUint16(12,0x5921,true); h.setUint32(14,crc,true);
+      h.setUint32(18,dados.length,true); h.setUint32(22,dados.length,true); h.setUint16(26,nome.length,true); h.setUint16(28,0,true);
+      partes.push(new Uint8Array(h.buffer), nome, dados);
+      var c = cab(46);
+      c.setUint32(0,0x02014b50,true); c.setUint16(4,20,true); c.setUint16(6,20,true); c.setUint16(8,0x0800,true); c.setUint16(10,0,true);
+      c.setUint16(12,0,true); c.setUint16(14,0x5921,true); c.setUint32(16,crc,true); c.setUint32(20,dados.length,true); c.setUint32(24,dados.length,true);
+      c.setUint16(28,nome.length,true); c.setUint32(42,pos,true);
+      central.push(new Uint8Array(c.buffer), nome);
+      pos += 30 + nome.length + dados.length;
+    });
+    var tam = 0; central.forEach(function(p){ tam += p.length; });
+    var fim = cab(22);
+    fim.setUint32(0,0x06054b50,true); fim.setUint16(8,arquivos.length,true); fim.setUint16(10,arquivos.length,true);
+    fim.setUint32(12,tam,true); fim.setUint32(16,pos,true);
+    return new Blob(partes.concat(central, [new Uint8Array(fim.buffer)]), {type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"});
+  }
+
+  /* ---------- figuras: cada imagem ou desenho vira um PNG ---------- */
+  function dataUrlParaBytes(url){
+    var b = atob(url.split(",")[1]), u = new Uint8Array(b.length);
+    for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+    return u;
+  }
+  function prepararFigura(e){
+    return new Promise(function(ok){
+      var caixa = e.getBoundingClientRect(), src;
+      if (e.tagName.toLowerCase() === "svg"){
+        var copia = e.cloneNode(true);
+        if (!copia.getAttribute("xmlns")) copia.setAttribute("xmlns","http://www.w3.org/2000/svg");
+        src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(copia));
+      } else src = e.currentSrc || e.src;
+      var vb = e.viewBox && e.viewBox.baseVal;
+      var img = new Image();
+      img.onload = function(){
+        var w = img.naturalWidth || (vb && vb.width) || caixa.width || 600;
+        var h = img.naturalHeight || (vb && vb.height) || caixa.height || 400;
+        if (caixa.width > 0 && caixa.height > 0) h = w * caixa.height / caixa.width;   // mantém a proporção vista na tela
+        var escala = Math.min(4, 1800 / w);                                            // boa resolução para impressão
+        var cv = document.createElement("canvas");
+        cv.width = Math.round(w * escala); cv.height = Math.round(h * escala);
+        var ctx = cv.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, cv.width, cv.height);
+        try {
+          ctx.drawImage(img, 0, 0, cv.width, cv.height);
+          ok({bytes: dataUrlParaBytes(cv.toDataURL("image/png")), w: cv.width, h: cv.height, alt: e.getAttribute("alt") || e.getAttribute("aria-label") || "Figura"});
+        } catch(err){ ok(null); }
+      };
+      img.onerror = function(){ ok(null); };
+      img.src = src;
+    });
+  }
+
+  /* ---------- montagem do documento ---------- */
+  function Montador(figuras){
+    this.figuras = figuras; this.corpo = []; this.links = []; this.imagens = []; this.idFig = 0;
+  }
+  Montador.prototype.estiloDe = function(e){
+    var t = e.tagName.toUpperCase();
+    if (t === "H1") return "Title";
+    if (t === "H2") return dentroDe(e, "sumario") ? "TituloSumario" : "Heading1";
+    if (t === "H3") return "Heading2";
+    if (t === "H4" || t === "H5" || t === "H6") return "Heading3";
+    if (temClasse(e,"titulo-tab") || temClasse(e,"legenda-fig") || t === "FIGCAPTION") return "Caption";
+    if (temClasse(e,"sub") && dentroDe(e,"capa")) return "Subtitle";
+    if (temClasse(e,"explicacao")) return "Explicacao";
+    if (temClasse(e,"rodape-rel")) return "Rodape";
+    if (temClasse(e,"ref")) return "Referencia";
+    if (t === "P" && /^(Figura|Tabela|Quadro) \d+:/.test((e.textContent || "").trim())) return "Caption";
+    if (t === "DT") return "Termo";
+    if (t === "DD") return "Definicao";
+    return null;
+  };
+  // Pedaços de texto (com negrito, itálico, cor e links) de um elemento
+  Montador.prototype.trechos = function(no, lista){
+    var self = this;
+    lista = lista || [];
+    Array.prototype.forEach.call(no.childNodes, function(f){
+      if (f.nodeType === 3){
+        var pai = f.parentNode, cs = getComputedStyle(pai), txt = f.nodeValue;
+        var pre = /pre/.test(cs.whiteSpace);
+        if (!pre) txt = txt.replace(/\s+/g, " ");
+        if (!txt) return;
+        var cor = corHex(cs.color);
+        var link = null, p = pai;
+        while (p && p !== no.ownerDocument.body){ if (p.tagName === "A" && /^https?:/.test(p.getAttribute("href") || "")){ link = p.href; break; } p = p.parentNode; }
+        lista.push({t: txt, b: parseInt(cs.fontWeight,10) >= 600, i: cs.fontStyle === "italic",
+          cor: cor && !quaseCor(cor) ? cor : null, link: link, pre: pre});
+      } else if (f.nodeType === 1){
+        if (getComputedStyle(f).display === "none") return;
+        if (f.tagName === "BR") lista.push({br: true});
+        else self.trechos(f, lista);
+      }
+    });
+    return lista;
+  };
+  Montador.prototype.runs = function(lista, base){
+    var self = this, saida = "", linkAtual = null, buf = "";
+    // tira espaços do começo e do fim do parágrafo
+    while (lista.length && !lista[0].br && !lista[0].pre && !(lista[0].t = lista[0].t.replace(/^\s+/,""))) lista.shift();
+    while (lista.length && !lista[lista.length-1].br && !lista[lista.length-1].pre && !(lista[lista.length-1].t = lista[lista.length-1].t.replace(/\s+$/,""))) lista.pop();
+    function fechaLink(){ if (linkAtual !== null){ saida += buf + "</w:hyperlink>"; buf = ""; linkAtual = null; } }
+    lista.forEach(function(x){
+      if (x.br){ fechaLink(); saida += "<w:r><w:br/></w:r>"; return; }
+      var rpr = "";
+      if (x.link) rpr += '<w:rStyle w:val="Hyperlink"/>';
+      if (x.b && !(base && base.b)) rpr += "<w:b/>";
+      if (x.i && !(base && base.i)) rpr += "<w:i/>";
+      if (x.cor && !x.link) rpr += '<w:color w:val="' + x.cor + '"/>';
+      var partes = x.t.split("\n"), r = "";
+      partes.forEach(function(p, k){
+        if (k) r += "<w:br/>";
+        if (p) r += '<w:t xml:space="preserve">' + xml(p) + "</w:t>";
+      });
+      r = "<w:r>" + (rpr ? "<w:rPr>" + rpr + "</w:rPr>" : "") + r + "</w:r>";
+      if (x.link){
+        if (linkAtual !== x.link){ fechaLink(); self.links.push(x.link); linkAtual = x.link; buf = '<w:hyperlink r:id="rIdL' + self.links.length + '" w:history="1">'; }
+        buf += r;
+      } else { fechaLink(); saida += r; }
+    });
+    fechaLink();
+    return saida;
+  };
+  Montador.prototype.paragrafo = function(estilo, conteudo, extra){
+    // texto com quebras de linha não fica justificado (evita linhas esticadas)
+    if (conteudo.indexOf("<w:br/>") >= 0 && !/<w:jc /.test(extra || "")) extra = (extra || "") + '<w:jc w:val="left"/>';
+    var ppr = (estilo ? '<w:pStyle w:val="' + estilo + '"/>' : "") + (extra || "");
+    return "<w:p>" + (ppr ? "<w:pPr>" + ppr + "</w:pPr>" : "") + conteudo + "</w:p>";
+  };
+  Montador.prototype.alinhamento = function(e){
+    var a = getComputedStyle(e).textAlign;
+    return a === "center" ? '<w:jc w:val="center"/>' : a === "right" || a === "end" ? '<w:jc w:val="right"/>' : "";
+  };
+  Montador.prototype.figura = function(e, emTabela){
+    var f = this.figuras.get(e);
+    if (!f) return this.paragrafo(null, '<w:r><w:t>[figura não disponível]</w:t></w:r>');
+    var maxL = emTabela ? 7 : LARG_FIG_CM, cmL = maxL, cmA = cmL * f.h / f.w;
+    if (cmA > ALT_FIG_CM){ cmA = ALT_FIG_CM; cmL = cmA * f.w / f.h; }
+    var cx = Math.round(cmL * CM_EMU), cy = Math.round(cmA * CM_EMU), id = ++this.idFig;
+    this.imagens.push(f.bytes);
+    var rid = "rIdI" + this.imagens.length;
+    var d = '<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="' + cx + '" cy="' + cy + '"/>' +
+      '<wp:docPr id="' + id + '" name="Figura ' + id + '" descr="' + xml(f.alt) + '"/>' +
+      '<wp:cNvGraphicFramePr><a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/></wp:cNvGraphicFramePr>' +
+      '<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
+      '<pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="' + id + '" name="imagem' + id + '.png"/><pic:cNvPicPr/></pic:nvPicPr>' +
+      '<pic:blipFill><a:blip r:embed="' + rid + '"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>' +
+      '<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="' + cx + '" cy="' + cy + '"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic>' +
+      '</a:graphicData></a:graphic></wp:inline></w:drawing></w:r>';
+    return this.paragrafo("Figura", d);
+  };
+  Montador.prototype.tabela = function(t){
+    var self = this, linhas = Array.prototype.slice.call(t.rows);
+    if (!linhas.length) return "";
+    // largura das colunas: a linha com mais células, medida na tela
+    var nCols = 0, ref = null;
+    linhas.forEach(function(l){
+      var n = 0; Array.prototype.forEach.call(l.cells, function(c){ n += c.colSpan || 1; });
+      if (n > nCols) nCols = n;
+      if (!ref && l.cells.length === n && n === nCols) ref = l;
+    });
+    linhas.forEach(function(l){ if (l.cells.length === nCols && !ref) ref = l; });
+    var largs = [], total = 0;
+    for (var k = 0; k < nCols; k++){ var w = ref && ref.cells[k] ? ref.cells[k].getBoundingClientRect().width : 1; largs.push(w || 1); total += w || 1; }
+    var pequena = parseFloat(getComputedStyle(t).fontSize) < 12.5;   // 9 pt na tela
+    // largura mínima: a maior palavra da coluna precisa caber sem ser quebrada no meio
+    var minimos = [];
+    for (k = 0; k < nCols; k++) minimos.push(420);
+    linhas.forEach(function(l){
+      var c0 = 0;
+      Array.prototype.forEach.call(l.cells, function(c){
+        if ((c.colSpan || 1) === 1){
+          var maior = 0; (c.textContent || "").split(/\s+/).forEach(function(p){ if (p.length > maior) maior = p.length; });
+          var bold = c.tagName === "TH" || parseInt(getComputedStyle(c).fontWeight, 10) >= 600;
+          minimos[c0] = Math.max(minimos[c0], Math.min(1700, Math.round(maior * (pequena ? 92 : 102) * (bold ? 1.08 : 1)) + 200));
+        }
+        c0 += c.colSpan || 1;
+      });
+    });
+    largs = largs.map(function(w){ return w / total * LARG_TEXTO; });
+    for (var volta = 0; volta < 4; volta++){
+      var falta = 0, folga = 0;
+      largs.forEach(function(w, j){ if (w < minimos[j]) falta += minimos[j] - w; else folga += w - minimos[j]; });
+      if (falta <= 0 || folga <= 0) break;
+      var fator = Math.min(1, falta / folga);
+      largs = largs.map(function(w, j){ return w < minimos[j] ? minimos[j] : w - (w - minimos[j]) * fator; });
+    }
+    largs = largs.map(function(w){ return Math.round(w); });
+    var soma = largs.reduce(function(a,b){ return a+b; }, 0);
+    largs[largs.length-1] += LARG_TEXTO - soma;
+    var borda = 'w:val="single" w:sz="4" w:space="0" w:color="999999"';
+    var s = '<w:tbl><w:tblPr><w:tblStyle w:val="TabelaRelatorio"/><w:tblW w:w="' + LARG_TEXTO + '" w:type="dxa"/>' +
+      '<w:tblBorders><w:top ' + borda + '/><w:left ' + borda + '/><w:bottom ' + borda + '/><w:right ' + borda + '/><w:insideH ' + borda + '/><w:insideV ' + borda + '/></w:tblBorders>' +
+      '<w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar><w:tblLook w:val="04A0" w:firstRow="1" w:lastRow="0" w:firstColumn="0" w:lastColumn="0" w:noHBand="0" w:noVBand="1"/></w:tblPr><w:tblGrid>';
+    largs.forEach(function(w){ s += '<w:gridCol w:w="' + w + '"/>'; });
+    s += "</w:tblGrid>";
+    linhas.forEach(function(l){
+      var cabecalho = l.parentNode && l.parentNode.tagName === "THEAD";
+      s += "<w:tr><w:trPr><w:cantSplit/>" + (cabecalho ? "<w:tblHeader/>" : "") + "</w:trPr>";
+      var col = 0;
+      Array.prototype.forEach.call(l.cells, function(c){
+        var span = c.colSpan || 1, w = 0;
+        for (var j = col; j < col + span && j < largs.length; j++) w += largs[j];
+        col += span;
+        var fundo = corHex(getComputedStyle(c).backgroundColor);
+        if (!fundo || quaseCor(fundo, true)) fundo = corHex(getComputedStyle(l).backgroundColor);
+        var tcpr = '<w:tcW w:w="' + w + '" w:type="dxa"/>' + (span > 1 ? '<w:gridSpan w:val="' + span + '"/>' : "") +
+          (fundo && !quaseCor(fundo, true) ? '<w:shd w:val="clear" w:color="auto" w:fill="' + fundo + '"/>' : "");
+        var dentro = self.blocos(c, {estiloTexto: pequena ? "TextoTabelaPequeno" : "TextoTabela", emTabela: true});
+        if (!/<\/w:p>$/.test(dentro)) dentro += self.paragrafo(pequena ? "TextoTabelaPequeno" : "TextoTabela", "");
+        s += "<w:tc><w:tcPr>" + tcpr + "</w:tcPr>" + dentro + "</w:tc>";
+      });
+      s += "</w:tr>";
+    });
+    return s + "</w:tbl>" + this.paragrafo("Espaco", "");
+  };
+  // Percorre um elemento e devolve o XML dos parágrafos, tabelas e figuras que ele contém
+  Montador.prototype.blocos = function(raiz, ctx){
+    var self = this, saida = "", soltos = [];
+    ctx = ctx || {};
+    function descarregar(){
+      if (!soltos.length) return;
+      var lista = [], tem = false, falso = {childNodes: soltos, ownerDocument: raiz.ownerDocument};
+      self.trechos(falso, lista);
+      lista.forEach(function(x){ if (x.br || /\S/.test(x.t)) tem = true; });
+      if (tem) saida += self.paragrafo(ctx.estiloTexto || null, self.runs(lista), dentroDe(raiz,"capa") ? '<w:spacing w:after="0"/><w:jc w:val="center"/>' : self.alinhamento(raiz));
+      soltos = [];
+    }
+    Array.prototype.forEach.call(raiz.childNodes, function(f){
+      if (f.nodeType === 3){ soltos.push(f); return; }
+      if (f.nodeType !== 1) return;
+      var nome = f.tagName, NOME = nome.toUpperCase();
+      if (getComputedStyle(f).display === "none" || temClasse(f, "nao-imprimir") || temClasse(f, "nao-word")) return;
+      if (!BLOCOS[nome] && !BLOCOS[NOME]){ soltos.push(f); return; }
+      descarregar();
+      if (NOME === "IMG" || NOME === "SVG"){ saida += self.figura(f, ctx.emTabela); return; }
+      if (NOME === "TABLE"){ saida += self.tabela(f); return; }
+      if (NOME === "UL" || NOME === "OL"){
+        var n = 0;
+        Array.prototype.forEach.call(f.children, function(li){
+          if (li.tagName !== "LI") return;
+          n++;
+          var marca = NOME === "OL" ? n + "." : "•";
+          saida += self.paragrafo(ctx.estiloTexto ? ctx.estiloTexto : "ItemLista",
+            '<w:r><w:t xml:space="preserve">' + marca + '</w:t></w:r><w:r><w:tab/></w:r>' + self.runs(self.trechos(li)));
+        });
+        return;
+      }
+      var estilo = self.estiloDe(f);
+      var temBloco = Array.prototype.some.call(f.children, function(c){ return BLOCOS[c.tagName] || BLOCOS[c.tagName.toUpperCase()]; });
+      if (temBloco){
+        saida += self.blocos(f, ctx);
+      } else {
+        var lista = self.trechos(f), tem = false;
+        lista.forEach(function(x){ if (x.br || /\S/.test(x.t)) tem = true; });
+        if (tem || estilo){
+          var base = estilo === "Termo" || /^Heading|Title|TituloSumario/.test(estilo || "") ? {b:true} : estilo === "Explicacao" ? {i:true} : null;
+          var extra = dentroDe(f, "capa") && !estilo ? '<w:spacing w:after="0"/><w:jc w:val="center"/>' : self.alinhamento(f);
+          if (ctx.emTabela && !estilo) estilo = ctx.estiloTexto;
+          saida += self.paragrafo(estilo || ctx.estiloTexto || null, self.runs(lista, base), extra);
+        }
+      }
+      if (temClasse(f, "quebra")) saida += '<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
+    });
+    descarregar();
+    return saida;
+  };
+
+  /* ---------- partes fixas do .docx ---------- */
+  var NS = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+  var FONTE = '<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>';
+  function estilo(tipo, id, nome, ppr, rpr, extra){
+    return '<w:style w:type="' + tipo + '" w:styleId="' + id + '"' + (id === "Normal" ? ' w:default="1"' : "") + '><w:name w:val="' + nome + '"/>' +
+      (id !== "Normal" && tipo === "paragraph" ? '<w:basedOn w:val="Normal"/>' : "") + (extra || "") + '<w:qFormat/>' +
+      (ppr ? "<w:pPr>" + ppr + "</w:pPr>" : "") + (rpr ? "<w:rPr>" + rpr + "</w:rPr>" : "") + "</w:style>";
+  }
+  function estilos(){
+    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles ' + NS + '>' +
+      '<w:docDefaults><w:rPrDefault><w:rPr>' + FONTE + '<w:sz w:val="24"/><w:szCs w:val="24"/><w:lang w:val="pt-BR" w:eastAsia="pt-BR" w:bidi="ar-SA"/></w:rPr></w:rPrDefault>' +
+      '<w:pPrDefault><w:pPr><w:spacing w:after="120" w:line="360" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>' +
+      estilo("paragraph","Normal","Normal","<w:jc w:val=\"both\"/>","") +
+      estilo("paragraph","Title","Title",'<w:keepNext/><w:spacing w:before="3600" w:after="240" w:line="240" w:lineRule="auto"/><w:jc w:val="center"/>','<w:b/><w:sz w:val="40"/><w:szCs w:val="40"/>',"<w:next w:val=\"Normal\"/>") +
+      estilo("paragraph","Subtitle","Subtitle",'<w:spacing w:after="1200"/><w:jc w:val="center"/>','<w:sz w:val="26"/><w:szCs w:val="26"/>',"<w:next w:val=\"Normal\"/>") +
+      estilo("paragraph","Heading1","heading 1",'<w:keepNext/><w:keepLines/><w:pBdr><w:bottom w:val="single" w:sz="4" w:space="1" w:color="999999"/></w:pBdr><w:spacing w:before="480" w:after="160" w:line="240" w:lineRule="auto"/><w:jc w:val="left"/><w:outlineLvl w:val="0"/>','<w:b/><w:sz w:val="28"/><w:szCs w:val="28"/>',"<w:next w:val=\"Normal\"/>") +
+      estilo("paragraph","Heading2","heading 2",'<w:keepNext/><w:keepLines/><w:spacing w:before="280" w:after="80" w:line="240" w:lineRule="auto"/><w:jc w:val="left"/><w:outlineLvl w:val="1"/>','<w:b/><w:sz w:val="24"/><w:szCs w:val="24"/>',"<w:next w:val=\"Normal\"/>") +
+      estilo("paragraph","Heading3","heading 3",'<w:keepNext/><w:keepLines/><w:spacing w:before="200" w:after="60" w:line="240" w:lineRule="auto"/><w:jc w:val="left"/><w:outlineLvl w:val="2"/>','<w:b/><w:i/>',"<w:next w:val=\"Normal\"/>") +
+      estilo("paragraph","TituloSumario","Título do sumário",'<w:keepNext/><w:spacing w:after="240"/><w:jc w:val="center"/>','<w:b/><w:sz w:val="28"/><w:szCs w:val="28"/>') +
+      estilo("paragraph","Caption","caption",'<w:keepNext/><w:spacing w:before="200" w:after="80" w:line="240" w:lineRule="auto"/><w:jc w:val="left"/>','<w:b/><w:sz w:val="20"/><w:szCs w:val="20"/>') +
+      estilo("paragraph","Figura","Figura",'<w:keepNext/><w:spacing w:before="160" w:after="0" w:line="240" w:lineRule="auto"/><w:jc w:val="center"/>',"") +
+      estilo("paragraph","Explicacao","Explicação do método",'',"<w:i/><w:color w:val=\"333333\"/>") +
+      estilo("paragraph","TextoTabela","Texto de tabela",'<w:spacing w:before="20" w:after="20" w:line="240" w:lineRule="auto"/><w:jc w:val="left"/>','<w:sz w:val="20"/><w:szCs w:val="20"/>') +
+      estilo("paragraph","TextoTabelaPequeno","Texto de tabela pequena",'<w:spacing w:before="20" w:after="20" w:line="240" w:lineRule="auto"/><w:jc w:val="left"/>','<w:sz w:val="18"/><w:szCs w:val="18"/>') +
+      estilo("paragraph","ItemLista","Item de lista",'<w:tabs><w:tab w:val="left" w:pos="426"/></w:tabs><w:spacing w:after="60"/><w:ind w:left="426" w:hanging="426"/><w:jc w:val="left"/>',"") +
+      estilo("paragraph","Termo","Termo do glossário",'<w:keepNext/><w:spacing w:before="120" w:after="0"/><w:jc w:val="left"/>',"<w:b/>") +
+      estilo("paragraph","Definicao","Definição do glossário",'<w:ind w:left="426"/>',"") +
+      estilo("paragraph","Referencia","Referência",'<w:spacing w:after="160" w:line="240" w:lineRule="auto"/><w:jc w:val="left"/>',"") +
+      estilo("paragraph","Rodape","Nota final",'<w:pBdr><w:top w:val="single" w:sz="4" w:space="4" w:color="CCCCCC"/></w:pBdr><w:spacing w:before="480" w:line="240" w:lineRule="auto"/><w:jc w:val="left"/>','<w:color w:val="555555"/><w:sz w:val="18"/><w:szCs w:val="18"/>') +
+      estilo("paragraph","Espaco","Espaço depois de tabela",'<w:spacing w:after="120" w:line="240" w:lineRule="auto"/>','<w:sz w:val="12"/><w:szCs w:val="12"/>') +
+      estilo("paragraph","Footer","footer",'<w:jc w:val="right"/><w:spacing w:after="0" w:line="240" w:lineRule="auto"/>','<w:sz w:val="20"/>') +
+      '<w:style w:type="character" w:styleId="Hyperlink"><w:name w:val="Hyperlink"/><w:rPr><w:color w:val="1F4E79"/><w:u w:val="single"/></w:rPr></w:style>' +
+      '<w:style w:type="table" w:styleId="TabelaRelatorio"><w:name w:val="Tabela do relatório"/><w:tblPr><w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr></w:style>' +
+      "</w:styles>";
+  }
+  function documento(corpo){
+    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ' + NS +
+      ' xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><w:body>' + corpo +
+      '<w:sectPr><w:footerReference w:type="default" r:id="rIdRodape"/><w:pgSz w:w="' + PAG_L + '" w:h="' + PAG_A + '"/>' +
+      '<w:pgMar w:top="' + M_SUP + '" w:right="' + M_DIR + '" w:bottom="' + M_INF + '" w:left="' + M_ESQ + '" w:header="709" w:footer="567" w:gutter="0"/><w:titlePg/></w:sectPr></w:body></w:document>';
+  }
+  var RODAPE = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:ftr ' + NS + '><w:p><w:pPr><w:pStyle w:val="Footer"/></w:pPr>' +
+    '<w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>1</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r></w:p></w:ftr>';
+
+  function gerar(raiz, titulo){
+    var lista = Array.prototype.slice.call(raiz.querySelectorAll("img, svg")).filter(function(e){
+      return !(e.parentNode && e.parentNode.closest && e.parentNode.closest("svg"));   // só o desenho de fora
+    });
+    return Promise.all(lista.map(prepararFigura)).then(function(prontas){
+      var figuras = new Map(); lista.forEach(function(e, i){ figuras.set(e, prontas[i]); });
+      var m = new Montador(figuras);
+      var corpo = m.blocos(raiz);
+      var rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+        '<Relationship Id="rIdEstilos" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
+        '<Relationship Id="rIdAjustes" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings" Target="settings.xml"/>' +
+        '<Relationship Id="rIdRodape" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/>';
+      m.links.forEach(function(u, i){ rels += '<Relationship Id="rIdL' + (i+1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="' + xml(u) + '" TargetMode="External"/>'; });
+      m.imagens.forEach(function(b, i){ rels += '<Relationship Id="rIdI' + (i+1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/imagem' + (i+1) + '.png"/>'; });
+      rels += "</Relationships>";
+      var agora = new Date().toISOString().replace(/\.\d+Z$/, "Z");
+      var arquivos = [
+        {nome: "[Content_Types].xml", dados: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+          '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/>' +
+          '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
+          '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>' +
+          '<Override PartName="/word/settings.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml"/>' +
+          '<Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/>' +
+          '<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>'},
+        {nome: "_rels/.rels", dados: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+          '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
+          '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>'},
+        {nome: "docProps/core.xml", dados: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">' +
+          '<dc:title>' + xml(titulo || "Relatório") + '</dc:title><dc:language>pt-BR</dc:language><dcterms:created xsi:type="dcterms:W3CDTF">' + agora + '</dcterms:created></cp:coreProperties>'},
+        {nome: "word/document.xml", dados: documento(corpo)},
+        {nome: "word/styles.xml", dados: estilos()},
+        {nome: "word/settings.xml", dados: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:settings ' + NS + '><w:defaultTabStop w:val="709"/><w:characterSpacingControl w:val="doNotCompress"/><w:compat><w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="15"/></w:compat></w:settings>'},
+        {nome: "word/footer1.xml", dados: RODAPE},
+        {nome: "word/_rels/document.xml.rels", dados: rels}
+      ];
+      m.imagens.forEach(function(b, i){ arquivos.push({nome: "word/media/imagem" + (i+1) + ".png", dados: b}); });
+      return zip(arquivos);
+    });
+  }
+  function baixar(raiz, nomeArquivo, titulo){
+    return gerar(raiz, titulo).then(function(blob){
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = (nomeArquivo || "relatorio") + ".docx";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+      return blob;
+    });
+  }
+  return {gerar: gerar, baixar: baixar};
+})();
+</script>
+<script>
+"use strict";
+var VERSAO_APP = "1.0";
+var CHAVE_LOCAL = "guia-vft-estudo";
+var MAX_ALT_FINAIS = 7, MAX_NIVEIS = 5;
+
+/* =====================================================================
+   O MÉTODO: as 7 etapas do Pensamento Focado em Valores (Keeney, 1992)
+   Os textos do método ficam aqui, separados do que o usuário escreve.
+   ===================================================================== */
+var ETAPAS = [
+  {id:"e1", n:1, curto:"Qual é a decisão?", tec:"Contexto de decisão", guia:"O que vamos decidir, quem decide e por que agora?", cor:"#1f6feb"},
+  {id:"e2", n:2, curto:"O que importa para nós?", tec:"Identificar valores", guia:"O que queremos alcançar, evitar ou proteger?", cor:"#c2410c"},
+  {id:"e3", n:3, curto:"É um fim ou um meio?", tec:"Objetivos fundamentais e objetivos meios", guia:"Isso importa por si só, ou só porque ajuda a alcançar outra coisa?", cor:"#7c3aed"},
+  {id:"e4", n:4, curto:"Como os objetivos se ligam?", tec:"Hierarquia e rede meios-fins", guia:"O que cada objetivo quer dizer, e o que ajuda a alcançá-lo?", cor:"#0f766e"},
+  {id:"e5", n:5, curto:"Como saber se estamos indo bem?", tec:"Atributos", guia:"Que medida mostra o quanto cada objetivo foi alcançado?", cor:"#b45309"},
+  {id:"e6", n:6, curto:"Que alternativas os valores sugerem?", tec:"Criar alternativas", guia:"O que poderíamos fazer para ir melhor em cada objetivo?", cor:"#be185d"},
+  {id:"e7", n:7, curto:"Como as alternativas se saem?", tec:"Tabela de consequências", guia:"Como cada alternativa se sai em cada objetivo fundamental?", cor:"#15803d"}
+];
+function etapaPorId(id){ for (var i = 0; i < ETAPAS.length; i++) if (ETAPAS[i].id === id) return ETAPAS[i]; return null; }
+var NOTAS = ["", "muito ruim", "ruim", "regular", "bom", "muito bom"];
+
+/* As dez perguntas de Keeney (1992, cap. 3) para fazer os valores aparecerem */
+var PERGUNTAS = [
+  {id:"p1", nome:"Lista de desejos", perg:"Se você pudesse ter tudo o que quisesse nesta situação, o que teria?", ex:"“Todos os estudantes que entram chegarem à formatura.”"},
+  {id:"p2", nome:"Alternativas", perg:"Pense numa alternativa possível, mesmo imperfeita. O que ela tem de bom? E de ruim?", ex:"“Contratar monitores ajudaria em Cálculo, mas custa caro.” Daí saem dois valores: aprender Cálculo e gastar pouco."},
+  {id:"p3", nome:"Problemas e falhas", perg:"O que está errado hoje, ou poderia ser melhor?", ex:"“Muita reprovação em Cálculo I.” “Quem trabalha não consegue assistir às aulas da tarde.”"},
+  {id:"p4", nome:"Consequências", perg:"Que consequências, boas ou ruins, você espera? O que seria um resultado ótimo? E um péssimo?", ex:"“Ótimo: egressos bem preparados. Péssimo: gastar muito e a evasão continuar igual.”"},
+  {id:"p5", nome:"Metas, limites e regras", perg:"Há metas, limites ou regras que o grupo precisa respeitar? Por que eles existem?", ex:"“Não podemos baixar a exigência das disciplinas.” Por quê? Porque a qualidade da formação importa."},
+  {id:"p6", nome:"Outros pontos de vista", perg:"O que diria cada parte interessada? Um estudante? A direção? Quem contrata os formados?", ex:"Estudante: “horários flexíveis”. Empresas: “profissionais com prática”."},
+  {id:"p7", nome:"Objetivos estratégicos", perg:"Quais são os grandes objetivos da organização? Esta decisão ajuda ou atrapalha algum deles?", ex:"“Ampliar a permanência dos estudantes”, do plano da faculdade."},
+  {id:"p8", nome:"Objetivos genéricos", perg:"Há objetivos que quase toda decisão parecida tem? Pense em custo, qualidade, prazo, segurança, meio ambiente, imagem, bem-estar das pessoas.", ex:"“Bem-estar dos estudantes.” “Custo para a instituição.”"},
+  {id:"p9", nome:"Organizar os objetivos", perg:"Para cada valor já anotado, pergunte: por que isso importa? O que você quer dizer com isso? A resposta é um valor novo?", ex:"“Por que reduzir a reprovação?” “Porque queremos que concluam o curso.” Conclusão do curso é um valor."},
+  {id:"p10", nome:"Medir os objetivos", perg:"Como você mediria cada valor? Pensar na medida revela algo que faltava?", ex:"Ao pensar em medir “formação de qualidade”, o grupo lembrou da “vivência prática da profissão”."}
+];
+function perguntaPorId(id){ for (var i = 0; i < PERGUNTAS.length; i++) if (PERGUNTAS[i].id === id) return PERGUNTAS[i]; return null; }
+
+/* Propriedades de um bom conjunto de objetivos fundamentais (Keeney, 1992, cap. 3) */
+var PROPRIEDADES = [
+  ["essencial","Essencial","Cada objetivo importa de verdade para a decisão: se ele sumisse, faria falta."],
+  ["controlavel","Controlável","As alternativas desta decisão conseguem influenciar o objetivo."],
+  ["completo","Completo","Juntos, os objetivos cobrem tudo o que importa. Nada relevante ficou de fora."],
+  ["mensuravel","Mensurável","Dá para dizer, com precisão, o quanto cada objetivo foi alcançado."],
+  ["operacional","Operacional","Dá para obter as informações necessárias com esforço razoável."],
+  ["decomponivel","Decomponível","Dá para pensar em cada objetivo sem precisar saber como os outros estão."],
+  ["semRepeticao","Sem repetição","Nenhum valor é contado duas vezes em objetivos diferentes."],
+  ["conciso","Conciso","O número de objetivos é o menor possível, sem perder nada importante."],
+  ["compreensivel","Compreensível","Todos os envolvidos entendem cada objetivo do mesmo jeito."]
+];
+var TIPOS_MEDIDA = {
+  natural:{nome:"Natural", explica:"Uma medida que já existe e todos entendem do mesmo jeito.", ex:"Ex.: taxa de conclusão (%), custo (R$ por ano)."},
+  construida:{nome:"Construída", explica:"Uma escala criada para o estudo, com cada nível descrito em palavras.", ex:"Ex.: domínio dos conteúdos, do nível 1 (muito abaixo do esperado) ao 4 (acima do esperado)."},
+  indireta:{nome:"Indireta", explica:"Mede algo ligado ao objetivo, quando ele não pode ser medido direto. Em inglês, proxy.", ex:"Ex.: nota na pesquisa de satisfação, para medir bem-estar."}
+};
+var ORDEM_MEDIDA = ["natural","construida","indireta"];
+var ORIGEM_ALT = {mesa:"já estava na mesa", valores:"criada a partir dos valores", combinada:"combinada"};
+
+/* =====================================================================
+   ESTADO (os dados do estudo)
+   objetivos: cada um tem um número de identidade fixo; a hierarquia, a
+   rede meios-fins, as medidas, as alternativas e a tabela de
+   consequências ficam presas a ele.
+   ===================================================================== */
+var contador = 1;
+function novoId(p){ return p + Date.now().toString(36) + (contador++); }
+function novoEstudo(){
+  return {formato:"guia-vft", versao:1,
+    estudo:{titulo:"", instituicao:"", versaoRelatorio:"1.0"},
+    contexto:{tipo:"", inicial:"", decisao:"", decisores:"", afetados:""},
+    estrategicos:[],
+    valores:[], objetivos:[], geral:"", propriedades:{},
+    alternativas:[], oportunidades:[],
+    consequencias:{}, melhorar:{}, conclusao:""};
+}
+function novaMedida(){ return {nome:"", unidade:"", tipo:"", niveis:[], pior:"", melhor:"", sentido:"", obs:""}; }
+function novoObjetivo(texto, valor){ return {id:novoId("o"), texto:texto || "", valor:valor || "", tipo:"", ajuda:[], pai:"", medida:novaMedida()}; }
+var estado = novoEstudo();
+var autor = "";            // NUNCA vai para a guarda automática
+var pagina = "inicio";
+var perguntaAtual = 0;     // carrossel da etapa 2 (só na tela)
+
+function preenchido(t){ return !!(t && String(t).trim()); }
+function esc(t){ return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function objPorId(id){ for (var i = 0; i < estado.objetivos.length; i++) if (estado.objetivos[i].id === id) return estado.objetivos[i]; return null; }
+function altPorId(id){ for (var i = 0; i < estado.alternativas.length; i++) if (estado.alternativas[i].id === id) return estado.alternativas[i]; return null; }
+function valorPorId(id){ for (var i = 0; i < estado.valores.length; i++) if (estado.valores[i].id === id) return estado.valores[i]; return null; }
+function estPorId(id){ for (var i = 0; i < estado.estrategicos.length; i++) if (estado.estrategicos[i].id === id) return estado.estrategicos[i]; return null; }
+function numObj(o){ return estado.objetivos.indexOf(o) + 1; }
+function numAlt(a){ return estado.alternativas.indexOf(a) + 1; }
+function objetivosValidos(){ return estado.objetivos.filter(function(o){ return preenchido(o.texto); }); }
+function valoresValidos(){ return estado.valores.filter(function(v){ return preenchido(v.texto); }); }
+function fins(){ return objetivosValidos().filter(function(o){ return o.tipo === "fim"; }); }
+function meios(){ return objetivosValidos().filter(function(o){ return o.tipo === "meio"; }); }
+function filhos(o){ return fins().filter(function(f){ return f.pai === o.id; }); }
+function ordemHier(){   // os fins na ordem da hierarquia (de cima para baixo, da esquerda para a direita)
+  var r = [], fs = fins();
+  (function percorrer(lista){ lista.forEach(function(o){ if (r.indexOf(o) >= 0) return; r.push(o); percorrer(filhos(o)); }); })(raizes());
+  fs.forEach(function(o){ if (r.indexOf(o) < 0) r.push(o); });
+  return r;
+}
+function folhas(){ return ordemHier().filter(function(f){ return !filhos(f).length; }); }
+function raizes(){ return fins().filter(function(f){ var p = objPorId(f.pai); return !p || p.tipo !== "fim" || !preenchido(p.texto); }); }
+function descendentes(o){ var r = []; filhos(o).forEach(function(f){ r.push(f); r = r.concat(descendentes(f)); }); return r; }
+function nivel(o){ var n = 1, p = objPorId(o.pai), guarda = 0; while (p && p.tipo === "fim" && guarda++ < 50){ n++; p = objPorId(p.pai); } return n; }
+function fimDe(m){ return m.ajuda.map(objPorId).filter(function(x){ return x && preenchido(x.texto); }); }
+function textoObj(o){ return o ? (preenchido(o.texto) ? o.texto.trim() : "(objetivo sem texto)") : "(objetivo apagado)"; }
+function rotObj(o){ return (o.tipo === "fim" ? "F" : (o.tipo === "meio" ? "M" : "O")) + numObj(o); }
+function chega(de, ate, vistos){   // "de" ajuda, direta ou indiretamente, a alcançar "ate"?
+  vistos = vistos || {};
+  if (de === ate) return true;
+  if (vistos[de]) return false; vistos[de] = true;
+  var o = objPorId(de); if (!o) return false;
+  return o.ajuda.some(function(x){ return chega(x, ate, vistos); });
+}
+function altsFinais(){ return estado.alternativas.filter(function(a){ return a.final && preenchido(a.nome); }); }
+function altsValidas(){ return estado.alternativas.filter(function(a){ return preenchido(a.nome); }); }
+function cons(altId, objId){ return estado.consequencias[altId + "|" + objId] || {t:"", n:0}; }
+function consSet(altId, objId, campo, v){
+  var k = altId + "|" + objId;
+  if (!estado.consequencias[k]) estado.consequencias[k] = {t:"", n:0};
+  estado.consequencias[k][campo] = v;
+}
+function medidaOk(o){
+  var m = o.medida;
+  if (!preenchido(m.nome) || !TIPOS_MEDIDA[m.tipo]) return false;
+  if (m.tipo === "construida" && m.niveis.filter(preenchido).length < 3) return false;
+  return preenchido(m.pior) && preenchido(m.melhor);
+}
+
+/* Avisos do texto dos objetivos */
+var VERBOS_ACAO = ["comprar","contratar","construir","criar","instalar","implantar","abrir","fechar","adquirir","montar","investir","terceirizar","oferecer","fazer","vender","alugar","demitir","trocar"];
+function pareceAlternativa(t){
+  var p = String(t || "").trim().toLowerCase().split(/\s+/)[0] || "";
+  return VERBOS_ACAO.indexOf(p) >= 0;
+}
+function pareceRestricao(t){
+  t = String(t || "").trim().toLowerCase();
+  return /^(não|nao|nunca|proibido|é proibido)\b/.test(t) || /\bno máximo\b|\bno mínimo\b|\baté r\$/.test(t);
+}
+
+/* =====================================================================
+   GUARDA AUTOMÁTICA (armazenamento local do navegador)
+   ===================================================================== */
+var timerGuarda = null;
+function alterou(){
+  clearTimeout(timerGuarda);
+  timerGuarda = setTimeout(guardarLocal, 300);
+  desenharMenu();
+}
+function guardarLocal(){
+  try { localStorage.setItem(CHAVE_LOCAL, JSON.stringify(estado)); mostrarAvisoLocal(true); }   // "estado" não contém o autor
+  catch(e){ mostrarAvisoLocal(false); }
+}
+var timerNotif = null;
+function notificar(msg){
+  var a = $("avisoLocal");
+  a.className = "aviso-local"; a.textContent = "✔ " + msg; a.style.fontWeight = "600";
+  clearTimeout(timerNotif);
+  timerNotif = setTimeout(function(){ a.style.fontWeight = ""; mostrarAvisoLocal(true); }, 4000);
+}
+function mostrarAvisoLocal(ok){
+  var a = $("avisoLocal");
+  if (ok){ a.className = "aviso-local"; a.innerHTML = "Seu trabalho é guardado automaticamente <strong>apenas neste navegador, neste computador</strong>. Nada é enviado pela internet. Para levar a outro computador ou ter uma cópia de segurança, use “Salvar arquivo”."; }
+  else { a.className = "aviso-local erro"; a.innerHTML = "<strong>Atenção:</strong> não foi possível guardar automaticamente (o navegador bloqueou). Use “Salvar arquivo” para não perder o trabalho."; }
+}
+function lerLocal(){
+  try { var t = localStorage.getItem(CHAVE_LOCAL); return t ? validar(JSON.parse(t)) : null; }
+  catch(e){ return null; }
+}
+
+/* =====================================================================
+   SITUAÇÃO DE CADA ETAPA (vazio / em andamento / completo)
+   ===================================================================== */
+function itensEtapa(id){
+  var it = [], c = estado.contexto;
+  if (id === "e1"){
+    it.push(["Tipo de situação (problema ou oportunidade de decisão)", c.tipo === "problema" || c.tipo === "oportunidade"]);
+    it.push(["A decisão, escrita de forma ampla (contexto de decisão)", preenchido(c.decisao)]);
+    it.push(["Quem decide (decisores)", preenchido(c.decisores)]);
+  }
+  if (id === "e2"){
+    it.push(["Pelo menos 3 valores anotados", valoresValidos().length >= 3]);
+    it.push(["Pelo menos 3 objetivos escritos", objetivosValidos().length >= 3]);
+  }
+  if (id === "e3"){
+    var obs = objetivosValidos();
+    if (!obs.length) it.push(["Objetivos escritos na etapa 2", false]);
+    it.push(["Pelo menos 1 objetivo fundamental", fins().length >= 1]);
+    obs.forEach(function(o){
+      if (!o.tipo) it.push([rotObj(o) + " “" + o.texto.trim() + "”: fim ou meio?", false]);
+      else if (o.tipo === "meio") it.push([rotObj(o) + " “" + o.texto.trim() + "”: ligado a um fim", fimDe(o).length >= 1]);
+    });
+  }
+  if (id === "e4"){
+    it.push(["Objetivo geral (o topo da hierarquia)", preenchido(estado.geral)]);
+    it.push(["Pelo menos 2 objetivos fundamentais na hierarquia", fins().length >= 2]);
+  }
+  if (id === "e5"){
+    var fl = folhas();
+    if (!fl.length) it.push(["Objetivos fundamentais definidos na etapa 3", false]);
+    fl.forEach(function(o){ it.push([rotObj(o) + ": medida (atributo) com tipo, pior e melhor nível", medidaOk(o)]); });
+  }
+  if (id === "e6"){
+    it.push(["Pelo menos 1 alternativa criada a partir dos valores", estado.alternativas.some(function(a){ return preenchido(a.nome) && a.origem !== "mesa"; })]);
+    it.push(["De 2 a " + MAX_ALT_FINAIS + " alternativas na lista final", altsFinais().length >= 2 && altsFinais().length <= MAX_ALT_FINAIS]);
+  }
+  if (id === "e7"){
+    var af = altsFinais(), fo = folhas();
+    if (af.length < 2) it.push(["Lista final de alternativas (etapa 6)", false]);
+    if (!fo.length) it.push(["Objetivos fundamentais (etapa 3)", false]);
+    af.forEach(function(a){ fo.forEach(function(o){ it.push(["“" + a.nome.trim() + "” em " + rotObj(o) + ": avaliação", cons(a.id, o.id).n > 0]); }); });
+  }
+  return it;
+}
+function situacao(id){
+  var it = itensEtapa(id); if (!it.length) return "vazio";
+  var n = it.filter(function(x){ return x[1]; }).length;
+  return n === 0 ? "vazio" : (n === it.length ? "completo" : "andamento");
+}
+
+/* =====================================================================
+   FERRAMENTAS DE DESENHO DA TELA
+   ===================================================================== */
+function $(id){ return document.getElementById(id); }
+function el(tag, attrs){
+  var e = document.createElement(tag);
+  if (attrs) Object.keys(attrs).forEach(function(k){
+    var v = attrs[k];
+    if (v === null || v === undefined || v === false) return;
+    if (k === "class") e.className = v; else if (k === "style") e.setAttribute("style", v);
+    else if (k.indexOf("on") === 0) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? "" : v);
+  });
+  var filhosEl = Array.prototype.slice.call(arguments, 2);
+  (function anexar(lista){
+    lista.forEach(function(f){
+      if (f === null || f === undefined || f === false) return;
+      if (Array.isArray(f)) anexar(f);
+      else e.appendChild(f.nodeType ? f : document.createTextNode(String(f)));
+    });
+  })(filhosEl);
+  return e;
+}
+function trocarFilhos(alvo, origem){ alvo.innerHTML = ""; Array.prototype.slice.call(origem.childNodes).forEach(function(n){ alvo.appendChild(n); }); }
+function saiba(titulo){ return el("details",{class:"saiba"}, el("summary",null,titulo || "Saiba mais"), el.apply(null, ["div", null].concat(Array.prototype.slice.call(arguments,1)))); }
+function pratica(){ return el.apply(null, ["details",{class:"saiba pratica"}, el("summary",null,"Como fazer, na prática"), el.apply(null, ["div", null].concat(Array.prototype.slice.call(arguments)))]); }
+function selo(texto){ return el("span",{class:"selo", style:"color:var(--primaria)", title:"Termo técnico do método"}, texto); }
+function bloco(n, titulo, pergunta, termo){
+  return el("div",{class:"bloco"}, el("span",{class:"num"}, String(n)), el("h3",null,titulo), termo ? selo(termo) : null,
+    pergunta ? el("p",{class:"guia", style:"margin-top:6px"}, pergunta) : null);
+}
+function caixaTexto(id, valor, placeholder, aoMudar, linhas){
+  var ta = el("textarea",{id:id, rows: linhas || 2, placeholder: placeholder || ""});
+  ta.value = valor || "";
+  function ajustar(){ if (!ta.scrollHeight) return; ta.style.height = "auto"; ta.style.height = (ta.scrollHeight + 2) + "px"; }
+  ta.addEventListener("input", function(){ aoMudar(ta.value); alterou(); ajustar(); });
+  setTimeout(ajustar, 0);
+  return ta;
+}
+function campo(id, valor, placeholder, aoMudar, attrs){
+  var a = {type:"text", id:id, placeholder: placeholder || ""};
+  if (attrs) Object.keys(attrs).forEach(function(k){ a[k] = attrs[k]; });
+  var i = el("input", a); i.value = valor || "";
+  i.addEventListener("input", function(){ aoMudar(i.value); alterou(); });
+  return i;
+}
+/* Campo de "acrescentar": um texto e um botão (Enter também acrescenta) */
+function campoAdd(id, placeholder, rotuloBotao, attrsBotao, aoAdd){
+  var i = el("input",{type:"text", id:id, placeholder:placeholder || ""});
+  function add(){ var t = i.value.trim(); if (!t) { i.focus(); return; } aoAdd(t); }
+  i.addEventListener("keydown", function(ev){ if (ev.key === "Enter"){ ev.preventDefault(); add(); } });
+  var ab = {class:"primario", onclick:add}; Object.keys(attrsBotao || {}).forEach(function(k){ ab[k] = attrsBotao[k]; });
+  return el("div",{class:"linha-add"}, i, el("button", ab, rotuloBotao));
+}
+function redesenharMantendo(){ var y = window.pageYOffset; desenharPagina(); window.scrollTo(0, y); }
+function focar(id){ var e = $(id); if (e) e.focus(); }
+
+/* =====================================================================
+   CAIXAS DE DIÁLOGO (substituem as janelinhas do navegador)
+   ===================================================================== */
+function perguntar(msg, op){
+  op = op || {};
+  return new Promise(function(resolver){
+    var m = $("modal"), bOk = $("modalOk"), bCan = $("modalCancelar");
+    $("modalMsg").textContent = msg;
+    bOk.textContent = op.ok || "OK";
+    bCan.hidden = !!op.soAviso; bCan.textContent = op.cancelar || "Cancelar";
+    bOk.style.background = op.perigo ? "var(--perigo)" : "";
+    bOk.style.borderColor = op.perigo ? "var(--perigo)" : "";
+    m.hidden = false;
+    try { bOk.focus(); } catch(e){}
+    function fechar(v){ m.hidden = true; bOk.onclick = bCan.onclick = null; document.removeEventListener("keydown", teclas, true); resolver(v); }
+    function teclas(ev){ if (ev.key === "Escape"){ ev.preventDefault(); fechar(false); } else if (ev.key === "Enter"){ ev.preventDefault(); fechar(true); } }
+    bOk.onclick = function(){ fechar(true); };
+    bCan.onclick = function(){ fechar(false); };
+    document.addEventListener("keydown", teclas, true);
+  });
+}
+function avisar(msg){ return perguntar(msg, {soAviso:true}); }
+
+/* =====================================================================
+   MENU E NAVEGAÇÃO (abas livres: nenhuma etapa fica bloqueada)
+   ===================================================================== */
+function desenharMenu(){
+  var m = $("menu"); m.innerHTML = "";
+  m.appendChild(el("button",{class: pagina === "inicio" ? "ativo" : "", "data-pagina":"inicio", onclick:function(){ irPara("inicio"); }}, "Início: como usar"));
+  m.appendChild(el("div",{class:"grupo-nav"},"Etapas do VFT"));
+  ETAPAS.forEach(function(et){
+    var b = situacao(et.id);
+    m.appendChild(el("button",{class: pagina === et.id ? "ativo" : "", "data-pagina":et.id, onclick:function(){ irPara(et.id); }},
+      el("span",{class:"bola " + b, title:{vazio:"vazio",andamento:"em andamento",completo:"preenchido"}[b]}), et.n + ". " + et.curto));
+  });
+  m.appendChild(el("div",{class:"grupo-nav"},"Resultado"));
+  m.appendChild(el("button",{class: pagina === "relatorio" ? "ativo" : "", "data-pagina":"relatorio", onclick:function(){ irPara("relatorio"); }}, "Relatório (PDF e Word)"));
+  m.appendChild(el("button",{class: pagina === "glossario" ? "ativo" : "", "data-pagina":"glossario", onclick:function(){ irPara("glossario"); }}, "Glossário"));
+}
+function irPara(p){ pagina = p; desenharMenu(); desenharPagina(); window.scrollTo(0,0); }
+var ORDEM = ["inicio","e1","e2","e3","e4","e5","e6","e7","relatorio"];
+function nomePagina(id){
+  if (id === "inicio") return "Início";
+  if (id === "relatorio") return "Relatório";
+  return "Etapa " + etapaPorId(id).n;
+}
+function navegacaoEtapas(atual){
+  var i = ORDEM.indexOf(atual); if (i < 0) return el("span");
+  var ant = ORDEM[i-1], prox = ORDEM[i+1];
+  return el("div",{class:"passos nao-imprimir"},
+    ant ? el("button",{onclick:function(){ irPara(ant); }}, "← " + nomePagina(ant)) : el("span"),
+    prox ? el("button",{class:"primario", onclick:function(){ irPara(prox); }}, "Próximo: " + nomePagina(prox) + " →") : el("span"));
+}
+var PAGINAS = {};
+function desenharPagina(){
+  var c = $("conteudo"); c.innerHTML = "";
+  if (pagina === "inicio") paginaInicio(c);
+  else if (PAGINAS[pagina]) PAGINAS[pagina](c);
+  else if (pagina === "relatorio") paginaRelatorio(c);
+  else if (pagina === "glossario") c.appendChild(cartaoGlossario());
+  if (pagina === "relatorio") c.insertBefore(navegacaoEtapas(pagina), $("relatorio"));
+  else if (pagina !== "inicio" && pagina !== "glossario") c.appendChild(navegacaoEtapas(pagina));
+  document.title = (estado.estudo.titulo ? estado.estudo.titulo + " | " : "") + "Guia VFT";
+}
+function cabecalhoEtapa(id){
+  var et = etapaPorId(id);
+  return [el("h2",null,"Etapa " + et.n + ": " + et.curto, el("span",{class:"nomeTec"}, et.tec)),
+          el("p",{class:"guia"},"“" + et.guia + "”"),
+          blocoExplica(id)];
+}
+function cartaoEtapa(id){ return el.apply(null, ["section",{class:"cartao", id:"cartao_" + id}].concat(cabecalhoEtapa(id))); }
+function semDados(c, msg, destino, rotuloBotao){
+  c.appendChild(el("div",{class:"avisos", id:"semDados"}, msg,
+    destino ? el("div",{class:"acoes"}, el("button",{class:"primario", onclick:function(){ irPara(destino); }}, rotuloBotao)) : null));
+}
+
+/* =====================================================================
+   AUTORIA E REFERÊNCIAS
+   ===================================================================== */
+function busca(t){ return "https://scholar.google.com/scholar?q=" + encodeURIComponent(t); }
+var REFS = {
+  keeney1992:{abnt:["KEENEY, R. L. ", el, "Value-focused thinking: a path to creative decisionmaking", ". Cambridge, MA: Harvard University Press, 1992."],
+    busca:"Keeney 1992 Value-focused thinking a path to creative decisionmaking"},
+  kr1976:{abnt:["KEENEY, R. L.; RAIFFA, H. ", el, "Decisions with multiple objectives: preferences and value tradeoffs", ". New York: Wiley, 1976."],
+    busca:"Keeney Raiffa 1976 Decisions with multiple objectives preferences and value tradeoffs"},
+  keeney1994:{abnt:["KEENEY, R. L. Creativity in decision making with value-focused thinking. ", el, "Sloan Management Review", ", v. 35, n. 4, p. 33-41, 1994."],
+    busca:"Keeney 1994 Creativity in decision making with value-focused thinking Sloan Management Review"},
+  keeney1996:{abnt:["KEENEY, R. L. Value-focused thinking: identifying decision opportunities and creating alternatives. ", el, "European Journal of Operational Research", ", v. 92, n. 3, p. 537-549, 1996."],
+    doi:"10.1016/0377-2217(96)00004-5"},
+  kg2005:{abnt:["KEENEY, R. L.; GREGORY, R. S. Selecting attributes to measure the achievement of objectives. ", el, "Operations Research", ", v. 53, n. 1, p. 1-11, 2005."],
+    doi:"10.1287/opre.1040.0158"},
+  bck2008:{abnt:["BOND, S. D.; CARLSON, K. A.; KEENEY, R. L. Generating objectives: can decision makers articulate what they want? ", el, "Management Science", ", v. 54, n. 1, p. 56-70, 2008."],
+    doi:"10.1287/mnsc.1070.0754"}
+};
+var ORDEM_REFS = ["bck2008","keeney1992","keeney1994","keeney1996","kg2005","kr1976"];
+function refABNT(id){
+  var r = REFS[id], partes = [];
+  r.abnt.forEach(function(x, i){ if (x === el) return; partes.push(r.abnt[i-1] === el ? el("em",null,x) : x); });
+  var link = r.doi ? el("a",{href:"https://doi.org/" + r.doi, target:"_blank", rel:"noopener noreferrer"}, "DOI: " + r.doi)
+                   : el("a",{href:busca(r.busca), target:"_blank", rel:"noopener noreferrer"}, "buscar no Google Acadêmico");
+  return el("span",{class:"ref"}, partes, " ", link, ".");
+}
+function faixaAutoria(){
+  return el("div",{class:"faixa", id:"faixaAutoria"},
+    "Método proposto por ", el("strong",null,"Ralph L. Keeney"), " no livro ", el("em",null,"Value-focused thinking: a path to creative decisionmaking"),
+    " (1992), a partir da teoria da decisão com múltiplos objetivos de Keeney e Raiffa (1976).");
+}
+function conteudoAutores(){
+  return el("div",null,
+    el("p",{class:"dica"},"Os links só abrem quando você clica. A ferramenta não faz nenhuma conexão sozinha."),
+    el("div",{class:"artigo", id:"livroBase"},
+      el("span",{class:"tag"},"LIVRO DE REFERÊNCIA (BASE)"),
+      el("p",{style:"margin:4px 0"}, refABNT("keeney1992")),
+      el("p",{class:"dica", style:"margin:4px 0 0"},"Apresenta o método inteiro: identificar valores, separar fins e meios, hierarquia e rede de objetivos, atributos, criar alternativas e oportunidades de decisão. É o texto-base de todas as etapas desta ferramenta.")),
+    el("ul",{class:"refs"},
+      el("li",null, el("strong",null,"Base teórica: "), refABNT("kr1976"),
+        el("div",{class:"dica"},"A teoria da decisão com vários objetivos de onde o VFT parte.")),
+      el("li",null, el("strong",null,"Artigo-síntese: "), refABNT("keeney1996"),
+        el("div",{class:"dica"},"Resume o método e mostra como achar oportunidades de decisão e criar alternativas. Boa leitura para começar.")),
+      el("li",null, el("strong",null,"Para gestores: "), refABNT("keeney1994"),
+        el("div",{class:"dica"},"Versão curta e prática das ideias do livro.")),
+      el("li",null, el("strong",null,"Atributos: "), refABNT("kg2005"),
+        el("div",{class:"dica"},"Os tipos de medida (natural, construída e indireta) e as propriedades de uma boa medida. Base da etapa 5.")),
+      el("li",null, el("strong",null,"Por que é preciso guiar: "), refABNT("bck2008"),
+        el("div",{class:"dica"},"Mostra que, sem ajuda, as pessoas esquecem boa parte dos próprios objetivos. Base da etapa 2."))));
+}
+
+/* Figura: pensar a partir das alternativas x pensar a partir dos valores */
+function figVftSVG(){
+  function caixa(x, y, w, txt, cor, sub){
+    var s = '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="46" rx="9" fill="' + cor + '"/>';
+    s += '<text x="' + (x + w / 2) + '" y="' + (y + (sub ? 20 : 28)) + '" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">' + txt + '</text>';
+    if (sub) s += '<text x="' + (x + w / 2) + '" y="' + (y + 36) + '" text-anchor="middle" font-size="10" fill="#fff">' + sub + '</text>';
+    return s;
+  }
+  function seta(x1, x2, y){ return '<line x1="' + x1 + '" y1="' + y + '" x2="' + x2 + '" y2="' + y + '" stroke="#6b7280" stroke-width="2" marker-end="url(#setaV)"/>'; }
+  var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 250" width="560" role="img" aria-label="Pensar a partir das alternativas e pensar a partir dos valores" font-family="Arial, sans-serif">';
+  s += '<defs><marker id="setaV" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>';
+  s += '<rect x="0" y="0" width="560" height="250" fill="#fff"/>';
+  s += '<text x="10" y="22" font-size="13" font-weight="bold" fill="#6b7280">Como costumamos decidir (focado em alternativas)</text>';
+  s += caixa(10, 34, 150, "Alternativas", "#9ca3af", "as que já estão na mesa") + seta(162, 198, 57) + caixa(200, 34, 150, "Valores", "#9ca3af", "lembrados depois") + seta(352, 388, 57) + caixa(390, 34, 160, "Escolha", "#9ca3af", "a menos ruim");
+  s += '<text x="10" y="128" font-size="13" font-weight="bold" fill="#0f5e55">Pensamento focado em valores (Keeney, 1992)</text>';
+  s += caixa(10, 140, 150, "Valores", "#0f5e55", "o que importa, primeiro") + seta(162, 198, 163) + caixa(200, 140, 150, "Alternativas", "#0f766e", "criadas a partir dos valores") + seta(352, 388, 163) + caixa(390, 140, 160, "Escolha", "#15803d", "entre opções melhores");
+  s += '<path d="M85,188 Q85,232 260,232" fill="none" stroke="#0f5e55" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#setaV)"/>';
+  s += '<text x="266" y="236" font-size="11" fill="#0f5e55">e também: novas oportunidades de decisão</text>';
+  s += '</svg>';
+  return s;
+}
+function figVftEl(){ var d = el("div",{class:"mapa fig-vft", id:"figVft"}); d.innerHTML = figVftSVG(); return d; }
+
+/* =====================================================================
+   PÁGINA: INÍCIO (enxuta: o resto fica fechado)
+   ===================================================================== */
+function estudoVazio(){
+  var c = estado.contexto;
+  return !preenchido(estado.estudo.titulo) && !preenchido(estado.estudo.instituicao) && !preenchido(autor) &&
+    !c.tipo && !preenchido(c.decisao) && !preenchido(c.inicial) && !preenchido(c.decisores) && !preenchido(c.afetados) &&
+    !estado.estrategicos.length && !estado.valores.length && !estado.objetivos.length && !preenchido(estado.geral) &&
+    !estado.alternativas.length && !estado.oportunidades.length && !preenchido(estado.conclusao);
+}
+function carregarExemplo(){
+  confirmaTroca("Carregar o exemplo fictício da Faculdade Serra Azul?").then(function(ok){
+    if (!ok) return; estado = exemplo(); autor = ""; guardarLocal(); irPara("e1");
+    notificar("Exemplo fictício carregado. Percorra as etapas 1 a 7 pelo menu à esquerda.");
+  });
+}
+function paginaInicio(c){
+  var tit = el("input",{type:"text", id:"f_titulo", placeholder:"Ex.: Evasão no curso de Engenharia de Produção"});
+  tit.value = estado.estudo.titulo;
+  tit.addEventListener("input", function(){ estado.estudo.titulo = tit.value; alterou(); });
+  var vazio = estudoVazio();
+  function recolhido(titulo, id){
+    var filhosR = Array.prototype.slice.call(arguments, 2);
+    return el("section",{class:"cartao inicio-extra", id:id},
+      el("details",{class:"recolhe"}, el("summary",null,titulo), el.apply(null, ["div",{class:"recolhe-corpo"}].concat(filhosR))));
+  }
+  c.appendChild(el("section",{class:"cartao", id:"cartaoComecar"},
+    el("h2",null,"Bem-vindo ao Guia VFT"),
+    el("p",null,"Um passo a passo para aplicar o Pensamento Focado em Valores, método de ", el("strong",null,"Ralph Keeney"), "."),
+    el("label",{class:"rotulo",for:"f_titulo"},"Título do estudo", el("span",{class:"pergunta"},"Um nome curto para o estudo. Aparece no relatório.")),
+    tit,
+    el("div",{style:"margin-top:14px"}, el("button",{class:"primario grande", id:"btnEmBranco", onclick:function(){ irPara("e1"); }},
+      vazio ? "Começar pela etapa 1 →" : "Continuar pela etapa 1 →")),
+    el("p",{class:"dica", id:"avisoCiclo", style:"margin:12px 0 0"},"Volte a qualquer etapa quando o grupo descobrir algo novo. Isso faz parte do método.")));
+  c.appendChild(recolhido("O que é o VFT?", "sobreVFT",
+    faixaAutoria(),
+    el("p",null,"O ", el("strong",null,"Pensamento Focado em Valores"), " (em inglês, ", el("em",null,"Value-Focused Thinking"), ", VFT) é um método para ",
+      el("strong",null,"pensar primeiro no que importa e só depois nas alternativas"), "."),
+    el("p",null,"Normalmente fazemos o contrário: olhamos as alternativas que já estão na mesa e escolhemos a menos ruim. Keeney chama isso de pensamento focado em alternativas. No VFT, o grupo primeiro descobre e organiza os próprios valores. Depois, a partir deles, ", el("strong",null,"cria alternativas melhores"), " e enxerga ", el("strong",null,"oportunidades de decisão"), " que ninguém tinha percebido."),
+    figVftEl(),
+    el("h3",null,"As 7 etapas"),
+    el("ol",null, ETAPAS.map(function(et){ return el("li",null, el("strong",null, et.curto + " "), "(" + et.tec + "). “" + et.guia + "”"); })),
+    el("div",{class:"explica"},
+      el("p",null, el("strong",null,"A ideia central, em uma frase: "), "os valores são o que realmente importa numa decisão; as alternativas são só os meios de alcançá-los. Por isso, os valores vêm primeiro."))));
+  c.appendChild(recolhido("Como usar", "comoUsar",
+    el("ol",null,
+      el("li",null,"As 7 etapas ficam no menu à esquerda e ", el("strong",null,"podem ser abertas a qualquer momento"), ". A bolinha mostra a situação: ", el("strong",null,"cinza"), " = vazio, ", el("strong",null,"amarela"), " = em andamento, ", el("strong",null,"verde"), " = preenchido. É só informação: nada fica bloqueado."),
+      el("li",null,"Para aprender antes, clique em ", el("strong",null,"Carregar exemplo"), " no alto da página: abre um estudo fictício já preenchido (a evasão no curso de Engenharia de Produção da Faculdade Serra Azul)."),
+      el("li",null,"Em cada etapa, a caixa “O que é esta etapa?” resume a etapa. Abra “Explicação mais detalhada” para saber mais."),
+      el("li",null,"Cada etapa tem passos numerados. Em cada passo, abra “Como fazer, na prática” para ver um exemplo e “Saiba mais” para ver a explicação técnica e o erro mais comum."),
+      el("li",null,"Os termos técnicos aparecem num selo ao lado de cada passo. O significado de todos está no ", el("strong",null,"Glossário"), " (botão “?” no alto)."),
+      el("li",null,"A ferramenta desenha sozinha a hierarquia de objetivos e a rede meios-fins, e monta a tabela de consequências."),
+      el("li",null,"Seu trabalho é guardado sozinho neste navegador. Use ", el("strong",null,"Salvar arquivo"), " para ter uma cópia de segurança ou levar a outro computador."),
+      el("li",null,"Ao final, vá em ", el("strong",null,"Relatório"), " e clique em ", el("strong",null,"Imprimir / Salvar em PDF"), " ou em ", el("strong",null,"Baixar em Word (.docx)"), ".")),
+    el("p",{class:"dica"},"Privacidade: indique decisores e afetados sempre por papel ou setor (“Coordenação do curso”), nunca pelo nome de pessoas.")));
+  c.appendChild(recolhido("Autores e textos originais do método", "cartaoAutores", conteudoAutores()));
+  c.appendChild(recolhido("Glossário", "glossarioInicio",
+    el("dl",{class:"glossario"}, GLOSSARIO.map(function(x){ return [el("dt",null,x[0]), el("dd",null,x[1])]; }))));
+}
+
+/* =====================================================================
+   "O QUE É ESTA ETAPA?" E EXPLICAÇÃO MAIS DETALHADA DE CADA ETAPA
+   (a explicação detalhada fica fechada e abre com um clique)
+   ===================================================================== */
+var BREVE = {
+  e1:"O grupo diz qual decisão vai tomar, de forma ampla, quem decide e quem é afetado.",
+  e2:"O grupo anota tudo o que importa na situação, com a ajuda de dez perguntas, e transforma cada valor num objetivo.",
+  e3:"Para cada objetivo, o grupo pergunta “por que isso é importante?” e separa os fins (o que importa por si só) dos meios (o que ajuda a alcançar os fins).",
+  e4:"A ferramenta organiza os fins numa hierarquia e desenha a rede que mostra como os meios ajudam a alcançar os fins.",
+  e5:"Para cada objetivo fundamental, o grupo escolhe uma medida que mostra o quanto ele foi alcançado.",
+  e6:"O grupo cria alternativas a partir de cada objetivo, combina as melhores ideias e anota as novas oportunidades de decisão.",
+  e7:"O grupo avalia, em palavras, como cada alternativa se sai em cada objetivo fundamental e pensa em como melhorá-las."
+};
+var DETALHE = {
+  e1:[
+    ["Para que serve", "Deixar claro o que está sendo decidido, por quem e com que alcance. Keeney chama isso de contexto de decisão: ele define quais alternativas cabem na discussão e quais objetivos importam."],
+    ["Como fazer", "Diga se a situação é um problema (algo aconteceu e é preciso reagir) ou uma oportunidade (o grupo quer melhorar algo por iniciativa própria). Escreva como a decisão chegou ao grupo e depois tente escrevê-la de forma mais ampla. Por fim, liste quem decide, quem é afetado e, se houver, os grandes objetivos da organização."],
+    ["Problema ou oportunidade de decisão", "Keeney diferencia o problema de decisão, que chega de fora e pede uma reação, da oportunidade de decisão, que o próprio grupo cria porque os seus valores pedem. Os objetivos estratégicos da organização são o pano de fundo das duas: na etapa 6, eles ajudam a enxergar novas oportunidades."],
+    ["Cuidado", "O erro mais comum é definir o contexto estreito demais (“qual ônibus comprar?”), o que fecha a porta para alternativas melhores (“como melhorar o transporte dos estudantes?”). O erro oposto é deixá-lo largo demais, sem dono nem prazo."]
+  ],
+  e2:[
+    ["Para que serve", "Descobrir tudo o que importa para o grupo nesta decisão. Os valores são a base de todas as etapas seguintes: o que não for lembrado aqui não será usado para criar nem para avaliar alternativas."],
+    ["Como fazer", "Primeiro, anote livremente tudo o que vier à cabeça, sem julgar. Depois, passe pelas dez perguntas de Keeney: cada uma olha a situação por um ângulo diferente e costuma fazer aparecer valores esquecidos. Por fim, transforme cada valor num objetivo, no formato “verbo + o quê” (“evasão” vira “reduzir a evasão”)."],
+    ["As dez perguntas", "Keeney (1992) propõe dez formas de fazer os valores aparecerem: lista de desejos, alternativas, problemas e falhas, consequências, metas e limites, outros pontos de vista, objetivos estratégicos, objetivos genéricos, organizar os objetivos e medir os objetivos. Não é preciso usar todas, mas quanto mais perguntas, mais completa fica a lista."],
+    ["Cuidado", "O erro mais comum é parar cedo demais. Em pesquisas com o próprio Keeney, as pessoas, sozinhas, esqueceram quase metade dos objetivos que depois reconheceram como importantes (Bond, Carlson e Keeney, 2008). Outro erro é escrever uma alternativa (“contratar monitores”) no lugar de um objetivo."]
+  ],
+  e3:[
+    ["Para que serve", "Separar o que o grupo quer de verdade (os objetivos fundamentais) do que é só um caminho para chegar lá (os objetivos meios). As alternativas serão avaliadas pelos fins; os meios servem para criar alternativas."],
+    ["Como fazer", "Para cada objetivo, pergunte: “Por que isso é importante?”. Se a resposta for “porque ajuda a alcançar outro objetivo”, ele é um meio: indique qual fim ele ajuda. Se a resposta for “porque importa por si só”, ele é um fim. Para os fins, pergunte também “Como alcançar isso?”: as respostas viram novos meios."],
+    ["O teste do por quê", "Keeney chama essa pergunta de teste do por quê (em inglês, WITI test, de “Why Is That Important?”). Perguntar “por quê?” sobe de um meio para um fim; perguntar “como?” desce de um fim para os meios. Quando a resposta ao “por quê?” é “porque sim, isso importa”, chegou-se a um objetivo fundamental."],
+    ["Cuidado", "O erro mais comum é tratar um meio como fim (por exemplo, “aumentar o número de monitorias” no lugar de “aumentar o aprendizado”). Com isso, as alternativas passam a ser avaliadas pelo que elas fazem, e não pelo que elas causam."]
+  ],
+  e4:[
+    ["Para que serve", "Organizar os objetivos em duas figuras diferentes. A hierarquia mostra o que o grupo quer, do geral para o detalhe. A rede meios-fins mostra como os meios ajudam a alcançar os fins, e é a melhor fonte de ideias para criar alternativas."],
+    ["Como fazer", "Escreva o objetivo geral (o topo). Para cada objetivo fundamental, indique se ele detalha outro (“o que você quer dizer com isso?”) ou se fica logo abaixo do objetivo geral. A ferramenta desenha a hierarquia e a rede. Por fim, confira a lista de propriedades de um bom conjunto de objetivos."],
+    ["Hierarquia e rede são diferentes", "Na hierarquia só entram fins: cada nível detalha o de cima e responde “o que você quer dizer com isso?”. Na rede, as setas respondem “como alcançar isso?” e podem se cruzar, porque um meio pode ajudar vários fins. Keeney lista nove propriedades de um bom conjunto de objetivos fundamentais: essencial, controlável, completo, mensurável, operacional, decomponível, sem repetição, conciso e compreensível."],
+    ["Cuidado", "O erro mais comum é misturar meios dentro da hierarquia de fins, ou contar o mesmo valor duas vezes (“reduzir custo” e “reduzir gasto com combustível” como fins separados). A repetição faz um valor pesar mais do que deveria na avaliação."]
+  ],
+  e5:[
+    ["Para que serve", "Dizer, para cada objetivo fundamental, como saber se ele está sendo alcançado. A medida (atributo) torna o objetivo preciso e permite comparar as alternativas com clareza."],
+    ["Como fazer", "Para cada objetivo fundamental da ponta da hierarquia, dê um nome à medida e a unidade. Escolha o tipo (natural, construída ou indireta). Se for construída, descreva cada nível. Depois diga qual é o pior e o melhor nível plausível e se “mais” ou “menos” é melhor."],
+    ["Três tipos de medida", "Keeney e Gregory (2005) separam as medidas em três tipos. Natural: já existe e todos entendem do mesmo jeito (reais, porcentagem). Construída: uma escala criada para o estudo, com cada nível descrito em palavras. Indireta (proxy): mede algo ligado ao objetivo, quando ele não pode ser medido direto. Uma boa medida é clara, abrangente, direta, operacional e compreensível."],
+    ["Cuidado", "O erro mais comum é escolher a medida pelo que é fácil de contar, e não pelo que mostra o objetivo. Outro é usar uma medida indireta sem dizer que é indireta: quem lê o relatório pensa que o objetivo foi medido direto."]
+  ],
+  e6:[
+    ["Para que serve", "Criar alternativas melhores do que as que estavam na mesa no começo. No VFT, as alternativas vêm dos valores: cada objetivo é uma pista do que poderia ser feito."],
+    ["Como fazer", "Anote as alternativas que já estavam na mesa. Depois, para cada objetivo, pergunte: “O que faríamos se só este objetivo importasse?”. Para cada meio, pergunte: “Como alcançar este meio?”. Junte ideias boas em objetivos diferentes numa alternativa nova. Escolha de 2 a 7 alternativas para a etapa 7 e anote as oportunidades de decisão que surgirem."],
+    ["Oportunidades de decisão", "Olhar para os valores e para os objetivos estratégicos costuma revelar decisões que ninguém estava tomando. Keeney chama isso de oportunidade de decisão: em vez de esperar um problema, o grupo escolhe agir. Essas oportunidades ficam registradas à parte, num capítulo próprio do relatório."],
+    ["Cuidado", "O erro mais comum é ficar só com as alternativas que já estavam na mesa no começo, ou descartar ideias cedo demais, antes de ver como se saem. Ideias simples, quando combinadas, podem virar a melhor alternativa."]
+  ],
+  e7:[
+    ["Para que serve", "Ver, numa tabela, onde cada alternativa é forte e onde é fraca. A tabela de consequências serve para escolher, mas também para melhorar as alternativas e, às vezes, criar uma nova."],
+    ["Como fazer", "Para cada alternativa e cada objetivo fundamental, escreva a consequência esperada na medida da etapa 5 (um número, um nível ou uma frase curta) e dê uma avaliação em palavras, de muito ruim a muito bom. Depois, para cada alternativa, pense no que a tornaria melhor nos pontos fracos e registre o que o grupo aprendeu."],
+    ["Uma tabela para pensar", "Nesta versão a avaliação é em palavras, sem pesos e sem soma, como apoio à conversa do grupo. O foco do VFT é pensar os valores e criar alternativas; a avaliação com números (funções de valor e pesos) é um passo à parte, descrito por Keeney e Raiffa (1976)."],
+    ["Cuidado", "O erro mais comum é somar avaliações de objetivos diferentes como se valessem o mesmo. Outro é avaliar as alternativas pelos objetivos meios: eles só importam porque levam aos fins, e contar os dois é contar a mesma coisa duas vezes."]
+  ]
+};
+function blocoExplica(id){
+  return el("div",{class:"explica"},
+    el("p",null, el("strong",null,"O que é esta etapa? "), BREVE[id]),
+    el("details",{class:"saiba explica-mais", id:"mais_" + id}, el("summary",null,"Explicação mais detalhada"),
+      el("div",null, DETALHE[id].map(function(x){ return el("p",null, el("strong",null, x[0] + ": "), x[1]); }))));
+}
+
+/* =====================================================================
+   APAGAR COISAS USADAS EM OUTRAS ETAPAS: sempre avisa e pede confirmação
+   ===================================================================== */
+function confirmarApagar(nome, efeitos, temConteudo){
+  if (!efeitos.length && !temConteudo) return Promise.resolve(true);
+  return perguntar("Apagar " + nome + "?" + (efeitos.length ? "\n\nIsso também afeta:\n• " + efeitos.join(";\n• ") + "." : ""), {ok:"Apagar", perigo:true});
+}
+function efeitosObjetivo(o){
+  var ef = [];
+  var f = estado.objetivos.filter(function(x){ return x.pai === o.id && preenchido(x.texto); }).length;
+  if (f) ef.push(f + " objetivo(s) que o detalham na hierarquia, que sobem um nível (etapa 4)");
+  var m = estado.objetivos.filter(function(x){ return x.ajuda.indexOf(o.id) >= 0 && preenchido(x.texto); }).length;
+  if (m) ef.push(m + " objetivo(s) meio(s) ligados a ele, que perdem essa ligação (etapas 3 e 4)");
+  if (preenchido(o.medida.nome)) ef.push("a medida dele (etapa 5)");
+  var al = estado.alternativas.filter(function(a){ return a.de === o.id && preenchido(a.nome); }).length;
+  if (al) ef.push(al + " alternativa(s) criada(s) a partir dele, que continuam na lista, sem o objetivo de origem (etapa 6)");
+  var cq = Object.keys(estado.consequencias).filter(function(k){ var c = estado.consequencias[k]; return k.split("|")[1] === o.id && (c.n || preenchido(c.t)); }).length;
+  if (cq) ef.push(cq + " avaliação(ões) na tabela de consequências (etapa 7)");
+  return ef;
+}
+function removerObjetivo(o){
+  confirmarApagar("o objetivo “" + textoObj(o) + "”", efeitosObjetivo(o), preenchido(o.texto)).then(function(ok){
+    if (!ok) return;
+    estado.objetivos.forEach(function(x){
+      if (x.pai === o.id) x.pai = o.pai;
+      x.ajuda = x.ajuda.filter(function(id){ return id !== o.id; });
+    });
+    estado.alternativas.forEach(function(a){ if (a.de === o.id) a.de = ""; });
+    Object.keys(estado.consequencias).forEach(function(k){ if (k.split("|")[1] === o.id) delete estado.consequencias[k]; });
+    estado.objetivos.splice(estado.objetivos.indexOf(o), 1);
+    alterou(); redesenharMantendo();
+  });
+}
+function efeitosAlternativa(a){
+  var ef = [];
+  var cq = Object.keys(estado.consequencias).filter(function(k){ var c = estado.consequencias[k]; return k.split("|")[0] === a.id && (c.n || preenchido(c.t)); }).length;
+  if (cq) ef.push(cq + " avaliação(ões) na tabela de consequências (etapa 7)");
+  if (preenchido(estado.melhorar[a.id])) ef.push("a anotação de como melhorá-la (etapa 7)");
+  var cb = estado.alternativas.filter(function(x){ return x.partes.indexOf(a.id) >= 0 && preenchido(x.nome); }).length;
+  if (cb) ef.push(cb + " alternativa(s) combinada(s) a partir dela, que continuam na lista");
+  return ef;
+}
+function removerAlternativa(a){
+  confirmarApagar("a alternativa “" + (a.nome || "").trim() + "”", efeitosAlternativa(a), preenchido(a.nome)).then(function(ok){
+    if (!ok) return;
+    Object.keys(estado.consequencias).forEach(function(k){ if (k.split("|")[0] === a.id) delete estado.consequencias[k]; });
+    delete estado.melhorar[a.id];
+    estado.alternativas.forEach(function(x){ x.partes = x.partes.filter(function(id){ return id !== a.id; }); });
+    estado.alternativas.splice(estado.alternativas.indexOf(a), 1);
+    alterou(); redesenharMantendo();
+  });
+}
+function nomeAlt(a){ return a ? (preenchido(a.nome) ? a.nome.trim() : "(alternativa sem nome)") : "(alternativa apagada)"; }
+
+/* =====================================================================
+   ETAPA 1: Qual é a decisão? (Contexto de decisão)
+   ===================================================================== */
+PAGINAS.e1 = function(c){
+  var cart = cartaoEtapa("e1"), ctx = estado.contexto;
+  c.appendChild(cart);
+
+  var b1 = bloco(1, "Que tipo de situação é esta?", "Algo aconteceu e o grupo precisa reagir, ou o grupo quer melhorar algo por iniciativa própria?", "problema ou oportunidade de decisão");
+  var tipos = el("div",{class:"tipos tipos2"});
+  [["problema","Um problema de decisão","Algo aconteceu e precisamos reagir."],["oportunidade","Uma oportunidade de decisão","Queremos melhorar algo por iniciativa própria."]].forEach(function(t){
+    tipos.appendChild(el("button",{id:"c_tipo_" + t[0], "aria-pressed": ctx.tipo === t[0] ? "true" : "false", onclick:function(){
+      ctx.tipo = ctx.tipo === t[0] ? "" : t[0]; alterou(); redesenharMantendo();
+    }}, el("b",null,t[1]), el("small",null,t[2])));
+  });
+  b1.appendChild(tipos);
+  b1.appendChild(pratica(el("p",null,"Na Faculdade Serra Azul (fictícia), a evasão alta no curso de Engenharia de Produção chegou como um problema: a coordenação precisava reagir. Se a coordenação tivesse decidido, por conta própria, repensar o primeiro ano do curso, seria uma oportunidade.")));
+  b1.appendChild(saiba(null,
+    el("p",null,"Keeney diferencia o problema de decisão, que chega de fora (uma reclamação, uma crise, uma ordem), da oportunidade de decisão, que o grupo cria porque os seus valores pedem. Quem só reage a problemas deixa passar muitas oportunidades."),
+    el("p",null, el("strong",null,"Erro comum: "), "achar que só há decisão quando há um problema. Na etapa 6, os valores vão ajudar a enxergar oportunidades.")));
+
+  var b2 = bloco(2, "O que vamos decidir?", "Escreva como a decisão chegou ao grupo. Depois, tente escrevê-la de forma mais ampla.", "contexto de decisão");
+  b2.appendChild(el("label",{class:"rotulo", for:"c_inicial"},"Como a decisão chegou até o grupo?", el("span",{class:"pergunta"},"Do jeito que ela foi colocada no começo. Opcional.")));
+  b2.appendChild(caixaTexto("c_inicial", ctx.inicial, "Ex.: Contratar mais monitores para as disciplinas do primeiro ano?", function(v){ ctx.inicial = v; }));
+  b2.appendChild(el("label",{class:"rotulo", for:"c_decisao"},"Dá para pensar mais largo? Escreva a decisão de forma mais ampla", el("span",{class:"pergunta"},"Uma pergunta aberta, que caiba mais de uma alternativa. Em vez de “qual ônibus comprar?”, “como melhorar o transporte dos estudantes?”.")));
+  b2.appendChild(caixaTexto("c_decisao", ctx.decisao, "Ex.: Como ajudar mais estudantes a concluir o curso com boa formação?", function(v){ ctx.decisao = v; }));
+  b2.appendChild(pratica(el("p",null,"Na Serra Azul, a pergunta chegou como “contratar mais monitores?”. O grupo a alargou para “como ajudar mais estudantes a concluir o curso com boa formação?”. Com isso, entraram na conversa alternativas como tutoria, horários noturnos e projetos com empresas.")));
+  b2.appendChild(saiba(null,
+    el("p",null,"O contexto de decisão define quais alternativas cabem na discussão. Keeney recomenda conferir se ele não está estreito demais: pergunte por que a decisão está sendo tomada, e a resposta costuma ser um contexto mais amplo."),
+    el("p",null, el("strong",null,"Erro comum: "), "aceitar a pergunta como ela chegou. Um contexto estreito já esconde a escolha dentro dele.")));
+
+  var b3 = bloco(3, "Quem decide e quem é afetado?", "Sempre por papel ou setor, nunca pelo nome de pessoas.", "decisores e partes interessadas");
+  b3.appendChild(el("label",{class:"rotulo", for:"c_decisores"},"Quem decide?"));
+  b3.appendChild(caixaTexto("c_decisores", ctx.decisores, "Ex.: Coordenação do curso; Colegiado do curso", function(v){ ctx.decisores = v; }));
+  b3.appendChild(el("label",{class:"rotulo", for:"c_afetados"},"Quem é afetado pela decisão?", el("span",{class:"pergunta"},"Opcional. Na etapa 2, o ponto de vista de cada um ajuda a lembrar valores.")));
+  b3.appendChild(caixaTexto("c_afetados", ctx.afetados, "Ex.: Estudantes; professores; empresas que contratam os formados", function(v){ ctx.afetados = v; }));
+  b3.appendChild(saiba(null, el("p",null,"Os valores que importam são os de quem decide, mas quem decide bem leva em conta os valores dos afetados. Por isso a etapa 2 tem uma pergunta só sobre outros pontos de vista.")));
+
+  var b4 = bloco(4, "Objetivos estratégicos (opcional)", "Os grandes objetivos da organização, que servem de pano de fundo para esta decisão.", "objetivos estratégicos");
+  var lista = el("div",{id:"listaEst"});
+  estado.estrategicos.forEach(function(e, i){
+    var n = i + 1;
+    lista.appendChild(el("div",{class:"linha-add"},
+      campo("est_" + n, e.texto, "", function(v){ e.texto = v; }, {"aria-label":"Objetivo estratégico " + n}),
+      el("button",{class:"perigo", "data-remover-est":String(n), onclick:function(){
+        var ops = estado.oportunidades.filter(function(x){ return x.de === e.id; }).length;
+        confirmarApagar("o objetivo estratégico “" + e.texto.trim() + "”", ops ? [ops + " oportunidade(s) de decisão ligada(s) a ele, que continuam na lista (etapa 6)"] : [], preenchido(e.texto)).then(function(ok){
+          if (!ok) return;
+          estado.oportunidades.forEach(function(x){ if (x.de === e.id) x.de = ""; });
+          estado.estrategicos.splice(estado.estrategicos.indexOf(e), 1); alterou(); redesenharMantendo();
+        });
+      }},"Apagar")));
+  });
+  b4.appendChild(lista);
+  b4.appendChild(campoAdd("est_novo", "Ex.: Ampliar a permanência e a conclusão dos estudantes", "+ Acrescentar", {id:"btnAddEst"}, function(t){
+    estado.estrategicos.push({id:novoId("e"), texto:t}); alterou(); redesenharMantendo(); focar("est_novo");
+  }));
+  b4.appendChild(saiba(null,
+    el("p",null,"Os objetivos estratégicos são os objetivos maiores da organização (da missão, do plano estratégico). Keeney mostra que eles orientam todas as decisões e ajudam a criar oportunidades de decisão. Eles reaparecem na etapa 2 (pergunta 7) e na etapa 6."),
+    el("p",null, el("strong",null,"Erro comum: "), "copiar a missão inteira. Escreva só os objetivos que têm a ver com esta decisão.")));
+
+  [b1, b2, b3, b4].forEach(function(b){ cart.appendChild(b); });
+};
+
+/* =====================================================================
+   ETAPA 2: O que importa para nós? (Identificar valores)
+   ===================================================================== */
+function objetivoDoValor(v){ for (var i = 0; i < estado.objetivos.length; i++) if (estado.objetivos[i].valor === v.id) return estado.objetivos[i]; return null; }
+function avisoTextoObjetivo(t){
+  if (pareceAlternativa(t)) return "Isto parece uma alternativa (uma ação), e não um objetivo. Pergunte: por que isso é importante? A resposta costuma ser o objetivo. Guarde a ação para a etapa 6.";
+  if (pareceRestricao(t)) return "Isto parece um limite ou uma regra. Pergunte: por que esse limite existe? A resposta costuma ser um objetivo (ex.: “não baixar a exigência” vira “manter a qualidade da formação”).";
+  return "";
+}
+function contaValores(){ return valoresValidos().length + " valor(es) anotado(s) → " + objetivosValidos().length + " objetivo(s) escrito(s)"; }
+function nomeOrigem(o){ if (o === "livre") return "anotado livremente"; var p = perguntaPorId(o); return p ? "pergunta: " + p.nome.toLowerCase() : ""; }
+PAGINAS.e2 = function(c){
+  var cart = cartaoEtapa("e2");
+  c.appendChild(cart);
+  var conta = el("p",{class:"contagem", id:"contaValores"}, contaValores());
+  function atualizarConta(){ conta.textContent = contaValores(); }
+  function addValor(t, origem){ estado.valores.push({id:novoId("v"), texto:t, origem:origem}); alterou(); }
+
+  // Passo 1: lista livre
+  var b1 = bloco(1, "Tudo o que importa, sem julgar", "Anote tudo o que vier à cabeça: desejos, problemas, medos, coisas a proteger.", "lista de valores");
+  b1.appendChild(campoAdd("v_novo", "Ex.: Muita reprovação em Cálculo I", "+ Anotar", {id:"btnAddValor"}, function(t){ addValor(t, "livre"); redesenharMantendo(); focar("v_novo"); }));
+  var lista = el("div",{id:"listaValores"});
+  estado.valores.forEach(function(v, i){
+    var n = i + 1;
+    lista.appendChild(el("div",{class:"linha-add"},
+      campo("v_" + n, v.texto, "", function(t){ v.texto = t; atualizarConta(); }, {"aria-label":"Valor " + n}),
+      el("span",{class:"etiqueta"}, nomeOrigem(v.origem)),
+      el("button",{class:"perigo", "data-remover-valor":String(n), title:"Apagar este valor", onclick:function(){
+        var o = objetivoDoValor(v);
+        confirmarApagar("o valor “" + v.texto.trim() + "”", o && preenchido(o.texto) ? ["nada no objetivo “" + o.texto.trim() + "”: ele continua na lista, em “Outros objetivos”"] : [], preenchido(v.texto)).then(function(ok){
+          if (!ok) return; if (o) o.valor = ""; estado.valores.splice(estado.valores.indexOf(v), 1); alterou(); redesenharMantendo();
+        });
+      }},"Apagar")));
+  });
+  b1.appendChild(lista);
+  if (!estado.valores.length) b1.appendChild(el("p",{class:"dica"},"Ainda não há valores. Escreva o primeiro acima, ou use as perguntas do passo 2."));
+  b1.appendChild(pratica(el("p",null,"Na Serra Azul, o grupo anotou, entre outros: “muita reprovação em Cálculo I”, “quem trabalha não consegue assistir às aulas da tarde”, “gasto alto com novas contratações” e “boa nota do curso no ENADE”.")));
+  b1.appendChild(saiba(null,
+    el("p",null,"Valor, para Keeney, é tudo aquilo com que o grupo se importa na situação. Nesta fase, vale anotar até o que parece repetido ou pequeno: a organização vem depois."),
+    el("p",null, el("strong",null,"Erro comum: "), "discutir cada valor na hora em que ele aparece. Isso interrompe a lista. Anote primeiro, discuta depois.")));
+
+  // Passo 2: as dez perguntas
+  var b2 = bloco(2, "Perguntas para lembrar mais valores", "Dez perguntas de Keeney. Cada uma olha a situação por outro ângulo.", "técnicas para identificar valores");
+  var p = PERGUNTAS[perguntaAtual];
+  var nPorPerg = function(id){ return estado.valores.filter(function(v){ return v.origem === id && preenchido(v.texto); }).length; };
+  b2.appendChild(el("div",{class:"carrossel", id:"carrossel"},
+    el("p",{class:"dica", id:"pergAtual", style:"margin:0"}, "Pergunta " + (perguntaAtual + 1) + " de " + PERGUNTAS.length + ": " + p.nome),
+    el("p",{class:"perg-grande", id:"pergTexto"}, p.perg),
+    el("p",{class:"dica"}, el("strong",null,"Exemplo: "), p.ex),
+    campoAdd("v_resp", "Escreva uma resposta e clique em Anotar", "+ Anotar", {id:"btnAddResp"}, function(t){
+      addValor(t, p.id); redesenharMantendo(); focar("v_resp"); notificar("Valor anotado a partir da pergunta “" + p.nome + "”.");
+    }),
+    el("div",{class:"passos", style:"margin:8px 0 0"},
+      el("button",{id:"btnPergAnt", disabled: perguntaAtual === 0 ? true : null, onclick:function(){ perguntaAtual--; redesenharMantendo(); }}, "← Pergunta anterior"),
+      el("span",{class:"dica"}, nPorPerg(p.id) + " valor(es) desta pergunta"),
+      el("button",{class:"primario", id:"btnPergProx", disabled: perguntaAtual === PERGUNTAS.length - 1 ? true : null, onclick:function(){ perguntaAtual++; redesenharMantendo(); }}, "Próxima pergunta →"))));
+  b2.appendChild(el("div",{class:"chips", id:"mapaPerguntas"}, PERGUNTAS.map(function(q, i){
+    return el("button",{class:"chip", "aria-pressed": i === perguntaAtual ? "true" : "false", "data-perg":String(i + 1), title:q.perg, onclick:function(){ perguntaAtual = i; redesenharMantendo(); }},
+      (i + 1) + ". " + q.nome + (nPorPerg(q.id) ? " (" + nPorPerg(q.id) + ")" : ""));
+  })));
+  b2.appendChild(saiba(null,
+    el("p",null,"Keeney (1992) propõe dez técnicas para fazer os valores aparecerem. Não precisa usar todas: passe por elas e pare quando nenhuma trouxer nada novo."),
+    el("p",null, el("strong",null,"Erro comum: "), "achar que a lista já está completa depois das primeiras ideias. Em pesquisa, as pessoas esqueceram quase metade dos próprios objetivos (Bond, Carlson e Keeney, 2008).")));
+
+  // Passo 3: valores viram objetivos
+  var b3 = bloco(3, "Transformar valores em objetivos", "Escreva cada valor como “verbo + o quê”. Comece com: aumentar, reduzir, melhorar, garantir, evitar, manter.", "objetivo");
+  var vv = estado.valores.map(function(v, i){ return [v, i + 1]; }).filter(function(x){ return preenchido(x[0].texto); });
+  if (vv.length){
+    var tab = el("div",{class:"lista-obj", id:"valoresObjetivos"});
+    vv.forEach(function(x){
+      var v = x[0], n = x[1], o = objetivoDoValor(v);
+      var aviso = el("div",{id:"avisoObj_v_" + n});
+      function verAviso(t){ aviso.innerHTML = ""; var a = avisoTextoObjetivo(t); if (a) aviso.appendChild(el("div",{class:"avisos", style:"margin-top:4px"}, a)); }
+      var inp = campo("obj_v_" + n, o ? o.texto : "", "Objetivo (vazio se repete outro)", function(t){
+        if (!o){ o = novoObjetivo("", v.id); estado.objetivos.push(o); }
+        o.texto = t; verAviso(t); atualizarConta();
+      }, {"aria-label":"Objetivo do valor " + n});
+      tab.appendChild(el("div",{class:"val-obj"}, el("div",{class:"val"}, v.texto.trim()), el("div",{class:"seta-txt"},"→"), el("div",null, inp, aviso)));
+      verAviso(o ? o.texto : "");
+    });
+    b3.appendChild(tab);
+  } else b3.appendChild(el("p",{class:"dica"},"Os valores anotados nos passos 1 e 2 aparecem aqui."));
+  var outros = estado.objetivos.filter(function(o){ return !valorPorId(o.valor); });
+  b3.appendChild(el("h4",null,"Outros objetivos"));
+  b3.appendChild(el("p",{class:"dica"},"Objetivos que não vieram de um valor da lista (por exemplo, os criados nas etapas 3 e 4)."));
+  var lo = el("div",{id:"outrosObjetivos"});
+  outros.forEach(function(o){
+    var k = numObj(o);
+    var aviso = el("div");
+    function verAviso(t){ aviso.innerHTML = ""; var a = avisoTextoObjetivo(t); if (a) aviso.appendChild(el("div",{class:"avisos", style:"margin-top:4px"}, a)); }
+    lo.appendChild(el("div",null, el("div",{class:"linha-add"},
+      campo("obj_o_" + k, o.texto, "", function(t){ o.texto = t; verAviso(t); atualizarConta(); }, {"aria-label":"Objetivo " + k}),
+      el("button",{class:"perigo", "data-remover-obj":String(k), onclick:function(){ removerObjetivo(o); }},"Apagar")), aviso));
+    verAviso(o.texto);
+  });
+  b3.appendChild(lo);
+  b3.appendChild(campoAdd("obj_novo", "Ex.: Melhorar a reputação do curso", "+ Acrescentar objetivo", {id:"btnAddObj"}, function(t){
+    estado.objetivos.push(novoObjetivo(t, "")); alterou(); redesenharMantendo(); focar("obj_novo");
+  }));
+  b3.appendChild(conta);
+  b3.appendChild(pratica(el("p",null,"“Muita reprovação em Cálculo I” virou “Reduzir a reprovação em Cálculo I”. “Gasto alto com novas contratações” virou “Reduzir o custo para a instituição”. “Não podemos baixar a exigência” virou “Manter a exigência das disciplinas”.")));
+  b3.appendChild(saiba(null,
+    el("p",null,"Para Keeney, um objetivo tem três partes: o contexto de decisão, um objeto e uma direção de preferência (aumentar, reduzir). “Reduzir a evasão” diz o que se quer e em que direção."),
+    el("p",null,"Vários valores podem virar o mesmo objetivo: deixe o campo vazio nos repetidos. Na etapa 3, o grupo separa os fins dos meios."),
+    el("p",null, el("strong",null,"Erro comum: "), "escrever uma alternativa (“contratar monitores”) como objetivo. A ferramenta avisa quando a frase começa com um verbo de ação.")));
+
+  [b1, b2, b3].forEach(function(b){ cart.appendChild(b); });
+};
+
+/* =====================================================================
+   ETAPA 3: É um fim ou um meio? (Objetivos fundamentais e meios)
+   ===================================================================== */
+function mudarTipo(o, tipo){
+  if (o.tipo === tipo) return;
+  var msg = "";
+  if (tipo === "meio"){
+    var fs = estado.objetivos.filter(function(x){ return x.pai === o.id; });
+    fs.forEach(function(x){ x.pai = o.pai; });
+    o.pai = "";
+    if (fs.length) msg = "Os objetivos que detalhavam “" + o.texto.trim() + "” subiram um nível na hierarquia.";
+  } else if (tipo === "fim" && o.ajuda.length){
+    o.ajuda = []; msg = "Um fim não ajuda outro objetivo: as ligações de “" + o.texto.trim() + "” como meio foram desfeitas.";
+  }
+  o.tipo = tipo; alterou(); redesenharMantendo();
+  if (msg) notificar(msg);
+}
+function alternarAjuda(o, alvo){
+  var p = o.ajuda.indexOf(alvo.id);
+  if (p >= 0){ o.ajuda.splice(p, 1); alterou(); redesenharMantendo(); return; }
+  if (chega(alvo.id, o.id)){
+    avisar("Não dá para ligar assim: “" + alvo.texto.trim() + "” já ajuda, direta ou indiretamente, a alcançar “" + o.texto.trim() + "”. Uma ligação nos dois sentidos formaria um círculo, e a rede meios-fins não teria começo nem fim.\n\nPergunte de novo: qual dos dois importa por causa do outro?");
+    return;
+  }
+  o.ajuda.push(alvo.id); alterou(); redesenharMantendo();
+}
+function avisosE3(){
+  var av = [], f = fins().length;
+  if (objetivosValidos().length && !f) av.push("Ainda não há nenhum objetivo fundamental. Pegue um meio e pergunte “por que isso é importante?” até chegar a algo que importa por si só.");
+  if (f > 10) av.push("Há " + f + " objetivos fundamentais. É muito para comparar alternativas. Na etapa 4, agrupe os parecidos debaixo de um objetivo mais geral.");
+  meios().forEach(function(m){ if (!fimDe(m).length) av.push("O meio “" + m.texto.trim() + "” não está ligado a nenhum objetivo. Diga qual objetivo ele ajuda a alcançar."); });
+  return av;
+}
+PAGINAS.e3 = function(c){
+  var cart = cartaoEtapa("e3");
+  c.appendChild(cart);
+  var obs = objetivosValidos();
+  if (!obs.length){ semDados(cart, "Ainda não há objetivos escritos. Esta etapa trabalha com os objetivos da etapa 2.", "e2", "Escrever os objetivos na etapa 2"); return; }
+
+  var b1 = bloco(1, "Por que isso é importante?", "Para cada objetivo: ele importa por si só, ou só porque ajuda a alcançar outro?", "teste do por quê");
+  obs.forEach(function(o){
+    var k = numObj(o);
+    var caixa = el("div",{class:"obj-card " + (o.tipo || "sem"), "data-obj":String(k)},
+      el("div",{class:"linha-add"}, el("span",{class:"rot rot-" + (o.tipo || "sem")}, rotObj(o)), el("strong",{style:"flex:1"}, o.texto.trim()),
+        el("button",{class:"perigo", "data-remover-obj":String(k), title:"Apagar este objetivo", onclick:function(){ removerObjetivo(o); }},"Apagar")),
+      el("div",{class:"tipos tipos2"},
+        el("button",{"data-meio":String(k), "aria-pressed": o.tipo === "meio" ? "true" : "false", onclick:function(){ mudarTipo(o, "meio"); }},
+          el("b",null,"Porque ajuda a alcançar outro objetivo"), el("small",null,"É um objetivo meio.")),
+        el("button",{"data-fim":String(k), "aria-pressed": o.tipo === "fim" ? "true" : "false", onclick:function(){ mudarTipo(o, "fim"); }},
+          el("b",null,"Porque importa por si só"), el("small",null,"É um objetivo fundamental (um fim)."))));
+    if (o.tipo === "meio"){
+      var outros = obs.filter(function(x){ return x !== o; });
+      caixa.appendChild(el("p",{class:"dica", style:"margin:8px 0 0"}, "Ele ajuda a alcançar qual objetivo? (pode marcar mais de um)"));
+      caixa.appendChild(el("div",{class:"chips"}, outros.map(function(x){
+        var on = o.ajuda.indexOf(x.id) >= 0;
+        return el("button",{class:"chip", "aria-pressed": on ? "true" : "false", "data-ajuda": k + "-" + numObj(x), title:x.texto.trim(), onclick:function(){ alternarAjuda(o, x); }},
+          rotObj(x) + ": " + (x.texto.trim().length > 40 ? x.texto.trim().slice(0, 38) + "…" : x.texto.trim()));
+      })));
+      caixa.appendChild(campoAdd("novofim_" + k, "Ou escreva o objetivo que ele ajuda, se ainda não está na lista", "+ Acrescentar", {"data-add-fim":String(k)}, function(t){
+        var n = novoObjetivo(t, ""); n.tipo = "fim"; estado.objetivos.push(n); o.ajuda.push(n.id); alterou(); redesenharMantendo();
+        notificar("Objetivo “" + t + "” acrescentado como fim, ligado a “" + o.texto.trim() + "”. Se ele também for um meio, mude na lista.");
+      }));
+      if (!fimDe(o).length) caixa.appendChild(el("p",{class:"dica", style:"color:var(--aviso)"},"Marque pelo menos um objetivo que este meio ajuda a alcançar."));
+    }
+    b1.appendChild(caixa);
+  });
+  b1.appendChild(pratica(el("p",null,"“Reduzir a reprovação em Cálculo I”: por que isso é importante? Porque ajuda os estudantes a concluírem o curso e a dominarem os conteúdos básicos. É um meio, ligado a esses dois fins. “Aumentar a conclusão do curso”: por que isso é importante? Porque sim, é a razão de ser do curso. É um fim.")));
+  b1.appendChild(saiba(null,
+    el("p",null,"Keeney chama esta pergunta de teste do por quê (em inglês, WITI test, de “Why Is That Important?”). Ela sobe de um meio até um fim. Os objetivos fundamentais são os que o grupo quer por si mesmos, dentro do contexto de decisão."),
+    el("p",null,"Um objetivo pode ser fim num contexto e meio em outro: “reduzir o custo” é um fim para a instituição nesta decisão, mas seria um meio num contexto mais amplo."),
+    el("p",null, el("strong",null,"Erro comum: "), "tratar um meio como fim. Se a resposta ao “por quê?” for outro objetivo da lista, é um meio.")));
+
+  var b2 = bloco(2, "Como alcançar isso?", "Para cada fim, pergunte como alcançá-lo. As respostas viram objetivos meios. Opcional.", "teste do como");
+  var fs = fins();
+  if (fs.length){
+    fs.forEach(function(f){
+      var k = numObj(f);
+      var ms = meios().filter(function(m){ return m.ajuda.indexOf(f.id) >= 0; });
+      b2.appendChild(el("div",{class:"obj-card fim"},
+        el("div",null, el("span",{class:"rot rot-fim"}, rotObj(f)), el("strong",null, f.texto.trim())),
+        ms.length ? el("p",{class:"dica", style:"margin:4px 0"}, "Meios já ligados: " + ms.map(function(m){ return m.texto.trim(); }).join("; ") + ".") : null,
+        campoAdd("como_" + k, "Como alcançar isso? Ex.: Flexibilizar horários para quem trabalha", "+ Acrescentar meio", {"data-add-meio":String(k)}, function(t){
+          var n = novoObjetivo(t, ""); n.tipo = "meio"; n.ajuda = [f.id]; estado.objetivos.push(n); alterou(); redesenharMantendo(); focar("como_" + k);
+        })));
+    });
+  } else b2.appendChild(el("p",{class:"dica"},"Marque algum objetivo como fim no passo 1."));
+  b2.appendChild(saiba(null,
+    el("p",null,"Perguntar “como?” desce dos fins para os meios. Os meios encontrados aqui são ótimas fontes de ideias para criar alternativas na etapa 6."),
+    el("p",null, el("strong",null,"Erro comum: "), "responder com uma alternativa concreta (“contratar 3 monitores”). Prefira um objetivo meio (“aumentar o apoio em Cálculo”): a alternativa vem depois.")));
+
+  var b3 = bloco(3, "Resumo: fins e meios", null, null);
+  b3.appendChild(el("div",{class:"duas-col", id:"resumoFM"},
+    el("div",{class:"col-fim"}, el("h4",null,"Objetivos fundamentais (fins): " + fins().length), fins().length ? el("ul",null, fins().map(function(o){ return el("li",null, rotObj(o) + ": " + o.texto.trim()); })) : el("p",{class:"dica"},"Nenhum.")),
+    el("div",{class:"col-meio"}, el("h4",null,"Objetivos meios: " + meios().length), meios().length ? el("ul",null, meios().map(function(o){
+      var f = fimDe(o); return el("li",null, rotObj(o) + ": " + o.texto.trim(), f.length ? el("span",{class:"dica"}, " → ajuda " + f.map(rotObj).join(", ")) : null); })) : el("p",{class:"dica"},"Nenhum."))));
+  var sem = obs.filter(function(o){ return !o.tipo; }).length;
+  if (sem) b3.appendChild(el("p",{class:"dica"}, sem + " objetivo(s) ainda sem resposta no passo 1."));
+  var av = avisosE3();
+  var caixaAv = (av.length ? el("div",{class:"avisos", id:"avisosE3"}, el("strong",null,"Atenção:"), el("ul",null, av.map(function(t){ return el("li",null,t); })))
+    : (fins().length && !sem ? el("div",{class:"avisos ok", id:"avisosE3"},"Fins e meios separados. Siga para a etapa 4 para organizar a hierarquia e ver a rede.") : null));
+  if (caixaAv) b3.appendChild(caixaAv);
+
+  [b1, b2, b3].forEach(function(b){ cart.appendChild(b); });
+};
+
+/* =====================================================================
+   FIGURAS: hierarquia de objetivos fundamentais e rede meios-fins
+   (desenhadas automaticamente, em SVG)
+   ===================================================================== */
+function quebrarTexto(t, max, linhasMax){
+  var palavras = String(t || "").trim().split(/\s+/), linhas = [], atual = "";
+  palavras.forEach(function(p){
+    if (!atual) atual = p;
+    else if ((atual + " " + p).length <= max) atual += " " + p;
+    else { linhas.push(atual); atual = p; }
+  });
+  if (atual) linhas.push(atual);
+  if (linhas.length > linhasMax){ linhas = linhas.slice(0, linhasMax); linhas[linhasMax - 1] = linhas[linhasMax - 1].slice(0, max - 1) + "…"; }
+  return linhas.map(function(l){ return l.length > max + 6 ? l.slice(0, max + 5) + "…" : l; });
+}
+function caixaSVG(x, y, w, h, linhas, fundo, borda, corTexto, classe, negrito){
+  var s = '<rect class="' + classe + '" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + w + '" height="' + h + '" rx="8" fill="' + fundo + '" stroke="' + borda + '" stroke-width="1.5"/>';
+  var y0 = y + h / 2 - (linhas.length - 1) * 7 + 4;
+  linhas.forEach(function(l, i){
+    s += '<text x="' + (x + w / 2).toFixed(1) + '" y="' + (y0 + i * 14).toFixed(1) + '" text-anchor="middle" font-size="11.5"' + (negrito ? ' font-weight="bold"' : '') + ' fill="' + corTexto + '">' + esc(l) + '</text>';
+  });
+  return s;
+}
+function hierSVG(){
+  var LARG = 150, PASSO_X = 166, PASSO_Y = 104, MAXC = 21, MAXL = 4;
+  var raizesH = raizes();
+  // posições: cada folha ocupa uma coluna; o pai fica no meio dos filhos
+  var col = 0, nos = [], profMax = 0;
+  function posicionar(o, prof){
+    var fs = filhos(o).filter(function(f){ return f !== o; }), x;
+    profMax = Math.max(profMax, prof);
+    if (prof > 12) fs = [];
+    if (!fs.length){ x = col * PASSO_X; col++; }
+    else { var xs = fs.map(function(f){ return posicionar(f, prof + 1); }); x = (xs[0] + xs[xs.length - 1]) / 2; }
+    nos.push({o:o, x:x, prof:prof, filhosX: fs.map(function(f){ for (var i = 0; i < nos.length; i++) if (nos[i].o === f) return nos[i]; return null; })});
+    return x;
+  }
+  var xsR = raizesH.map(function(o){ return posicionar(o, 1); });
+  var n = Math.max(col, 1), W = Math.max(n * PASSO_X + 20, 360), H = (profMax + 1) * PASSO_Y + 30;
+  var desl = (W - (n * PASSO_X - (PASSO_X - LARG))) / 2;   // centraliza
+  var xRaiz = xsR.length ? (xsR[0] + xsR[xsR.length - 1]) / 2 : (n - 1) * PASSO_X / 2;
+  function alturaDe(linhas){ return Math.max(40, linhas.length * 14 + 16); }
+  var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" role="img" aria-label="Hierarquia de objetivos fundamentais" font-family="Arial, sans-serif">';
+  s += '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#fff"/>';
+  var topo = quebrarTexto(preenchido(estado.geral) ? estado.geral : "Objetivo geral (escreva no passo 1)", MAXC + 6, 3);
+  var hTopo = alturaDe(topo), xT = desl + xRaiz - 20, yT = 14;
+  function yDe(prof){ return 14 + prof * PASSO_Y; }
+  // linhas
+  var linhas = "";
+  function cotovelo(x1, y1, x2, y2){ var ym = (y1 + y2) / 2; return '<path d="M' + x1.toFixed(1) + ',' + y1.toFixed(1) + ' V' + ym.toFixed(1) + ' H' + x2.toFixed(1) + ' V' + y2.toFixed(1) + '" fill="none" stroke="#6b7280" stroke-width="1.5"/>'; }
+  var alturas = {};
+  nos.forEach(function(no){ alturas[no.o.id] = alturaDe(quebrarTexto(no.o.texto, MAXC, MAXL)); });
+  xsR.forEach(function(x){ linhas += cotovelo(desl + xRaiz + LARG / 2, yT + hTopo, desl + x + LARG / 2, yDe(1)); });
+  nos.forEach(function(no){ no.filhosX.forEach(function(f){ if (f) linhas += cotovelo(desl + no.x + LARG / 2, yDe(no.prof) + alturas[no.o.id], desl + f.x + LARG / 2, yDe(f.prof)); }); });
+  s += linhas;
+  s += caixaSVG(desl + xRaiz - 20, yT, LARG + 40, hTopo, topo, "#0b3d37", "#0b3d37", "#fff", "no-geral", true);
+  nos.forEach(function(no){
+    var fl = !filhos(no.o).length;
+    s += caixaSVG(desl + no.x, yDe(no.prof), LARG, alturas[no.o.id], quebrarTexto(no.o.texto, MAXC, MAXL), fl ? "#e6f3f1" : "#0f766e", "#0f5e55", fl ? "#0b3d37" : "#fff", "no-fim", !fl);
+  });
+  if (!nos.length) s += '<text x="' + (W / 2) + '" y="' + (yDe(1) + 20) + '" text-anchor="middle" font-size="13" fill="#6b7280">Marque objetivos como fins na etapa 3 para ver a hierarquia.</text>';
+  s += '</svg>';
+  return s;
+}
+function hierEl(id){ var d = el("div",{class:"mapa", id:id || null}); d.innerHTML = hierSVG(); return d; }
+
+/* Rede meios-fins: os fins ficam no alto, os meios embaixo, em camadas */
+function redeSVG(){
+  var ms = meios(), alvos = [];
+  ms.forEach(function(m){ fimDe(m).forEach(function(f){ if (f.tipo === "fim" && alvos.indexOf(f) < 0) alvos.push(f); }); });
+  alvos.sort(function(a, b){ return numObj(a) - numObj(b); });
+  var camada = {}, visit = {};
+  function cam(o){
+    if (o.tipo === "fim") return 0;
+    if (camada[o.id] !== undefined) return camada[o.id];
+    if (visit[o.id]) return 1; visit[o.id] = true;
+    var c = 1; fimDe(o).forEach(function(x){ c = Math.max(c, cam(x) + 1); });
+    camada[o.id] = c; return c;
+  }
+  ms.forEach(cam);
+  var camadas = [alvos];
+  ms.forEach(function(m){ var c = camada[m.id]; while (camadas.length <= c) camadas.push([]); camadas[c].push(m); });
+  var LARG = 160, PASSO_X = 186, PASSO_Y = 118, maxN = 1;
+  camadas.forEach(function(l){ maxN = Math.max(maxN, l.length); });
+  var W = Math.max(maxN * PASSO_X + 20, 520), H = camadas.length * PASSO_Y + 40;
+  var pos = {};
+  camadas.forEach(function(l, ci){
+    var larg = l.length * PASSO_X - (PASSO_X - LARG), x0 = (W - larg) / 2;
+    l.forEach(function(o, i){
+      var linhas = quebrarTexto(o.texto, 23, 4);
+      pos[o.id] = {x: x0 + i * PASSO_X, y: 16 + ci * PASSO_Y, h: Math.max(40, linhas.length * 14 + 16), linhas: linhas};
+    });
+  });
+  var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" role="img" aria-label="Rede meios-fins" font-family="Arial, sans-serif">';
+  s += '<defs><marker id="setaR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>';
+  s += '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#fff"/>';
+  if (!ms.length) s += '<text x="' + (W / 2) + '" y="60" text-anchor="middle" font-size="13" fill="#6b7280">Ainda não há objetivos meios ligados a fins (etapa 3).</text>';
+  ms.forEach(function(m){
+    var a = pos[m.id]; if (!a) return;
+    fimDe(m).forEach(function(f){
+      var b = pos[f.id]; if (!b) return;
+      var x1 = a.x + LARG / 2, y1 = a.y, x2 = b.x + LARG / 2, y2 = b.y + b.h + 2;
+      s += '<path class="seta-rede" d="M' + x1.toFixed(1) + ',' + y1.toFixed(1) + ' C' + x1.toFixed(1) + ',' + ((y1 + y2) / 2).toFixed(1) + ' ' + x2.toFixed(1) + ',' + ((y1 + y2) / 2).toFixed(1) + ' ' + x2.toFixed(1) + ',' + y2.toFixed(1) + '" fill="none" stroke="#6b7280" stroke-width="1.6" marker-end="url(#setaR)"/>';
+    });
+  });
+  Object.keys(pos).forEach(function(id){
+    var o = objPorId(id), p = pos[id], fim = o.tipo === "fim";
+    s += caixaSVG(p.x, p.y, LARG, p.h, p.linhas, fim ? "#0f766e" : "#fff4e6", fim ? "#0f5e55" : "#c2410c", fim ? "#fff" : "#7c2d12", fim ? "no-fim" : "no-meio", fim);
+  });
+  var yl = H - 14;
+  s += '<rect x="12" y="' + (yl - 10) + '" width="22" height="14" rx="3" fill="#0f766e"/><text x="40" y="' + (yl + 1) + '" font-size="11" fill="#374151">objetivo fundamental (fim)</text>';
+  s += '<rect x="210" y="' + (yl - 10) + '" width="22" height="14" rx="3" fill="#fff4e6" stroke="#c2410c"/><text x="238" y="' + (yl + 1) + '" font-size="11" fill="#374151">objetivo meio</text>';
+  s += '<text x="340" y="' + (yl + 1) + '" font-size="11" fill="#374151">seta: “ajuda a alcançar”</text>';
+  s += '</svg>';
+  return s;
+}
+function redeEl(id){ var d = el("div",{class:"mapa", id:id || null}); d.innerHTML = redeSVG(); return d; }
+
+/* =====================================================================
+   ETAPA 4: Como os objetivos se ligam? (Hierarquia e rede)
+   ===================================================================== */
+PAGINAS.e4 = function(c){
+  var cart = cartaoEtapa("e4");
+  c.appendChild(cart);
+  var contHier = el("div",{id:"contHier"}), contRede = el("div",{id:"contRede"});
+  function atualizarFiguras(){ contHier.innerHTML = ""; contHier.appendChild(hierEl("figHier")); contRede.innerHTML = ""; contRede.appendChild(redeEl("figRede")); }
+
+  var b1 = bloco(1, "Qual é o objetivo geral?", "Uma frase que resume tudo o que o grupo quer com esta decisão. Fica no topo da hierarquia.", "objetivo geral");
+  b1.appendChild(campo("f_geral", estado.geral, "Ex.: Ajudar mais estudantes a concluir o curso com boa formação", function(v){ estado.geral = v; atualizarFiguras(); }));
+  if (preenchido(estado.contexto.decisao)) b1.appendChild(el("p",{class:"dica"}, "Contexto de decisão (etapa 1): “" + estado.contexto.decisao.trim() + "”"));
+  b1.appendChild(saiba(null, el("p",null,"O objetivo geral costuma ser o próprio contexto de decisão escrito como objetivo. Ele não é avaliado diretamente: é o que os objetivos de baixo detalham.")));
+
+  var b2 = bloco(2, "O que você quer dizer com isso?", "Para cada fim, diga se ele detalha outro fim ou se fica logo abaixo do objetivo geral.", "hierarquia de objetivos fundamentais");
+  var fs = fins();
+  if (!fs.length) b2.appendChild(el("p",{class:"dica"},"Marque objetivos como fins na etapa 3."));
+  ordemHier().forEach(function(o){
+    var k = numObj(o), proibidos = [o].concat(descendentes(o));
+    var sel = el("select",{id:"pai_" + k, "aria-label":"Onde fica o objetivo " + rotObj(o)});
+    sel.appendChild(el("option",{value:""}, "logo abaixo do objetivo geral"));
+    fs.forEach(function(x){ if (proibidos.indexOf(x) < 0) sel.appendChild(el("option",{value:x.id}, "detalha " + rotObj(x) + ": " + (x.texto.trim().length > 45 ? x.texto.trim().slice(0, 43) + "…" : x.texto.trim()))); });
+    sel.value = objPorId(o.pai) && objPorId(o.pai).tipo === "fim" ? o.pai : "";
+    sel.addEventListener("change", function(){ o.pai = sel.value; alterou(); redesenharMantendo(); });
+    b2.appendChild(el("div",{class:"hier-linha", style:"margin-left:" + Math.min(nivel(o) - 1, 4) * 26 + "px", "data-hier":String(k)},
+      el("div",{class:"linha-add"}, el("span",{class:"rot rot-fim"}, rotObj(o)), el("strong",{style:"flex:1"}, o.texto.trim()), sel),
+      campoAdd("sub_" + k, "Detalhar: o que você quer dizer com isso?", "+ Detalhar", {"data-add-sub":String(k)}, function(t){
+        var n = novoObjetivo(t, ""); n.tipo = "fim"; n.pai = o.id; estado.objetivos.push(n); alterou(); redesenharMantendo();
+      })));
+  });
+  b2.appendChild(pratica(el("p",null,"Na Serra Azul, “Aumentar a qualidade da formação” ficou vago. O grupo perguntou “o que você quer dizer com isso?” e detalhou em dois: “Aumentar o domínio dos conteúdos básicos” e “Aumentar a vivência prática da profissão”.")));
+  b2.appendChild(saiba(null,
+    el("p",null,"Na hierarquia, cada objetivo de baixo é uma parte do de cima. Os objetivos da ponta (sem detalhes abaixo) são os que recebem uma medida na etapa 5 e são usados na tabela de consequências da etapa 7."),
+    el("p",null, el("strong",null,"Erro comum: "), "colocar um meio dentro da hierarquia. Se ele ajuda a alcançar o de cima, em vez de ser uma parte dele, é um meio: volte à etapa 3.")));
+
+  var b3 = bloco(3, "Hierarquia de objetivos fundamentais", "Desenhada pela ferramenta. Só entram os fins.", "hierarquia de objetivos");
+  b3.appendChild(contHier);
+  b3.appendChild(saiba(null, el("p",null,"O topo é o objetivo geral. Caixas escuras têm detalhes abaixo; caixas claras são os objetivos da ponta.")));
+
+  var b4 = bloco(4, "Rede meios-fins", "Desenhada pela ferramenta a partir das ligações da etapa 3. As setas querem dizer “ajuda a alcançar”.", "rede meios-fins");
+  b4.appendChild(contRede);
+  b4.appendChild(saiba(null,
+    el("p",null,"Os fins ficam no alto e os meios embaixo. Um meio que ajuda outro meio fica mais abaixo ainda. Um mesmo meio pode apontar para vários fins."),
+    el("p",null,"A rede é a melhor fonte de ideias para a etapa 6: cada meio é uma pista do que poderia ser feito.")));
+
+  var b5 = bloco(5, "Um bom conjunto de objetivos fundamentais", "Confira as nove propriedades de Keeney. É só para conferir: nada fica bloqueado.", "propriedades dos objetivos");
+  var lp = el("div",{class:"props", id:"props"});
+  PROPRIEDADES.forEach(function(p){
+    var cb = el("input",{type:"checkbox", id:"prop_" + p[0]}); cb.checked = !!estado.propriedades[p[0]];
+    cb.addEventListener("change", function(){ estado.propriedades[p[0]] = cb.checked; alterou(); });
+    lp.appendChild(el("label",{for:"prop_" + p[0]}, cb, " ", el("strong",null,p[1]), el("span",{class:"dica"}, ": " + p[2])));
+  });
+  b5.appendChild(lp);
+  b5.appendChild(saiba(null, el("p",null,"Se alguma propriedade não puder ser marcada, volte às etapas 2 e 3: talvez falte um objetivo, haja repetição ou um meio tenha entrado como fim.")));
+
+  [b1, b2, b3, b4, b5].forEach(function(b){ cart.appendChild(b); });
+  atualizarFiguras();
+};
+
+/* =====================================================================
+   ETAPA 5: Como saber se estamos indo bem? (Atributos)
+   ===================================================================== */
+PAGINAS.e5 = function(c){
+  var cart = cartaoEtapa("e5");
+  c.appendChild(cart);
+  var fl = folhas();
+  if (!fl.length){ semDados(cart, "Ainda não há objetivos fundamentais. Esta etapa dá uma medida a cada fim da ponta da hierarquia.", "e3", "Separar fins e meios na etapa 3"); return; }
+  var b1 = bloco(1, "Uma medida para cada objetivo fundamental", "Só para os objetivos da ponta da hierarquia (os que não foram detalhados).", "atributo");
+  fl.forEach(function(o){
+    var k = numObj(o), m = o.medida;
+    var bola = el("span",{class:"bola " + (medidaOk(o) ? "completo" : (preenchido(m.nome) ? "andamento" : "vazio"))});
+    function atualizarBola(){ bola.className = "bola " + (medidaOk(o) ? "completo" : (preenchido(m.nome) ? "andamento" : "vazio")); }
+    var caixa = el("div",{class:"obj-card fim medida", "data-medida":String(k)},
+      el("div",{style:"display:flex;align-items:center"}, bola, el("span",{class:"rot rot-fim"}, rotObj(o)), el("strong",null, o.texto.trim())));
+    caixa.appendChild(el("div",{class:"grade2"},
+      el("div",null, el("label",{class:"rotulo", for:"m_nome_" + k},"Nome da medida"), campo("m_nome_" + k, m.nome, "Ex.: Taxa de conclusão em até 6 anos", function(v){ m.nome = v; atualizarBola(); })),
+      el("div",null, el("label",{class:"rotulo", for:"m_unid_" + k},"Unidade"), campo("m_unid_" + k, m.unidade, "Ex.: % dos ingressantes", function(v){ m.unidade = v; }))));
+    caixa.appendChild(el("label",{class:"rotulo"},"Tipo de medida"));
+    caixa.appendChild(el("div",{class:"tipos"}, ORDEM_MEDIDA.map(function(t){
+      return el("button",{"data-mtipo": k + "-" + t, "aria-pressed": m.tipo === t ? "true" : "false", onclick:function(){
+        m.tipo = m.tipo === t ? "" : t;
+        if (m.tipo === "construida" && !m.niveis.length) m.niveis = ["", "", ""];
+        alterou(); redesenharMantendo();
+      }}, el("b",null, TIPOS_MEDIDA[t].nome), el("small",null, TIPOS_MEDIDA[t].explica), el("small",null, TIPOS_MEDIDA[t].ex));
+    })));
+    if (m.tipo === "construida"){
+      caixa.appendChild(el("label",{class:"rotulo"},"Níveis da escala", el("span",{class:"pergunta"},"De 3 a 5 níveis, do pior (nível 1) ao melhor. Descreva cada um em palavras.")));
+      m.niveis.forEach(function(nv, j){
+        caixa.appendChild(el("div",{class:"opcao"}, el("span",{class:"letra"}, String(j + 1)),
+          campo("m_niv_" + k + "_" + (j + 1), nv, "Nível " + (j + 1), function(v){ m.niveis[j] = v; atualizarBola(); }, {"aria-label":"Nível " + (j + 1)}),
+          m.niveis.length > 3 ? el("button",{class:"perigo", title:"Tirar este nível", onclick:function(){ m.niveis.splice(j, 1); alterou(); redesenharMantendo(); }},"×") : null));
+      });
+      if (m.niveis.length < MAX_NIVEIS) caixa.appendChild(el("div",{class:"acoes"}, el("button",{"data-add-niv":String(k), onclick:function(){ m.niveis.push(""); alterou(); redesenharMantendo(); focar("m_niv_" + k + "_" + m.niveis.length); }},"+ Acrescentar nível")));
+    }
+    var sent = el("select",{id:"m_sent_" + k});
+    [["","(escolha)"],["mais","quanto mais, melhor"],["menos","quanto menos, melhor"]].forEach(function(x){ sent.appendChild(el("option",{value:x[0]}, x[1])); });
+    sent.value = m.sentido || "";
+    sent.addEventListener("change", function(){ m.sentido = sent.value; alterou(); });
+    caixa.appendChild(el("div",{class:"grade3"},
+      el("div",null, el("label",{class:"rotulo", for:"m_pior_" + k},"Pior nível plausível"), campo("m_pior_" + k, m.pior, m.tipo === "construida" ? "Ex.: nível 1" : "Ex.: 35%", function(v){ m.pior = v; atualizarBola(); })),
+      el("div",null, el("label",{class:"rotulo", for:"m_melhor_" + k},"Melhor nível plausível"), campo("m_melhor_" + k, m.melhor, m.tipo === "construida" ? "Ex.: nível 4" : "Ex.: 70%", function(v){ m.melhor = v; atualizarBola(); })),
+      el("div",null, el("label",{class:"rotulo", for:"m_sent_" + k},"Sentido"), sent)));
+    var avisoInd = el("div");
+    function verInd(){ avisoInd.innerHTML = ""; if (m.tipo === "indireta" && !preenchido(m.obs)) avisoInd.appendChild(el("div",{class:"avisos", id:"avisoInd_" + k},"Esta medida é indireta. Diga na observação o que ela deixa de fora, para quem ler o relatório saber que o objetivo não foi medido direto.")); }
+    caixa.appendChild(el("label",{class:"rotulo", for:"m_obs_" + k},"Observação", el("span",{class:"pergunta"},"Opcional. De onde vem o dado, limitações da medida.")));
+    caixa.appendChild(caixaTexto("m_obs_" + k, m.obs, "", function(v){ m.obs = v; verInd(); }));
+    caixa.appendChild(avisoInd); verInd();
+    b1.appendChild(caixa);
+  });
+  b1.appendChild(pratica(
+    el("p",null,"“Aumentar a conclusão do curso”: medida natural, taxa de conclusão em até 6 anos (%), do pior plausível 35% ao melhor 70%, quanto mais, melhor."),
+    el("p",null,"“Aumentar o domínio dos conteúdos básicos”: medida construída, do nível 1 (a maioria muito abaixo do esperado no teste diagnóstico) ao nível 4 (a maioria acima do esperado)."),
+    el("p",null,"“Melhorar o bem-estar dos estudantes”: medida indireta, nota média na pesquisa semestral de satisfação.")));
+  b1.appendChild(saiba(null,
+    el("p",null,"Keeney e Gregory (2005) pedem que a medida seja clara (sem dúvida sobre o que cada nível quer dizer), abrangente (cobre todos os casos possíveis), direta (mede o próprio objetivo), operacional (dá para obter o dado) e compreensível (todos entendem do mesmo jeito)."),
+    el("p",null,"O pior e o melhor nível plausível dizem o tamanho do que está em jogo. Eles serão úteis se, mais tarde, o grupo quiser dar pesos aos objetivos."),
+    el("p",null, el("strong",null,"Erro comum: "), "escolher a medida pelo que é fácil de contar. “Número de monitorias oferecidas” é fácil de contar, mas mede um meio, não o aprendizado.")));
+  cart.appendChild(b1);
+};
+
+/* =====================================================================
+   ETAPA 6: Que alternativas os valores sugerem? (Criar alternativas)
+   ===================================================================== */
+function novaAlternativa(nome, origem, de, partes){
+  return {id:novoId("a"), nome:nome, descricao:"", origem:origem, de:de || "", partes:partes || [], final:false};
+}
+function textoOrigemAlt(a){
+  var t = ORIGEM_ALT[a.origem] || "";
+  if (a.origem === "valores" && objPorId(a.de)) t += ", do objetivo " + rotObj(objPorId(a.de));
+  if (a.origem === "combinada"){
+    var ps = a.partes.map(altPorId).filter(Boolean).map(nomeAlt);
+    if (ps.length) t += ": " + ps.join(" + ");
+  }
+  return t;
+}
+PAGINAS.e6 = function(c){
+  var cart = cartaoEtapa("e6");
+  c.appendChild(cart);
+
+  // Passo 1: o que já estava na mesa
+  var b1 = bloco(1, "Alternativas que já estavam na mesa", "As que o grupo já tinha em mente antes de pensar nos valores. Elas também entram na comparação, se o grupo quiser.", "alternativas iniciais");
+  var mesa = estado.alternativas.filter(function(a){ return a.origem === "mesa" && preenchido(a.nome); });
+  if (mesa.length) b1.appendChild(el("ul",{id:"listaMesa"}, mesa.map(function(a){ return el("li",null, a.nome.trim()); })));
+  b1.appendChild(campoAdd("alt_mesa", "Ex.: Contratar mais monitores", "+ Acrescentar", {id:"btnAddMesa"}, function(t){
+    estado.alternativas.push(novaAlternativa(t, "mesa")); alterou(); redesenharMantendo(); focar("alt_mesa");
+  }));
+  b1.appendChild(saiba(null, el("p",null,"Registrar as alternativas iniciais mostra, no relatório, o quanto o VFT ampliou as opções do grupo. Keeney observa que as alternativas iniciais costumam ser poucas e parecidas.")));
+
+  // Passo 2: ideias a partir de cada objetivo
+  var b2 = bloco(2, "Ideias a partir de cada objetivo", "Para cada fim: o que faríamos se só este objetivo importasse? Para cada meio: como alcançá-lo?", "criar alternativas a partir dos valores");
+  var obs = ordemHier().concat(meios());
+  if (!obs.length) b2.appendChild(el("p",{class:"dica"},"Separe fins e meios na etapa 3 para ver as perguntas aqui."));
+  obs.forEach(function(o){
+    var k = numObj(o);
+    var ideias = estado.alternativas.filter(function(a){ return a.de === o.id && preenchido(a.nome); });
+    b2.appendChild(el("div",{class:"obj-card " + o.tipo, "data-ideias":String(k)},
+      el("div",null, el("span",{class:"rot rot-" + o.tipo}, rotObj(o)), el("strong",null, o.texto.trim())),
+      el("p",{class:"guia", style:"margin:4px 0"}, o.tipo === "fim" ? "O que faríamos se só este objetivo importasse?" : "Como alcançar este meio?"),
+      ideias.length ? el("div",{class:"chips"}, ideias.map(function(a){ return el("span",{class:"chip-txt"}, a.nome.trim()); })) : null,
+      campoAdd("ideia_" + k, "Escreva uma ideia", "+ Ideia", {"data-add-ideia":String(k)}, function(t){
+        estado.alternativas.push(novaAlternativa(t, "valores", o.id)); alterou(); redesenharMantendo(); focar("ideia_" + k);
+      })));
+  });
+  b2.appendChild(pratica(el("p",null,"Para “Melhorar o bem-estar dos estudantes”, o grupo pensou em “turmas noturnas para quem trabalha”. Para o meio “Identificar cedo quem corre risco de desistir”, pensou em “alerta de risco com dados de frequência e notas”.")));
+  b2.appendChild(saiba(null,
+    el("p",null,"Keeney sugere usar cada objetivo, um de cada vez, como se fosse o único. Isso tira o grupo das alternativas de sempre. Os objetivos meios são ainda mais concretos e costumam gerar boas ideias."),
+    el("p",null, el("strong",null,"Erro comum: "), "julgar as ideias enquanto elas aparecem. Anote todas: a comparação vem na etapa 7.")));
+
+  // Passo 3: combinar
+  var b3 = bloco(3, "Combinar ideias", "Ideias boas em objetivos diferentes podem virar uma alternativa só, melhor do que cada uma sozinha. Opcional.", "alternativa combinada");
+  var validas = altsValidas();
+  if (validas.length >= 2){
+    var marcadas = {};
+    b3.appendChild(el("div",{class:"chips", id:"combinar"}, validas.map(function(a){
+      var n = numAlt(a), cb = el("input",{type:"checkbox", id:"comb_" + n});
+      cb.addEventListener("change", function(){ marcadas[a.id] = cb.checked; });
+      return el("label",{for:"comb_" + n, class:"bloco", style:"margin:3px;padding:5px 10px;display:inline-block"}, cb, " " + a.nome.trim());
+    })));
+    var nomeComb = el("input",{type:"text", id:"comb_nome", placeholder:"Nome da alternativa combinada. Ex.: Tutoria por veteranos com alerta de risco"});
+    b3.appendChild(el("div",{class:"linha-add"}, nomeComb, el("button",{class:"primario", id:"btnJuntar", onclick:function(){
+      var ids = Object.keys(marcadas).filter(function(id){ return marcadas[id]; });
+      if (ids.length < 2){ avisar("Marque pelo menos duas ideias ou alternativas para juntar."); return; }
+      var nome = nomeComb.value.trim() || ids.map(function(id){ return altPorId(id).nome.trim(); }).join(" + ");
+      var a = novaAlternativa(nome, "combinada", "", ids); a.final = altsFinais().length < MAX_ALT_FINAIS;
+      estado.alternativas.push(a); alterou(); redesenharMantendo();
+      notificar("Alternativa combinada “" + nome + "” criada" + (a.final ? " e incluída na lista final." : ". A lista final já tem " + MAX_ALT_FINAIS + " alternativas."));
+    }},"Juntar numa alternativa")));
+  } else b3.appendChild(el("p",{class:"dica"},"Com pelo menos duas ideias ou alternativas, dá para juntá-las aqui."));
+  b3.appendChild(saiba(null, el("p",null,"Combinar é uma das formas de criar alternativas descritas por Keeney: uma ideia que vai bem num objetivo pode ser completada por outra que vai bem em outro.")));
+
+  // Passo 4: lista final
+  var b4 = bloco(4, "Lista final de alternativas", "Marque de 2 a " + MAX_ALT_FINAIS + " alternativas para comparar na etapa 7. Ajuste o nome e descreva cada uma.", "alternativas");
+  var contaFinal = el("p",{class:"contagem", id:"contaFinal"});
+  function atualizarConta(){
+    var n = altsFinais().length;
+    contaFinal.textContent = altsValidas().length + " alternativa(s) no total, " + n + " na lista final.";
+  }
+  validas.forEach(function(a){
+    var n = numAlt(a);
+    var cb = el("input",{type:"checkbox", id:"final_" + n}); cb.checked = !!a.final;
+    cb.addEventListener("change", function(){
+      if (cb.checked && altsFinais().length >= MAX_ALT_FINAIS){ cb.checked = false; avisar("A lista final já tem " + MAX_ALT_FINAIS + " alternativas. Com mais do que isso, a tabela da etapa 7 fica difícil de ler. Desmarque uma antes."); return; }
+      a.final = cb.checked; alterou(); atualizarConta(); var card = cb.closest(".alt-card"); if (card) card.className = "alt-card" + (a.final ? " final" : "");
+    });
+    b4.appendChild(el("div",{class:"alt-card" + (a.final ? " final" : ""), "data-alt":String(n)},
+      el("div",{class:"linha-add"},
+        el("label",{for:"final_" + n, class:"final-lbl"}, cb, " vai para a etapa 7"),
+        campo("alt_nome_" + n, a.nome, "", function(v){ a.nome = v; }, {"aria-label":"Nome da alternativa " + n}),
+        el("button",{class:"perigo", "data-remover-alt":String(n), onclick:function(){ removerAlternativa(a); }},"Apagar")),
+      el("p",{class:"dica", style:"margin:2px 0"}, "Origem: " + textoOrigemAlt(a) + "."),
+      caixaTexto("alt_desc_" + n, a.descricao, "Descrição curta: o que seria feito, por quem, em quanto tempo.", function(v){ a.descricao = v; }, 1)));
+  });
+  if (!validas.length) b4.appendChild(el("p",{class:"dica"},"As alternativas dos passos 1 a 3 aparecem aqui."));
+  b4.appendChild(contaFinal); atualizarConta();
+  b4.appendChild(saiba(null, el("p",null,"De 2 a 7 alternativas é um bom tamanho para comparar. As que ficarem de fora continuam guardadas e aparecem no relatório.")));
+
+  // Passo 5: oportunidades de decisão
+  var b5 = bloco(5, "Oportunidades de decisão", "Os valores e os objetivos estratégicos mostram outras decisões que valeria a pena tomar?", "oportunidades de decisão");
+  estado.estrategicos.filter(function(e){ return preenchido(e.texto); }).forEach(function(e){
+    var s = estado.estrategicos.indexOf(e) + 1;
+    b5.appendChild(el("div",{class:"obj-card estr"},
+      el("p",{style:"margin:0"}, el("strong",null,"Objetivo estratégico: "), e.texto.trim()),
+      el("p",{class:"guia", style:"margin:4px 0"}, "Que outras decisões ele pede?"),
+      campoAdd("op_est_" + s, "Ex.: Criar uma política de permanência para todos os cursos", "+ Anotar", {"data-add-op":String(s)}, function(t){
+        estado.oportunidades.push({id:novoId("p"), texto:t, de:e.id}); alterou(); redesenharMantendo(); focar("op_est_" + s);
+      })));
+  });
+  b5.appendChild(campoAdd("op_novo", "Outra oportunidade de decisão que surgiu na conversa", "+ Anotar", {id:"btnAddOp"}, function(t){
+    estado.oportunidades.push({id:novoId("p"), texto:t, de:""}); alterou(); redesenharMantendo(); focar("op_novo");
+  }));
+  var lo = el("div",{id:"listaOport"});
+  estado.oportunidades.forEach(function(p, i){
+    var n = i + 1, e = estPorId(p.de);
+    lo.appendChild(el("div",null, el("div",{class:"linha-add"},
+      campo("op_" + n, p.texto, "", function(v){ p.texto = v; }, {"aria-label":"Oportunidade " + n}),
+      el("button",{class:"perigo", "data-remover-op":String(n), onclick:function(){
+        confirmarApagar("a oportunidade “" + p.texto.trim() + "”", [], false).then(function(){ estado.oportunidades.splice(estado.oportunidades.indexOf(p), 1); alterou(); redesenharMantendo(); });
+      }},"Apagar")), e ? el("p",{class:"dica", style:"margin:0 0 6px"}, "A partir de: " + e.texto.trim()) : null));
+  });
+  b5.appendChild(lo);
+  b5.appendChild(pratica(el("p",null,"O objetivo estratégico “Ampliar a permanência e a conclusão dos estudantes” mostrou que a evasão não é só do curso de Engenharia de Produção. Surgiu a oportunidade: “Criar uma política de permanência para todos os cursos do centro”.")));
+  b5.appendChild(saiba(null,
+    el("p",null,"Para Keeney, quem pensa a partir dos valores não espera os problemas aparecerem: cria as próprias oportunidades de decisão. Elas não são decididas aqui, mas ficam registradas num capítulo próprio do relatório."),
+    el("p",null, el("strong",null,"Erro comum: "), "tentar resolver as oportunidades junto com a decisão atual. Cada oportunidade é uma decisão nova, com o seu próprio contexto.")));
+
+  [b1, b2, b3, b4, b5].forEach(function(b){ cart.appendChild(b); });
+};
+
+/* =====================================================================
+   ETAPA 7: Como as alternativas se saem? (Tabela de consequências)
+   ===================================================================== */
+function resumoMedida(o){
+  var m = o.medida, p = [];
+  if (preenchido(m.nome)) p.push(m.nome.trim() + (preenchido(m.unidade) ? " (" + m.unidade.trim() + ")" : ""));
+  if (preenchido(m.pior) || preenchido(m.melhor)) p.push("de " + (m.pior.trim() || "?") + " a " + (m.melhor.trim() || "?"));
+  if (m.sentido) p.push(m.sentido === "mais" ? "quanto mais, melhor" : "quanto menos, melhor");
+  return p.join("; ");
+}
+function tabelaConsequencias(paraRelatorio){
+  var af = altsFinais(), fo = folhas();
+  return el("div",{class:"tabela-wrap tab-rel"}, el("table",{class:"tab-cons", id: paraRelatorio ? null : "tabCons"},
+    el("thead",null, el("tr",null, el("th",null,"Objetivo fundamental"), af.map(function(a){ return el("th",null, a.nome.trim()); }))),
+    el("tbody",null, fo.map(function(o){
+      return el("tr",null, el("td",null, el("strong",null, rotObj(o) + ". "), o.texto.trim()), af.map(function(a){
+        var x = cons(a.id, o.id);
+        return el("td",{class: x.n ? "nota-fundo-" + x.n : null}, x.n ? el("strong",{class:"nota-" + x.n}, NOTAS[x.n]) : "-",
+          preenchido(x.t) ? [el("br"), el("span",{style:"font-size:.85em;color:#444"}, x.t.trim())] : null);
+      }));
+    }))));
+}
+PAGINAS.e7 = function(c){
+  var cart = cartaoEtapa("e7");
+  c.appendChild(cart);
+  var af = altsFinais(), fo = folhas();
+  if (!fo.length){ semDados(cart, "Ainda não há objetivos fundamentais. A tabela usa os fins da ponta da hierarquia.", "e3", "Separar fins e meios na etapa 3"); return; }
+  if (af.length < 2){ semDados(cart, "A tabela precisa de pelo menos 2 alternativas na lista final.", "e6", "Escolher as alternativas na etapa 6"); return; }
+  var contTab = el("div",{id:"contTab"});
+  function atualizarTab(){ trocarFilhos(contTab, el("div",null, tabelaConsequencias(false))); }
+
+  var b1 = bloco(1, "Como cada alternativa se sai?", "Para cada objetivo, escreva a consequência esperada (na medida da etapa 5) e dê uma avaliação em palavras.", "consequências");
+  af.forEach(function(a){
+    var A = numAlt(a);
+    var caixa = el("div",{class:"aval", "data-aval":String(A)}, el("h4",{style:"margin:4px 0"}, a.nome.trim()),
+      preenchido(a.descricao) ? el("p",{class:"dica", style:"margin:0 0 4px"}, a.descricao.trim()) : null);
+    fo.forEach(function(o){
+      var K = numObj(o), x = cons(a.id, o.id);
+      var sel = el("select",{id:"cq_n_" + A + "_" + K, "aria-label":"Avaliação de " + a.nome.trim() + " em " + rotObj(o)});
+      NOTAS.forEach(function(t, i){ sel.appendChild(el("option",{value:String(i)}, i ? t : "(avaliar)")); });
+      sel.value = String(x.n || 0);
+      sel.className = x.n ? "nota-" + x.n : "";
+      sel.addEventListener("change", function(){ var v = parseInt(sel.value, 10) || 0; consSet(a.id, o.id, "n", v); sel.className = v ? "nota-" + v : ""; alterou(); atualizarTab(); });
+      var med = resumoMedida(o);
+      caixa.appendChild(el("div",{class:"fin"},
+        el("div",null, el("strong",null, rotObj(o) + ". "), o.texto.trim(), med ? el("div",{class:"dica", style:"font-size:.82rem"}, "Medida: " + med) : null),
+        campo("cq_t_" + A + "_" + K, x.t, "Consequência esperada", function(v){ consSet(a.id, o.id, "t", v); atualizarTab(); }),
+        sel));
+    });
+    b1.appendChild(caixa);
+  });
+  b1.appendChild(pratica(el("p",null,"“Tutoria por veteranos com alerta de risco” em “Aumentar a conclusão do curso”: consequência esperada “de 45% para cerca de 58%”, avaliação “muito bom”. Em “Reduzir o custo”: “R$ 60 mil por ano em bolsas”, avaliação “bom”.")));
+  b1.appendChild(saiba(null,
+    el("p",null,"A consequência é o que se espera que aconteça, na medida da etapa 5. A avaliação em palavras resume se isso é bom ou ruim, comparando com o pior e o melhor nível plausível."),
+    el("p",null, el("strong",null,"Erro comum: "), "avaliar pela intenção (“a ideia é boa”) em vez de pela consequência esperada no objetivo.")));
+
+  var b2 = bloco(2, "Visão geral", "A tabela se atualiza sozinha. Sem pesos e sem soma: ela serve para o grupo conversar.", "tabela de consequências");
+  b2.appendChild(contTab);
+  b2.appendChild(saiba(null,
+    el("p",null,"Olhe cada linha: qual alternativa é melhor neste objetivo? Olhe cada coluna: onde esta alternativa é fraca? Uma alternativa que não é a melhor em nada, e é pior que outra em tudo, pode sair da lista."),
+    el("p",null,"Nesta versão não há pesos nem nota final. Dar pesos exige perguntar ao grupo quanto vale trocar um objetivo por outro (Keeney e Raiffa, 1976), um passo à parte.")));
+
+  var b3 = bloco(3, "Como melhorar cada alternativa?", "O que a tornaria melhor nos pontos fracos? A resposta pode virar uma alternativa nova.", "melhorar alternativas");
+  af.forEach(function(a){
+    var A = numAlt(a);
+    b3.appendChild(el("div",{class:"alt-card"}, el("strong",null, a.nome.trim()),
+      caixaTexto("melhor_" + A, estado.melhorar[a.id], "Ex.: Para custar menos, usar veteranos voluntários com certificado de horas.", function(v){ estado.melhorar[a.id] = v; }),
+      el("div",{class:"acoes"}, el("button",{"data-melhorada":String(A), onclick:function(){
+        var n = novaAlternativa(a.nome.trim() + " (melhorada)", "combinada", "", [a.id]);
+        n.descricao = preenchido(estado.melhorar[a.id]) ? estado.melhorar[a.id].trim() : "";
+        estado.alternativas.push(n); alterou();
+        notificar("Alternativa “" + n.nome + "” criada na etapa 6. Marque-a na lista final para avaliá-la aqui.");
+      }},"Criar alternativa melhorada"))));
+  });
+  b3.appendChild(saiba(null, el("p",null,"Keeney insiste que avaliar serve também para criar: ver por que uma alternativa vai mal num objetivo é uma pista de como melhorá-la.")));
+
+  var b4 = bloco(4, "O que o grupo aprendeu?", "A alternativa preferida (se houver), os empates, o que ainda falta saber.", "conclusão");
+  b4.appendChild(caixaTexto("conclusao", estado.conclusao, "Ex.: A tutoria com alerta de risco é a mais equilibrada. Falta saber quantos veteranos aceitariam ser tutores.", function(v){ estado.conclusao = v; }, 3));
+
+  [b1, b2, b3, b4].forEach(function(b){ cart.appendChild(b); });
+  atualizarTab();
+};
+
+/* =====================================================================
+   GLOSSÁRIO
+   ===================================================================== */
+var GLOSSARIO = [
+  ["VFT (Pensamento Focado em Valores)","Método de Ralph Keeney (1992) que começa pelos valores e cria as alternativas a partir deles. Em inglês, Value-Focused Thinking."],
+  ["Pensamento focado em alternativas","O jeito comum de decidir: olhar as alternativas que já estão na mesa e só depois pensar no que importa."],
+  ["Valor","Aquilo com que o grupo se importa numa situação: desejos, preocupações, coisas a proteger."],
+  ["Contexto de decisão","A decisão que está sendo tomada, com o seu alcance: define quais alternativas cabem na discussão."],
+  ["Problema de decisão","Decisão que chega de fora e pede uma reação."],
+  ["Oportunidade de decisão","Decisão que o próprio grupo cria porque os seus valores pedem, sem esperar um problema."],
+  ["Objetivo estratégico","Grande objetivo da organização, que serve de pano de fundo para todas as decisões."],
+  ["Objetivo","Um valor escrito como “verbo + o quê”, com uma direção de preferência (ex.: “reduzir a evasão”)."],
+  ["Objetivo fundamental (fim)","Objetivo que importa por si só no contexto de decisão. As alternativas são avaliadas por eles."],
+  ["Objetivo meio","Objetivo que importa porque ajuda a alcançar outro. Serve para criar alternativas."],
+  ["Teste do por quê","A pergunta “Por que isso é importante?”, que separa meios de fins. Em inglês, WITI test (Why Is That Important?)."],
+  ["Hierarquia de objetivos fundamentais","Figura que organiza os fins do geral para o detalhe. Cada nível responde “o que você quer dizer com isso?”."],
+  ["Rede meios-fins","Figura que mostra como os meios ajudam a alcançar os fins. As setas querem dizer “ajuda a alcançar”."],
+  ["Atributo","A medida que mostra o quanto um objetivo foi alcançado."],
+  ["Medida natural","Medida que já existe e todos entendem do mesmo jeito (ex.: reais, porcentagem)."],
+  ["Medida construída","Escala criada para o estudo, com cada nível descrito em palavras."],
+  ["Medida indireta","Mede algo ligado ao objetivo, quando ele não pode ser medido direto. Em inglês, proxy."],
+  ["Alternativa","Uma ação possível. No VFT, as alternativas são criadas a partir dos objetivos."],
+  ["Alternativa combinada","Alternativa que junta ideias boas em objetivos diferentes."],
+  ["Tabela de consequências","Tabela com os objetivos fundamentais nas linhas e as alternativas nas colunas, mostrando como cada alternativa se sai."],
+  ["Escala verbal","Avaliação em palavras (muito ruim, ruim, regular, bom, muito bom), sem números, sem pesos e sem soma."]
+];
+function cartaoGlossario(){
+  return el("section",{class:"cartao", id:"glossario"}, el("h2",null,"Glossário"),
+    el("p",{class:"dica"},"O significado dos termos técnicos usados neste guia."),
+    el("dl",{class:"glossario"}, GLOSSARIO.map(function(x){ return [el("dt",null,x[0]), el("dd",null,x[1])]; })));
+}
+
+/* =====================================================================
+   PÁGINA: RELATÓRIO
+   ===================================================================== */
+function nomeArquivo(){
+  var nome = (estado.estudo.titulo || "estudo-vft").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-zA-Z0-9]+/g,"-").replace(/^-|-$/g,"").toLowerCase().slice(0,50) || "estudo-vft";
+  return nome.replace(/-+$/, "");
+}
+function baixarWord(botao, rel){
+  var nome = nomeArquivo();
+  var textoBotao = botao.textContent;
+  botao.disabled = true; botao.textContent = "Gerando o arquivo do Word...";
+  GeradorWord.baixar(rel, nome + "-relatorio", estado.estudo.titulo.trim() || "Relatório").then(function(){
+    notificar("Arquivo “" + nome + "-relatorio.docx” baixado. Ele abre no Word, no LibreOffice e no Google Docs.");
+  }, function(e){
+    avisar("Não foi possível gerar o arquivo do Word neste navegador. O relatório em PDF continua disponível. Detalhe: " + (e && e.message ? e.message : e));
+  }).then(function(){ botao.disabled = false; botao.textContent = textoBotao; });
+}
+function paginaRelatorio(c){
+  var inAutor = el("input",{type:"text", id:"f_autor", placeholder:"Opcional"}); inAutor.value = autor;
+  inAutor.addEventListener("input", function(){ autor = inAutor.value; montar(); });   // não chama alterou(): não vai para a guarda automática
+  var inInst = el("input",{type:"text", id:"f_inst", placeholder:"Opcional"}); inInst.value = estado.estudo.instituicao;
+  inInst.addEventListener("input", function(){ estado.estudo.instituicao = inInst.value; alterou(); montar(); });
+  var inVer = el("input",{type:"text", id:"f_versao"}); inVer.value = estado.estudo.versaoRelatorio;
+  inVer.addEventListener("input", function(){ estado.estudo.versaoRelatorio = inVer.value; alterou(); montar(); });
+  var rel = el("div",{id:"relatorio"});
+  function montar(){ trocarFilhos(rel, montarRelatorio()); }
+  c.appendChild(el("section",{class:"cartao nao-imprimir"},
+    el("h2",null,"Relatório da aplicação do VFT"),
+    el("p",{class:"dica"},"Confira os dados da capa e revise a prévia abaixo. Depois escolha: “Imprimir / Salvar em PDF” (na janela de impressão, escolha “Salvar como PDF”) ou “Baixar em Word (.docx)”, um arquivo editável, com títulos, tabelas e figuras prontos para copiar para o seu artigo, dissertação ou tese. O relatório sai mesmo com o estudo incompleto: o que faltar aparece como pendência."),
+    el("label",{class:"rotulo", for:"f_autor"},"Autor(es)", el("span",{class:"pergunta"},"Opcional. Por privacidade, o nome não é guardado automaticamente: só vai para o relatório e para o arquivo que você salvar.")), inAutor,
+    el("label",{class:"rotulo", for:"f_inst"},"Instituição", el("span",{class:"pergunta"},"Opcional.")), inInst,
+    el("label",{class:"rotulo", for:"f_versao"},"Versão do relatório", el("span",{class:"pergunta"},"Ex.: 1.0, 1.1. Ajuda a controlar revisões.")), inVer,
+    el("div",{class:"acoes", style:"margin-top:12px"}, el("button",{class:"primario", id:"btnImprimir", onclick:function(){ window.print(); }},"Imprimir / Salvar em PDF"),
+      el("button",{class:"primario", id:"btnWord", onclick:function(ev){ baixarWord(ev.currentTarget, rel); }},"Baixar em Word (.docx)"))));
+  c.appendChild(rel);
+  montar();
+}
+function montarRelatorio(){
+  var r = el("div");
+  var hoje = new Date().toLocaleDateString("pt-BR",{day:"2-digit",month:"long",year:"numeric"});
+  var nTab = 0, nFig = 0, ctx = estado.contexto;
+  function tituloTab(t){ return el("p",{class:"titulo-tab"}, "Tabela " + (++nTab) + ": " + t); }
+  function texto(t, vazio){ return preenchido(t) ? el("p",{class:"pre"}, String(t).trim()) : el("p",{style:"color:#777;font-style:italic"}, vazio || "Não preenchido."); }
+  function vazioP(t){ return el("p",{style:"color:#777;font-style:italic"}, t); }
+  function cel(t){ return el("td",{class:"pre"}, preenchido(t) ? String(t).trim() : "-"); }
+  function tabela(cabs, linhas, larguras){
+    return el("div",{class:"tab-rel"}, el("table",null,
+      el("thead",null, el("tr",null, cabs.map(function(t, i){ return el("th", larguras && larguras[i] ? {style:"width:" + larguras[i]} : null, t); }))),
+      el("tbody",null, linhas)));
+  }
+  function figura(elem, legenda){ return el("div",{class:"bloco-fig", style:"break-inside:avoid"}, elem, el("p",{class:"legenda-fig", style:"font-size:10pt;text-align:center;margin:4px 0 12px"}, "Figura " + (++nFig) + ": " + legenda)); }
+  var PROPOSTO = {
+    e1:"Ralph L. Keeney (1992; 1996).",
+    e2:"Ralph L. Keeney (1992); Bond, Carlson e Keeney (2008).",
+    e3:"Ralph L. Keeney (1992).",
+    e4:"Ralph L. Keeney (1992).",
+    e5:"Ralph L. Keeney (1992); Keeney e Gregory (2005).",
+    e6:"Ralph L. Keeney (1992; 1994; 1996).",
+    e7:"Ralph L. Keeney (1992); Keeney e Raiffa (1976)."
+  };
+  function proposto(id){ return el("p",{class:"proposto"}, el("strong",null,"Proposto por: "), PROPOSTO[id] || "Ralph L. Keeney (1992), a partir de Keeney e Raiffa (1976)."); }
+  var capitulos = ["Introdução", "Contexto de decisão", "Valores e objetivos", "Objetivos fundamentais e objetivos meios", "Hierarquia de objetivos e rede meios-fins",
+    "Atributos", "Alternativas", "Oportunidades de decisão", "Tabela de consequências", "Quadro de pendências", "Glossário", "Referências"];
+  function h2(i){ return el("h2",{class: i >= 1 && i <= 8 ? "novo-cap" : null}, (i+1) + ". " + capitulos[i]); }
+  var obs = objetivosValidos(), fs = fins(), ms = meios(), fo = folhas(), af = altsFinais(), todas = altsValidas();
+
+  // Capa e sumário
+  r.appendChild(el("div",{class:"capa quebra"},
+    el("h1",null, estado.estudo.titulo.trim() || "Estudo sem título"),
+    el("div",{class:"sub"},"Relatório de aplicação do Pensamento Focado em Valores (VFT)"),
+    el("div",{class:"meta"},
+      preenchido(autor) ? el("div",null, el("strong",null,"Autor(es): "), autor.trim()) : null,
+      preenchido(estado.estudo.instituicao) ? el("div",null, el("strong",null,"Instituição: "), estado.estudo.instituicao.trim()) : null,
+      el("div",null, el("strong",null,"Data: "), hoje),
+      el("div",null, el("strong",null,"Versão do relatório: "), estado.estudo.versaoRelatorio.trim() || "1.0"))));
+  r.appendChild(el("div",{class:"sumario quebra"}, el("h2",null,"Sumário"), el("ol",null, capitulos.map(function(t){ return el("li",null,t); }))));
+
+  // 1. Introdução
+  r.appendChild(h2(0)); r.appendChild(proposto());
+  r.appendChild(el("p",null,"Este relatório registra a aplicação do Pensamento Focado em Valores (Value-Focused Thinking, VFT) ao estudo “" + (estado.estudo.titulo.trim() || "estudo sem título") + "”. O VFT, proposto por Keeney (1992) a partir da teoria da decisão com múltiplos objetivos (Keeney; Raiffa, 1976), inverte a ordem habitual de decisão: em vez de partir das alternativas disponíveis, parte dos valores dos decisores, que orientam a criação de alternativas e a identificação de oportunidades de decisão."));
+  r.appendChild(el("p",null,"A aplicação percorre sete etapas: definição do contexto de decisão, identificação de valores, separação entre objetivos fundamentais e objetivos meios, estruturação da hierarquia de objetivos e da rede meios-fins, definição de atributos, criação de alternativas a partir dos valores e construção da tabela de consequências. A avaliação das alternativas foi feita em escala verbal, sem pesos e sem agregação numérica."));
+  r.appendChild(figura(figVftEl(), "Pensamento focado em alternativas e pensamento focado em valores (adaptado de Keeney, 1992)."));
+
+  // 2. Contexto de decisão
+  r.appendChild(h2(1)); r.appendChild(proposto("e1"));
+  r.appendChild(el("p",null, el("strong",null,"Tipo de situação: "), ctx.tipo === "problema" ? "problema de decisão (situação que exige reação)." : (ctx.tipo === "oportunidade" ? "oportunidade de decisão (iniciativa do próprio grupo)." : "não informado.")));
+  if (preenchido(ctx.inicial)) r.appendChild(el("p",null, el("strong",null,"Formulação inicial: "), ctx.inicial.trim()));
+  r.appendChild(el("p",null, el("strong",null,"Contexto de decisão: "), preenchido(ctx.decisao) ? ctx.decisao.trim() : el("em",{style:"color:#777"},"não preenchido.")));
+  r.appendChild(tituloTab("Decisores e partes interessadas"));
+  r.appendChild(tabela(["Papel","Quem (por papel ou setor)"], [el("tr",null, el("td",null,"Decisores"), cel(ctx.decisores)), el("tr",null, el("td",null,"Afetados pela decisão"), cel(ctx.afetados))], ["30%", null]));
+  var est = estado.estrategicos.filter(function(e){ return preenchido(e.texto); });
+  r.appendChild(el("h3",null,"Objetivos estratégicos"));
+  r.appendChild(est.length ? el("ol",null, est.map(function(e){ return el("li",null, e.texto.trim()); })) : vazioP("Nenhum objetivo estratégico registrado."));
+
+  // 3. Valores e objetivos
+  r.appendChild(h2(2)); r.appendChild(proposto("e2"));
+  var vs = valoresValidos();
+  r.appendChild(el("p",{class:"explicacao"},"Os valores foram levantados livremente e com o apoio das dez técnicas propostas por Keeney (1992). Em seguida, cada valor foi reescrito como objetivo, no formato verbo e objeto, com uma direção de preferência."));
+  if (vs.length){
+    r.appendChild(tituloTab("Valores identificados e objetivos correspondentes"));
+    r.appendChild(tabela(["Nº","Valor","Origem","Objetivo"], vs.map(function(v, i){
+      var o = objetivoDoValor(v);
+      return el("tr",null, el("td",null, String(i + 1)), cel(v.texto), el("td",null, v.origem === "livre" ? "lista livre" : (perguntaPorId(v.origem) ? perguntaPorId(v.origem).nome : "-")), cel(o ? o.texto : ""));
+    }), ["7%", "36%", "18%", null]));
+    var porPerg = PERGUNTAS.map(function(p){ return [p.nome, vs.filter(function(v){ return v.origem === p.id; }).length]; }).filter(function(x){ return x[1]; });
+    r.appendChild(el("p",null, vs.length + " valor(es) identificado(s): " + vs.filter(function(v){ return v.origem === "livre"; }).length + " na lista livre" +
+      (porPerg.length ? " e " + porPerg.map(function(x){ return x[1] + " pela técnica “" + x[0] + "”"; }).join(", ") : "") + ". Deles resultaram " + obs.length + " objetivo(s)."));
+  } else r.appendChild(vazioP("Nenhum valor registrado."));
+  var outrosO = obs.filter(function(o){ return !valorPorId(o.valor); });
+  if (outrosO.length) r.appendChild(el("p",null,"Objetivos acrescentados durante a estruturação (sem valor de origem na lista): " + outrosO.map(function(o){ return o.texto.trim(); }).join("; ") + "."));
+
+  // 4. Fundamentais e meios
+  r.appendChild(h2(3)); r.appendChild(proposto("e3"));
+  r.appendChild(el("p",{class:"explicacao"},"Cada objetivo foi submetido ao teste do por quê (“Por que isso é importante?”). Objetivos importantes por si mesmos no contexto de decisão foram classificados como fundamentais; os que importam por contribuírem para outros, como objetivos meios."));
+  if (obs.length){
+    r.appendChild(tituloTab("Classificação dos objetivos"));
+    r.appendChild(tabela(["Código","Objetivo","Classificação","Contribui para"], obs.map(function(o){
+      return el("tr",null, el("td",null, rotObj(o)), cel(o.texto), el("td",null, o.tipo === "fim" ? "fundamental" : (o.tipo === "meio" ? "meio" : "não classificado")),
+        el("td",null, o.tipo === "meio" && fimDe(o).length ? fimDe(o).map(rotObj).join(", ") : "-"));
+    }), ["11%", null, "17%", "18%"]));
+    r.appendChild(el("p",null, fs.length + " objetivo(s) fundamental(is) e " + ms.length + " objetivo(s) meio(s)."));
+  } else r.appendChild(vazioP("Nenhum objetivo registrado."));
+
+  // 5. Hierarquia e rede
+  r.appendChild(h2(4)); r.appendChild(proposto("e4"));
+  r.appendChild(el("p",null, el("strong",null,"Objetivo geral: "), preenchido(estado.geral) ? estado.geral.trim() : el("em",{style:"color:#777"},"não preenchido.")));
+  if (fs.length){
+    r.appendChild(figura(hierEl(), "Hierarquia de objetivos fundamentais. Caixas claras: objetivos da ponta, que recebem atributos."));
+    r.appendChild(el("p",null,"A hierarquia tem " + fs.length + " objetivo(s) fundamental(is), dos quais " + fo.length + " na ponta: " + fo.map(function(o){ return rotObj(o) + " (" + o.texto.trim() + ")"; }).join("; ") + "."));
+  } else r.appendChild(vazioP("A hierarquia não foi construída."));
+  if (ms.length) r.appendChild(figura(redeEl(), "Rede meios-fins. As setas indicam “contribui para”."));
+  else r.appendChild(vazioP("Não há objetivos meios: a rede meios-fins não foi construída."));
+  var marcadas = PROPRIEDADES.filter(function(p){ return estado.propriedades[p[0]]; });
+  r.appendChild(el("p",null, el("strong",null,"Propriedades conferidas pelo grupo: "), marcadas.length ? marcadas.map(function(p){ return p[1].toLowerCase(); }).join(", ") + " (" + marcadas.length + " de " + PROPRIEDADES.length + ")." : "nenhuma."));
+
+  // 6. Atributos
+  r.appendChild(h2(5)); r.appendChild(proposto("e5"));
+  r.appendChild(el("p",{class:"explicacao"},"Para cada objetivo fundamental da ponta da hierarquia foi definido um atributo, classificado como natural, construído ou indireto (proxy), segundo Keeney e Gregory (2005), com o pior e o melhor nível plausível."));
+  if (fo.length){
+    r.appendChild(tituloTab("Atributos dos objetivos fundamentais"));
+    r.appendChild(tabela(["Objetivo","Atributo (unidade)","Tipo","Pior","Melhor","Sentido"], fo.map(function(o){
+      var m = o.medida;
+      return el("tr",null, el("td",null, el("strong",null, rotObj(o) + ". "), o.texto.trim()), cel(preenchido(m.nome) ? m.nome.trim() + (preenchido(m.unidade) ? " (" + m.unidade.trim() + ")" : "") : ""),
+        el("td",null, TIPOS_MEDIDA[m.tipo] ? TIPOS_MEDIDA[m.tipo].nome.toLowerCase() : "-"), cel(m.pior), cel(m.melhor), el("td",null, m.sentido === "mais" ? "maior é melhor" : (m.sentido === "menos" ? "menor é melhor" : "-")));
+    }), ["30%", "24%", "11%", "11%", "11%", null]));
+    fo.filter(function(o){ return o.medida.tipo === "construida" && o.medida.niveis.some(preenchido); }).forEach(function(o){
+      r.appendChild(tituloTab("Escala construída para " + rotObj(o) + ": " + (o.medida.nome.trim() || o.texto.trim())));
+      r.appendChild(tabela(["Nível","Descrição"], o.medida.niveis.map(function(nv, j){ return el("tr",null, el("td",null, String(j + 1)), cel(nv)); }), ["12%", null]));
+    });
+    fo.filter(function(o){ return preenchido(o.medida.obs); }).forEach(function(o){ r.appendChild(el("p",null, el("strong",null,"Observação sobre " + rotObj(o) + ": "), o.medida.obs.trim())); });
+  } else r.appendChild(vazioP("Não há objetivos fundamentais para medir."));
+
+  // 7. Alternativas
+  r.appendChild(h2(6)); r.appendChild(proposto("e6"));
+  r.appendChild(el("p",{class:"explicacao"},"As alternativas foram criadas a partir dos objetivos fundamentais e meios, perguntando o que seria feito se cada objetivo fosse o único, e combinando ideias complementares. As alternativas que já estavam em discussão no início também foram registradas."));
+  if (todas.length){
+    r.appendChild(tituloTab("Alternativas consideradas"));
+    r.appendChild(tabela(["Alternativa","Descrição","Origem","Na comparação"], todas.map(function(a){
+      return el("tr",null, el("td",null, el("strong",null, a.nome.trim())), cel(a.descricao), el("td",null, textoOrigemAlt(a)), el("td",null, a.final ? "sim" : "-"));
+    }), ["27%", null, "24%", "12%"]));
+    var nm = todas.filter(function(a){ return a.origem === "mesa"; }).length;
+    r.appendChild(el("p",null,"O estudo partiu de " + nm + " alternativa(s) inicial(is) e chegou a " + todas.length + " alternativa(s), das quais " + af.length + " foram levadas à tabela de consequências."));
+  } else r.appendChild(vazioP("Nenhuma alternativa registrada."));
+
+  // 8. Oportunidades
+  r.appendChild(h2(7)); r.appendChild(proposto("e6"));
+  var ops = estado.oportunidades.filter(function(p){ return preenchido(p.texto); });
+  r.appendChild(el("p",{class:"explicacao"},"Oportunidades de decisão são decisões que o grupo pode tomar por iniciativa própria, reveladas pelos valores e pelos objetivos estratégicos (Keeney, 1996). Elas não foram decididas neste estudo."));
+  if (ops.length){
+    r.appendChild(tituloTab("Oportunidades de decisão identificadas"));
+    r.appendChild(tabela(["Nº","Oportunidade","A partir de"], ops.map(function(p, i){ var e = estPorId(p.de); return el("tr",null, el("td",null, String(i + 1)), cel(p.texto), el("td",null, e ? e.texto.trim() : "discussão do grupo")); }), ["8%", null, "35%"]));
+  } else r.appendChild(vazioP("Nenhuma oportunidade de decisão registrada."));
+
+  // 9. Tabela de consequências
+  r.appendChild(h2(8)); r.appendChild(proposto("e7"));
+  r.appendChild(el("p",{class:"explicacao"},"Escala verbal de cinco pontos (muito ruim, ruim, regular, bom, muito bom), sem pesos e sem soma, como apoio à discussão do grupo. Em cada célula, a avaliação e a consequência esperada no atributo do objetivo."));
+  if (af.length && fo.length){
+    r.appendChild(tituloTab("Tabela de consequências"));
+    r.appendChild(tabelaConsequencias(true));
+    var mel = af.filter(function(a){ return preenchido(estado.melhorar[a.id]); });
+    if (mel.length){
+      r.appendChild(tituloTab("Como melhorar cada alternativa"));
+      r.appendChild(tabela(["Alternativa","Melhoria proposta"], mel.map(function(a){ return el("tr",null, el("td",null, a.nome.trim()), cel(estado.melhorar[a.id])); }), ["30%", null]));
+    }
+  } else r.appendChild(vazioP("A tabela de consequências não foi construída."));
+  r.appendChild(el("h3",null,"Conclusão do grupo"));
+  r.appendChild(texto(estado.conclusao, "Não registrada."));
+
+  // 10. Pendências
+  var pend = [];
+  ETAPAS.forEach(function(et){ itensEtapa(et.id).filter(function(x){ return !x[1]; }).forEach(function(x){ pend.push([et.n, x[0]]); }); });
+  r.appendChild(h2(9));
+  r.appendChild(el("p",null,"Itens ainda não preenchidos, listados para orientar a continuação do estudo."));
+  if (pend.length){ r.appendChild(tituloTab("Pendências por etapa"));
+    r.appendChild(tabela(["Etapa","Item"], pend.map(function(x){ return el("tr",null, el("td",null,String(x[0])), el("td",null,x[1])); }), ["12%"])); }
+  else r.appendChild(el("p",null,"Não há pendências."));
+
+  // 11 e 12
+  r.appendChild(h2(10));
+  r.appendChild(el("dl",{class:"glossario"}, GLOSSARIO.map(function(x){ return [el("dt",null,x[0]), el("dd",null,x[1])]; })));
+  r.appendChild(h2(11));
+  ORDEM_REFS.forEach(function(id){ r.appendChild(el("p",{class:"ref"}, refABNT(id))); });
+  r.appendChild(el("div",{class:"rodape-rel"}, "Relatório gerado em " + hoje + " pelo Guia VFT, versão " + VERSAO_APP + ". Processamento realizado inteiramente no navegador do usuário."));
+  return r;
+}
+
+/* =====================================================================
+   ARQUIVO: SALVAR / ABRIR / VALIDAR
+   ===================================================================== */
+function validar(d){
+  if (!d || d.formato !== "guia-vft") throw new Error("este arquivo não foi criado pelo Guia VFT.");
+  function txt(v){ return typeof v === "string" ? v : ""; }
+  function idOk(v){ return typeof v === "string" && /^[a-z0-9_]{1,40}$/i.test(v); }
+  function lista(v){ return Array.isArray(v) ? v : []; }
+  function obj(v){ return v && typeof v === "object" && !Array.isArray(v) ? v : {}; }
+  var b = novoEstudo(), es = obj(d.estudo), cx = obj(d.contexto), vistos = {};
+  function novo(id){ if (!idOk(id) || vistos[id]) return false; vistos[id] = true; return true; }
+  b.estudo = {titulo:txt(es.titulo), instituicao:txt(es.instituicao), versaoRelatorio:txt(es.versaoRelatorio) || "1.0"};
+  b.contexto = {tipo: cx.tipo === "problema" || cx.tipo === "oportunidade" ? cx.tipo : "", inicial:txt(cx.inicial), decisao:txt(cx.decisao), decisores:txt(cx.decisores), afetados:txt(cx.afetados)};
+  b.estrategicos = lista(d.estrategicos).filter(function(e){ return e && novo(e.id); }).map(function(e){ return {id:e.id, texto:txt(e.texto)}; });
+  b.valores = lista(d.valores).filter(function(v){ return v && novo(v.id); }).map(function(v){ return {id:v.id, texto:txt(v.texto), origem: v.origem === "livre" || perguntaPorId(v.origem) ? v.origem : "livre"}; });
+  var idsV = {}; b.valores.forEach(function(v){ idsV[v.id] = true; });
+  b.objetivos = lista(d.objetivos).filter(function(o){ return o && novo(o.id); }).map(function(o){
+    var m = obj(o.medida);
+    return {id:o.id, texto:txt(o.texto), valor: idsV[o.valor] ? o.valor : "", tipo: o.tipo === "fim" || o.tipo === "meio" ? o.tipo : "",
+      ajuda: lista(o.ajuda).filter(function(x){ return typeof x === "string"; }), pai: txt(o.pai),
+      medida:{nome:txt(m.nome), unidade:txt(m.unidade), tipo: TIPOS_MEDIDA[m.tipo] ? m.tipo : "", niveis: lista(m.niveis).slice(0, MAX_NIVEIS).map(txt),
+        pior:txt(m.pior), melhor:txt(m.melhor), sentido: m.sentido === "mais" || m.sentido === "menos" ? m.sentido : "", obs:txt(m.obs)}};
+  });
+  var idsO = {}; b.objetivos.forEach(function(o){ idsO[o.id] = o; });
+  // ligações e hierarquia só entre objetivos que existem, sem círculos
+  var tmp = estado; estado = b;
+  b.objetivos.forEach(function(o){
+    var aj = o.ajuda; o.ajuda = [];
+    if (o.tipo === "meio") aj.forEach(function(x){ if (idsO[x] && x !== o.id && o.ajuda.indexOf(x) < 0 && !chega(x, o.id)) o.ajuda.push(x); });
+  });
+  b.objetivos.forEach(function(o){
+    var p = idsO[o.pai];
+    if (!p || o.tipo !== "fim" || p.tipo !== "fim" || p === o){ o.pai = ""; return; }
+    var guarda = 0, q = p; while (q && guarda++ < 60){ if (q === o){ o.pai = ""; break; } q = idsO[q.pai]; }
+  });
+  estado = tmp;
+  b.geral = txt(d.geral);
+  var pr = obj(d.propriedades); PROPRIEDADES.forEach(function(p){ if (pr[p[0]] === true) b.propriedades[p[0]] = true; });
+  b.alternativas = lista(d.alternativas).filter(function(a){ return a && novo(a.id); }).map(function(a){
+    return {id:a.id, nome:txt(a.nome), descricao:txt(a.descricao), origem: ORIGEM_ALT[a.origem] ? a.origem : "valores", de: idsO[a.de] ? a.de : "",
+      partes: lista(a.partes).filter(function(x){ return typeof x === "string"; }), final: a.final === true};
+  });
+  var idsA = {}; b.alternativas.forEach(function(a){ idsA[a.id] = true; });
+  b.alternativas.forEach(function(a){ a.partes = a.partes.filter(function(x){ return idsA[x] && x !== a.id; }); });
+  var nf = 0; b.alternativas.forEach(function(a){ if (a.final){ if (nf >= MAX_ALT_FINAIS) a.final = false; else nf++; } });
+  var idsE = {}; b.estrategicos.forEach(function(e){ idsE[e.id] = true; });
+  b.oportunidades = lista(d.oportunidades).filter(function(p){ return p && novo(p.id); }).map(function(p){ return {id:p.id, texto:txt(p.texto), de: idsE[p.de] ? p.de : ""}; });
+  var cq = obj(d.consequencias);
+  Object.keys(cq).forEach(function(k){ var p = k.split("|"); if (p.length !== 2 || !idsA[p[0]] || !idsO[p[1]]) return;
+    var x = obj(cq[k]), n = parseInt(x.n, 10); b.consequencias[k] = {t:txt(x.t), n: n >= 1 && n <= 5 ? n : 0}; });
+  var ml = obj(d.melhorar); Object.keys(ml).forEach(function(k){ if (idsA[k]) b.melhorar[k] = txt(ml[k]); });
+  b.conclusao = txt(d.conclusao);
+  return b;
+}
+function confirmaTroca(msg){
+  if (estudoVazio()) return Promise.resolve(true);
+  return perguntar(msg + "\n\nO estudo atual será substituído. Se quiser mantê-lo, cancele e use “Salvar arquivo” antes.", {ok:"Continuar"});
+}
+$("btnSalvar").addEventListener("click", function(){
+  var dados = JSON.parse(JSON.stringify(estado));
+  if (preenchido(autor)) dados.autor = autor;
+  var blob = new Blob([JSON.stringify(dados, null, 2)], {type:"application/json"});
+  var nome = nomeArquivo();
+  var a = el("a",{href:URL.createObjectURL(blob), download: nome + ".vft.json"});
+  document.body.appendChild(a); a.click(); a.parentNode.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  notificar("Arquivo “" + nome + ".vft.json” baixado. Guarde-o em local seguro.");
+});
+$("btnAbrir").addEventListener("click", function(){ $("arquivo").value = ""; $("arquivo").click(); });
+$("arquivo").addEventListener("change", function(ev){
+  var f = ev.target.files[0]; if (!f) return;
+  confirmaTroca("Abrir o arquivo “" + f.name + "”?").then(function(ok){
+    if (!ok) return;
+    var r = new FileReader();
+    r.onload = function(){
+      try { var d = JSON.parse(r.result); estado = validar(d); autor = typeof d.autor === "string" ? d.autor : ""; guardarLocal(); irPara("inicio"); notificar("Arquivo “" + f.name + "” aberto."); }
+      catch(err){ avisar("Não foi possível abrir o arquivo: " + err.message); }
+    };
+    r.readAsText(f, "utf-8");
+  });
+});
+$("btnNovo").addEventListener("click", function(){
+  if (estudoVazio()){ irPara("e1"); notificar("O estudo já está em branco, pronto para preencher. Comece pela etapa 1, abaixo."); return; }
+  perguntar("Resetar o estudo? Todos os campos serão apagados e você voltará à etapa 1.\n\nSe quiser manter o estudo atual, cancele e use “Salvar arquivo” antes.", {ok:"Resetar", perigo:true}).then(function(ok){
+    if (!ok) return; estado = novoEstudo(); autor = ""; perguntaAtual = 0; guardarLocal(); irPara("e1");
+    notificar("Estudo resetado. Comece pela etapa 1, abaixo.");
+  });
+});
+$("btnExemplo").addEventListener("click", carregarExemplo);
+$("btnGlossario").addEventListener("click", function(){ irPara("glossario"); });
+$("btnApagar").addEventListener("click", function(){
+  perguntar("Apagar o estudo guardado neste navegador?\n\nIsso remove a cópia automática deste computador. Arquivos que você salvou não são afetados.", {ok:"Apagar", perigo:true}).then(function(ok){
+    if (!ok) return;
+    try { localStorage.removeItem(CHAVE_LOCAL); } catch(e){}
+    clearTimeout(timerGuarda);
+    estado = novoEstudo(); autor = ""; irPara("inicio");
+    var a = $("avisoLocal"); a.className = "aviso-local"; a.textContent = "Dados apagados deste navegador. O que você digitar a partir de agora volta a ser guardado automaticamente (só neste computador).";
+  });
+});
+
+/* =====================================================================
+   EXEMPLO FICTÍCIO: evasão no curso de Engenharia de Produção da
+   Faculdade Serra Azul (nomes e números inventados)
+   ===================================================================== */
+function exemplo(){
+  var e = novoEstudo();
+  e.estudo = {titulo:"Evasão em Engenharia de Produção na Faculdade Serra Azul (exemplo fictício)", instituicao:"Faculdade Serra Azul (fictícia)", versaoRelatorio:"1.0"};
+  e.contexto = {tipo:"problema",
+    inicial:"Contratar mais monitores para as disciplinas do primeiro ano?",
+    decisao:"Como ajudar mais estudantes a concluir o curso de Engenharia de Produção com boa formação?",
+    decisores:"Coordenação do curso; Colegiado do curso; Direção do centro",
+    afetados:"Estudantes do curso; professores; empresas que contratam os formados"};
+  e.estrategicos = [
+    {id:"eFOR", texto:"Formar profissionais de excelência para a região"},
+    {id:"ePER", texto:"Ampliar a permanência e a conclusão dos estudantes"},
+    {id:"eREC", texto:"Usar bem os recursos públicos"}];
+  function v(id, t, o){ return {id:id, texto:t, origem:o}; }
+  e.valores = [
+    v("v1","Muita reprovação em Cálculo I","livre"),
+    v("v2","Todos os ingressantes chegarem à formatura","p1"),
+    v("v3","Estudantes motivados com o curso","p1"),
+    v("v4","Monitores ajudariam, mas custam caro","p2"),
+    v("v5","Quem trabalha não consegue assistir às aulas da tarde","p3"),
+    v("v6","Pouco contato com a profissão nos primeiros semestres","p3"),
+    v("v7","Formados bem preparados para o mercado","p4"),
+    v("v8","Gasto alto com novas contratações","p4"),
+    v("v9","Não podemos baixar a exigência das disciplinas","p5"),
+    v("v10","Estudantes: horários flexíveis","p6"),
+    v("v11","Empresas: profissionais com prática","p6"),
+    v("v12","Boa nota do curso no ENADE","p7"),
+    v("v13","Bem-estar dos estudantes","p8"),
+    v("v14","Saber cedo quem corre risco de desistir","p9"),
+    v("v15","Domínio dos conteúdos básicos","p10")];
+  function o(id, t, val, tipo, ajuda, pai, med){
+    var x = {id:id, texto:t, valor:val || "", tipo:tipo, ajuda:ajuda || [], pai:pai || "", medida:novaMedida()};
+    if (med) Object.keys(med).forEach(function(k){ x.medida[k] = med[k]; });
+    return x;
+  }
+  e.objetivos = [
+    o("oQUA","Aumentar a qualidade da formação","v7","fim"),
+    o("oCON","Aumentar a conclusão do curso","v2","fim", [], "", {nome:"Taxa de conclusão em até 6 anos", unidade:"% dos ingressantes", tipo:"natural", pior:"35%", melhor:"70%", sentido:"mais", obs:"Dado do sistema acadêmico, por turma de ingresso."}),
+    o("oBEM","Melhorar o bem-estar dos estudantes","v13","fim", [], "", {nome:"Nota média na pesquisa semestral de satisfação", unidade:"escala de 1 a 5", tipo:"indireta", pior:"2,0", melhor:"4,5", sentido:"mais", obs:"Medida indireta: a satisfação com o curso é só uma parte do bem-estar. Não mede saúde nem condições de vida."}),
+    o("oCUS","Reduzir o custo para a instituição","v8","fim", [], "", {nome:"Custo adicional por ano", unidade:"R$ mil por ano", tipo:"natural", pior:"300", melhor:"0", sentido:"menos"}),
+    o("oREP","Melhorar a reputação do curso","v12","fim", [], "", {nome:"Conceito do curso no ENADE", unidade:"conceito de 1 a 5", tipo:"natural", pior:"2", melhor:"5", sentido:"mais"}),
+    o("oDOM","Aumentar o domínio dos conteúdos básicos","v15","fim", [], "oQUA", {nome:"Domínio dos conteúdos no teste diagnóstico do 2º semestre", unidade:"nível", tipo:"construida",
+      niveis:["A maioria muito abaixo do esperado", "A maioria um pouco abaixo do esperado", "A maioria no nível esperado", "A maioria acima do esperado"], pior:"nível 1", melhor:"nível 4", sentido:"mais"}),
+    o("oPRA","Aumentar a vivência prática da profissão","v6","fim", [], "oQUA", {nome:"Horas de atividades práticas até o 4º semestre", unidade:"horas por estudante", tipo:"natural", pior:"0", melhor:"120", sentido:"mais"}),
+    o("mREP","Reduzir a reprovação em Cálculo I","v1","meio", ["oCON","oDOM"]),
+    o("mMOT","Aumentar a motivação no primeiro ano","v3","meio", ["oCON","oBEM"]),
+    o("mHOR","Flexibilizar horários para quem trabalha","v5","meio", ["oCON","oBEM"]),
+    o("mRIS","Identificar cedo quem corre risco de desistir","v14","meio", ["oCON","mMOT"]),
+    o("mEMP","Aproximar os estudantes das empresas","v11","meio", ["oPRA","mMOT"]),
+    o("mEXI","Manter a exigência das disciplinas","v9","meio", ["oDOM","oREP"])];
+  e.geral = "Ajudar mais estudantes a concluir o curso com boa formação";
+  PROPRIEDADES.forEach(function(p){ if (p[0] !== "decomponivel") e.propriedades[p[0]] = true; });
+  function a(id, nome, desc, origem, de, partes, fin){ return {id:id, nome:nome, descricao:desc, origem:origem, de:de || "", partes:partes || [], final:!!fin}; }
+  e.alternativas = [
+    a("aMON","Contratar mais monitores","Dois monitores bolsistas por disciplina do primeiro ano.","mesa","",[],true),
+    a("aTUR","Abrir turma extra de Cálculo I","Uma turma a mais por semestre, com professor substituto.","mesa"),
+    a("aTUT","Programa de tutoria com veteranos","Cada ingressante acompanhado por um veterano durante o primeiro ano.","valores","oCON"),
+    a("aALE","Alerta de risco com dados de frequência e notas","Relatório mensal da coordenação com os estudantes em risco.","valores","mRIS"),
+    a("aNOT","Turmas noturnas para quem trabalha","Oferta noturna das disciplinas do primeiro ano.","valores","oBEM"),
+    a("aNIV","Nivelamento de matemática antes de Cálculo I","Curso de quatro semanas antes do início das aulas.","valores","mREP"),
+    a("aPRO","Projetos com empresas desde o 1º semestre","Desafios reais de empresas parceiras nas disciplinas introdutórias.","valores","oPRA",[],true),
+    a("aVOL","Veteranos voluntários com certificado de horas","Tutoria sem bolsa, valendo horas complementares.","valores","oCUS"),
+    a("aTA","Tutoria por veteranos com alerta de risco","Tutores acompanham primeiro os estudantes apontados pelo alerta de risco.","combinada","",["aTUT","aALE"],true),
+    a("aNN","Nivelamento e turma noturna de Cálculo","Nivelamento antes do semestre e uma turma noturna de Cálculo I.","combinada","",["aNIV","aNOT"],true)];
+  e.oportunidades = [
+    {id:"p1", texto:"Criar uma política de permanência para todos os cursos do centro", de:"ePER"},
+    {id:"p2", texto:"Firmar parcerias com empresas da região para estágios desde o 2º ano", de:"eFOR"}];
+  var C = {};
+  function lin(alt, vals){ ["oDOM","oPRA","oCON","oBEM","oCUS","oREP"].forEach(function(ob, i){ C[alt + "|" + ob] = {n:vals[i][0], t:vals[i][1]}; }); }
+  lin("aMON", [[4,"nível 3"],[1,"nenhuma mudança"],[3,"de 45% para cerca de 50%"],[3,"pouca mudança"],[2,"R$ 180 mil por ano"],[3,"conceito 3, sem mudança"]]);
+  lin("aTA",  [[4,"nível 3"],[2,"pouca mudança"],[5,"de 45% para cerca de 58%"],[4,"nota 3,8"],[4,"R$ 60 mil por ano em bolsas"],[4,"pode chegar ao conceito 4"]]);
+  lin("aNN",  [[5,"nível 4"],[1,"nenhuma mudança"],[4,"de 45% para cerca de 54%"],[4,"nota 3,9, sobretudo de quem trabalha"],[3,"R$ 110 mil por ano"],[4,"pode chegar ao conceito 4"]]);
+  lin("aPRO", [[3,"nível 2 a 3"],[5,"cerca de 100 horas"],[3,"de 45% para cerca de 50%"],[4,"nota 4,0"],[5,"R$ 15 mil por ano (custos com as empresas parceiras são delas)"],[4,"conceito 4"]]);
+  e.consequencias = C;
+  e.melhorar = {
+    aTA:"Para custar menos, usar veteranos voluntários com certificado de horas no lugar de parte das bolsas.",
+    aPRO:"Para melhorar a conclusão, juntar com a tutoria: os veteranos podem orientar os projetos.",
+    aMON:"Os monitores poderiam atender à noite, para quem trabalha."};
+  e.conclusao = "Nenhuma alternativa é a melhor em tudo. A tutoria por veteranos com alerta de risco é a mais equilibrada e a mais forte em conclusão do curso. Os projetos com empresas são os melhores em vivência prática e custo. O grupo vai estudar uma alternativa que junte as duas. Contratar mais monitores, a ideia inicial, ficou atrás das alternativas criadas a partir dos valores. Falta saber quantos veteranos aceitariam ser tutores.";
+  return e;
+}
+
+/* Para os testes automáticos (não muda nada na tela) */
+window.VFT_TESTE = {chega:function(a, b){ return chega(a, b); }, folhas:function(){ return folhas().map(function(o){ return o.id; }); },
+  pareceAlternativa:pareceAlternativa, pareceRestricao:pareceRestricao, validar:validar, estado:function(){ return estado; }};
+
+/* =====================================================================
+   INÍCIO
+   ===================================================================== */
+var guardado = lerLocal();
+if (guardado) estado = guardado;
+irPara("inicio");
+</script>
+</body>
+</html>
