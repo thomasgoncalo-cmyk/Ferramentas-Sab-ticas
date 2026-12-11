@@ -417,3 +417,22 @@
 
 **Em aberto**
 - `registro/` para o INPI, só no final do projeto.
+
+## Sessão 10: 11/12/2026, spec do Guia Drama Theory
+
+**Feito**
+- Pedido do professor: fazer em seguida a Drama Theory (escolhida entre
+  SODA, Robustness Analysis, VSM e SAST), começando pela spec. Pasta
+  `05-guia-drama/` com `spec.md`, `plano.md` e `tarefas.md`, no modelo do
+  Guia VFT e seguindo o `PADROES.md`.
+- Base: Bennett, Bryant e Howard (2001, capítulo em Rosenhead e Mingers),
+  Howard (1971, 1994, 1999), Howard, Bennett, Bryant e Bradley (1993) e
+  Bryant (2003, 2016).
+- 7 etapas em abas livres: confronto e momento da verdade, personagens,
+  opções, posições e futuro ameaçado, preferências e dúvidas, os seis
+  dilemas (sugeridos pela ferramenta e confirmados pelo grupo) e saídas,
+  com novas cenas e comparação entre elas.
+
+**Em aberto**
+- Exemplo fictício (proposta: disputa pela água no Açude Boa Esperança).
+- Número de cenas na v1 (proposta: até 3) e nome na tela.

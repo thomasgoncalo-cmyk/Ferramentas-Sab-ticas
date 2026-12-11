@@ -15,6 +15,7 @@ Para usar, baixe o `index.html` da ferramenta e abra com dois cliques.
 | `02-guia-sca/` | Guia SCA: Abordagem da Escolha Estratégica (Friend e Hickling; 4 modos + relatório em PDF e Word) | Versão 1.0 pronta (115 + 15 testes) |
 | `03-guia-csh/` | Guia CSH: Heurística Crítica de Sistemas (Ulrich; 5 passos + relatório em PDF e Word) | Versão 1.2 pronta (113 testes) |
 | `04-guia-vft/` | Guia VFT: Pensamento Focado em Valores (Keeney; 7 etapas + relatório em PDF e Word) | Versão 1.0 pronta (89 + 18 testes) |
+| `05-guia-drama/` | Guia Drama Theory: Teoria do Drama e Análise de Confrontos (Howard e Bryant; 7 etapas + relatório em PDF e Word) | Spec em aprovação |
 
 ## Ideias na fila
 - `_ideias/matriz-de-riscos/`: Matriz de riscos (spec pronta)

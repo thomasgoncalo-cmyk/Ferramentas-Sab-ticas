@@ -1,0 +1,29 @@
+# Tarefas: 05 · Guia Drama Theory (Teoria do Drama e Análise de Confrontos)
+
+## Antes de começar
+0. [ ] Professor aprova a spec (exemplo fictício, número de cenas e nome na tela).
+
+## Etapa A
+1. [ ] Estrutura copiada do VFT: cabeçalho, abas livres com status, glossário, caixas de confirmação, mensagem de erro ao abrir.
+2. [ ] Guarda automática no navegador, Resetar, Apagar dados, Salvar/Abrir arquivo (`.drama.json`).
+3. [ ] Início enxuto: boas-vindas curtas, título do estudo e "Começar pela etapa 1". Fechados: "O que é a Teoria do Drama?" (figura do ciclo e faixa de autoria), "Como usar", "Autores e textos originais" e "Glossário".
+3a. [ ] Em cada etapa: "O que é esta etapa?" e "Explicação mais detalhada" fechada (Para que serve, Como fazer, ponto próprio e Cuidado), conforme a tabela da spec, seção 5, item 11.
+3b. [ ] Nenhum travessão nos textos (teste automático confere).
+4. [ ] Etapa 1: episódio, momento da verdade, ponto de vista, fase do confronto.
+5. [ ] Etapa 2: personagens (2 a 6, por papel) e afetados que não decidem.
+6. [ ] Etapa 3: opções de sim ou não por personagem, quadro de opções inicial, avisos.
+7. [ ] Relatório das etapas 1 a 3, glossário e referências (conferir ano, páginas, edição e DOI).
+8. [ ] Exemplo fictício nas etapas 1 a 3.
+9. [ ] Testes automáticos da Etapa A.
+
+## Etapa B
+10. [ ] Etapa 4: posições, rascunho do futuro ameaçado, acordo ou confronto, quadro de opções completo.
+11. [ ] Etapa 5: ordem dos futuros por personagem (com empate) e dúvidas (não quer / não consegue).
+12. [ ] Relatório, exemplo e testes das etapas 4 e 5 (quadro como tabela de verdade no Word).
+
+## Etapa C
+13. [ ] Etapa 6: as seis regras de dilema, confirmar ou descartar, dilema à mão, mapa dos dilemas, teorema fundamental.
+14. [ ] Etapa 7: saídas típicas, emoção e racionalização, nova cena (até 3), comparar cenas, plano de ação, conclusão.
+15. [ ] Relatório completo em PDF e Word, exemplo completo com 2 cenas, teste de ponta a ponta com um caso novo, revisão final.
+16. [ ] README com "Como usar" e "Privacidade"; linha na tabela do README da raiz.
+17. [ ] `registro/` para o INPI (só no final do projeto).
