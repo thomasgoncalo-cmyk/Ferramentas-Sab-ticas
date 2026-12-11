@@ -63,7 +63,7 @@ As lições do Guia SSM, do Guia CSH, do Guia SCA e do Guia VFT valem desde o co
 4. **"Como fazer, na prática"** em cada passo: um exemplo curto tirado do caso fictício (seção 7.9).
 5. **"Saiba mais" recolhido** com a explicação técnica e o erro comum de cada passo.
 6. **Não poluir a tela:** cada recurso aparece só quando faz sentido (ex.: a lista de dilemas só aparece quando há pelo menos dois personagens com posição; a comparação de cenas só aparece quando há mais de uma cena).
-7. **Mensagens de aviso explicam o que fazer**, e não só o que está errado (ex.: "A Colônia de Pescadores ainda não tem posição sobre a opção 'reduzir a área irrigada'. Marque sim, não ou 'tanto faz' para cada opção.").
+7. **Mensagens de aviso explicam o que fazer**, e não só o que está errado (ex.: "O Sindicato ainda não tem posição sobre a opção 'contratar trabalhadores temporários'. Marque sim, não ou 'tanto faz' para cada opção.").
 8. **Glossário** acessível em todas as etapas e também no relatório.
 9. **Termos explicados na primeira vez que aparecem**: Teoria do Drama, Análise de Confrontos, quadro de opções, futuro ameaçado, dilema.
 10. **Tela inicial enxuta** (padrão de todas as ferramentas): só boas-vindas curtas, título do estudo e botão **"Começar pela etapa 1 →"**. Sem frase de efeito no cabeçalho. O exemplo fica no botão **Carregar exemplo** do alto da página.
@@ -73,7 +73,7 @@ As lições do Guia SSM, do Guia CSH, do Guia SCA e do Guia VFT valem desde o co
     |---|---|---|
     | 1 · Confronto | O **momento da verdade**: o ponto em que cada personagem terá de agir de verdade (um prazo, uma reunião, uma votação). Um confronto é um **episódio** com fases: preparação da cena, aquecimento (*build-up*), clímax e decisão. | Descrever a história inteira em vez de um episódio: o quadro fica enorme e nenhum dilema aparece com clareza. |
     | 2 · Personagens | Um personagem é quem **toma decisões** que mudam o resultado. Um grupo pode ser um personagem só, se age como um bloco. Personagens que só sofrem as consequências ficam anotados à parte, como **afetados**. | Colocar personagens demais (o quadro fica ilegível) ou esquecer um personagem que pode virar o jogo. |
-    | 3 · Opções | Cada opção é uma decisão de **sim ou não** ("abrir a comporta?"). Juntas, as opções de todos formam o **quadro de opções**; cada combinação de sim e não é um **futuro** possível. | Escrever opções vagas ("negociar melhor") em vez de ações concretas que dá para fazer ou não fazer. |
+    | 3 · Opções | Cada opção é uma decisão de **sim ou não** ("entrar em greve?"). Juntas, as opções de todos formam o **quadro de opções**; cada combinação de sim e não é um **futuro** possível. | Escrever opções vagas ("negociar melhor") em vez de ações concretas que dá para fazer ou não fazer. |
     | 4 · Posições e ameaça | A **posição** de um personagem é o futuro que ele propõe a todos (inclusive o que espera dos outros). O **futuro ameaçado** é o que cada um diz que fará se as posições não forem aceitas (as *intenções declaradas*). Se as intenções de todos levam a algo que todos propõem, há **acordo**. | Confundir posição com desejo secreto: a posição é o que o personagem **diz publicamente** que quer, não o que ele aceitaria no fundo. |
     | 5 · Preferências e dúvidas | Cada personagem compara os futuros em jogo (a própria posição, a posição dos outros e o futuro ameaçado). As **dúvidas** marcam quando alguém não acredita que o outro **queira** ou **consiga** fazer o que diz. | Dar ao outro as preferências que nós teríamos no lugar dele. É preciso pensar com a cabeça de cada personagem. |
     | 6 · Dilemas | Os **seis dilemas** de Howard e Bryant: cooperação, confiança, persuasão (ou dissuasão), rejeição (ou indução), ameaça e posicionamento. O **teorema fundamental**: se nenhum personagem tem dilema, existe um acordo em que todos confiam. | Tratar o dilema como erro a corrigir na planilha. O dilema é real: é ele que gera tensão e emoção, e é dele que nasce a mudança. |
@@ -118,12 +118,12 @@ O usuário deve saber, desde a primeira tela, **quem propôs o método e onde es
 3. Aviso quando há só um personagem, ou mais de 6 (sugere juntar quem age como bloco).
 
 ### 7.3 O que cada um pode fazer? (Opções e quadro de opções)
-1. **Opções por personagem**: cada uma escrita como pergunta de sim ou não ("Reduzir a área irrigada em 30%?"). De 1 a 4 por personagem; até 15 no total.
+1. **Opções por personagem**: cada uma escrita como pergunta de sim ou não ("Contratar trabalhadores temporários?"). De 1 a 4 por personagem; até 15 no total.
 2. **Quadro de opções** montado sozinho: personagens e opções nas linhas, ainda sem colunas.
 3. Aviso quando a opção parece vaga (sem verbo de ação) ou quando um personagem não tem opção nenhuma.
 
 ### 7.4 O que cada um propõe e ameaça? (Posições e futuro ameaçado)
-1. **Posição de cada personagem**: uma coluna no quadro. Para cada opção (dele e dos outros), marcar **Sim**, **Não** ou **Tanto faz** (o "?" do método). Ex.: a posição dos pescadores diz "irrigantes: reduzir área, sim; pescadores: ir à Justiça, não".
+1. **Posição de cada personagem**: uma coluna no quadro. Para cada opção (dele e dos outros), marcar **Sim**, **Não** ou **Tanto faz** (o "?" do método). Ex.: a posição do Sindicato diz "Diretoria: dar 8% agora, sim; Sindicato: entrar em greve, não".
 2. **Futuro ameaçado**: uma coluna a mais. Para cada opção, o que o dono dela diz que fará se ninguém ceder. A ferramenta preenche um rascunho a partir das próprias posições e o usuário ajusta.
 3. **Acordo?**: a ferramenta mostra quando o futuro ameaçado coincide com todas as posições ("já existe acordo") ou não ("há confronto").
 4. **Quadro de opções completo**, como na obra de Howard: linhas = opções agrupadas por personagem; colunas = uma posição por personagem e o futuro ameaçado; células com ✔ (sim), ✘ (não) ou ? (tanto faz).
@@ -164,13 +164,13 @@ O usuário deve saber, desde a primeira tela, **quem propôs o método e onde es
 - Usa os **nomes técnicos** do método (personagem, quadro de opções, posição, futuro ameaçado, dilema de persuasão...), com o glossário no final.
 - Mostra **o estado atual** do estudo. O que estiver vazio aparece como pendência, sem impedir a geração.
 
-### 7.9 Exemplo fictício (proposta, a confirmar)
-**Açude Boa Esperança, no município fictício de Vale do Carcará (semiárido): a disputa pela água num ano de seca.**
-- **Personagens:** Associação dos Irrigantes, Colônia de Pescadores, Comitê da Bacia (que aloca a água) e Prefeitura. Afetados que não decidem: moradores das comunidades rurais.
-- **Momento da verdade:** a reunião de alocação de água do Comitê, antes do início do período seco.
-- **Opções (exemplos):** irrigantes: "reduzir a área irrigada em 30%?", "trocar para gotejamento?"; pescadores: "entrar com ação na Justiça?", "denunciar no jornal?"; Comitê: "decretar cota de retirada?", "multar quem passar da cota?"; Prefeitura: "financiar o gotejamento?".
-- **Cena 1:** irrigantes querem manter a área; pescadores querem a cota e ameaçam ir à Justiça; o Comitê hesita; a Prefeitura fica de fora. Dilemas esperados: persuasão dos pescadores (a ameaça da Justiça não assusta os irrigantes, que acham o processo lento), ameaça do Comitê (ninguém acredita que ele vá multar) e confiança dos irrigantes (não acreditam que a Prefeitura pague o gotejamento).
-- **Cena 2:** a Prefeitura entra com o financiamento do gotejamento em etapas, o Comitê aprova a cota com multa gradual, e os dilemas diminuem.
+### 7.9 Exemplo fictício
+**Calçados Passo Firme, fábrica fictícia na cidade fictícia de Nova Aurora do Norte: a ameaça de greve às vésperas do maior pedido do ano.**
+- **Personagens:** Sindicato dos Trabalhadores, Diretoria da fábrica e Rede Bom Passo (grande cliente varejista, também fictícia). Afetados que não decidem: as famílias dos trabalhadores e os fornecedores locais de couro.
+- **Momento da verdade:** a assembleia do sindicato, marcada para dez dias antes do prazo de entrega do pedido de Natal.
+- **Opções (exemplos):** Sindicato: "entrar em greve?", "aceitar o reajuste em duas parcelas?"; Diretoria: "dar 8% de reajuste agora?", "contratar trabalhadores temporários?"; Rede Bom Passo: "cancelar o pedido de Natal?", "antecipar parte do pagamento?".
+- **Cena 1:** o Sindicato quer 8% e ameaça greve; a Diretoria oferece 4% e ameaça contratar temporários; a Rede Bom Passo ameaça cancelar o pedido se houver atraso. Dilemas esperados: persuasão da Diretoria (o Sindicato prefere a greve aos 4%), ameaça da Diretoria (o Sindicato duvida que ela consiga treinar temporários a tempo), rejeição da Diretoria (perder o pedido de Natal é pior do que pagar os 8%) e confiança do Sindicato (não acredita numa segunda parcela "para depois").
+- **Cena 2:** a Rede Bom Passo antecipa parte do pagamento, a Diretoria oferece 6% agora e 2% em março, com cláusula escrita no acordo coletivo, e o Sindicato suspende a greve. Os dilemas diminuem.
 - Só nomes e dados inventados.
 
 ## 8. Critérios de aceite
@@ -218,13 +218,13 @@ O usuário deve saber, desde a primeira tela, **quem propôs o método e onde es
 
 - Nada é coletado, enviado ou armazenado fora do navegador do usuário.
 - A guarda automática fica só no navegador da pessoa e pode ser apagada com um botão.
-- Personagens e afetados são registrados por papel ("Colônia de Pescadores"), não por nome de pessoa. O README traz essa orientação, que é ainda mais importante aqui porque o método registra ameaças e desconfianças.
+- Personagens e afetados são registrados por papel ("Sindicato dos Trabalhadores"), não por nome de pessoa. O README traz essa orientação, que é ainda mais importante aqui porque o método registra ameaças e desconfianças.
 - O exemplo e os testes usam apenas dados fictícios.
 
 ## 12. Decisões do professor
 
 - **11/12/2026:** pedido do professor: fazer em seguida a Drama Theory (escolhida entre SODA, Robustness Analysis, VSM e SAST), começando pela spec. Pasta `05-guia-drama/` (próximo número livre). Padrões do `PADROES.md` aplicados desde o início.
+- **11/12/2026, 15h45:** exemplo fictício escolhido pelo professor: **ameaça de greve na fábrica Calçados Passo Firme** ✔ (em vez da disputa pela água ou do parque eólico).
 - **A confirmar:**
-  - Exemplo fictício: a disputa pela água no Açude Boa Esperança (proposta), ou outro tema.
   - Número de cenas na v1: até 3 (proposta).
   - Nome na tela: "Guia Drama Theory" (proposta, como o professor chama o método), com o subtítulo "Teoria do Drama e Análise de Confrontos".

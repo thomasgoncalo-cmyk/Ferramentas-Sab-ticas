@@ -433,6 +433,8 @@
   dilemas (sugeridos pela ferramenta e confirmados pelo grupo) e saídas,
   com novas cenas e comparação entre elas.
 
+**Decidido:** exemplo fictício da ameaça de greve na Calçados Passo
+  Firme.
+
 **Em aberto**
-- Exemplo fictício (proposta: disputa pela água no Açude Boa Esperança).
 - Número de cenas na v1 (proposta: até 3) e nome na tela.

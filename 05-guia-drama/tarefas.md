@@ -1,7 +1,7 @@
 # Tarefas: 05 · Guia Drama Theory (Teoria do Drama e Análise de Confrontos)
 
 ## Antes de começar
-0. [ ] Professor aprova a spec (exemplo fictício, número de cenas e nome na tela).
+0. [ ] Professor aprova a spec (número de cenas e nome na tela). Exemplo já escolhido: greve na Calçados Passo Firme.
 
 ## Etapa A
 1. [ ] Estrutura copiada do VFT: cabeçalho, abas livres com status, glossário, caixas de confirmação, mensagem de erro ao abrir.
@@ -13,7 +13,7 @@
 5. [ ] Etapa 2: personagens (2 a 6, por papel) e afetados que não decidem.
 6. [ ] Etapa 3: opções de sim ou não por personagem, quadro de opções inicial, avisos.
 7. [ ] Relatório das etapas 1 a 3, glossário e referências (conferir ano, páginas, edição e DOI).
-8. [ ] Exemplo fictício nas etapas 1 a 3.
+8. [ ] Exemplo fictício (greve na Calçados Passo Firme) nas etapas 1 a 3.
 9. [ ] Testes automáticos da Etapa A.
 
 ## Etapa B
