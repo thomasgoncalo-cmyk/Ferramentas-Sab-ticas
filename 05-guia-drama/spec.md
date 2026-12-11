@@ -13,6 +13,8 @@ A ideia central é tratar um conflito ou uma negociação como uma **peça de te
 
 Diferente da teoria dos jogos tradicional, a Teoria do Drama **não procura "a jogada ótima"**. Ela procura os **dilemas** de cada personagem e mostra **como o confronto tende a mudar**. O resultado é um retrato claro do confronto (quem quer o quê, quem ameaça o quê, quem acredita em quem), a lista de dilemas de cada lado e um plano para lidar com eles.
 
+**A ferramenta serve para qualquer confronto ou negociação**: entre empresas, órgãos públicos, comunidades, sindicatos, sócios, setores de uma organização, países. O usuário escreve os próprios personagens, opções e posições; nada é pré-definido. O caso da greve (seção 7.9) é só um exemplo, que aparece quando o usuário clica em **Carregar exemplo**, para mostrar como cada etapa fica preenchida.
+
 ## 2. Para quem
 
 - **Facilitadores, gestores, negociadores e analistas** que lidam com conflitos entre grupos (gestão pública, recursos hídricos, cooperativas, relações de trabalho, sustentabilidade, cadeias de suprimento).
@@ -165,6 +167,8 @@ O usuário deve saber, desde a primeira tela, **quem propôs o método e onde es
 - Mostra **o estado atual** do estudo. O que estiver vazio aparece como pendência, sem impedir a geração.
 
 ### 7.9 Exemplo fictício
+O exemplo só serve para mostrar a ferramenta preenchida. Ele entra quando o usuário clica em **Carregar exemplo** e sai com **Resetar**; um estudo novo começa sempre vazio.
+
 **Calçados Passo Firme, fábrica fictícia na cidade fictícia de Nova Aurora do Norte: a ameaça de greve às vésperas do maior pedido do ano.**
 - **Personagens:** Sindicato dos Trabalhadores, Diretoria da fábrica e Rede Bom Passo (grande cliente varejista, também fictícia). Afetados que não decidem: as famílias dos trabalhadores e os fornecedores locais de couro.
 - **Momento da verdade:** a assembleia do sindicato, marcada para dez dias antes do prazo de entrega do pedido de Natal.
@@ -225,6 +229,6 @@ O usuário deve saber, desde a primeira tela, **quem propôs o método e onde es
 
 - **11/12/2026:** pedido do professor: fazer em seguida a Drama Theory (escolhida entre SODA, Robustness Analysis, VSM e SAST), começando pela spec. Pasta `05-guia-drama/` (próximo número livre). Padrões do `PADROES.md` aplicados desde o início.
 - **11/12/2026, 15h45:** exemplo fictício escolhido pelo professor: **ameaça de greve na fábrica Calçados Passo Firme** ✔ (em vez da disputa pela água ou do parque eólico).
+- **11/12/2026, 15h49:** nome na tela confirmado: **"Guia Drama Theory"** ✔, com o subtítulo "Teoria do Drama e Análise de Confrontos". O professor lembrou que o app deve servir para qualquer caso; a greve é só o exemplo carregável (seção 1 e 7.9).
 - **A confirmar:**
   - Número de cenas na v1: até 3 (proposta).
-  - Nome na tela: "Guia Drama Theory" (proposta, como o professor chama o método), com o subtítulo "Teoria do Drama e Análise de Confrontos".

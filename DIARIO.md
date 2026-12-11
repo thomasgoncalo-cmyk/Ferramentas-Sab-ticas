@@ -437,4 +437,5 @@
   Firme.
 
 **Em aberto**
-- Número de cenas na v1 (proposta: até 3) e nome na tela.
+- Número de cenas na v1 (proposta: até 3). Nome "Guia Drama Theory"
+  confirmado.

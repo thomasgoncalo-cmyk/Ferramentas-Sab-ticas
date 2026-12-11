@@ -1,7 +1,7 @@
 # Tarefas: 05 · Guia Drama Theory (Teoria do Drama e Análise de Confrontos)
 
 ## Antes de começar
-0. [ ] Professor aprova a spec (número de cenas e nome na tela). Exemplo já escolhido: greve na Calçados Passo Firme.
+0. [ ] Professor aprova a spec (número de cenas). Nome confirmado: "Guia Drama Theory". Exemplo já escolhido: greve na Calçados Passo Firme.
 
 ## Etapa A
 1. [ ] Estrutura copiada do VFT: cabeçalho, abas livres com status, glossário, caixas de confirmação, mensagem de erro ao abrir.
