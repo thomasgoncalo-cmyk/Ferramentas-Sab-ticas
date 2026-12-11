@@ -1,6 +1,6 @@
 # Spec: 05 · Guia Drama Theory (Teoria do Drama e Análise de Confrontos)
 
-**Status:** rascunho para aprovação · spec de 11/12/2026
+**Status:** implementada na versão 1.0 (11/12/2026) · spec de 11/12/2026
 **Pasta:** `/05-guia-drama/`
 
 ---
@@ -172,7 +172,7 @@ O exemplo só serve para mostrar a ferramenta preenchida. Ele entra quando o usu
 **Calçados Passo Firme, fábrica fictícia na cidade fictícia de Nova Aurora do Norte: a ameaça de greve às vésperas do maior pedido do ano.**
 - **Personagens:** Sindicato dos Trabalhadores, Diretoria da fábrica e Rede Bom Passo (grande cliente varejista, também fictícia). Afetados que não decidem: as famílias dos trabalhadores e os fornecedores locais de couro.
 - **Momento da verdade:** a assembleia do sindicato, marcada para dez dias antes do prazo de entrega do pedido de Natal.
-- **Opções (exemplos):** Sindicato: "entrar em greve?", "aceitar o reajuste em duas parcelas?"; Diretoria: "dar 8% de reajuste agora?", "contratar trabalhadores temporários?"; Rede Bom Passo: "cancelar o pedido de Natal?", "antecipar parte do pagamento?".
+- **Opções (exemplos):** Sindicato: "entrar em greve?", "aceitar a proposta da Diretoria?"; Diretoria: "dar 8% de reajuste agora?", "contratar trabalhadores temporários?"; Rede Bom Passo: "cancelar o pedido de Natal?", "antecipar parte do pagamento?".
 - **Cena 1:** o Sindicato quer 8% e ameaça greve; a Diretoria oferece 4% e ameaça contratar temporários; a Rede Bom Passo ameaça cancelar o pedido se houver atraso. Dilemas esperados: persuasão da Diretoria (o Sindicato prefere a greve aos 4%), ameaça da Diretoria (o Sindicato duvida que ela consiga treinar temporários a tempo), rejeição da Diretoria (perder o pedido de Natal é pior do que pagar os 8%) e confiança do Sindicato (não acredita numa segunda parcela "para depois").
 - **Cena 2:** a Rede Bom Passo antecipa parte do pagamento, a Diretoria oferece 6% agora e 2% em março, com cláusula escrita no acordo coletivo, e o Sindicato suspende a greve. Os dilemas diminuem.
 - Só nomes e dados inventados.
@@ -230,5 +230,4 @@ O exemplo só serve para mostrar a ferramenta preenchida. Ele entra quando o usu
 - **11/12/2026:** pedido do professor: fazer em seguida a Drama Theory (escolhida entre SODA, Robustness Analysis, VSM e SAST), começando pela spec. Pasta `05-guia-drama/` (próximo número livre). Padrões do `PADROES.md` aplicados desde o início.
 - **11/12/2026, 15h45:** exemplo fictício escolhido pelo professor: **ameaça de greve na fábrica Calçados Passo Firme** ✔ (em vez da disputa pela água ou do parque eólico).
 - **11/12/2026, 15h49:** nome na tela confirmado: **"Guia Drama Theory"** ✔, com o subtítulo "Teoria do Drama e Análise de Confrontos". O professor lembrou que o app deve servir para qualquer caso; a greve é só o exemplo carregável (seção 1 e 7.9).
-- **A confirmar:**
-  - Número de cenas na v1: até 3 (proposta).
+- **11/12/2026, 15h54:** spec aprovada pelo professor ("Gostei. Pode criar o app?"), com até 3 cenas ✔. Versão 1.0 construída.

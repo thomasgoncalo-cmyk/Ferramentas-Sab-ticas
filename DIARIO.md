@@ -437,5 +437,36 @@
   Firme.
 
 **Em aberto**
-- Número de cenas na v1 (proposta: até 3). Nome "Guia Drama Theory"
-  confirmado.
+- Nada: spec aprovada pelo professor com até 3 cenas e o nome
+  "Guia Drama Theory".
+
+## Sessão 11: 11/12/2026, Guia Drama Theory 1.0
+
+**Feito**
+- Pedido do professor (spec aprovada): "Pode criar o app?". As etapas A, B
+  e C foram feitas de uma vez (versão 1.0), seguindo o `PADROES.md`.
+- 7 etapas em abas livres: confronto e momento da verdade, personagens,
+  opções (quadro de opções), posições e futuro ameaçado (com rascunho e
+  aviso de acordo ou confronto), preferências (ordem com empate) e dúvidas
+  (não quer / não consegue), os seis dilemas sugeridos por regras e
+  confirmados pelo grupo (com mapa e teorema fundamental) e saídas típicas,
+  emoção, racionalização, até 3 cenas com comparação, plano de ação.
+- Relatório em PDF e Word (quadros de opções como tabelas de verdade),
+  exemplo fictício da greve na Calçados Passo Firme (2 cenas).
+- Testes: `teste_drama.py` (84/84) e `teste_ponta_a_ponta.py` com um caso
+  novo, coleta seletiva em Vila Nova (13/13). O Word abre no LibreOffice.
+- Referências conferidas: capítulo de Bennett, Bryant e Howard (2001,
+  p. 225-248), Manifesto (1993) e Howard (1994, partes 1 e 2) com DOI.
+
+**Decisões de implementação a confirmar com o professor**
+- Persuasão, rejeição e posicionamento só são conferidos quando as posições
+  dos dois personagens se chocam (sem isso, apareceriam dilemas falsos
+  quando todos já concordam).
+- Rejeição também aparece no empate ("A pode preferir"), como na obra.
+- As dúvidas são perguntadas só onde importam: sobre o que cada um propõe
+  ao outro e sobre as ameaças que o contrariam.
+- Na comparação, os quadros das cenas ficam um embaixo do outro (lado a
+  lado ficavam apertados demais).
+
+**Em aberto**
+- `registro/` para o INPI, só no final do projeto.
