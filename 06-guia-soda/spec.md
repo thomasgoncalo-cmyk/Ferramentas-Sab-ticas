@@ -78,7 +78,7 @@ O mapa cresce em idas e vindas: ao ligar duas ideias, surge uma terceira; ao ana
     | 3 · Ligações | A seta vai do **meio para o fim** e se lê "pode levar a". Perguntar "por que isso importa?" sobe no mapa; perguntar "como chegar a isso?" desce. Uma **seta com sinal de menos** liga ao polo contrário. | Inverter a seta, ou usá-la para mostrar ordem no tempo. A pergunta é sempre: qual é o meio e qual é o resultado? |
     | 4 · Mapa do grupo | Juntar não é votar. As ideias parecidas viram uma só **apenas quando querem dizer o mesmo**, e o mapa guarda de quem veio cada uma. | Apagar a ideia solta sem perguntar. O fato de ela estar isolada pode ser uma informação importante. |
     | 5 · Papéis | Os **objetivos** são bons por si só e ficam no alto. As **questões estratégicas** têm efeito longo, custam caro, são difíceis de desfazer ou pedem várias ações juntas. As **opções** são ações possíveis e ficam embaixo. | Aceitar que toda ideia do topo é um objetivo. Pode ser só uma linha de raciocínio que ficou pela metade: pergunte mais uma vez "por que isso importa?". |
-    | 6 · Análise | Os números **não decidem**. Eles apontam para onde olhar, e uma medida deve ser comparada com as outras. | Confundir "muito ligada" com "muito importante". Uma ideia pode ter muitas setas só porque se falou mais dela. |
+    | 6 · Análise | Os números **não decidem**. Eles apontam para onde olhar, e uma medida deve ser comparada com as outras. Uma ideia com poucas setas pode ser central por ser a **ponte** entre duas partes do mapa. | Confundir "muito ligada" com "muito importante". Uma ideia pode ter muitas setas só porque se falou mais dela. |
     | 7 · Acordo | O mapa é um apoio para **negociar**: as pessoas discutem a ideia no mapa, e não quem a disse. O melhor acordo é aquele que o grupo está disposto a cumprir. | Escolher a ação com o maior número e pular a conversa. Sem apoio de quem vai agir, a ação não acontece. |
 
 12. **Nenhum travessão nos textos** (padrão de todas as ferramentas). Em células vazias de tabelas, usar "-".
@@ -98,7 +98,7 @@ O mapa cresce em idas e vindas: ao ligar duas ideias, surge uma terceira; ao ana
   - **Base psicológica:** KELLY, G. A. *The psychology of personal constructs*. New York: Norton, 1955.
 - **Links clicáveis:** pelo DOI quando existe; nas outras, busca no Google Acadêmico. Só abrem ao clicar.
 - **No relatório:** a linha "Proposto por" em cada capítulo, e referências em ABNT com link.
-- **O que já foi conferido (21/12/2026):** ano, páginas e DOI dos dois artigos do EJOR, do artigo do JMS e das duas edições do capítulo da Springer; as 12 orientações de 1992, no texto dos autores. **O que falta conferir na implementação:** o texto completo de Eden (2004) e do capítulo da Springer, que são pagos e não foram lidos para esta spec. O ponto mais importante é a conta de centralidade (seção 7.6).
+- **O que já foi conferido (21/12/2026):** ano, páginas e DOI dos dois artigos do EJOR, do artigo do JMS e das duas edições do capítulo da Springer; as 12 orientações de 1992, no texto dos autores; e o **artigo completo de Eden (2004)**, enviado pelo professor, que é a base da etapa 6. **O que falta conferir na implementação:** o texto completo do capítulo da Springer, que é pago e não foi lido para esta spec.
 
 ## 7. O que a ferramenta faz
 
@@ -118,14 +118,15 @@ O mapa cresce em idas e vindas: ao ligar duas ideias, surge uma terceira; ao ana
 2. **Em vez de quê?** (*polo de contraste*): campo opcional em cada ideia. No mapa, aparece como "marcar por telefone ... madrugar na fila".
 3. **Conferir as frases**: avisos simples, que o usuário pode ignorar: frase longa (mais de 12 palavras); duas ideias numa frase só; começo com "precisa", "deve" ou "tem que" (sugere começar pelo verbo da ação).
 4. Cada ideia recebe um **número fixo**, que aparece no mapa, nas tabelas e no relatório.
-5. Aviso a partir de 60 ideias (o mapa começa a ficar difícil de ler); limite de 100.
+5. Aviso a partir de 100 ideias (sugere trabalhar por temas); limite de 200. Segundo Eden (2004), uma entrevista de uma hora rende de 30 a 120 ideias. Mapas de grupo muito grandes, que passam de 800, ficam fora desta versão.
 
 ### 7.3 O que leva a quê? (Ligações)
 1. **Escada de perguntas**: a ferramenta mostra uma ideia por vez e pergunta "Por que isso importa? A que isso pode levar?" (sobe) e "Como chegar a isso? O que pode levar a isso?" (desce). O usuário escolhe uma ideia da lista ou escreve uma nova, e a ligação é criada.
 2. **Sentido da ligação**: "leva a isto" (seta comum) ou "leva ao contrário disto" (*ligação negativa*, seta com sinal de menos). A ferramenta mostra a frase pronta para conferir: *"Marcar mais pacientes por turno pode levar a equipe esgotada (em vez de equipe descansada e motivada)."*
 3. **Inverter a seta** com um botão, para corrigir o erro mais comum.
-4. **O mapa**, desenhado sozinho enquanto o usuário responde: objetivos no alto, ações embaixo, setas para cima. Dá para **arrastar** as caixas, aproximar e afastar, e voltar ao desenho automático com o botão **"Arrumar sozinho"**. Clicar numa ideia destaca só o que está ligado a ela.
-5. Tudo o que se faz no desenho também se faz por listas e botões, para quem não consegue arrastar.
+4. **O mapa**, desenhado sozinho enquanto o usuário responde: objetivos no alto, ações embaixo, setas para cima. Dá para **arrastar** as caixas, aproximar e afastar, e voltar ao desenho automático com o botão **"Arrumar sozinho"**. Clicar numa ideia destaca o que está ligado a ela, e o botão **"Ver tudo o que leva a isto"** mostra a cadeia inteira abaixo dela (*agrupamento hierárquico*).
+5. **Aviso de atalho**: se já existe o caminho A, B, C e o usuário liga A direto a C, a ferramenta pergunta se essa seta diz algo novo. Setas que só resumem um caminho deixam o mapa mais confuso do que a situação é. O usuário pode manter.
+6. Tudo o que se faz no desenho também se faz por listas e botões, para quem não consegue arrastar.
 
 ### 7.4 Como as visões se juntam? (Mapa do grupo)
 1. **Ver o mapa de cada um**: filtro por participante ("Todos", "Pacientes", ...). As ideias trazem a marca de quem as disse.
@@ -138,24 +139,26 @@ O mapa cresce em idas e vindas: ao ligar duas ideias, surge uma terceira; ao ana
 1. **Papel de cada ideia**: objetivo, questão estratégica, opção ou só ideia de apoio (o padrão).
 2. **Sugestões da ferramenta**, para o usuário aceitar ou recusar: ideia do topo, sem seta saindo (*cabeça*), pode ser objetivo; ideia da base, sem seta chegando (*cauda*), pode ser opção; ideia com muitas ligações pode ser questão estratégica.
 3. **Perguntas de conferência**: para o objetivo, "isto é bom por si só?"; para a questão, "tem efeito longo, custa caro, é difícil de desfazer ou pede várias ações?"; para a opção, "alguém do grupo pode fazer isto?".
-4. O mapa passa a mostrar cada papel com **forma e rótulo próprios**, e não só com cor.
+4. **Objetivo a evitar** (*objetivo negativo*): um objetivo pode ser algo que se quer alcançar ou algo que se quer **evitar a todo custo** ("fechar o posto"). O usuário marca qual é o caso, e a etapa 6 leva isso em conta.
+5. O mapa passa a mostrar cada papel com **forma e rótulo próprios**, e não só com cor.
 
 ### 7.6 O que o mapa mostra? (Análise)
-Cada resultado aparece num cartão com três partes: **o que a ferramenta achou**, **o que isso quer dizer** e um campo **"o que o grupo acha disso?"**.
+Cada resultado aparece num cartão com três partes: **o que a ferramenta achou**, **o que isso quer dizer** e um campo **"o que o grupo acha disso?"**. Os cartões seguem esta ordem, e **os círculos vêm primeiro**: um círculo criado por engano (uma seta invertida) estraga o resultado de todas as outras contas, como alerta Eden (2004).
 
 | Na tela | Nome do método | Como a ferramenta calcula |
 |---|---|---|
+| **Círculos** | Laços (*feedback loops*) | Encontra os caminhos que voltam ao ponto de partida e pergunta primeiro: "Este círculo existe mesmo, ou alguma seta está invertida?". Número par de setas negativas (ou nenhuma): o círculo **se reforça**, e o grupo diz se ele é *virtuoso* (bom) ou *vicioso* (ruim). Número ímpar: o círculo **se controla**. Sugere o que fazer: fortalecer o virtuoso, ou quebrar uma seta do vicioso com uma mudança. |
 | **Ideias mais ligadas** | Análise de domínio (*domain*) | Conta as setas que chegam e as que saem de cada ideia. |
-| **Ideias mais centrais** | Análise de centralidade (*central*) | Conta também as ideias um pouco mais longe, com peso menor: as vizinhas valem 1, as que estão a dois passos valem 1/2 e as que estão a três passos valem 1/3. Ex.: 3 vizinhas, 4 a dois passos e 3 a três passos dão 3 + 2 + 1 = 6. |
+| **Ideias mais centrais** | Domínio ampliado com pesos (*weighted extended domain*), ou centralidade | Conta também as ideias mais longe, com peso cada vez menor: as vizinhas valem 1, as que estão a dois passos valem 1/2, a três passos 1/3, a quatro passos 1/4, e assim por diante. Vale o caminho mais curto, sem olhar o sentido da seta. Ex.: 3 vizinhas, 4 a dois passos e 3 a três passos dão 3 + 2 + 1 = 6. |
 | **Opções que ajudam mais objetivos** | Opções potentes (*potent options*) | Segue as setas a partir de cada opção e conta quantos objetivos diferentes ela alcança. Mostra o caminho e avisa quando ele chega ao **lado contrário** de um objetivo. |
 | **Objetivos sem ação** | Objetivos sem apoio | Lista os objetivos que nenhuma opção alcança. |
-| **Círculos** | Laços (*feedback loops*) | Encontra os caminhos que voltam ao ponto de partida. Número par de setas negativas (ou nenhuma): o círculo **se reforça**, para o bem ou para o mal. Número ímpar: o círculo **se equilibra**. Sugere conferir se alguma seta está invertida. |
-| **Dilemas** | Efeitos contrários | Aponta a opção que ajuda um objetivo e atrapalha outro. |
+| **Dilemas** | Dilemas (*dilemmas*) | Aponta a opção que tem consequências boas e ruins: ajuda um objetivo e atrapalha outro, ou ajuda e atrapalha o mesmo objetivo por caminhos diferentes. Levar a um **objetivo a evitar** conta como consequência ruim. |
 
 - As listas mostram as 5 primeiras ideias, com os empates, e um botão "ver todas".
 - As contas usam só o que está no mapa, na hora, e se refazem a cada mudança.
-- **A conferir na implementação:** os pesos 1, 1/2 e 1/3 da centralidade são a proposta desta spec e serão comparados com Eden (2004) e com o programa dos autores (*Decision Explorer*). Se a obra trouxer outra conta, vale a da obra. O relatório escreve a regra usada, para que qualquer pesquisador possa refazer.
-- "Objetivos sem ação" e "Dilemas" são leituras diretas do mapa, criadas para a ferramenta. O relatório diz isso, para não atribuí-las aos autores.
+- **Base das contas:** Eden (2004), seções 4.3 (opções potentes e dilemas), 4.4 (círculos) e 4.5 (domínio e centralidade). Os pesos 1, 1/2, 1/3 "e assim por diante" são o exemplo dado pelo autor para a ideia de peso menor com a distância. O artigo não diz se a distância considera o sentido da seta; a ferramenta não considera, porque o domínio já soma as setas que chegam e as que saem. O relatório escreve a regra usada, para que qualquer pesquisador possa refazer.
+- **Retrato do mapa**: no alto da etapa, uma linha com o número de ideias, de ligações, de cabeças e de caudas. É só descritivo, porque o autor avisa que esses números dependem muito de quem fez a entrevista.
+- "Objetivos sem ação" é uma leitura direta do mapa, criada para a ferramenta. O relatório diz isso, para não atribuí-la aos autores.
 
 ### 7.7 O que vamos fazer? (Acordo)
 1. **Escolher as ações**: lista das opções, com os objetivos que cada uma alcança e os dilemas ao lado. O usuário marca as que entram em discussão.
@@ -194,8 +197,8 @@ O exemplo só serve para mostrar a ferramenta preenchida. Ele entra com **Carreg
 7. Juntar duas ideias mantém as ligações, as duas frases e os donos, e pode ser desfeito.
 8. As ideias soltas e as ilhas são apontadas.
 9. Cada ideia pode ter papel e tema, e as sugestões de papel podem ser recusadas.
-10. Domínio, centralidade, opções potentes, círculos e dilemas dão o resultado certo em mapas pequenos conferidos à mão, inclusive com setas negativas e com círculos.
-11. Um mapa de 100 ideias continua respondendo sem travar. Se houver círculos demais, a ferramenta mostra os 20 mais curtos e avisa que há outros.
+10. Domínio, centralidade, opções potentes, círculos e dilemas dão o resultado certo em mapas pequenos conferidos à mão, inclusive com setas negativas, com círculos e com objetivo a evitar.
+11. Um mapa de 200 ideias continua respondendo sem travar. Se houver círculos demais, a ferramenta mostra os 20 mais curtos e avisa que há outros.
 12. O acordo registra o apoio de cada participante por ação, sem soma nem nota.
 13. Apagar algo usado em outra etapa gera aviso e confirmação.
 14. O PDF e o Word saem com o estudo completo ou incompleto e listam as pendências. O Word abre no Word, no LibreOffice e no Google Docs, com tabelas de verdade e o mapa como imagem legível.
@@ -221,7 +224,8 @@ A parte mais trabalhosa é o **desenho do mapa**: com muitas ideias, as setas se
 
 ## 10. Fora desta versão (anotado para a v2)
 
-- Agrupamento automático das ideias em temas (na v1, quem agrupa é o usuário).
+- Agrupamento automático das ideias em temas (Eden, 2004, seção 4.1, usa o coeficiente de Jaccard). Na v1, quem agrupa é o usuário.
+- Simplificar o mapa automaticamente e analisar a sua forma (Eden, 2004, seções 4.6 e 4.7).
 - Vários computadores no mesmo mapa ao mesmo tempo (os autores usam um programa próprio para isso nas reuniões).
 - Transformar o texto de uma entrevista em mapa de forma automática.
 - Importar arquivos do *Decision Explorer*.
@@ -239,4 +243,5 @@ A parte mais trabalhosa é o **desenho do mapa**: com muitas ideias, as setas se
 
 - **21/12/2026:** pedido do professor: "Quero sim a Spec do soda". Pasta `06-guia-soda/` (próximo número livre). Padrões do `PADROES.md` aplicados desde o início.
 - **21/12/2026:** exemplo fictício escolhido pelo professor: **filas e faltas no posto de saúde** ✔ (em vez do desperdício na central de alimentos ou dos atrasos de uma transportadora).
-- **A confirmar:** a aprovação da spec, para começar o app. Nela já vão estas propostas: até 8 participantes, até 100 ideias, temas criados pelo usuário e acordo sem soma.
+- **21/12/2026:** o professor enviou o artigo de Eden (2004). A etapa 6 foi conferida e ajustada: círculos primeiro, centralidade sem parar no terceiro passo, dilemas atribuídos ao autor, objetivo a evitar e limite de 200 ideias (era 100).
+- **A confirmar:** a aprovação da spec, para começar o app. Nela já vão estas propostas: até 8 participantes, até 200 ideias, temas criados pelo usuário e acordo sem soma.

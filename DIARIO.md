@@ -504,6 +504,7 @@
 **Em aberto**
 - Professor aprovar a spec (o exemplo já foi escolhido por ele: filas e
   faltas no posto de saúde).
-- Na implementação: conferir a conta de centralidade em Eden (2004), que é
-  pago e não foi lido para a spec.
+- Etapa 6 conferida com o artigo completo de Eden (2004), enviado pelo
+  professor (o PDF é pago e não entra no repositório). Os pesos 1, 1/2, 1/3
+  estavam certos; a conta agora segue até o fim do mapa.
 - Plano e tarefas só depois da aprovação.
