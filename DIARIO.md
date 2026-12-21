@@ -373,6 +373,8 @@
 - O pacote mostra as perguntas do foco, depois as outras e uma linha
   "Geral".
 - Com mais de 5.000 combinações a ferramenta pede para reduzir o foco.
+- **21/12/2026:** o professor reviu as quatro escolhas acima e decidiu
+  manter todas.
 
 ## Sessão 8: 10/12/2026, spec do Guia VFT
 
