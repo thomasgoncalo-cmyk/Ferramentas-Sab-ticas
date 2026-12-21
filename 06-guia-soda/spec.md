@@ -1,6 +1,6 @@
 # Spec: 06 · Guia SODA (mapas cognitivos)
 
-**Status:** aguardando aprovação do professor · spec de 21/12/2026
+**Status:** implementada na versão 1.0 (21/12/2026) · spec aprovada pelo professor
 **Pasta:** `/06-guia-soda/`
 
 ---
@@ -244,4 +244,4 @@ A parte mais trabalhosa é o **desenho do mapa**: com muitas ideias, as setas se
 - **21/12/2026:** pedido do professor: "Quero sim a Spec do soda". Pasta `06-guia-soda/` (próximo número livre). Padrões do `PADROES.md` aplicados desde o início.
 - **21/12/2026:** exemplo fictício escolhido pelo professor: **filas e faltas no posto de saúde** ✔ (em vez do desperdício na central de alimentos ou dos atrasos de uma transportadora).
 - **21/12/2026:** o professor enviou o artigo de Eden (2004). A etapa 6 foi conferida e ajustada: círculos primeiro, centralidade sem parar no terceiro passo, dilemas atribuídos ao autor, objetivo a evitar e limite de 200 ideias (era 100).
-- **A confirmar:** a aprovação da spec, para começar o app. Nela já vão estas propostas: até 8 participantes, até 200 ideias, temas criados pelo usuário e acordo sem soma.
+- **21/12/2026:** spec aprovada pelo professor: "Aprovado. Pode construir" ✔. Valem as propostas que já estavam nela: até 8 participantes, até 200 ideias, temas criados pelo usuário e acordo sem soma.

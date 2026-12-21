@@ -1,5 +1,5 @@
 /* =====================================================================
-   GERADOR DE WORD (.docx), versão 1.0
+   GERADOR DE WORD (.docx), versão 1.1
    Transforma o relatório que está na tela (a mesma prévia usada para o
    PDF) em um documento do Word editável: títulos com os estilos
    "Título 1" e "Título 2", tabelas de verdade, figuras como imagens e
@@ -9,6 +9,9 @@
    em _comum/gerador-word.js no repositório.
    Uso: GeradorWord.baixar(elementoDoRelatorio, "nome-do-arquivo", "Título")
         devolve uma Promise.
+   1.1 (Guia SODA): uma figura pode pedir altura máxima maior que 14 cm com o
+   atributo data-altura-cm. Sem ele, o resultado é igual ao da versão 1.0,
+   que continua dentro dos Guias SSM, SCA, CSH, VFT e Drama Theory.
    ===================================================================== */
 var GeradorWord = (function(){
   "use strict";
@@ -181,7 +184,8 @@ var GeradorWord = (function(){
     var f = this.figuras.get(e);
     if (!f) return this.paragrafo(null, '<w:r><w:t>[figura não disponível]</w:t></w:r>');
     var maxL = emTabela ? 7 : LARG_FIG_CM, cmL = maxL, cmA = cmL * f.h / f.w;
-    if (cmA > ALT_FIG_CM){ cmA = ALT_FIG_CM; cmL = cmA * f.w / f.h; }
+    var maxA = Math.min(22, parseFloat(e.getAttribute("data-altura-cm")) || ALT_FIG_CM);
+    if (cmA > maxA){ cmA = maxA; cmL = cmA * f.w / f.h; }
     var cx = Math.round(cmL * CM_EMU), cy = Math.round(cmA * CM_EMU), id = ++this.idFig;
     this.imagens.push(f.bytes);
     var rid = "rIdI" + this.imagens.length;

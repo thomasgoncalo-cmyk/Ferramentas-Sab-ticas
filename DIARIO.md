@@ -508,3 +508,32 @@
   professor (o PDF é pago e não entra no repositório). Os pesos 1, 1/2, 1/3
   estavam certos; a conta agora segue até o fim do mapa.
 - Plano e tarefas só depois da aprovação.
+
+## Sessão 14: 21/12/2026, Guia SODA versão 1.0
+
+**Decisão do professor**
+- Spec aprovada: "Aprovado. Pode construir".
+
+**Feito**
+- `06-guia-soda/`: plano, tarefas, `index.html` (7 etapas, mapa desenhado
+  sozinho, análise, acordo, relatório em PDF e Word), README, relatório de
+  exemplo e testes.
+- Exemplo do Posto de Saúde Jardim das Acácias: 24 ideias, 31 ligações, três
+  círculos viciosos e um dilema (marcar mais pacientes por turno).
+- Testes: `teste_soda.py` (129/129) e `teste_ponta_a_ponta.py` (17/17), com
+  um caso novo: falta de água num assentamento rural.
+- `_comum/gerador-word.js` 1.1: uma figura pode pedir mais que 14 cm de
+  altura (o mapa pede 17,5 cm). Só o Guia SODA usa. Os guias anteriores
+  continuam com a 1.0 dentro deles, e nada muda no Word que geram.
+
+**Escolhas de implementação, para o professor rever**
+- Ao criar uma seta que só encurta um caminho que já existe, a ferramenta
+  pergunta se ela diz algo novo.
+- Arrastar uma caixa fixa a posição das outras. "Arrumar sozinho" volta ao
+  desenho automático.
+- Com mais de 40 ideias, o relatório traz também um mapa por tema.
+- "Objetivos sem ação" é leitura própria da ferramenta, e isso está escrito
+  na tela e no relatório.
+
+**Em aberto**
+- `registro/` para o INPI, só no final do projeto.
