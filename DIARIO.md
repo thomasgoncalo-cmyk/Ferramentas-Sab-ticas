@@ -490,3 +490,19 @@
 - Exemplo da Serra Azul com a avaliação de "Aumentar a qualidade da
   formação" para as 4 alternativas.
 - Testes: `teste_vft.py` (92/92) e `teste_ponta_a_ponta.py` (18/18).
+
+## Sessão 13: 21/12/2026, spec do Guia SODA
+
+**Feito**
+- Pedido do professor: spec da SODA (Eden e Ackermann), nos mesmos moldes
+  dos outros guias. Escrita em `06-guia-soda/spec.md`.
+- 7 etapas em abas livres: questão e participantes, ideias com contraste,
+  ligações (mapa desenhado sozinho), juntar as visões, papéis (objetivos,
+  questões estratégicas e opções), análise do mapa e acordo.
+- Referências principais conferidas (ano, páginas e DOI).
+
+**Em aberto**
+- Professor escolher o exemplo fictício e aprovar a spec.
+- Na implementação: conferir a conta de centralidade em Eden (2004), que é
+  pago e não foi lido para a spec.
+- Plano e tarefas só depois da aprovação.
