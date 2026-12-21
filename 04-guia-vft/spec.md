@@ -1,6 +1,6 @@
 # Spec: 04 · Guia do Pensamento Focado em Valores (VFT)
 
-**Status:** implementada na versão 1.0 (10/12/2026) · spec de 10/12/2026
+**Status:** implementada na versão 1.1 (21/12/2026) · spec de 10/12/2026, revista em 21/12/2026
 **Pasta:** `/04-guia-vft/`
 
 ---
@@ -146,7 +146,7 @@ Para cada objetivo fundamental "da ponta" da hierarquia (os que não têm subobj
 5. **Oportunidades de decisão**: lista das novas decisões que surgiram, com uma frase cada. No relatório viram um capítulo próprio.
 
 ### 7.7 Como as alternativas se saem? (Consequências)
-1. **Tabela de consequências**: objetivos fundamentais nas linhas e alternativas nas colunas. Em cada célula, a consequência esperada na medida da etapa 5 (número, nível ou frase curta).
+1. **Tabela de consequências**: todos os objetivos fundamentais nas linhas, na ordem da hierarquia, e alternativas nas colunas. Os objetivos que têm subobjetivos recebem uma avaliação geral, marcada como "resume" os de baixo. Em cada célula, a consequência esperada na medida da etapa 5 (número, nível ou frase curta).
 2. **Leitura em palavras**: cada célula também recebe uma marcação verbal de 5 pontos (muito ruim / ruim / regular / bom / muito bom), com cor suave, **sem pesos nem soma** (decisão do professor, seção 12).
 3. **Como melhorar**: para cada alternativa, um campo "O que tornaria esta alternativa melhor nos pontos fracos?", que pode gerar uma alternativa nova na etapa 6.
 4. **O que o grupo aprendeu**: campo livre com a conclusão (ex.: alternativa preferida, empates, o que ainda falta saber).
@@ -172,7 +172,7 @@ Para cada objetivo fundamental "da ponta" da hierarquia (os que não têm subobj
 5. A hierarquia e a rede meios-fins se redesenham a cada mudança e são figuras separadas.
 6. Cada objetivo fundamental da ponta pode ter uma medida dos três tipos, e a medida construída aceita de 3 a 5 níveis descritos.
 7. As alternativas guardam a origem (já na mesa / criada a partir de valores / combinada), e as oportunidades de decisão ficam numa lista própria.
-8. A tabela de consequências usa só objetivos fundamentais, com escala verbal de 5 pontos, sem soma nem pesos.
+8. A tabela de consequências usa só objetivos fundamentais (os da ponta e os de cima, com a avaliação geral marcada), com escala verbal de 5 pontos, sem soma nem pesos.
 9. Apagar algo usado em outra etapa gera aviso e confirmação.
 10. O PDF e o Word saem com o estudo completo ou incompleto e listam as pendências. O Word abre no Word, no LibreOffice e no Google Docs, com tabelas de verdade e figuras como imagens.
 11. A guarda é automática no navegador, e dá para salvar e abrir o estudo em arquivo (`.vft.json`).
@@ -214,3 +214,4 @@ Para cada objetivo fundamental "da ponta" da hierarquia (os que não têm subobj
 - **10/12/2026:** pedido do professor: "fazer o do VFT nesses mesmos moldes", começando pela spec. Pasta `04-guia-vft/` (próximo número livre). Padrões do `PADROES.md` aplicados desde o início.
 - **10/12/2026, 18h47:** etapa 7 **sem pesos na v1** ✔. Tabela de consequências em palavras (muito ruim a muito bom), sem soma, como no modo 3 do SCA. A avaliação multiatributo com pesos fica para a v2.
 - **10/12/2026, 18h55:** spec aprovada pelo professor, com o exemplo da Faculdade Serra Azul (evasão) ✔. Pedido: construir a versão 1.0.
+- **21/12/2026:** revisão das escolhas de implementação da versão 1.0. Ficam como estão: a lista para dizer qual objetivo cada fim detalha (etapa 4) e desfazer, com aviso, as ligações de um meio que vira fim (etapa 3). Muda: a tabela de consequências passa a ter **também os objetivos de cima** da hierarquia, com uma avaliação geral (versão 1.1).

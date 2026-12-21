@@ -137,11 +137,15 @@ with sync_playwright() as pw:
 
     # ---- 8: etapa 7 ----
     pg.click('nav button[data-pagina="e7"]')
-    ok("8: tabela com só os fins da ponta (2 linhas) e 2 alternativas", pg.locator("#tabCons tbody tr").count() == 2 and pg.locator("#tabCons thead th").count() == 3)
+    ok("8: tabela com todos os fins (F2 de cima, F5 e F3 da ponta) e 2 alternativas", pg.locator("#tabCons tbody tr").count() == 3 and pg.locator("#tabCons thead th").count() == 3
+       and pg.locator("#tabCons tr.linha-pai").count() == 1 and "resume F5" in pg.inner_text("#tabCons tr.linha-pai"))
+    ok("8: objetivo de cima aparece para avaliar, com aviso de que resume os de baixo", pg.locator("#cq_n_1_2").count() == 1 and "Avaliação geral: resume F5" in pg.inner_text('[data-aval="1"]'))
     pg.select_option("#cq_n_1_5", "2"); pg.fill("#cq_t_1_5", "6 por semana")
     ok("8: avaliação em palavras aparece na tabela, sem soma", "ruim" in pg.inner_text("#tabCons") and "6 por semana" in pg.inner_text("#tabCons")
        and not re.search(r"(?i)\btotal\b|\bsoma\b|pontuação", pg.inner_text("#tabCons")))
     for A, K, n in [(1, 3, "3"), (4, 5, "5"), (4, 3, "4")]: pg.select_option(f"#cq_n_{A}_{K}", n)
+    ok("Etapa 7 ainda incompleta sem a avaliação do objetivo de cima", "andamento" in bola(pg, "e7"))
+    for A, n in [(1, "2"), (4, "4")]: pg.select_option(f"#cq_n_{A}_2", n)
     ok("Etapa 7 completa", "completo" in bola(pg, "e7"))
     pg.click('[data-melhorada="1"]')
     ok("Alternativa melhorada criada na etapa 6", any("(melhorada)" in a["nome"] for a in pg.evaluate("VFT_TESTE.estado().alternativas")))
@@ -203,6 +207,7 @@ with sync_playwright() as pw:
     ok("Relatório: figuras e tabelas numeradas", "Figura 2: Hierarquia" in rel and "Figura 3: Rede meios-fins" in rel and "Tabela 1:" in rel)
     ok("Relatório: escala construída e medida indireta registradas", "Escala construída para" in rel and "Medida indireta" in rel)
     ok("Relatório do exemplo sem pendências", "Não há pendências." in rel)
+    ok("Relatório: tabela de consequências com o objetivo de cima", "(resume F6, F7)" in rel and "avaliação geral" in rel)
     ok("Relatório: referências com DOI", "DOI: 10.1287/opre.1040.0158" in rel and "DOI: 10.1287/mnsc.1070.0754" in rel)
     ok("Relatório: origem das alternativas e contagem", "O estudo partiu de 2 alternativa(s) inicial(is) e chegou a 10" in rel)
 

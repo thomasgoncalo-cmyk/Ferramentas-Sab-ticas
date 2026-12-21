@@ -472,3 +472,21 @@
 
 **Em aberto**
 - `registro/` para o INPI, só no final do projeto.
+
+## Sessão 12: 21/12/2026, revisão das escolhas do Guia VFT
+
+**Decisões do professor**
+- Etapa 4: fica a lista para dizer qual objetivo cada fim detalha.
+- Etapa 3: fica como está (as ligações de um meio que vira fim são
+  desfeitas, com aviso).
+- Etapa 7: a tabela de consequências passa a ter **também os objetivos de
+  cima** da hierarquia.
+
+**Feito (versão 1.1)**
+- Na etapa 7 e no relatório, os objetivos de cima aparecem na ordem da
+  hierarquia, com fundo cinza e a marca "resume F6, F7", e recebem uma
+  avaliação geral. Um texto explica que essa linha não deve ser somada com
+  as de baixo. A etapa 7 só fica verde quando eles também são avaliados.
+- Exemplo da Serra Azul com a avaliação de "Aumentar a qualidade da
+  formação" para as 4 alternativas.
+- Testes: `teste_vft.py` (92/92) e `teste_ponta_a_ponta.py` (18/18).

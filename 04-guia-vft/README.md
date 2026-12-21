@@ -11,7 +11,7 @@ resultado é um mapa claro do que se quer (objetivos fundamentais, objetivos
 meios e medidas), alternativas melhores do que as iniciais e novas
 oportunidades de decisão.
 
-Versão: 1.0 (10/12/2026).
+Versão: 1.1 (21/12/2026).
 
 ## Como usar
 1. Abra o arquivo `index.html` com dois cliques (Chrome, Edge, Firefox ou
@@ -46,7 +46,9 @@ Versão: 1.0 (10/12/2026).
      ideias, a lista final (2 a 7) e as **oportunidades de decisão**.
    - **Etapa 7: Como as alternativas se saem?** A **tabela de
      consequências** em palavras (de muito ruim a muito bom, sem pesos nem
-     soma), como melhorar cada alternativa e a conclusão do grupo.
+     soma), com os objetivos da ponta e os de cima da hierarquia (estes com
+     uma avaliação geral), como melhorar cada alternativa e a conclusão do
+     grupo.
 4. Na página **Relatório**, preencha autor (opcional), instituição e versão,
    confira a prévia e clique em **Imprimir / Salvar em PDF** ou em
    **Baixar em Word (.docx)**.
@@ -79,7 +81,7 @@ arquivo `relatorio-exemplo.pdf` mostra o relatório gerado com o exemplo.
 - Linguagem: HTML, CSS e JavaScript (arquivo único, sem dependências).
   O relatório em Word usa o gerador de `_comum/gerador-word.js`.
 - Testes (com navegador automatizado):
-  - `testes/teste_vft.py`: 89 verificações dos critérios de aceite da spec
+  - `testes/teste_vft.py`: 92 verificações dos critérios de aceite da spec
     (etapas livres, dez perguntas, teste do por quê com bloqueio de
     círculos, figuras, medidas, alternativas, tabela de consequências,
     avisos, arquivo, relatório em PDF e Word, tela inicial enxuta,

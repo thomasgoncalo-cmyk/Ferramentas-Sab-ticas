@@ -100,18 +100,18 @@ with sync_playwright() as pw:
     ok("Etapa 6 completa (4 na lista final)", "completo" in bola(pg, "e6") and "4 na lista final" in pg.inner_text("#contaFinal"))
     pg.screenshot(path=str(SAIDA / "07-etapa6.png"), full_page=True)
 
-    # Etapa 7: consequências (alternativas 1, 3, 4 e 7; objetivos 7, 8, 3, 6)
+    # Etapa 7: consequências (alternativas 1, 3, 4 e 7; objetivos 2 (de cima), 7, 8, 3, 6)
     pg.click('nav button[data-pagina="e7"]')
-    notas = {1: [3, 2, 1, 3], 3: [3, 5, 3, 3], 4: [3, 3, 5, 4], 7: [5, 4, 4, 3]}
+    notas = {1: [3, 3, 2, 1, 3], 3: [4, 3, 5, 3, 3], 4: [3, 3, 3, 5, 4], 7: [5, 5, 4, 4, 3]}
     textos = {(7, 7): "de R$ 600 para cerca de R$ 1.000", (1, 7): "cerca de R$ 650", (3, 8): "de 50% para cerca de 20%", (4, 3): "cerca de 30 jovens"}
     for A, ns in notas.items():
-        for K, n in zip([7, 8, 3, 6], ns):
+        for K, n in zip([2, 7, 8, 3, 6], ns):
             pg.select_option(f"#cq_n_{A}_{K}", str(n))
             if (A, K) in textos: pg.fill(f"#cq_t_{A}_{K}", textos[(A, K)])
     pg.fill("#melhor_7", "Incluir os jovens na gestão da unidade, para ganhar também em permanência dos jovens.")
     pg.fill("#conclusao", "O beneficiamento próprio com armazém é o mais forte em renda. O fundo de reserva é o melhor para a estabilidade. O grupo vai estudar a combinação dos dois, com os jovens na gestão.")
     ok("Etapa 7 completa", "completo" in bola(pg, "e7"))
-    ok("Tabela com 4 alternativas e 4 objetivos", pg.locator("#tabCons tbody tr").count() == 4 and pg.locator("#tabCons thead th").count() == 5)
+    ok("Tabela com 4 alternativas e 5 objetivos (1 de cima)", pg.locator("#tabCons tbody tr").count() == 5 and pg.locator("#tabCons thead th").count() == 5)
     pg.screenshot(path=str(SAIDA / "08-etapa7.png"), full_page=True)
 
     # Relatório

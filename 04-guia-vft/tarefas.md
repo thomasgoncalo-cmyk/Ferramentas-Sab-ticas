@@ -30,3 +30,5 @@
 
 
 **10/12/2026:** versão 1.0 com as etapas A, B e C feitas de uma vez (89 + 18 testes). Falta só o item 17 (`registro/` para o INPI), que fica para o final do projeto.
+
+**21/12/2026:** versão 1.1: a tabela de consequências inclui também os objetivos de cima da hierarquia (decisão do professor). 92 + 18 testes.
