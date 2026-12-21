@@ -156,7 +156,7 @@ O usuário deve saber, desde a primeira tela, **quem propôs o método e onde es
 1. **Saídas típicas** para cada dilema confirmado, como sugestão (com base em Bryant, 2003, e Bennett, Bryant e Howard, 2001). Ex.: para o dilema de persuasão, "tornar a ameaça mais forte com uma opção nova", "aproximar a própria posição da do outro" ou "mostrar ao outro que o futuro ameaçado é pior do que ele pensa"; para o de confiança, "pedir garantias" ou "dividir o acordo em etapas". O usuário escolhe uma ou escreve a sua.
 2. **Emoção e racionalização** (opcional): campo para anotar a emoção que o dilema tende a provocar (raiva, medo, entusiasmo, desconfiança) e a "nova história" que o personagem pode contar para justificar a mudança.
 3. **Nova cena**: botão "Criar nova cena a partir desta", que copia o quadro inteiro para uma cena nova, onde o usuário aplica as mudanças (opção nova, posição nova, personagem novo). Até 3 cenas por estudo (ponto a confirmar, seção 12).
-4. **Comparar cenas**: os quadros lado a lado, com as mudanças destacadas, e a contagem de dilemas em cada cena.
+4. **Comparar cenas**: os quadros de cada cena, um embaixo do outro, com as mudanças destacadas, e a contagem de dilemas em cada cena.
 5. **Plano de ação**: do ponto de vista escolhido na etapa 1, o que fazer, que mensagem passar a cada personagem e o que observar (sinais de que o confronto está mudando).
 6. **O que o grupo aprendeu**: campo livre com a conclusão.
 
@@ -188,7 +188,7 @@ O exemplo só serve para mostrar a ferramenta preenchida. Ele entra quando o usu
 7. Os seis dilemas são sugeridos pelas regras da seção 7.6 e cada um pode ser confirmado, descartado ou comentado; o usuário pode acrescentar dilemas à mão.
 8. Quando nenhum dilema é confirmado, aparece a mensagem do teorema fundamental.
 9. Cada dilema confirmado tem saídas típicas sugeridas e campo para a saída escolhida.
-10. Dá para criar até 3 cenas a partir da anterior e comparar os quadros lado a lado, com as mudanças destacadas.
+10. Dá para criar até 3 cenas a partir da anterior e comparar os quadros (um embaixo do outro), com as mudanças destacadas.
 11. Apagar algo usado em outra etapa gera aviso e confirmação.
 12. O PDF e o Word saem com o estudo completo ou incompleto e listam as pendências. O Word abre no Word, no LibreOffice e no Google Docs, com o quadro de opções e a tabela de dilemas como tabelas de verdade.
 13. A guarda é automática no navegador, e dá para salvar e abrir o estudo em arquivo (`.drama.json`).
@@ -231,3 +231,4 @@ O exemplo só serve para mostrar a ferramenta preenchida. Ele entra quando o usu
 - **11/12/2026, 15h45:** exemplo fictício escolhido pelo professor: **ameaça de greve na fábrica Calçados Passo Firme** ✔ (em vez da disputa pela água ou do parque eólico).
 - **11/12/2026, 15h49:** nome na tela confirmado: **"Guia Drama Theory"** ✔, com o subtítulo "Teoria do Drama e Análise de Confrontos". O professor lembrou que o app deve servir para qualquer caso; a greve é só o exemplo carregável (seção 1 e 7.9).
 - **11/12/2026, 15h54:** spec aprovada pelo professor ("Gostei. Pode criar o app?"), com até 3 cenas ✔. Versão 1.0 construída.
+- **21/12/2026:** o professor manteve as quatro escolhas de implementação da versão 1.0 ✔: persuasão, rejeição e posicionamento só quando as posições se chocam; rejeição também no empate; dúvidas perguntadas só onde importam; quadros das cenas um embaixo do outro na comparação.

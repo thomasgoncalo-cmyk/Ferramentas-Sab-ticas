@@ -460,7 +460,7 @@
 - Referências conferidas: capítulo de Bennett, Bryant e Howard (2001,
   p. 225-248), Manifesto (1993) e Howard (1994, partes 1 e 2) com DOI.
 
-**Decisões de implementação a confirmar com o professor**
+**Decisões de implementação** (confirmadas pelo professor em 21/12/2026: manter as quatro)
 - Persuasão, rejeição e posicionamento só são conferidos quando as posições
   dos dois personagens se chocam (sem isso, apareceriam dilemas falsos
   quando todos já concordam).
