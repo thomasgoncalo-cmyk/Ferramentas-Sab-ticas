@@ -74,7 +74,7 @@ O mapa cresce em idas e vindas: ao ligar duas ideias, surge uma terceira; ao ana
     | Etapa | Ponto próprio | Cuidado (erro mais comum) |
     |---|---|---|
     | 1 · Questão | O método aceita que cada pessoa veja um **problema diferente** na mesma situação. A questão escrita aqui é só o ponto de partida da conversa. | Já escrever a solução como se fosse a questão ("precisamos de um sistema novo"), o que fecha a conversa antes de começar. |
-    | 2 · Ideias | Uma ideia tem **dois polos**: o que se diz e o contraste, separados por reticências que se leem "em vez de" ("comprar todo dia ... comprar uma vez por semana"). O contraste mostra o sentido que a pessoa dá à frase. Vem da teoria dos construtos pessoais, de Kelly (1955). | Trocar as palavras da pessoa por palavras "melhores". O mapa deixa de ser dela, e ela deixa de se reconhecer nele. |
+    | 2 · Ideias | Uma ideia tem **dois polos**: o que se diz e o contraste, separados por reticências que se leem "em vez de" ("marcar por telefone ... madrugar na fila"). O contraste mostra o sentido que a pessoa dá à frase. Vem da teoria dos construtos pessoais, de Kelly (1955). | Trocar as palavras da pessoa por palavras "melhores". O mapa deixa de ser dela, e ela deixa de se reconhecer nele. |
     | 3 · Ligações | A seta vai do **meio para o fim** e se lê "pode levar a". Perguntar "por que isso importa?" sobe no mapa; perguntar "como chegar a isso?" desce. Uma **seta com sinal de menos** liga ao polo contrário. | Inverter a seta, ou usá-la para mostrar ordem no tempo. A pergunta é sempre: qual é o meio e qual é o resultado? |
     | 4 · Mapa do grupo | Juntar não é votar. As ideias parecidas viram uma só **apenas quando querem dizer o mesmo**, e o mapa guarda de quem veio cada uma. | Apagar a ideia solta sem perguntar. O fato de ela estar isolada pode ser uma informação importante. |
     | 5 · Papéis | Os **objetivos** são bons por si só e ficam no alto. As **questões estratégicas** têm efeito longo, custam caro, são difíceis de desfazer ou pedem várias ações juntas. As **opções** são ações possíveis e ficam embaixo. | Aceitar que toda ideia do topo é um objetivo. Pode ser só uma linha de raciocínio que ficou pela metade: pergunte mais uma vez "por que isso importa?". |
@@ -115,20 +115,20 @@ O mapa cresce em idas e vindas: ao ligar duas ideias, surge uma terceira; ao ana
 
 ### 7.2 Que ideias aparecem? (Conceitos e polos)
 1. **Escolher quem está falando** e anotar as ideias, uma por linha. Dá para **colar várias linhas** de uma vez.
-2. **Em vez de quê?** (*polo de contraste*): campo opcional em cada ideia. No mapa, aparece como "comprar todo dia ... comprar uma vez por semana".
+2. **Em vez de quê?** (*polo de contraste*): campo opcional em cada ideia. No mapa, aparece como "marcar por telefone ... madrugar na fila".
 3. **Conferir as frases**: avisos simples, que o usuário pode ignorar: frase longa (mais de 12 palavras); duas ideias numa frase só; começo com "precisa", "deve" ou "tem que" (sugere começar pelo verbo da ação).
 4. Cada ideia recebe um **número fixo**, que aparece no mapa, nas tabelas e no relatório.
 5. Aviso a partir de 60 ideias (o mapa começa a ficar difícil de ler); limite de 100.
 
 ### 7.3 O que leva a quê? (Ligações)
 1. **Escada de perguntas**: a ferramenta mostra uma ideia por vez e pergunta "Por que isso importa? A que isso pode levar?" (sobe) e "Como chegar a isso? O que pode levar a isso?" (desce). O usuário escolhe uma ideia da lista ou escreve uma nova, e a ligação é criada.
-2. **Sentido da ligação**: "leva a isto" (seta comum) ou "leva ao contrário disto" (*ligação negativa*, seta com sinal de menos). A ferramenta mostra a frase pronta para conferir: *"Comprar em grande volume pode levar a fruta parada na banca (em vez de vender a fruta fresca)."*
+2. **Sentido da ligação**: "leva a isto" (seta comum) ou "leva ao contrário disto" (*ligação negativa*, seta com sinal de menos). A ferramenta mostra a frase pronta para conferir: *"Marcar mais pacientes por turno pode levar a equipe esgotada (em vez de equipe descansada e motivada)."*
 3. **Inverter a seta** com um botão, para corrigir o erro mais comum.
 4. **O mapa**, desenhado sozinho enquanto o usuário responde: objetivos no alto, ações embaixo, setas para cima. Dá para **arrastar** as caixas, aproximar e afastar, e voltar ao desenho automático com o botão **"Arrumar sozinho"**. Clicar numa ideia destaca só o que está ligado a ela.
 5. Tudo o que se faz no desenho também se faz por listas e botões, para quem não consegue arrastar.
 
 ### 7.4 Como as visões se juntam? (Mapa do grupo)
-1. **Ver o mapa de cada um**: filtro por participante ("Todos", "Feirantes", ...). As ideias trazem a marca de quem as disse.
+1. **Ver o mapa de cada um**: filtro por participante ("Todos", "Pacientes", ...). As ideias trazem a marca de quem as disse.
 2. **Juntar ideias iguais**: o usuário marca duas ideias, escolhe a frase que fica, e as ligações das duas passam para ela. A outra frase e os seus donos ficam guardados. Dá para desfazer.
 3. **Ligar as visões**: a ferramenta mostra as ideias soltas e os pedaços do mapa sem ligação com o resto (*ilhas*), com a pergunta "Isto se liga a alguma coisa? Ou está solto por algum motivo?".
 4. **Temas** (*agrupamentos*): o usuário cria até 8 temas, com nome e cor, e coloca as ideias neles. A cor vem acompanhada do nome, para quem não distingue cores.
@@ -173,13 +173,14 @@ Cada resultado aparece num cartão com três partes: **o que a ferramenta achou*
 ### 7.9 Exemplo fictício
 O exemplo só serve para mostrar a ferramenta preenchida. Ele entra com **Carregar exemplo** e sai com **Resetar**.
 
-**Proposta (a confirmar pelo professor, seção 12): Central de Abastecimento de Monte Claro do Vale, cidade fictícia, onde muita fruta e verdura vai para o lixo.**
-- **Participantes:** Administração da central, Feirantes e Produtores rurais.
-- **Tamanho:** cerca de 25 ideias, 3 temas (transporte e embalagem, venda, destino das sobras), 3 objetivos, 4 questões estratégicas e 6 opções.
-- **Objetivos:** "jogar menos comida fora ... encher o aterro", "aumentar a renda do produtor ... vender com prejuízo" e "oferecer comida boa e barata à cidade ... só quem pode pagar come bem".
-- **Um círculo que se reforça:** trocar caixas de madeira por caixas plásticas pode levar a menos fruta machucada, que pode levar a sobrar mais dinheiro para o feirante, que pode levar a trocar mais caixas.
-- **Um dilema:** comprar em grande volume barateia o frete (ajuda a comida barata), mas pode levar a fruta parada na banca (atrapalha jogar menos comida fora).
-- **Uma ideia repetida para juntar:** "fruta chega machucada" (Feirantes) e "carga amassa na estrada" (Produtores).
+**Posto de Saúde Jardim das Acácias, na cidade fictícia de Monte Claro do Vale: filas de madrugada, meses de espera e, mesmo assim, muita gente que falta à consulta.**
+- **Participantes:** Pacientes, Equipe do posto e Secretaria de Saúde.
+- **Tamanho:** cerca de 25 ideias, 3 temas (marcação e faltas, trabalho da equipe, cuidado com os pacientes), 3 objetivos, 4 questões estratégicas e 6 opções.
+- **Objetivos:** "atender no tempo certo ... esperar meses por uma consulta", "cuidar primeiro de quem mais precisa ... atender quem chega primeiro" e "ter uma equipe descansada e motivada ... equipe esgotada".
+- **Opções (exemplos):** "lembrar o paciente por mensagem na véspera", "marcar por telefone ... madrugar na fila", "chamar a lista de espera quando alguém desmarca" e "marcar mais pacientes por turno".
+- **Um círculo que se reforça, para o mal:** a espera longa pode levar a mais faltas (a pessoa esquece ou já resolveu de outro jeito), que podem levar a horários perdidos, que podem levar a uma espera ainda mais longa.
+- **Um dilema:** marcar mais pacientes por turno pode encurtar a espera (ajuda a atender no tempo certo), mas também pode esgotar a equipe (atrapalha o terceiro objetivo).
+- **Uma ideia repetida para juntar:** "muita gente falta à consulta" (Equipe do posto) e "as pessoas marcam e não aparecem" (Secretaria de Saúde).
 - Só nomes e dados inventados.
 
 ## 8. Critérios de aceite
@@ -231,11 +232,11 @@ A parte mais trabalhosa é o **desenho do mapa**: com muitas ideias, as setas se
 
 - Nada é coletado, enviado ou armazenado fora do navegador do usuário.
 - A guarda automática fica só no navegador da pessoa e pode ser apagada com um botão.
-- Participantes e responsáveis são registrados por papel ("Feirantes"), não por nome. O README e a etapa 2 lembram de **não colar trechos de entrevista que identifiquem alguém**, porque aqui se registra a fala das pessoas.
+- Participantes e responsáveis são registrados por papel ("Equipe do posto"), não por nome. O README e a etapa 2 lembram de **não colar trechos de entrevista que identifiquem alguém**, porque aqui se registra a fala das pessoas.
 - O exemplo e os testes usam apenas dados fictícios.
 
 ## 12. Decisões do professor
 
 - **21/12/2026:** pedido do professor: "Quero sim a Spec do soda". Pasta `06-guia-soda/` (próximo número livre). Padrões do `PADROES.md` aplicados desde o início.
-- **A confirmar:** o exemplo fictício (seção 7.9).
+- **21/12/2026:** exemplo fictício escolhido pelo professor: **filas e faltas no posto de saúde** ✔ (em vez do desperdício na central de alimentos ou dos atrasos de uma transportadora).
 - **A confirmar:** a aprovação da spec, para começar o app. Nela já vão estas propostas: até 8 participantes, até 100 ideias, temas criados pelo usuário e acordo sem soma.

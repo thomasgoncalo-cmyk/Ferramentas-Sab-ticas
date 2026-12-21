@@ -502,7 +502,8 @@
 - Referências principais conferidas (ano, páginas e DOI).
 
 **Em aberto**
-- Professor escolher o exemplo fictício e aprovar a spec.
+- Professor aprovar a spec (o exemplo já foi escolhido por ele: filas e
+  faltas no posto de saúde).
 - Na implementação: conferir a conta de centralidade em Eden (2004), que é
   pago e não foi lido para a spec.
 - Plano e tarefas só depois da aprovação.
