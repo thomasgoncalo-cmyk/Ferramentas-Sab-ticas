@@ -11,7 +11,7 @@ resultado é um mapa claro do que se quer (objetivos fundamentais, objetivos
 meios e medidas), alternativas melhores do que as iniciais e novas
 oportunidades de decisão.
 
-Versão: 1.1 (21/12/2026).
+Versão: 1.2 (21/12/2026): botão "Todos os guias", para voltar à tela inicial. A 1.1 é de 21/12/2026.
 
 ## Como usar
 1. Abra o arquivo `index.html` com dois cliques (Chrome, Edge, Firefox ou

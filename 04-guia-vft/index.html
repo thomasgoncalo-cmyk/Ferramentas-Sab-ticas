@@ -15,6 +15,8 @@
   header{background:var(--primaria);color:#fff;padding:12px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}
   header > div{margin:4px 0}
   header h1{font-size:1.2rem;margin:0}
+  header .voltar{color:#fff;font-size:.88rem;display:inline-block;padding:2px 0}
+  header .voltar:focus-visible{outline:2px solid #fff;outline-offset:2px}
   .barra{display:flex;flex-wrap:wrap;margin:-3px}
   .barra > *{margin:3px}
   button{font:inherit;cursor:pointer;border:1px solid var(--borda);background:#fff;color:var(--texto);padding:6px 12px;border-radius:6px}
@@ -207,6 +209,7 @@
 
 <header>
   <div>
+    <a class="voltar" id="btnTodosGuias" href="../index.html" title="Voltar à tela inicial, com a lista de todos os guias">← Todos os guias</a>
     <h1>Guia VFT: Pensamento Focado em Valores</h1>
   </div>
   <div class="barra">
@@ -670,7 +673,7 @@ var GeradorWord = (function(){
 </script>
 <script>
 "use strict";
-var VERSAO_APP = "1.1";
+var VERSAO_APP = "1.2";
 var CHAVE_LOCAL = "guia-vft-estudo";
 var MAX_ALT_FINAIS = 7, MAX_NIVEIS = 5;
 
@@ -2328,6 +2331,11 @@ $("btnNovo").addEventListener("click", function(){
     if (!ok) return; estado = novoEstudo(); autor = ""; perguntaAtual = 0; guardarLocal(); irPara("e1");
     notificar("Estudo resetado. Comece pela etapa 1, abaixo.");
   });
+});
+/* Voltar à tela inicial da suíte: guarda antes de sair e avisa se não der para guardar */
+$("btnTodosGuias").addEventListener("click", function(ev){
+  guardarLocal();
+  if ($("avisoLocal").classList.contains("erro") && !confirm("Não foi possível guardar o estudo neste navegador. Se sair agora, você perde o que escreveu. Use antes o botão “Salvar arquivo”. Sair mesmo assim?")) ev.preventDefault();
 });
 $("btnExemplo").addEventListener("click", carregarExemplo);
 $("btnGlossario").addEventListener("click", function(){ irPara("glossario"); });

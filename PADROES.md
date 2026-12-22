@@ -12,6 +12,12 @@ ferramentas. Definidos pelo professor Thomas em 10/12/2026.
   figura e faixa de autoria), **"Como usar"**, **"Autores e textos
   originais do método"** e **"Glossário"**.
 - O exemplo fictício fica no botão **Carregar exemplo** do alto da página.
+- No alto, acima do nome do guia, o link **"← Todos os guias"** volta à tela
+  inicial da suíte. Ele guarda o estudo antes de sair e avisa se não
+  conseguir guardar. Copiar de um guia pronto as três partes: o estilo
+  `header .voltar`, o link `id="btnTodosGuias"` (primeiro item do
+  `<header>`) e o trecho `$("btnTodosGuias")` do programa. O teste da tela
+  inicial confere se o link existe e se nada se perde.
 
 ## 2. Explicação em cada etapa
 - Cada etapa (estágio, passo ou modo) abre com a caixa curta

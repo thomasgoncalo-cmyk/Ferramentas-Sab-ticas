@@ -16,13 +16,13 @@ Para usar sem internet, baixe o repositório inteiro (botão "Code", opção
 ## Ferramentas
 | Pasta | Ferramenta | Situação |
 |---|---|---|
-| `01-guia-ssm/` | Guia SSM: Soft Systems Methodology (7 estágios + relatório em PDF e Word) | Versão 2.3 pronta |
-| `02-guia-sca/` | Guia SCA: Abordagem da Escolha Estratégica (Friend e Hickling; 4 modos + relatório em PDF e Word) | Versão 1.0 pronta (115 + 15 testes) |
-| `03-guia-csh/` | Guia CSH: Heurística Crítica de Sistemas (Ulrich; 5 passos + relatório em PDF e Word) | Versão 1.2 pronta (113 testes) |
-| `04-guia-vft/` | Guia VFT: Pensamento Focado em Valores (Keeney; 7 etapas + relatório em PDF e Word) | Versão 1.1 pronta (92 + 18 testes) |
-| `05-guia-drama/` | Guia Drama Theory: Teoria do Drama e Análise de Confrontos (Howard e Bryant; 7 etapas + relatório em PDF e Word) | Versão 1.0 pronta (84 + 13 testes) |
-| `06-guia-soda/` | Guia SODA: mapas cognitivos (Eden e Ackermann; 7 etapas + relatório em PDF e Word) | Versão 1.0 pronta (129 + 17 testes) |
-| `07-guia-robustness/` | Guia Robustness Analysis: Análise de Robustez (Rosenhead; 7 etapas + relatório em PDF e Word) | Versão 1.0 pronta (107 + 15 testes) |
+| `01-guia-ssm/` | Guia SSM: Soft Systems Methodology (7 estágios + relatório em PDF e Word) | Versão 2.4 pronta |
+| `02-guia-sca/` | Guia SCA: Abordagem da Escolha Estratégica (Friend e Hickling; 4 modos + relatório em PDF e Word) | Versão 1.1 pronta (116 + 15 testes) |
+| `03-guia-csh/` | Guia CSH: Heurística Crítica de Sistemas (Ulrich; 5 passos + relatório em PDF e Word) | Versão 1.3 pronta (113 testes) |
+| `04-guia-vft/` | Guia VFT: Pensamento Focado em Valores (Keeney; 7 etapas + relatório em PDF e Word) | Versão 1.2 pronta (92 + 18 testes) |
+| `05-guia-drama/` | Guia Drama Theory: Teoria do Drama e Análise de Confrontos (Howard e Bryant; 7 etapas + relatório em PDF e Word) | Versão 1.1 pronta (84 + 13 testes) |
+| `06-guia-soda/` | Guia SODA: mapas cognitivos (Eden e Ackermann; 7 etapas + relatório em PDF e Word) | Versão 1.1 pronta (129 + 17 testes) |
+| `07-guia-robustness/` | Guia Robustness Analysis: Análise de Robustez (Rosenhead; 7 etapas + relatório em PDF e Word) | Versão 1.1 pronta (107 + 15 testes) |
 
 A tela inicial é o `index.html` da raiz, com as imagens e o teste em `inicio/`.
 Para incluir um guia novo nela, siga o item 6 do `PADROES.md`.

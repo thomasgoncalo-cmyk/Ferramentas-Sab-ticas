@@ -10,7 +10,7 @@ muita incerteza. O resultado não é "a solução ótima", e sim um **pacote de
 compromissos**: o que decidir agora, o que investigar antes e o que deixar
 para depois.
 
-Versão: 1.0 (10/12/2026).
+Versão: 1.1 (21/12/2026): botão "Todos os guias", para voltar à tela inicial, e mapa das decisões sem cortar os círculos. A 1.0 é de 10/12/2026.
 
 ## Como usar
 1. Abra o arquivo `index.html` com dois cliques (Chrome, Edge, Firefox ou

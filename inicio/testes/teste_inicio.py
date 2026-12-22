@@ -41,7 +41,11 @@ with sync_playwright() as pw:
         ok(n + ": imagem fecha", not pg.locator("#ampliada").is_visible())
         cartao.locator(".abrir").click()
         ok(n + ": link abre o guia certo", pg.title().startswith(n), pg.title())
-        pg.go_back()
+        pg.fill("#f_titulo", "Título de teste " + n); pg.click("#btnTodosGuias")
+        ok(n + ": botão volta à tela inicial", pg.locator("#guias").count() == 1)
+        pg.locator(".guia").nth(i).locator(".abrir").click()
+        ok(n + ": nada se perde ao voltar", pg.input_value("#f_titulo") == "Título de teste " + n)
+        pg.click("#btnTodosGuias")
     for larg in (1280, 768, 360):
         pg.set_viewport_size({"width": larg, "height": 800})
         ok(f"sem rolagem para o lado em {larg} px", pg.evaluate("document.documentElement.scrollWidth <= innerWidth"))

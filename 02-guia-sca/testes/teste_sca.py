@@ -257,6 +257,19 @@ with sync_playwright() as pw:
     ok("Relatório: referências com DOI de Luckman", "DOI: 10.1057/jors.1967.68" in rel)
     ok("Relatório: data de revisitar em formato brasileiro", "Revisitar em: 30/06/2027" in rel)
 
+    # ---- mapa: nenhum círculo cortado nem em cima da legenda, com 2 a 8 perguntas ----
+    cabe = pg.evaluate("""() => {
+      const antes = estado, r = [];
+      for (let n = 2; n <= 8; n++) {
+        const as = Array.from({length:n}, (_, i) => ({...exemplo().areas[0], id:"t" + i, urgente:true}));
+        estado = {...exemplo(), areas:as, ligacoes:[], foco:as.map(a => a.id)};
+        const d = document.createElement("div"); d.innerHTML = mapaSVG();
+        const h = d.firstChild.viewBox.baseVal.height;
+        r.push([...d.querySelectorAll("circle.foco")].every(c => +c.getAttribute("cy") - +c.getAttribute("r") >= 2 && +c.getAttribute("cy") + +c.getAttribute("r") <= h - 27) && d.querySelectorAll("circle.foco").length === n);
+      }
+      estado = antes; return r; }""")
+    ok("mapa: círculos inteiros com 2 a 8 perguntas", len(cabe) == 7 and all(cabe), cabe)
+
     # ---- 11: Word ----
     with pg.expect_download() as dlw:
         pg.click("#btnWord")

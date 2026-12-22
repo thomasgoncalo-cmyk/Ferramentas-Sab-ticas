@@ -618,3 +618,20 @@
 - Professor aprovar a spec (o exemplo já foi escolhido por ele: garrafa
   retornável ou plástico reciclado, Sucos Boa Sombra).
 - Plano e tarefas só depois da aprovação.
+
+## Sessão 19: 21/12/2026, botão "Todos os guias" e mapa do Guia SCA
+
+**Decisão do professor**
+- Aprovou o visual da tela inicial, a correção do mapa do SCA e o botão para
+  voltar à tela inicial em cada guia.
+
+**Feito**
+- Link "← Todos os guias" no alto dos sete guias. Guarda o estudo antes de
+  sair e avisa se não conseguir guardar.
+- Guia SCA: o mapa das decisões com 5 ou 6 perguntas ficou mais alto, e
+  nenhum círculo sai cortado. Relatório de exemplo gerado de novo.
+- Versões novas: SSM 2.4, SCA 1.1, CSH 1.3, VFT 1.2, Drama 1.1, SODA 1.1 e
+  Robustness 1.1. Todos os testes passaram.
+- `PADROES.md`, item 1: os próximos guias já nascem com o link.
+
+Com isso, ficam resolvidos os dois pontos em aberto da tela inicial.

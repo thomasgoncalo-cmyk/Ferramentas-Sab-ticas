@@ -15,6 +15,8 @@
   header{background:var(--primaria);color:#fff;padding:12px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}
   header > div{margin:4px 0}
   header h1{font-size:1.2rem;margin:0}
+  header .voltar{color:#fff;font-size:.88rem;display:inline-block;padding:2px 0}
+  header .voltar:focus-visible{outline:2px solid #fff;outline-offset:2px}
   .barra{display:flex;flex-wrap:wrap;margin:-3px}
   .barra > *{margin:3px}
   button{font:inherit;cursor:pointer;border:1px solid var(--borda);background:#fff;color:var(--texto);padding:6px 12px;border-radius:6px}
@@ -199,6 +201,7 @@
 
 <header>
   <div>
+    <a class="voltar" id="btnTodosGuias" href="../index.html" title="Voltar à tela inicial, com a lista de todos os guias">← Todos os guias</a>
     <h1>Guia SCA: Abordagem da Escolha Estratégica</h1>
   </div>
   <div class="barra">
@@ -662,7 +665,7 @@ var GeradorWord = (function(){
 </script>
 <script>
 "use strict";
-var VERSAO_APP = "1.0";
+var VERSAO_APP = "1.1";
 var CHAVE_LOCAL = "guia-sca-estudo";
 var MAX_OPCOES = 5, MAX_FINALISTAS = 5, LIMITE_COMB = 5000;
 
@@ -1219,7 +1222,7 @@ function blocoExplica(id){
    ===================================================================== */
 function mapaSVG(){
   var as = estado.areas.filter(temTexto), n = as.length;
-  var W = 560, H = n > 6 ? 440 : 380, cx = W / 2, cy = (H - 40) / 2 + 6, R = n <= 1 ? 0 : (n === 2 ? 150 : Math.min(150, 66 + n * 14)), r = 42;
+  var W = 560, H = n > 4 ? 440 : 380, cx = W / 2, cy = (H - 40) / 2 + 6, R = n <= 1 ? 0 : (n === 2 ? 150 : Math.min(150, 66 + n * 14)), r = 42;
   var pos = {};
   as.forEach(function(a, i){
     var ang = -Math.PI / 2 + 2 * Math.PI * i / Math.max(n, 1);
@@ -2273,6 +2276,11 @@ $("btnNovo").addEventListener("click", function(){
     if (!ok) return; estado = novoEstudo(); autor = ""; guardarLocal(); irPara("m1");
     notificar("Estudo resetado. Comece pelo modo 1, abaixo.");
   });
+});
+/* Voltar à tela inicial da suíte: guarda antes de sair e avisa se não der para guardar */
+$("btnTodosGuias").addEventListener("click", function(ev){
+  guardarLocal();
+  if ($("avisoLocal").classList.contains("erro") && !confirm("Não foi possível guardar o estudo neste navegador. Se sair agora, você perde o que escreveu. Use antes o botão “Salvar arquivo”. Sair mesmo assim?")) ev.preventDefault();
 });
 $("btnExemplo").addEventListener("click", carregarExemplo);
 $("btnGlossario").addEventListener("click", function(){ irPara("glossario"); });
