@@ -663,3 +663,24 @@ Com isso, ficam resolvidos os dois pontos em aberto da tela inicial.
 - Os textos originais são pagos e não foram lidos. O mais útil para conferir
   as etapas 4 a 6 é Mitroff, Emshoff e Kilmann (1979), DOI
   10.1287/mnsc.25.6.583.
+
+## Sessão 21: 21/12/2026, spec do Guia VSM
+
+**Decisão do professor**
+- O VSM (Stafford Beer) é o segundo dos seis guias novos da versão 1.
+
+**Feito**
+- `09-guia-vsm/spec.md`, nos moldes dos outros guias: 7 etapas em abas
+  livres, uma função do modelo por vez, com o desenho montado sozinho.
+- O diagnóstico não tem nota. Cada função recebe uma palavra (falta, fraca,
+  a esclarecer, funciona), e 15 sinais de alerta mostram de onde vieram.
+- As situações e os sinais do exemplo proposto foram conferidos por programa.
+- Base: textos abertos, listados na seção 6 da spec. Os livros de Beer são
+  pagos e não foram lidos.
+
+**Em aberto**
+- Professor aprovar a spec e escolher o exemplo (proposta: rede de padarias).
+- Conferir com Beer (1984), DOI 10.1057/jors.1984.2, e Pérez Ríos (2010),
+  DOI 10.1108/03684921011081150, se o professor conseguir os PDFs. São pagos
+  e não entram no repositório.
+- Plano e tarefas só depois da aprovação.
