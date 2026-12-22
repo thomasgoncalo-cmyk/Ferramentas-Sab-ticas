@@ -809,3 +809,30 @@ Com isso, ficam resolvidos os dois pontos em aberto da tela inicial.
 - Professor usar o guia e dizer o que mudar.
 - Conferir com Kunz e Rittel (1970), gratuito, e com Conklin (2006), caps. 6 e
   9, se o professor tiver os textos. O livro não entra no repositório.
+
+## Sessão 27: 22/12/2026, Guia Análise Morfológica versão 1.0
+
+**Decisão do professor**
+- Aprovou a spec, com o exemplo da moradia para estudantes.
+
+**Feito**
+- `12-guia-morfologica/index.html` com as 7 etapas, conferência de pares em
+  blocos, quadro interativo de "e se?", filtro do que não se quer, combinações
+  com nome, relatório em PDF e Word e exemplo completo.
+- Bloco "Qual a diferença para o Guia SCA?" no Início. Na tela inicial, o "Use
+  quando" do SCA foi ajustado para deixar clara a diferença entre os dois.
+- Testes: 130 dos critérios de aceite e 18 de ponta a ponta, com um caso novo
+  (o comércio de rua em dez anos, fictício). Todos passaram.
+- Cartão e imagem na tela inicial.
+
+**Escolhas feitas na construção, para o professor rever**
+- Só o X elimina. Par com ressalva, em discussão ou em branco não elimina.
+- O que é só indesejado fica fora da conferência dos pares, com botão próprio.
+- Os limites são 8 partes, 7 formas por parte e 100 mil combinações.
+- A lista completa das combinações só entra no relatório até 60.
+- O exemplo abre a etapa 5 já com "em até 6 meses" fixo no quadro.
+
+**Em aberto**
+- Professor usar o guia e dizer o que mudar.
+- Conferir com Ritchey (2006), se o professor tiver acesso ao artigo. Os livros
+  de Zwicky (1969) e Ritchey (2011) são pagos e não entram no repositório.

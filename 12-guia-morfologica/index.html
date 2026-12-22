@@ -1,0 +1,1995 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia Análise Morfológica: combinações possíveis</title>
+<style>
+  :root{
+    --fundo:#f6f7f9; --papel:#fff; --texto:#1f2937; --suave:#6b7280; --borda:#d8dce3;
+    --primaria:#0b5f7a; --primaria-clara:#e6f2f6; --aviso:#8a5a00; --aviso-fundo:#fff6e0; --perigo:#a12626;
+    --m1:#1f6feb; --m2:#c2410c; --m3:#7c3aed; --m4:#15803d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.5}
+  header{background:var(--primaria);color:#fff;padding:12px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  header > div{margin:4px 0}
+  header h1{font-size:1.2rem;margin:0}
+  header .voltar{color:#fff;font-size:.88rem;display:inline-block;padding:2px 0}
+  header .voltar:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  .barra{display:flex;flex-wrap:wrap;margin:-3px}
+  .barra > *{margin:3px}
+  button{font:inherit;cursor:pointer;border:1px solid var(--borda);background:#fff;color:var(--texto);padding:6px 12px;border-radius:6px}
+  button:hover{background:#f0f2f5}
+  button:disabled{opacity:.5;cursor:default}
+  header button{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.35)}
+  header button:hover{background:rgba(255,255,255,.25)}
+  button.primario{background:var(--primaria);color:#fff;border-color:var(--primaria)}
+  button.perigo{color:var(--perigo);border-color:#e6b8b8}
+  header button.perigo{color:#ffd6d6;border-color:rgba(255,180,180,.5)}
+  button.grande{font-size:1.05rem;padding:10px 18px}
+  a{color:var(--primaria)}
+  .aviso-local{background:#eef5ec;border-bottom:1px solid #cfe3c9;color:#245b1d;font-size:.85rem;padding:6px 20px}
+  .aviso-local.erro{background:var(--aviso-fundo);color:var(--aviso);border-color:#f0d58c}
+  .layout{display:grid;grid-template-columns:240px minmax(0,1fr);max-width:1280px;margin:0 auto;padding:18px}
+  .layout > nav{margin-right:18px}
+  @media (max-width:820px){.layout{grid-template-columns:150px minmax(0,1fr);padding:10px} .layout > nav{margin-right:10px} nav button{padding:7px 6px;font-size:.88rem} .breve-txt{display:none}}
+  nav{background:var(--papel);border:1px solid var(--borda);border-radius:10px;padding:8px;align-self:start;position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto}
+  nav button{display:flex;align-items:center;width:100%;text-align:left;border:none;background:none;padding:8px 10px;border-radius:6px}
+  nav button.ativo{background:var(--primaria-clara);color:var(--primaria);font-weight:600}
+  nav .grupo-nav{font-size:.75rem;color:var(--suave);text-transform:uppercase;letter-spacing:.04em;margin:10px 10px 2px}
+  .bola{flex:0 0 10px;width:10px;margin-right:8px;height:10px;border-radius:50%;background:#cbd2db}
+  .bola.andamento{background:#e0a800} .bola.completo{background:#1f9d55} .bola.breve{background:none;border:1px dashed #b8bfc9}
+  .breve-txt{font-size:.72rem;color:var(--suave);margin-left:auto;padding-left:6px}
+  .modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+  .modal[hidden]{display:none}
+  .caixa-modal{background:#fff;border-radius:12px;padding:18px 20px;max-width:480px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .caixa-modal p{margin:0 0 12px}
+  .caixa-modal .acoes{justify-content:flex-end;margin-top:12px}
+  section.cartao{background:var(--papel);border:1px solid var(--borda);border-radius:10px;padding:16px 18px;margin-bottom:18px}
+  h2{font-size:1.15rem;margin:0 0 6px;color:var(--primaria)}
+  h3{font-size:1rem;margin:16px 0 6px}
+  .nomeTec{font-size:.8rem;font-weight:400;color:var(--suave);margin-left:6px}
+  .guia{font-style:italic;color:var(--suave);margin:0 0 10px}
+  .dica{color:var(--suave);font-size:.92rem;margin:0 0 10px}
+  .explica{background:var(--primaria-clara);border-radius:8px;padding:10px 14px;margin:6px 0 12px;font-size:.95rem}
+  .explica p{margin:4px 0}
+  .faixa{background:#083f51;color:#fff;border-radius:8px;padding:10px 14px;margin:10px 0;font-size:.95rem}
+  .faixa a{color:#d5e6f2}
+  .bloco{border:1px solid var(--borda);border-radius:8px;padding:12px 14px;margin:14px 0;background:#fcfcfd}
+  .bloco > .num{display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:var(--primaria);color:#fff;font-weight:700;margin-right:8px;font-size:.9rem}
+  .bloco > h3{display:inline;margin:0}
+  label.rotulo{display:block;font-weight:600;margin-top:10px}
+  .pergunta{display:block;color:var(--suave);font-size:.9rem;font-weight:400}
+  input[type=text],textarea{width:100%;font:inherit;padding:7px 9px;border:1px solid var(--borda);border-radius:6px;background:#fff}
+  textarea{min-height:52px;resize:vertical}
+  details.saiba{margin:6px 0 2px;font-size:.88rem}
+  details.saiba summary{cursor:pointer;color:var(--primaria)}
+  details.saiba > div{background:var(--primaria-clara);border-radius:6px;padding:8px 10px;margin-top:4px}
+  details.saiba p{margin:4px 0}
+  details.pratica summary{color:#1d6b38}
+  details.pratica > div{background:#eef7f0}
+  .selo{display:inline-block;font-size:.75rem;font-weight:600;border:1px solid currentColor;border-radius:10px;padding:0 8px;margin-left:6px;vertical-align:middle;white-space:nowrap}
+  .acoes{display:flex;flex-wrap:wrap;margin:3px -3px}
+  .acoes > *{margin:3px}
+  .passos{display:flex;justify-content:space-between;align-items:center;margin:0 0 18px;flex-wrap:wrap}
+  .passos > *{margin:3px 0}
+  .avisos{background:var(--aviso-fundo);border:1px solid #f0d58c;color:var(--aviso);border-radius:8px;padding:8px 12px;margin-top:14px;font-size:.92rem}
+  .avisos ul{margin:4px 0 0 18px;padding:0}
+  .avisos.ok{background:#eaf7ee;border-color:#b6e0c2;color:#1d6b38}
+  .tab-rel{overflow-x:auto}
+  @media print{.tab-rel{overflow:visible}}
+  .q{border-top:1px dashed var(--borda);padding:10px 0 6px}
+  .refs li{margin:6px 0}
+  .artigo{border:2px solid var(--primaria);border-radius:10px;padding:10px 14px;margin:10px 0;background:#fff}
+  .artigo .tag{display:inline-block;background:var(--primaria);color:#fff;font-size:.75rem;font-weight:700;border-radius:4px;padding:1px 8px;margin-bottom:4px}
+  details.recolhe > summary{cursor:pointer;font-weight:700;color:var(--primaria);font-size:1.02rem}
+  .inicio-extra{padding-top:12px;padding-bottom:12px}
+  .recolhe-corpo{margin-top:10px}
+  details.explica-mais{font-size:.93rem;margin-top:6px}
+  details.explica-mais > div{background:#fff;padding:8px 12px}
+  details.explica-mais > div p{margin:6px 0}
+  .tabela-wrap{overflow-x:auto}
+  button.escolha{border-width:2px}
+  button.escolha[aria-pressed="true"].bsim{background:#15803d;color:#fff;border-color:#15803d}
+  button.escolha[aria-pressed="true"].bnao{background:#b91c1c;color:#fff;border-color:#b91c1c}
+  button.escolha[aria-pressed="true"].bneu{background:var(--primaria);color:#fff;border-color:var(--primaria)}
+  .mapa{overflow-x:auto;margin:6px 0}
+  .mapa svg{max-width:100%;height:auto;display:block}
+  table{border-collapse:collapse;width:100%;font-size:.92rem}
+  th,td{border:1px solid var(--borda);padding:7px 9px;vertical-align:top;text-align:left}
+  thead th{background:var(--primaria-clara)}
+  td.vazio{color:#b0b6bf;font-style:italic}
+  dl.glossario dt{font-weight:700;margin-top:8px}
+  dl.glossario dd{margin:0}
+  .pre{white-space:pre-wrap}
+  footer{max-width:1280px;margin:0 auto 30px;padding:0 18px;color:var(--suave);font-size:.85rem}
+  @media (max-width:620px){#relatorio{padding:14px 12px} #relatorio table{font-size:9pt} #relatorio td, #relatorio th{padding:4px 5px;word-break:break-word}}
+  /* ---------- peças comuns ---------- */
+  .linha-add{display:flex;align-items:center;margin:4px -3px}
+  .linha-add > *{margin:3px}
+  .linha-add input[type=text]{flex:1;min-width:0}
+  .linha-add button{white-space:nowrap}
+  @media (max-width:620px){.linha-add{flex-wrap:wrap} .linha-add input[type=text]{flex:1 1 100%}}
+  .etiqueta{font-size:.75rem;color:var(--suave);background:#f0f2f5;border-radius:10px;padding:1px 8px;white-space:nowrap}
+  @media (max-width:620px){.etiqueta{white-space:normal}}
+  .carrossel{border:2px solid var(--primaria);border-radius:10px;padding:10px 14px;background:#fff;margin:8px 0}
+  .perg-grande{font-size:1.08rem;font-weight:600;margin:6px 0}
+  .chips{display:flex;flex-wrap:wrap;margin:4px -3px}
+  .chips > *{margin:3px}
+  button.chip{border-radius:16px;padding:4px 12px;border-width:2px;font-size:.88rem;text-align:left}
+  button.chip[aria-pressed="true"]{background:var(--primaria);color:#fff;border-color:var(--primaria)}
+  .chip-txt{display:inline-block;border-radius:14px;background:#fce7f3;color:#831843;padding:2px 10px;font-size:.86rem}
+  h4{margin:14px 0 4px;font-size:.95rem}
+  .rot{display:inline-block;font-weight:700;font-size:.8rem;letter-spacing:.03em;border-radius:4px;padding:0 6px;background:#9ca3af;color:#fff;margin-right:6px}
+  .tipos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:6px -4px}
+  .tipos.tipos2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tipos > button{margin:4px;text-align:left;border-width:2px;border-radius:8px;padding:8px 10px}
+  .tipos > button[aria-pressed="true"]{border-color:var(--primaria);background:var(--primaria-clara)}
+  .tipos b{display:block;color:var(--primaria)}
+  .tipos small{display:block;color:var(--suave)}
+  @media (max-width:720px){.tipos, .tipos.tipos2{grid-template-columns:minmax(0,1fr)}}
+  .grade2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);margin:0 -4px}
+  .grade3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 -4px}
+  .grade2 > div, .grade3 > div{margin:0 4px}
+  .grade3 select{width:100%}
+  @media (max-width:620px){.grade2, .grade3{grid-template-columns:minmax(0,1fr)}}
+  .contagem{font-size:1.05rem;font-weight:600;margin:8px 0}
+  select{font:inherit;padding:6px 8px;border:1px solid var(--borda);border-radius:6px;background:#fff;max-width:100%}
+  @media (max-width:620px){.selo{white-space:normal}}
+  /* ---------- cartões e linhas ---------- */
+  .item-card{border:1px solid var(--borda);border-radius:8px;padding:8px 12px 10px;margin:8px 0;background:#fff}
+  .item-linha{display:flex;align-items:center;margin:0 -3px}
+  .item-linha > *{margin:3px}
+  .item-linha input{flex:1;min-width:0}
+  @media (max-width:720px){.item-linha{flex-wrap:wrap} .item-linha input{flex:1 1 60%}}
+  .rot{flex:none;background:#4b5563}
+  .foco{border:2px solid var(--primaria);border-radius:10px;padding:10px 14px;background:var(--primaria-clara);margin:8px 0}
+  .sub-th{display:block;font-weight:400;font-size:.8rem;color:var(--suave);line-height:1.25;margin-top:3px}
+  button.escolha{font-size:.92rem;padding:4px 11px}
+  .liga{display:block;font-size:.9rem;color:var(--suave);cursor:pointer}
+  .reg{display:inline-block;border-radius:10px;padding:0 8px;font-size:.78rem;font-weight:600;border:1px solid transparent;white-space:nowrap}
+  button.escolha[aria-pressed="true"].bparte{background:#b45309;color:#fff;border-color:#b45309}
+  .mini{max-width:300px;margin:0 0 6px}
+  .sinal{border-left:6px solid #b7791f}
+  details.item-card > summary{cursor:pointer}
+  .marca{display:flex;align-items:center;width:100%;text-align:left;margin:4px 0;flex-wrap:wrap}
+  .marca > *{margin:2px 6px 2px 0}
+  .marca .caixa{flex:none;width:20px;height:20px;line-height:18px;text-align:center;border:2px solid var(--suave);border-radius:4px;font-weight:700;font-size:.85rem}
+  .marca[aria-pressed="true"]{border-color:var(--primaria);background:var(--primaria-clara)}
+  .marca[aria-pressed="true"] .caixa{background:var(--primaria);color:#fff;border-color:var(--primaria)}
+  .ja-sabe{font-size:.92rem;color:#374151;background:#f4f5f7;border-radius:6px;padding:6px 10px;margin:4px 0 6px}
+  .ja-sabe ul{margin:0;padding-left:18px}
+  ul.limpa{list-style:none;padding-left:0;margin:4px 0} ul.limpa li{margin:4px 0}
+  .linha-add select{flex:1;min-width:0}
+  .grade2.iguais{grid-template-columns:repeat(2,minmax(0,1fr))}
+  @media (max-width:620px){.grade2.iguais{grid-template-columns:minmax(0,1fr)}}
+  @media print{#relatorio .mapa svg{max-height:20cm;margin:0 auto}}
+  .bloco-fig{break-inside:avoid;page-break-inside:avoid}
+  .ref{overflow-wrap:break-word;word-wrap:break-word}
+  @media (max-width:620px){.ref a{word-break:break-all}}
+  /* ---------- Guia Análise Morfológica ---------- */
+  textarea.curta{min-height:36px}
+  .miudas button{font-size:.85rem;padding:3px 9px}
+  .form-modal{margin-bottom:8px} .form-modal select{width:100%}
+  .caixa-modal{max-height:92vh;overflow:auto}
+  .par-linha{display:flex;align-items:center;flex-wrap:wrap;border-top:1px dashed var(--borda);padding:4px 0}
+  .par-linha > span{flex:1 1 260px} .par-linha .acoes{margin:0}
+  .tab-pares th{font-size:.86rem;min-width:104px} .tab-pares td{padding:4px;text-align:center;vertical-align:middle}
+  .tab-pares select{width:100%;min-width:74px;font-weight:700}
+  .m-X{background:#fbe3e3} .m-K{background:#fdf0d2} .m-P{background:#e9f6ec} .m-D{background:#ece9fb}
+  .mk{display:inline-block;min-width:24px;text-align:center;font-weight:700;border-radius:4px;padding:0 6px;border:1px solid #9ca3af;margin-right:6px}
+  .quadro{display:flex;overflow-x:auto;margin:8px -3px;padding-bottom:4px}
+  .quadro > div{flex:1 1 0;min-width:138px;margin:0 3px}
+  .quadro .cab{background:var(--primaria);color:#fff;border-radius:6px;padding:6px 8px;font-weight:600;font-size:.9rem;min-height:5.8em}
+  .quadro .cab small{display:block;font-weight:400;opacity:.9}
+  .quadro .fm{display:block;width:100%;text-align:left;margin:5px 0;border:2px solid var(--borda);border-radius:6px;padding:6px 8px;font-size:.88rem;background:#fff}
+  .quadro .fm b, .quadro .fm small{display:block} .quadro .fm small{color:#4b5563}
+  .quadro button.fm.fixa{background:var(--primaria);color:#fff;border-color:var(--primaria)} .quadro button.fm.fixa small{color:#fff}
+  .quadro button.fm.fora{background:#f1f2f4;color:#5b6370;border-style:dashed} .quadro button.fm.fora b{text-decoration:line-through;font-weight:400}
+  .quadro button.fm:focus-visible{outline:3px solid #111827;outline-offset:1px}
+  .placar{font-size:1.15rem;font-weight:700;margin:6px 0}
+  .combo-txt{font-size:.92rem}
+  .impossivel{border:2px dashed #b91c1c}
+  .tab-pares select:focus-visible{outline:3px solid #111827}
+  #relatorio dt{break-after:avoid;page-break-after:avoid} #relatorio dd{break-inside:avoid;page-break-inside:avoid}
+  /* ---------- Relatório ---------- */
+  #relatorio{background:#fff;border:1px solid var(--borda);border-radius:10px;padding:30px 40px;font-family:Georgia,"Times New Roman",serif;font-size:11.5pt;line-height:1.55;color:#111}
+  #relatorio h1{font-size:20pt;margin:0 0 8px;color:#111}
+  #relatorio h2{font-size:14pt;color:#111;border-bottom:1px solid #999;padding-bottom:3px;margin:26px 0 8px}
+  #relatorio h3{font-size:12pt;margin:14px 0 4px}
+  #relatorio table{font-size:10pt;margin:6px 0 4px}
+  #relatorio th, #relatorio td{border-color:#999}
+  #relatorio thead th{background:#eee}
+  #relatorio .grupo-linha td{background:#f3f3f3;font-weight:bold}
+  #relatorio .titulo-tab{font-size:10pt;margin:12px 0 2px;font-weight:bold}
+  #relatorio .explicacao{font-style:italic;color:#333}
+  #relatorio .proposto{font-size:10pt;color:#333;margin:-2px 0 8px}
+  .capa{min-height:24cm;display:flex;flex-direction:column;justify-content:center;text-align:center}
+  .capa .sub{font-size:13pt;margin-bottom:40px}
+  .capa .meta{font-size:11.5pt;line-height:1.9}
+  .sumario ol{padding-left:22px} .sumario li{margin:2px 0}
+  .quebra{break-after:page;page-break-after:always}
+  .rodape-rel{font-size:9pt;color:#555;margin-top:30px;border-top:1px solid #ccc;padding-top:6px}
+  @page{size:A4;margin:2cm}
+  @media print{
+    body{background:#fff}
+    header, nav, footer, .aviso-local, .nao-imprimir{display:none !important}
+    .layout{display:block;padding:0;max-width:none}
+    #conteudo > :not(#relatorio){display:none !important}
+    #relatorio{border:none;padding:0;border-radius:0}
+    #relatorio h2, #relatorio h3, #relatorio .titulo-tab{break-after:avoid;page-break-after:avoid}
+    #relatorio tr{break-inside:avoid;page-break-inside:avoid}
+    #relatorio thead{display:table-header-group}
+    #relatorio h2.novo-cap{break-before:page;page-break-before:always;margin-top:0}
+    #relatorio .proposto{break-after:avoid;page-break-after:avoid}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <a class="voltar" id="btnTodosGuias" href="../index.html" title="Voltar à tela inicial, com a lista de todos os guias">← Todos os guias</a>
+    <h1>Guia Análise Morfológica: combinações possíveis</h1>
+  </div>
+  <div class="barra">
+    <button id="btnNovo" title="Apagar todos os campos e recomeçar pela etapa 1">Resetar</button>
+    <button id="btnAbrir" title="Abrir um arquivo salvo antes">Abrir arquivo</button>
+    <button id="btnSalvar" title="Baixar um arquivo com todo o estudo (cópia de segurança)">Salvar arquivo</button>
+    <button id="btnExemplo" title="Carregar um estudo fictício para aprender">Carregar exemplo</button>
+    <button id="btnApagar" class="perigo" title="Apagar o estudo guardado neste navegador">Apagar dados deste navegador</button>
+    <button id="btnGlossario" title="Abrir o glossário: o significado de cada termo">? Glossário</button>
+    <input type="file" id="arquivo" accept=".json,application/json" hidden>
+  </div>
+</header>
+<div class="aviso-local" id="avisoLocal">Seu trabalho é guardado automaticamente <strong>apenas neste navegador, neste computador</strong>. Nada é enviado pela internet. Para levar a outro computador ou ter uma cópia de segurança, use “Salvar arquivo”.</div>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalMsg">
+  <div class="caixa-modal">
+    <p id="modalMsg" class="pre"></p>
+    <div id="modalExtra"></div>
+    <div class="acoes"><button id="modalCancelar">Cancelar</button><button id="modalOk" class="primario">OK</button></div>
+  </div>
+</div>
+
+<div class="layout">
+  <nav id="menu" aria-label="Etapas"></nav>
+  <main id="conteudo"></main>
+</div>
+
+<footer>
+  <strong>Privacidade:</strong> nada é coletado nem enviado. O estudo fica guardado só neste navegador (botão “Apagar dados deste navegador” para remover)
+  e no arquivo que você decidir salvar. O nome do autor nunca é guardado automaticamente. Indique responsáveis sempre por papel (“Bibliotecária”), nunca pelo nome de pessoas.
+</footer>
+
+<script>
+/* Se algo der errado, mostra uma mensagem na própria página (JavaScript antigo, roda em qualquer navegador) */
+window.onerror = function(msg, arq, linha){
+  var c = document.getElementById("conteudo");
+  if (c && !document.getElementById("caixaErro")){
+    var d = document.createElement("section");
+    d.id = "caixaErro"; d.className = "cartao"; d.style.borderColor = "#e6b8b8";
+    d.innerHTML = "<h2 style='color:#a12626'>Ocorreu um erro na ferramenta</h2>" +
+      "<p>Tente atualizar o navegador (no Chrome: menu ⋮ → Ajuda → Sobre o Google Chrome) ou abrir em outro navegador (Firefox, Edge).</p>" +
+      "<p>Se o problema continuar, envie a mensagem abaixo para quem desenvolveu a ferramenta:</p>";
+    var pre = document.createElement("pre");
+    pre.style.whiteSpace = "pre-wrap"; pre.style.background = "#f6f7f9"; pre.style.padding = "8px";
+    pre.textContent = String(msg) + " (linha " + linha + ")\nNavegador: " + navigator.userAgent;
+    d.appendChild(pre); c.insertBefore(d, c.firstChild); window.scrollTo(0,0);
+  }
+};
+window.onunhandledrejection = function(ev){
+  var r = ev && ev.reason; window.onerror((r && r.message) || String(r), "", "?");
+};
+</script>
+<script>
+/* =====================================================================
+   GERADOR DE WORD (.docx), versão 1.1
+   Transforma o relatório que está na tela (a mesma prévia usada para o
+   PDF) em um documento do Word editável: títulos com os estilos
+   "Título 1" e "Título 2", tabelas de verdade, figuras como imagens e
+   legendas com o estilo "Legenda". Tudo acontece no navegador, sem
+   internet e sem enviar nada a servidor.
+   Este bloco é igual em todas as ferramentas. A cópia de referência fica
+   em _comum/gerador-word.js no repositório.
+   Uso: GeradorWord.baixar(elementoDoRelatorio, "nome-do-arquivo", "Título")
+        devolve uma Promise.
+   1.1 (Guia SODA): uma figura pode pedir altura máxima maior que 14 cm com o
+   atributo data-altura-cm. Sem ele, o resultado é igual ao da versão 1.0,
+   que continua dentro dos Guias SSM, SCA, CSH, VFT e Drama Theory.
+   ===================================================================== */
+var GeradorWord = (function(){
+  "use strict";
+  // Página A4 com margens da ABNT (3 cm em cima e à esquerda, 2 cm embaixo e à direita)
+  var PAG_L = 11906, PAG_A = 16838, M_SUP = 1701, M_ESQ = 1701, M_DIR = 1134, M_INF = 1134;
+  var LARG_TEXTO = PAG_L - M_ESQ - M_DIR;            // 9071 (16 cm), em vigésimos de ponto
+  var CM_EMU = 360000, LARG_FIG_CM = 16, ALT_FIG_CM = 14;
+  var BLOCOS = {P:1,DIV:1,SECTION:1,ARTICLE:1,H1:1,H2:1,H3:1,H4:1,H5:1,H6:1,TABLE:1,UL:1,OL:1,DL:1,DT:1,DD:1,LI:1,FIGURE:1,FIGCAPTION:1,IMG:1,svg:1,SVG:1,PRE:1,BLOCKQUOTE:1};
+
+  /* ---------- pequenas ferramentas ---------- */
+  function xml(t){
+    return String(t).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]/g, "")
+      .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+  function utf8(t){ return new TextEncoder().encode(t); }
+  function temClasse(e, c){ return e.classList && e.classList.contains(c); }
+  function dentroDe(e, c){ while (e){ if (temClasse(e, c)) return true; e = e.parentNode; } return false; }
+  function corHex(css){
+    var m = /rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/.exec(css || "");
+    if (!m || (m[4] !== undefined && parseFloat(m[4]) < 0.1)) return null;
+    return [m[1],m[2],m[3]].map(function(n){ return ("0" + (+n).toString(16)).slice(-2); }).join("").toUpperCase();
+  }
+  function quaseCor(hex, minimo){        // true se a cor é clara (fundo) ou escura (texto) demais para valer a pena
+    var r = parseInt(hex.substr(0,2),16), g = parseInt(hex.substr(2,2),16), b = parseInt(hex.substr(4,2),16);
+    return minimo ? (r > 250 && g > 250 && b > 250) : (r < 70 && g < 70 && b < 70);
+  }
+
+  /* ---------- ZIP (o .docx é um arquivo zip), sem compressão ---------- */
+  var TAB_CRC = (function(){ var t = [], c, n, k; for (n = 0; n < 256; n++){ c = n; for (k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  function crc32(b){ var c = 0xFFFFFFFF; for (var i = 0; i < b.length; i++) c = TAB_CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+  function zip(arquivos){
+    var partes = [], central = [], pos = 0;
+    function cab(n){ return new DataView(new ArrayBuffer(n)); }
+    arquivos.forEach(function(a){
+      var nome = utf8(a.nome), dados = typeof a.dados === "string" ? utf8(a.dados) : a.dados, crc = crc32(dados);
+      var h = cab(30);
+      h.setUint32(0,0x04034b50,true); h.setUint16(4,20,true); h.setUint16(6,0x0800,true); h.setUint16(8,0,true);
+      h.setUint16(10,0,true); h.setUint16(12,0x5921,true); h.setUint32(14,crc,true);
+      h.setUint32(18,dados.length,true); h.setUint32(22,dados.length,true); h.setUint16(26,nome.length,true); h.setUint16(28,0,true);
+      partes.push(new Uint8Array(h.buffer), nome, dados);
+      var c = cab(46);
+      c.setUint32(0,0x02014b50,true); c.setUint16(4,20,true); c.setUint16(6,20,true); c.setUint16(8,0x0800,true); c.setUint16(10,0,true);
+      c.setUint16(12,0,true); c.setUint16(14,0x5921,true); c.setUint32(16,crc,true); c.setUint32(20,dados.length,true); c.setUint32(24,dados.length,true);
+      c.setUint16(28,nome.length,true); c.setUint32(42,pos,true);
+      central.push(new Uint8Array(c.buffer), nome);
+      pos += 30 + nome.length + dados.length;
+    });
+    var tam = 0; central.forEach(function(p){ tam += p.length; });
+    var fim = cab(22);
+    fim.setUint32(0,0x06054b50,true); fim.setUint16(8,arquivos.length,true); fim.setUint16(10,arquivos.length,true);
+    fim.setUint32(12,tam,true); fim.setUint32(16,pos,true);
+    return new Blob(partes.concat(central, [new Uint8Array(fim.buffer)]), {type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"});
+  }
+
+  /* ---------- figuras: cada imagem ou desenho vira um PNG ---------- */
+  function dataUrlParaBytes(url){
+    var b = atob(url.split(",")[1]), u = new Uint8Array(b.length);
+    for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+    return u;
+  }
+  function prepararFigura(e){
+    return new Promise(function(ok){
+      var caixa = e.getBoundingClientRect(), src;
+      if (e.tagName.toLowerCase() === "svg"){
+        var copia = e.cloneNode(true);
+        if (!copia.getAttribute("xmlns")) copia.setAttribute("xmlns","http://www.w3.org/2000/svg");
+        src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(copia));
+      } else src = e.currentSrc || e.src;
+      var vb = e.viewBox && e.viewBox.baseVal;
+      var img = new Image();
+      img.onload = function(){
+        var w = img.naturalWidth || (vb && vb.width) || caixa.width || 600;
+        var h = img.naturalHeight || (vb && vb.height) || caixa.height || 400;
+        if (caixa.width > 0 && caixa.height > 0) h = w * caixa.height / caixa.width;   // mantém a proporção vista na tela
+        var escala = Math.min(4, 1800 / w);                                            // boa resolução para impressão
+        var cv = document.createElement("canvas");
+        cv.width = Math.round(w * escala); cv.height = Math.round(h * escala);
+        var ctx = cv.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, cv.width, cv.height);
+        try {
+          ctx.drawImage(img, 0, 0, cv.width, cv.height);
+          ok({bytes: dataUrlParaBytes(cv.toDataURL("image/png")), w: cv.width, h: cv.height, alt: e.getAttribute("alt") || e.getAttribute("aria-label") || "Figura"});
+        } catch(err){ ok(null); }
+      };
+      img.onerror = function(){ ok(null); };
+      img.src = src;
+    });
+  }
+
+  /* ---------- montagem do documento ---------- */
+  function Montador(figuras){
+    this.figuras = figuras; this.corpo = []; this.links = []; this.imagens = []; this.idFig = 0;
+  }
+  Montador.prototype.estiloDe = function(e){
+    var t = e.tagName.toUpperCase();
+    if (t === "H1") return "Title";
+    if (t === "H2") return dentroDe(e, "sumario") ? "TituloSumario" : "Heading1";
+    if (t === "H3") return "Heading2";
+    if (t === "H4" || t === "H5" || t === "H6") return "Heading3";
+    if (temClasse(e,"titulo-tab") || temClasse(e,"legenda-fig") || t === "FIGCAPTION") return "Caption";
+    if (temClasse(e,"sub") && dentroDe(e,"capa")) return "Subtitle";
+    if (temClasse(e,"explicacao")) return "Explicacao";
+    if (temClasse(e,"rodape-rel")) return "Rodape";
+    if (temClasse(e,"ref")) return "Referencia";
+    if (t === "P" && /^(Figura|Tabela|Quadro) \d+:/.test((e.textContent || "").trim())) return "Caption";
+    if (t === "DT") return "Termo";
+    if (t === "DD") return "Definicao";
+    return null;
+  };
+  // Pedaços de texto (com negrito, itálico, cor e links) de um elemento
+  Montador.prototype.trechos = function(no, lista){
+    var self = this;
+    lista = lista || [];
+    Array.prototype.forEach.call(no.childNodes, function(f){
+      if (f.nodeType === 3){
+        var pai = f.parentNode, cs = getComputedStyle(pai), txt = f.nodeValue;
+        var pre = /pre/.test(cs.whiteSpace);
+        if (!pre) txt = txt.replace(/\s+/g, " ");
+        if (!txt) return;
+        var cor = corHex(cs.color);
+        var link = null, p = pai;
+        while (p && p !== no.ownerDocument.body){ if (p.tagName === "A" && /^https?:/.test(p.getAttribute("href") || "")){ link = p.href; break; } p = p.parentNode; }
+        lista.push({t: txt, b: parseInt(cs.fontWeight,10) >= 600, i: cs.fontStyle === "italic",
+          cor: cor && !quaseCor(cor) ? cor : null, link: link, pre: pre});
+      } else if (f.nodeType === 1){
+        if (getComputedStyle(f).display === "none") return;
+        if (f.tagName === "BR") lista.push({br: true});
+        else self.trechos(f, lista);
+      }
+    });
+    return lista;
+  };
+  Montador.prototype.runs = function(lista, base){
+    var self = this, saida = "", linkAtual = null, buf = "";
+    // tira espaços do começo e do fim do parágrafo
+    while (lista.length && !lista[0].br && !lista[0].pre && !(lista[0].t = lista[0].t.replace(/^\s+/,""))) lista.shift();
+    while (lista.length && !lista[lista.length-1].br && !lista[lista.length-1].pre && !(lista[lista.length-1].t = lista[lista.length-1].t.replace(/\s+$/,""))) lista.pop();
+    function fechaLink(){ if (linkAtual !== null){ saida += buf + "</w:hyperlink>"; buf = ""; linkAtual = null; } }
+    lista.forEach(function(x){
+      if (x.br){ fechaLink(); saida += "<w:r><w:br/></w:r>"; return; }
+      var rpr = "";
+      if (x.link) rpr += '<w:rStyle w:val="Hyperlink"/>';
+      if (x.b && !(base && base.b)) rpr += "<w:b/>";
+      if (x.i && !(base && base.i)) rpr += "<w:i/>";
+      if (x.cor && !x.link) rpr += '<w:color w:val="' + x.cor + '"/>';
+      var partes = x.t.split("\n"), r = "";
+      partes.forEach(function(p, k){
+        if (k) r += "<w:br/>";
+        if (p) r += '<w:t xml:space="preserve">' + xml(p) + "</w:t>";
+      });
+      r = "<w:r>" + (rpr ? "<w:rPr>" + rpr + "</w:rPr>" : "") + r + "</w:r>";
+      if (x.link){
+        if (linkAtual !== x.link){ fechaLink(); self.links.push(x.link); linkAtual = x.link; buf = '<w:hyperlink r:id="rIdL' + self.links.length + '" w:history="1">'; }
+        buf += r;
+      } else { fechaLink(); saida += r; }
+    });
+    fechaLink();
+    return saida;
+  };
+  Montador.prototype.paragrafo = function(estilo, conteudo, extra){
+    // texto com quebras de linha não fica justificado (evita linhas esticadas)
+    if (conteudo.indexOf("<w:br/>") >= 0 && !/<w:jc /.test(extra || "")) extra = (extra || "") + '<w:jc w:val="left"/>';
+    var ppr = (estilo ? '<w:pStyle w:val="' + estilo + '"/>' : "") + (extra || "");
+    return "<w:p>" + (ppr ? "<w:pPr>" + ppr + "</w:pPr>" : "") + conteudo + "</w:p>";
+  };
+  Montador.prototype.alinhamento = function(e){
+    var a = getComputedStyle(e).textAlign;
+    return a === "center" ? '<w:jc w:val="center"/>' : a === "right" || a === "end" ? '<w:jc w:val="right"/>' : "";
+  };
+  Montador.prototype.figura = function(e, emTabela){
+    var f = this.figuras.get(e);
+    if (!f) return this.paragrafo(null, '<w:r><w:t>[figura não disponível]</w:t></w:r>');
+    var maxL = emTabela ? 7 : LARG_FIG_CM, cmL = maxL, cmA = cmL * f.h / f.w;
+    var maxA = Math.min(22, parseFloat(e.getAttribute("data-altura-cm")) || ALT_FIG_CM);
+    if (cmA > maxA){ cmA = maxA; cmL = cmA * f.w / f.h; }
+    var cx = Math.round(cmL * CM_EMU), cy = Math.round(cmA * CM_EMU), id = ++this.idFig;
+    this.imagens.push(f.bytes);
+    var rid = "rIdI" + this.imagens.length;
+    var d = '<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="' + cx + '" cy="' + cy + '"/>' +
+      '<wp:docPr id="' + id + '" name="Figura ' + id + '" descr="' + xml(f.alt) + '"/>' +
+      '<wp:cNvGraphicFramePr><a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/></wp:cNvGraphicFramePr>' +
+      '<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
+      '<pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="' + id + '" name="imagem' + id + '.png"/><pic:cNvPicPr/></pic:nvPicPr>' +
+      '<pic:blipFill><a:blip r:embed="' + rid + '"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>' +
+      '<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="' + cx + '" cy="' + cy + '"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic>' +
+      '</a:graphicData></a:graphic></wp:inline></w:drawing></w:r>';
+    return this.paragrafo("Figura", d);
+  };
+  Montador.prototype.tabela = function(t){
+    var self = this, linhas = Array.prototype.slice.call(t.rows);
+    if (!linhas.length) return "";
+    // largura das colunas: a linha com mais células, medida na tela
+    var nCols = 0, ref = null;
+    linhas.forEach(function(l){
+      var n = 0; Array.prototype.forEach.call(l.cells, function(c){ n += c.colSpan || 1; });
+      if (n > nCols) nCols = n;
+      if (!ref && l.cells.length === n && n === nCols) ref = l;
+    });
+    linhas.forEach(function(l){ if (l.cells.length === nCols && !ref) ref = l; });
+    var largs = [], total = 0;
+    for (var k = 0; k < nCols; k++){ var w = ref && ref.cells[k] ? ref.cells[k].getBoundingClientRect().width : 1; largs.push(w || 1); total += w || 1; }
+    var pequena = parseFloat(getComputedStyle(t).fontSize) < 12.5;   // 9 pt na tela
+    // largura mínima: a maior palavra da coluna precisa caber sem ser quebrada no meio
+    var minimos = [];
+    for (k = 0; k < nCols; k++) minimos.push(420);
+    linhas.forEach(function(l){
+      var c0 = 0;
+      Array.prototype.forEach.call(l.cells, function(c){
+        if ((c.colSpan || 1) === 1){
+          var maior = 0; (c.textContent || "").split(/\s+/).forEach(function(p){ if (p.length > maior) maior = p.length; });
+          var bold = c.tagName === "TH" || parseInt(getComputedStyle(c).fontWeight, 10) >= 600;
+          minimos[c0] = Math.max(minimos[c0], Math.min(1700, Math.round(maior * (pequena ? 92 : 102) * (bold ? 1.08 : 1)) + 200));
+        }
+        c0 += c.colSpan || 1;
+      });
+    });
+    largs = largs.map(function(w){ return w / total * LARG_TEXTO; });
+    for (var volta = 0; volta < 4; volta++){
+      var falta = 0, folga = 0;
+      largs.forEach(function(w, j){ if (w < minimos[j]) falta += minimos[j] - w; else folga += w - minimos[j]; });
+      if (falta <= 0 || folga <= 0) break;
+      var fator = Math.min(1, falta / folga);
+      largs = largs.map(function(w, j){ return w < minimos[j] ? minimos[j] : w - (w - minimos[j]) * fator; });
+    }
+    largs = largs.map(function(w){ return Math.round(w); });
+    var soma = largs.reduce(function(a,b){ return a+b; }, 0);
+    largs[largs.length-1] += LARG_TEXTO - soma;
+    var borda = 'w:val="single" w:sz="4" w:space="0" w:color="999999"';
+    var s = '<w:tbl><w:tblPr><w:tblStyle w:val="TabelaRelatorio"/><w:tblW w:w="' + LARG_TEXTO + '" w:type="dxa"/>' +
+      '<w:tblBorders><w:top ' + borda + '/><w:left ' + borda + '/><w:bottom ' + borda + '/><w:right ' + borda + '/><w:insideH ' + borda + '/><w:insideV ' + borda + '/></w:tblBorders>' +
+      '<w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar><w:tblLook w:val="04A0" w:firstRow="1" w:lastRow="0" w:firstColumn="0" w:lastColumn="0" w:noHBand="0" w:noVBand="1"/></w:tblPr><w:tblGrid>';
+    largs.forEach(function(w){ s += '<w:gridCol w:w="' + w + '"/>'; });
+    s += "</w:tblGrid>";
+    linhas.forEach(function(l){
+      var cabecalho = l.parentNode && l.parentNode.tagName === "THEAD";
+      s += "<w:tr><w:trPr><w:cantSplit/>" + (cabecalho ? "<w:tblHeader/>" : "") + "</w:trPr>";
+      var col = 0;
+      Array.prototype.forEach.call(l.cells, function(c){
+        var span = c.colSpan || 1, w = 0;
+        for (var j = col; j < col + span && j < largs.length; j++) w += largs[j];
+        col += span;
+        var fundo = corHex(getComputedStyle(c).backgroundColor);
+        if (!fundo || quaseCor(fundo, true)) fundo = corHex(getComputedStyle(l).backgroundColor);
+        var tcpr = '<w:tcW w:w="' + w + '" w:type="dxa"/>' + (span > 1 ? '<w:gridSpan w:val="' + span + '"/>' : "") +
+          (fundo && !quaseCor(fundo, true) ? '<w:shd w:val="clear" w:color="auto" w:fill="' + fundo + '"/>' : "");
+        var dentro = self.blocos(c, {estiloTexto: pequena ? "TextoTabelaPequeno" : "TextoTabela", emTabela: true});
+        if (!/<\/w:p>$/.test(dentro)) dentro += self.paragrafo(pequena ? "TextoTabelaPequeno" : "TextoTabela", "");
+        s += "<w:tc><w:tcPr>" + tcpr + "</w:tcPr>" + dentro + "</w:tc>";
+      });
+      s += "</w:tr>";
+    });
+    return s + "</w:tbl>" + this.paragrafo("Espaco", "");
+  };
+  // Percorre um elemento e devolve o XML dos parágrafos, tabelas e figuras que ele contém
+  Montador.prototype.blocos = function(raiz, ctx){
+    var self = this, saida = "", soltos = [];
+    ctx = ctx || {};
+    function descarregar(){
+      if (!soltos.length) return;
+      var lista = [], tem = false, falso = {childNodes: soltos, ownerDocument: raiz.ownerDocument};
+      self.trechos(falso, lista);
+      lista.forEach(function(x){ if (x.br || /\S/.test(x.t)) tem = true; });
+      if (tem) saida += self.paragrafo(ctx.estiloTexto || null, self.runs(lista), dentroDe(raiz,"capa") ? '<w:spacing w:after="0"/><w:jc w:val="center"/>' : self.alinhamento(raiz));
+      soltos = [];
+    }
+    Array.prototype.forEach.call(raiz.childNodes, function(f){
+      if (f.nodeType === 3){ soltos.push(f); return; }
+      if (f.nodeType !== 1) return;
+      var nome = f.tagName, NOME = nome.toUpperCase();
+      if (getComputedStyle(f).display === "none" || temClasse(f, "nao-imprimir") || temClasse(f, "nao-word")) return;
+      if (!BLOCOS[nome] && !BLOCOS[NOME]){ soltos.push(f); return; }
+      descarregar();
+      if (NOME === "IMG" || NOME === "SVG"){ saida += self.figura(f, ctx.emTabela); return; }
+      if (NOME === "TABLE"){ saida += self.tabela(f); return; }
+      if (NOME === "UL" || NOME === "OL"){
+        var n = 0;
+        Array.prototype.forEach.call(f.children, function(li){
+          if (li.tagName !== "LI") return;
+          n++;
+          var marca = NOME === "OL" ? n + "." : "•";
+          saida += self.paragrafo(ctx.estiloTexto ? ctx.estiloTexto : "ItemLista",
+            '<w:r><w:t xml:space="preserve">' + marca + '</w:t></w:r><w:r><w:tab/></w:r>' + self.runs(self.trechos(li)));
+        });
+        return;
+      }
+      var estilo = self.estiloDe(f);
+      var temBloco = Array.prototype.some.call(f.children, function(c){ return BLOCOS[c.tagName] || BLOCOS[c.tagName.toUpperCase()]; });
+      if (temBloco){
+        saida += self.blocos(f, ctx);
+      } else {
+        var lista = self.trechos(f), tem = false;
+        lista.forEach(function(x){ if (x.br || /\S/.test(x.t)) tem = true; });
+        if (tem || estilo){
+          var base = estilo === "Termo" || /^Heading|Title|TituloSumario/.test(estilo || "") ? {b:true} : estilo === "Explicacao" ? {i:true} : null;
+          var extra = dentroDe(f, "capa") && !estilo ? '<w:spacing w:after="0"/><w:jc w:val="center"/>' : self.alinhamento(f);
+          if (ctx.emTabela && !estilo) estilo = ctx.estiloTexto;
+          saida += self.paragrafo(estilo || ctx.estiloTexto || null, self.runs(lista, base), extra);
+        }
+      }
+      if (temClasse(f, "quebra")) saida += '<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
+    });
+    descarregar();
+    return saida;
+  };
+
+  /* ---------- partes fixas do .docx ---------- */
+  var NS = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+  var FONTE = '<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>';
+  function estilo(tipo, id, nome, ppr, rpr, extra){
+    return '<w:style w:type="' + tipo + '" w:styleId="' + id + '"' + (id === "Normal" ? ' w:default="1"' : "") + '><w:name w:val="' + nome + '"/>' +
+      (id !== "Normal" && tipo === "paragraph" ? '<w:basedOn w:val="Normal"/>' : "") + (extra || "") + '<w:qFormat/>' +
+      (ppr ? "<w:pPr>" + ppr + "</w:pPr>" : "") + (rpr ? "<w:rPr>" + rpr + "</w:rPr>" : "") + "</w:style>";
+  }
+  function estilos(){
+    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles ' + NS + '>' +
+      '<w:docDefaults><w:rPrDefault><w:rPr>' + FONTE + '<w:sz w:val="24"/><w:szCs w:val="24"/><w:lang w:val="pt-BR" w:eastAsia="pt-BR" w:bidi="ar-SA"/></w:rPr></w:rPrDefault>' +
+      '<w:pPrDefault><w:pPr><w:spacing w:after="120" w:line="360" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>' +
+      estilo("paragraph","Normal","Normal","<w:jc w:val=\"both\"/>","") +
+      estilo("paragraph","Title","Title",'<w:keepNext/><w:spacing w:before="3600" w:after="240" w:line="240" w:lineRule="auto"/><w:jc w:val="center"/>','<w:b/><w:sz w:val="40"/><w:szCs w:val="40"/>',"<w:next w:val=\"Normal\"/>") +
+      estilo("paragraph","Subtitle","Subtitle",'<w:spacing w:after="1200"/><w:jc w:val="center"/>','<w:sz w:val="26"/><w:szCs w:val="26"/>',"<w:next w:val=\"Normal\"/>") +
+      estilo("paragraph","Heading1","heading 1",'<w:keepNext/><w:keepLines/><w:pBdr><w:bottom w:val="single" w:sz="4" w:space="1" w:color="999999"/></w:pBdr><w:spacing w:before="480" w:after="160" w:line="240" w:lineRule="auto"/><w:jc w:val="left"/><w:outlineLvl w:val="0"/>','<w:b/><w:sz w:val="28"/><w:szCs w:val="28"/>',"<w:next w:val=\"Normal\"/>") +
+      estilo("paragraph","Heading2","heading 2",'<w:keepNext/><w:keepLines/><w:spacing w:before="280" w:after="80" w:line="240" w:lineRule="auto"/><w:jc w:val="left"/><w:outlineLvl w:val="1"/>','<w:b/><w:sz w:val="24"/><w:szCs w:val="24"/>',"<w:next w:val=\"Normal\"/>") +
+      estilo("paragraph","Heading3","heading 3",'<w:keepNext/><w:keepLines/><w:spacing w:before="200" w:after="60" w:line="240" w:lineRule="auto"/><w:jc w:val="left"/><w:outlineLvl w:val="2"/>','<w:b/><w:i/>',"<w:next w:val=\"Normal\"/>") +
+      estilo("paragraph","TituloSumario","Título do sumário",'<w:keepNext/><w:spacing w:after="240"/><w:jc w:val="center"/>','<w:b/><w:sz w:val="28"/><w:szCs w:val="28"/>') +
+      estilo("paragraph","Caption","caption",'<w:keepNext/><w:spacing w:before="200" w:after="80" w:line="240" w:lineRule="auto"/><w:jc w:val="left"/>','<w:b/><w:sz w:val="20"/><w:szCs w:val="20"/>') +
+      estilo("paragraph","Figura","Figura",'<w:keepNext/><w:spacing w:before="160" w:after="0" w:line="240" w:lineRule="auto"/><w:jc w:val="center"/>',"") +
+      estilo("paragraph","Explicacao","Explicação do método",'',"<w:i/><w:color w:val=\"333333\"/>") +
+      estilo("paragraph","TextoTabela","Texto de tabela",'<w:spacing w:before="20" w:after="20" w:line="240" w:lineRule="auto"/><w:jc w:val="left"/>','<w:sz w:val="20"/><w:szCs w:val="20"/>') +
+      estilo("paragraph","TextoTabelaPequeno","Texto de tabela pequena",'<w:spacing w:before="20" w:after="20" w:line="240" w:lineRule="auto"/><w:jc w:val="left"/>','<w:sz w:val="18"/><w:szCs w:val="18"/>') +
+      estilo("paragraph","ItemLista","Item de lista",'<w:tabs><w:tab w:val="left" w:pos="426"/></w:tabs><w:spacing w:after="60"/><w:ind w:left="426" w:hanging="426"/><w:jc w:val="left"/>',"") +
+      estilo("paragraph","Termo","Termo do glossário",'<w:keepNext/><w:spacing w:before="120" w:after="0"/><w:jc w:val="left"/>',"<w:b/>") +
+      estilo("paragraph","Definicao","Definição do glossário",'<w:ind w:left="426"/>',"") +
+      estilo("paragraph","Referencia","Referência",'<w:spacing w:after="160" w:line="240" w:lineRule="auto"/><w:jc w:val="left"/>',"") +
+      estilo("paragraph","Rodape","Nota final",'<w:pBdr><w:top w:val="single" w:sz="4" w:space="4" w:color="CCCCCC"/></w:pBdr><w:spacing w:before="480" w:line="240" w:lineRule="auto"/><w:jc w:val="left"/>','<w:color w:val="555555"/><w:sz w:val="18"/><w:szCs w:val="18"/>') +
+      estilo("paragraph","Espaco","Espaço depois de tabela",'<w:spacing w:after="120" w:line="240" w:lineRule="auto"/>','<w:sz w:val="12"/><w:szCs w:val="12"/>') +
+      estilo("paragraph","Footer","footer",'<w:jc w:val="right"/><w:spacing w:after="0" w:line="240" w:lineRule="auto"/>','<w:sz w:val="20"/>') +
+      '<w:style w:type="character" w:styleId="Hyperlink"><w:name w:val="Hyperlink"/><w:rPr><w:color w:val="1F4E79"/><w:u w:val="single"/></w:rPr></w:style>' +
+      '<w:style w:type="table" w:styleId="TabelaRelatorio"><w:name w:val="Tabela do relatório"/><w:tblPr><w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr></w:style>' +
+      "</w:styles>";
+  }
+  function documento(corpo){
+    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ' + NS +
+      ' xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><w:body>' + corpo +
+      '<w:sectPr><w:footerReference w:type="default" r:id="rIdRodape"/><w:pgSz w:w="' + PAG_L + '" w:h="' + PAG_A + '"/>' +
+      '<w:pgMar w:top="' + M_SUP + '" w:right="' + M_DIR + '" w:bottom="' + M_INF + '" w:left="' + M_ESQ + '" w:header="709" w:footer="567" w:gutter="0"/><w:titlePg/></w:sectPr></w:body></w:document>';
+  }
+  var RODAPE = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:ftr ' + NS + '><w:p><w:pPr><w:pStyle w:val="Footer"/></w:pPr>' +
+    '<w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>1</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r></w:p></w:ftr>';
+
+  function gerar(raiz, titulo){
+    var lista = Array.prototype.slice.call(raiz.querySelectorAll("img, svg")).filter(function(e){
+      return !(e.parentNode && e.parentNode.closest && e.parentNode.closest("svg"));   // só o desenho de fora
+    });
+    return Promise.all(lista.map(prepararFigura)).then(function(prontas){
+      var figuras = new Map(); lista.forEach(function(e, i){ figuras.set(e, prontas[i]); });
+      var m = new Montador(figuras);
+      var corpo = m.blocos(raiz);
+      var rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+        '<Relationship Id="rIdEstilos" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
+        '<Relationship Id="rIdAjustes" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings" Target="settings.xml"/>' +
+        '<Relationship Id="rIdRodape" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/>';
+      m.links.forEach(function(u, i){ rels += '<Relationship Id="rIdL' + (i+1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="' + xml(u) + '" TargetMode="External"/>'; });
+      m.imagens.forEach(function(b, i){ rels += '<Relationship Id="rIdI' + (i+1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/imagem' + (i+1) + '.png"/>'; });
+      rels += "</Relationships>";
+      var agora = new Date().toISOString().replace(/\.\d+Z$/, "Z");
+      var arquivos = [
+        {nome: "[Content_Types].xml", dados: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+          '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/>' +
+          '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
+          '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>' +
+          '<Override PartName="/word/settings.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml"/>' +
+          '<Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/>' +
+          '<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>'},
+        {nome: "_rels/.rels", dados: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+          '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
+          '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>'},
+        {nome: "docProps/core.xml", dados: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">' +
+          '<dc:title>' + xml(titulo || "Relatório") + '</dc:title><dc:language>pt-BR</dc:language><dcterms:created xsi:type="dcterms:W3CDTF">' + agora + '</dcterms:created></cp:coreProperties>'},
+        {nome: "word/document.xml", dados: documento(corpo)},
+        {nome: "word/styles.xml", dados: estilos()},
+        {nome: "word/settings.xml", dados: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:settings ' + NS + '><w:defaultTabStop w:val="709"/><w:characterSpacingControl w:val="doNotCompress"/><w:compat><w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="15"/></w:compat></w:settings>'},
+        {nome: "word/footer1.xml", dados: RODAPE},
+        {nome: "word/_rels/document.xml.rels", dados: rels}
+      ];
+      m.imagens.forEach(function(b, i){ arquivos.push({nome: "word/media/imagem" + (i+1) + ".png", dados: b}); });
+      return zip(arquivos);
+    });
+  }
+  function baixar(raiz, nomeArquivo, titulo){
+    return gerar(raiz, titulo).then(function(blob){
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = (nomeArquivo || "relatorio") + ".docx";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+      return blob;
+    });
+  }
+  return {gerar: gerar, baixar: baixar};
+})();
+</script>
+<script>
+"use strict";
+var VERSAO_APP = "1.0";
+var CHAVE_LOCAL = "guia-morfologica-estudo";
+var MAX_PARTES = 8, MIN_PARTES = 3, MAX_FORMAS = 7, MAX_PART = 8, MAX_TOTAL = 100000, MAX_COMBOS = 8, MAX_ES = 12, MAX_NQ = 40, LISTA_REL = 60, POR_PAGINA = 20;
+
+/* =====================================================================
+   O MÉTODO: as 7 etapas, as marcas e as escolhas prontas
+   Os textos do método ficam aqui, separados do que o usuário escreve.
+   ===================================================================== */
+var ETAPAS = [
+  {id:"e1", n:1, curto:"Qual é a pergunta?", tec:"Formulação do problema", guia:"O que queremos conhecer por inteiro?"},
+  {id:"e2", n:2, curto:"De que partes isto é feito?", tec:"Parâmetros", guia:"O que pode variar de um caso para outro?"},
+  {id:"e3", n:3, curto:"Que formas cada parte pode ter?", tec:"Valores e campo morfológico", guia:"Quais são todas as formas, inclusive as estranhas?"},
+  {id:"e4", n:4, curto:"O que não pode andar junto?", tec:"Verificação cruzada de consistência", guia:"Estas duas formas podem existir ao mesmo tempo?"},
+  {id:"e5", n:5, curto:"O que sobra, e se...?", tec:"Espaço solução", guia:"Se isto for assim, o que ainda é possível?"},
+  {id:"e6", n:6, curto:"Que combinações merecem um nome?", tec:"Configurações escolhidas", guia:"Quais representam bem os tipos diferentes?"},
+  {id:"e7", n:7, curto:"O que aprendemos?", tec:"Uso dos resultados", guia:"O que o quadro mostrou, e o que faremos com isso?"}
+];
+function etapaPorId(id){ for (var i = 0; i < ETAPAS.length; i++) if (ETAPAS[i].id === id) return ETAPAS[i]; return null; }
+function nomeDe(lista, v){ for (var i = 0; i < lista.length; i++) if (lista[i][0] === v) return lista[i][1]; return ""; }
+var USOS = [["criar","Criar algo novo"],["cenarios","Montar cenários"],["classificar","Classificar casos"],["decidir","Preparar uma decisão"]];
+var EX_USO = {criar:"lugar, quem cuida, quem paga, como funciona", cenarios:"renda das famílias, transporte, lei em vigor, clima", classificar:"tamanho, dono, tipo de cliente, tecnologia usada", decidir:"lugar, prazo, parceiro, forma de pagar"};
+var CONTROLE = [["sim","Sim"],["parte","Em parte"],["nao","Não"]];
+var CONTROLE_CAB = {sim:"o grupo controla", parte:"controla em parte", nao:"o grupo não controla"};
+/* P: pode. K: pode, com ressalva. X: não pode. D: em discussão */
+var MARCAS = [["","..."],["P","-  pode"],["K","K  com ressalva"],["X","X  não pode"],["D","?  em discussão"]];
+var SINAL = {P:"-", K:"K", X:"X", D:"?"};
+var MARCA_NOME = {P:"pode", K:"pode, com ressalva", X:"não pode", D:"em discussão"};
+var TIPOS_X = [["logica","Contradição"],["pratica","Não funciona na prática"]];
+var TIPO_TEC = {logica:"lógica (contradição)", pratica:"empírica (não funciona na prática)"};
+var SNN = [["sim","Sim","bsim"],["nao","Não","bnao"],["ns","Não sei","bneu"]];
+var SNN_NOME = {sim:"sim", nao:"não", ns:"não sei"};
+var DESTINOS = [["fundo","Aprofundar uma combinação"],["sca","Levar as decisões para o Guia SCA"],["vft","Comparar valores no Guia VFT"],["refazer","Refazer o quadro com outro grupo"]];
+
+/* =====================================================================
+   ESTADO (os dados do estudo)
+   Cada parte e cada forma têm uma identidade fixa (id). O código (A1, B2)
+   vem da posição, e por isso mudar a ordem não mexe nas marcações.
+   Um par é guardado pela chave "id|id", com os ids em ordem alfabética.
+   ===================================================================== */
+var contador = 1;
+function novoId(p){ return p + Date.now().toString(36) + (contador++); }
+function novoEstudo(){
+  return {formato:"guia-morfologica", versao:1, estudo:{titulo:"", instituicao:"", versaoRelatorio:"1.0"}, pergunta:"", uso:"", fora:"", participantes:[],
+    partes:[], ligas:{}, pares:{}, naoquer:{}, filtros:{querer:false, ressalva:false}, es:[], combos:[],
+    surpresa:"", impossivel:"", apertado:"", seguro:{}, conferir:{}, destino:"", passo:""};
+}
+function novaParte(t){ return {id:novoId("p"), nome:t, perg:"", expl:"", controle:"", cobre:"", exclui:"", formas:[]}; }
+var estado = novoEstudo();
+var autor = "";            // NUNCA vai para a guarda automática
+var pagina = "inicio";
+/* O que está aberto na tela agora. Não faz parte do estudo */
+var ui = {};
+function limparTela(){ ui = {fixas:{}, porque:"", bloco:"", pag:0, na:"", nb:""}; }
+limparTela();
+
+function preenchido(t){ return !!(t && String(t).trim()); }
+function esc(t){ return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function acha(lista, id){ for (var i = 0; i < lista.length; i++) if (lista[i].id === id) return lista[i]; return null; }
+function validos(lista){ return lista.filter(function(x){ return preenchido(x.nome); }); }
+function fmt(n){ return String(n).replace(/\B(?=(\d{3})+$)/g, "."); }
+function plural(n, um, varios){ return fmt(n) + " " + (n === 1 ? um : varios); }
+function comb(n){ return plural(n, "combinação", "combinações"); }
+function juntar(l){ return l.length < 2 ? l.join("") : l.slice(0, -1).join(", ") + " e " + l[l.length - 1]; }
+function sem(t){ return String(t).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\s+/g," ").trim(); }
+function curto(t, n){ t = String(t); return t.length > n ? t.slice(0, n - 1).replace(/\s+$/,"") + "…" : t; }
+function aspas(t){ return "“" + t + "”"; }
+function pct(n, t){ var v = t ? 100 * n / t : 0; return !v ? "0%" : v < 0.1 ? "menos de 0,1%" : (v < 10 && Math.round(v * 10) % 10 ? (Math.round(v * 10) / 10).toString().replace(".", ",") : Math.round(v)) + "%"; }
+
+/* =====================================================================
+   PARTES, FORMAS E PARES
+   ===================================================================== */
+function letra(p){ return String.fromCharCode(65 + estado.partes.indexOf(p)); }
+function nomeP(p){ return preenchido(p.nome) ? p.nome.trim() : "(sem nome)"; }
+function rotP(p){ return letra(p) + ". " + nomeP(p); }
+function parteDe(fid){ return estado.partes.filter(function(p){ return acha(p.formas, fid); })[0] || null; }
+function forma(fid){ var p = parteDe(fid); return p ? acha(p.formas, fid) : null; }
+function codF(fid){ var p = parteDe(fid); return p ? letra(p) + (p.formas.indexOf(acha(p.formas, fid)) + 1) : "?"; }
+function nomeF(fid){ var f = forma(fid); return f && preenchido(f.nome) ? f.nome.trim() : "(sem texto)"; }
+function rotF(fid){ return codF(fid) + ". " + nomeF(fid); }
+function chave(a, b){ return a < b ? a + "|" + b : b + "|" + a; }
+function emOrdemPar(k){ var v = k.split("|"); return codF(v[0]) < codF(v[1]) ? v : [v[1], v[0]]; }
+function rotPar(k){ var v = emOrdemPar(k); return rotF(v[0]) + " com " + rotF(v[1]); }
+function codPar(k){ var v = emOrdemPar(k); return codF(v[0]) + " com " + codF(v[1]); }
+function liga(p, q){ return estado.ligas[chave(p.id, q.id)] || ""; }
+function marca(a, b){ var x = estado.pares[chave(a, b)]; return x ? x.m : ""; }
+function paresDePartes(){ var r = []; estado.partes.forEach(function(p, i){ estado.partes.slice(i + 1).forEach(function(q){ r.push({p:p, q:q, k:chave(p.id, q.id)}); }); }); return r; }
+function blocosLigados(){ return paresDePartes().filter(function(b){ return estado.ligas[b.k] === "sim"; }); }
+function paresDoBloco(b){ var r = []; b.p.formas.forEach(function(f){ b.q.formas.forEach(function(g){ r.push(chave(f.id, g.id)); }); }); return r; }
+function marcaK(k){ var x = estado.pares[k]; return x ? x.m : ""; }
+/* Os pares que valem: só os dos blocos com ligação direta */
+function paresAtivos(m){ var r = []; blocosLigados().forEach(function(b){ paresDoBloco(b).forEach(function(k){ if (marcaK(k) === m) r.push(k); }); }); return r; }
+function porConferir(){ return paresAtivos("").length; }
+function semMotivo(){ return paresAtivos("X").filter(function(k){ var x = estado.pares[k]; return !x.tipo || !preenchido(x.motivo); }); }
+function ativo(k){ var v = k.split("|"), p = parteDe(v[0]), q = parteDe(v[1]); return !!p && !!q && p !== q && liga(p, q) === "sim"; }
+/* Formas que só têm X com uma parte inteira */
+function formasSemPar(){
+  var r = [];
+  blocosLigados().forEach(function(b){ [[b.p, b.q],[b.q, b.p]].forEach(function(d){ if (!d[1].formas.length) return; d[0].formas.forEach(function(f){ if (d[1].formas.every(function(g){ return marca(f.id, g.id) === "X"; })) r.push({f:f.id, q:d[1]}); }); }); });
+  return r;
+}
+function blocosComMuitoX(){ return blocosLigados().filter(function(b){ var l = paresDoBloco(b); return l.length && l.filter(function(k){ return marcaK(k) === "X"; }).length > l.length / 2; }); }
+
+/* =====================================================================
+   A CONTA: que combinações sobram
+   Passa por todas as combinações (uma forma de cada parte) e guarda as que
+   não têm nenhum X. Só é refeita quando algo que muda a conta é alterado.
+   ===================================================================== */
+function totalComb(){ return estado.partes.length ? estado.partes.reduce(function(s, p){ return s * p.formas.length; }, 1) : 0; }
+var contaFeita = {sig:null, r:null};
+function conta(){
+  var ps = estado.partes, xs = paresAtivos("X"), ks = paresAtivos("K"), nq = Object.keys(estado.naoquer).sort();
+  var sig = JSON.stringify([ps.map(function(p){ return [p.id].concat(p.formas.map(function(f){ return f.id; })); }), xs, ks, nq]);
+  if (contaFeita.sig === sig) return contaFeita.r;
+  var n = ps.length, total = totalComb(), r = {total:total, grande:total > MAX_TOTAL, pronta:false, n:n, ids:[], sobra:0, limpas:0, queridas:0, sol:null, k:null, nq:null, volta:{}};
+  contaFeita = {sig:sig, r:r};
+  if (n < 2 || !total || r.grande) return r;
+  r.pronta = true;
+  var ini = [], F = 0, onde = {}, i, j;
+  ps.forEach(function(p){ ini.push(F); p.formas.forEach(function(f){ onde[f.id] = F; r.ids.push(f.id); F++; }); });
+  /* mapa de pares: 0 livre; X guarda a posição do X mais 1; K e indesejado em mapas próprios */
+  var mx = new Int32Array(F * F), mk = new Uint8Array(F * F), mn = new Uint8Array(F * F), volta = new Int32Array(xs.length + 1);
+  function poe(m, k, v){ var x = k.split("|"), a = onde[x[0]], b = onde[x[1]]; if (a === undefined || b === undefined) return; m[a * F + b] = v; m[b * F + a] = v; }
+  xs.forEach(function(k, z){ poe(mx, k, z + 1); }); ks.forEach(function(k){ poe(mk, k, 1); }); nq.forEach(function(k){ poe(mn, k, 1); });
+  var tam = ps.map(function(p){ return p.formas.length; }), at = new Uint8Array(n), sol = new Uint8Array(total * n), ck = new Uint8Array(total), cn = new Uint8Array(total), s = 0;
+  for (var t = 0; t < total; t++){
+    var nx = 0, qual = 0, kk = 0, nn = 0;
+    for (i = 0; i < n && nx < 2; i++){ var a = (ini[i] + at[i]) * F; for (j = i + 1; j < n; j++){ var c = a + ini[j] + at[j]; if (mx[c]){ nx++; qual = mx[c]; if (nx > 1) break; } kk += mk[c]; nn += mn[c]; } }
+    if (!nx){ for (i = 0; i < n; i++) sol[s * n + i] = at[i]; ck[s] = kk; cn[s] = nn; s++; if (!kk) r.limpas++; if (!nn) r.queridas++; }
+    else if (nx === 1) volta[qual]++;
+    for (i = n - 1; i >= 0; i--){ if (++at[i] < tam[i]) break; at[i] = 0; }
+  }
+  r.sobra = s; r.sol = sol.slice(0, s * n); r.k = ck.slice(0, s); r.nq = cn.slice(0, s); r.ini = ini;
+  xs.forEach(function(k, z){ r.volta[k] = volta[z + 1]; });
+  return r;
+}
+/* O quadro com algumas formas fixas. cont[id]: quantas combinações têm aquela
+   forma, respeitando as formas fixas das OUTRAS partes e os filtros ligados */
+function explorar(fixas, filtros, querLista){
+  var c = conta(), r = {resta:0, cont:{}, lista:[]}; if (!c.pronta) return r;
+  var ps = estado.partes, n = c.n, v = new Int32Array(c.ids.length), tem = ps.map(function(p){ return p.formas.some(function(f){ return fixas[f.id]; }); }), fx = c.ids.map(function(id){ return !!fixas[id]; });
+  for (var s = 0; s < c.sobra; s++){
+    if ((filtros.querer && c.nq[s]) || (filtros.ressalva && c.k[s])) continue;
+    var fora = 0, onde = -1, i;
+    for (i = 0; i < n; i++) if (tem[i] && !fx[c.ini[i] + c.sol[s * n + i]]){ fora++; onde = i; if (fora > 1) break; }
+    if (!fora){ r.resta++; if (querLista) r.lista.push(s); for (i = 0; i < n; i++) v[c.ini[i] + c.sol[s * n + i]]++; }
+    else if (fora === 1) v[c.ini[onde] + c.sol[s * n + onde]]++;
+  }
+  c.ids.forEach(function(id, i){ r.cont[id] = v[i]; });
+  return r;
+}
+function combDaLista(s){ var c = conta(), o = {}; estado.partes.forEach(function(p, i){ o[p.id] = c.ids[c.ini[i] + c.sol[s * c.n + i]]; }); return o; }
+/* Por que uma forma ficou de fora: procura uma parte em que tudo o que está aberto é barrado */
+function motivosFora(fid, fixas, filtros){
+  var dela = parteDe(fid), r = [];
+  function barra(g){ var k = chave(fid, g), at = ativo(k), m = marcaK(k); return at && m === "X" ? "X" : filtros.querer && estado.naoquer.hasOwnProperty(k) ? "N" : filtros.ressalva && at && m === "K" ? "K" : ""; }
+  estado.partes.forEach(function(q){
+    if (q === dela || !q.formas.length) return;
+    var fx = q.formas.filter(function(g){ return fixas[g.id]; }), ab = fx.length ? fx : q.formas;
+    if (ab.every(function(g){ return barra(g.id); })) r.push({q:q, fixa:!!fx.length, itens:ab.map(function(g){ return {k:chave(fid, g.id), b:barra(g.id)}; })});
+  });
+  var so = r.filter(function(x){ return x.fixa; }); return so.length ? so : r;
+}
+function motivoPar(k, b){
+  if (b === "N") return "Está na lista do que não queremos" + (preenchido(estado.naoquer[k]) ? ": " + estado.naoquer[k].trim() : ".");
+  var x = estado.pares[k] || {}; return (b === "K" ? "Tem ressalva" : x.tipo ? nomeDe(TIPOS_X, x.tipo) : "Não pode") + (preenchido(x.motivo) ? ": " + x.motivo.trim() : ". O motivo ainda não foi escrito.");
+}
+function filtroTxt(f){ return f.querer && f.ressalva ? "sem o que não queremos e sem ressalvas" : f.querer ? "sem o que não queremos" : f.ressalva ? "sem ressalvas" : ""; }
+function maisPesam(){ var c = conta(); return Object.keys(c.volta).map(function(k){ return {k:k, volta:c.volta[k]}; }).filter(function(x){ return x.volta > 0; }).sort(function(a, b){ return b.volta - a.volta || (codPar(a.k) < codPar(b.k) ? -1 : 1); }).slice(0, 5); }
+function nuncaAparecem(){ var c = conta(); if (!c.pronta || !c.sobra) return []; var r = explorar({}, {}); return c.ids.filter(function(id){ return !r.cont[id]; }); }
+function sinaisEspaco(){
+  var c = conta(), r = []; if (!c.pronta) return r; var temX = paresAtivos("X").length > 0;
+  if (!c.sobra) r.push("nada"); if (temX && c.sobra / c.total > 0.1) r.push("muitas"); if (nuncaAparecem().length) r.push("nunca");
+  return r;
+}
+/* ---------- combinações com nome ---------- */
+function paresDaComb(o){ var ids = estado.partes.map(function(p){ return o.formas[p.id]; }).filter(Boolean), r = []; ids.forEach(function(a, i){ ids.slice(i + 1).forEach(function(b){ r.push(chave(a, b)); }); }); return r; }
+function xDaComb(o){ return paresDaComb(o).filter(function(k){ return ativo(k) && marcaK(k) === "X"; }); }
+function kDaComb(o){ return paresDaComb(o).filter(function(k){ return ativo(k) && marcaK(k) === "K"; }); }
+function nDaComb(o){ return paresDaComb(o).filter(function(k){ return estado.naoquer.hasOwnProperty(k); }); }
+function completa(o){ return estado.partes.length > 0 && estado.partes.every(function(p){ return o.formas[p.id]; }); }
+function possivel(o){ return completa(o) && !xDaComb(o).length; }
+function nomeC(o){ return preenchido(o.nome) ? o.nome.trim() : "Combinação " + (estado.combos.indexOf(o) + 1); }
+function codC(o){ return estado.partes.map(function(p){ return o.formas[p.id] ? codF(o.formas[p.id]) : letra(p) + "?"; }).join(" "); }
+function difere(a, b){ return estado.partes.filter(function(p){ return a.formas[p.id] !== b.formas[p.id]; }).length; }
+function semRepresentante(){
+  var usadas = {}, r = explorar({}, {}); estado.combos.filter(possivel).forEach(function(o){ estado.partes.forEach(function(p){ usadas[o.formas[p.id]] = true; }); });
+  return conta().ids.filter(function(id){ return r.cont[id] && !usadas[id]; });
+}
+function nomeES(q){ return "E se " + juntar(estado.partes.filter(function(p){ return p.formas.some(function(f){ return q.fixas.indexOf(f.id) >= 0; }); }).map(function(p){ return aspas(nomeP(p)) + " for " + p.formas.filter(function(f){ return q.fixas.indexOf(f.id) >= 0; }).map(function(f){ return aspas(nomeF(f.id)); }).join(" ou "); })) + "?"; }
+function fixasDe(q){ var o = {}; q.fixas.forEach(function(id){ o[id] = true; }); return o; }
+function paraConferir(){ var d = paresAtivos("D"), xs = maisPesam().map(function(x){ return x.k; }); Object.keys(estado.seguro).forEach(function(k){ if (xs.indexOf(k) < 0 && ativo(k) && marcaK(k) === "X") xs.push(k); });
+  return d.concat(xs.filter(function(k){ return estado.seguro[k] === "nao" || estado.seguro[k] === "ns"; })); }
+
+/* ---------- tirar partes e formas, com tudo o que depende delas ---------- */
+function usosDaForma(fid){
+  function tem(k){ return k.split("|").indexOf(fid) >= 0; }
+  return {pares:Object.keys(estado.pares).filter(function(k){ return tem(k) && estado.pares[k].m; }), nq:Object.keys(estado.naoquer).filter(tem), es:estado.es.filter(function(q){ return q.fixas.indexOf(fid) >= 0; }), combos:estado.combos.filter(function(o){ return Object.keys(o.formas).some(function(p){ return o.formas[p] === fid; }); })};
+}
+function tirarForma(fid){
+  ["pares","naoquer","seguro","conferir"].forEach(function(c){ Object.keys(estado[c]).forEach(function(k){ if (k.split("|").indexOf(fid) >= 0) delete estado[c][k]; }); });
+  estado.es.forEach(function(q){ q.fixas = q.fixas.filter(function(x){ return x !== fid; }); }); estado.es = estado.es.filter(function(q){ return q.fixas.length; });
+  estado.combos.forEach(function(o){ Object.keys(o.formas).forEach(function(p){ if (o.formas[p] === fid) delete o.formas[p]; }); });
+  delete ui.fixas[fid]; if (ui.porque === fid) ui.porque = ""; if (ui.na === fid) ui.na = ""; if (ui.nb === fid) ui.nb = "";
+  var p = parteDe(fid); if (p) p.formas = p.formas.filter(function(f){ return f.id !== fid; });
+}
+function tirarParte(p){
+  p.formas.slice().forEach(function(f){ tirarForma(f.id); });
+  Object.keys(estado.ligas).forEach(function(k){ if (k.split("|").indexOf(p.id) >= 0) delete estado.ligas[k]; });
+  estado.combos.forEach(function(o){ delete o.formas[p.id]; });
+  estado.partes.splice(estado.partes.indexOf(p), 1);
+}
+function resumoUsos(l){
+  var pares = {}, nq = {}, es = {}, cb = {};
+  l.forEach(function(f){ var u = usosDaForma(f.id); u.pares.forEach(function(k){ pares[k] = 1; }); u.nq.forEach(function(k){ nq[k] = 1; }); u.es.forEach(function(q){ es[q.id] = nomeES(q); }); u.combos.forEach(function(o){ cb[o.id] = nomeC(o); }); });
+  var r = [], np = Object.keys(pares).length, nn = Object.keys(nq).length;
+  if (np) r.push(plural(np, "par já conferido", "pares já conferidos") + " (" + Object.keys(pares).slice(0, 6).map(codPar).join("; ") + (np > 6 ? "; e mais " + (np - 6) : "") + ")");
+  if (nn) r.push(plural(nn, "par da lista do que não queremos", "pares da lista do que não queremos"));
+  Object.keys(es).forEach(function(k){ r.push("a forma fixa na pergunta " + aspas(es[k])); }); Object.keys(cb).forEach(function(k){ r.push("a forma escolhida em " + aspas(cb[k])); });
+  return r;
+}
+function troca(l, i, d){ var j = i + d; if (j < 0 || j >= l.length) return; var x = l[i]; l[i] = l[j]; l[j] = x; }
+
+/* =====================================================================
+   GUARDA AUTOMÁTICA (armazenamento local do navegador)
+   ===================================================================== */
+var timerGuarda = null;
+function alterou(){
+  clearTimeout(timerGuarda);
+  timerGuarda = setTimeout(guardarLocal, 300);
+  desenharMenu();
+}
+function guardarLocal(){
+  clearTimeout(timerGuarda); timerGuarda = null;
+  try { localStorage.setItem(CHAVE_LOCAL, JSON.stringify(estado)); mostrarAvisoLocal(true); }   // "estado" não contém o autor
+  catch(e){ mostrarAvisoLocal(false); }
+}
+window.addEventListener("pagehide", function(){ if (timerGuarda) guardarLocal(); });   // fechou a página logo depois de escrever
+var timerNotif = null;
+function notificar(msg){
+  var a = $("avisoLocal");
+  a.className = "aviso-local"; a.textContent = "✔ " + msg; a.style.fontWeight = "600";
+  clearTimeout(timerNotif);
+  timerNotif = setTimeout(function(){ a.style.fontWeight = ""; mostrarAvisoLocal(true); }, 4000);
+}
+function mostrarAvisoLocal(ok){
+  var a = $("avisoLocal");
+  if (ok){ a.className = "aviso-local"; a.innerHTML = "Seu trabalho é guardado automaticamente <strong>apenas neste navegador, neste computador</strong>. Nada é enviado pela internet. Para levar a outro computador ou ter uma cópia de segurança, use “Salvar arquivo”."; }
+  else { a.className = "aviso-local erro"; a.innerHTML = "<strong>Atenção:</strong> não foi possível guardar automaticamente (o navegador bloqueou). Use “Salvar arquivo” para não perder o trabalho."; }
+}
+function lerLocal(){
+  try { var t = localStorage.getItem(CHAVE_LOCAL); return t ? validar(JSON.parse(t)) : null; }
+  catch(e){ return null; }
+}
+/* =====================================================================
+   SITUAÇÃO DE CADA ETAPA (vazio / em andamento / completo)
+   ===================================================================== */
+function itensEtapa(id){
+  var it = [], ps = estado.partes, n, c;
+  function falta(l, f){ return l.filter(f).length; }
+  if (id === "e1"){
+    it.push(["A pergunta do estudo", preenchido(estado.pergunta)]); it.push(["Para que vai servir o resultado", !!estado.uso]);
+    it.push(["O que fica de fora", preenchido(estado.fora)]); it.push(["Quem participa", validos(estado.participantes).length >= 1]);
+  }
+  if (id === "e2"){
+    it.push(["Pelo menos " + MIN_PARTES + " partes", validos(ps).length >= MIN_PARTES]);
+    if (ps.length){ it.push(["Pelo menos 1 parte", true]);
+      n = falta(ps, function(p){ return !preenchido(p.perg); }); it.push([n ? "Partes sem pergunta: " + n : "A pergunta de cada parte", !n]);
+      n = falta(ps, function(p){ return !p.controle; }); it.push([n ? "Partes sem dizer se o grupo controla: " + n : "Se o grupo controla cada parte", !n]); }
+  }
+  if (id === "e3"){
+    n = falta(ps, function(p){ return p.formas.length < 2; }); it.push([n || !ps.length ? "Pelo menos 2 formas em cada parte" + (n ? " (faltam em " + n + ")" : "") : "Pelo menos 2 formas em cada parte", !!ps.length && !n]);
+    if (ps.some(function(p){ return p.formas.length; })){ it.push(["Começo do quadro", true]); n = falta(ps, function(p){ return !p.cobre || !p.exclui; }); it.push([n ? "Partes sem as duas perguntas de conferência: " + n : "As duas perguntas de conferência de cada parte", !n]); }
+    if (totalComb() > MAX_TOTAL) it.push(["Um quadro de até " + fmt(MAX_TOTAL) + " combinações", false]);
+  }
+  if (id === "e4"){
+    var pp = paresDePartes(), resp = falta(pp, function(b){ return estado.ligas[b.k]; }), bl = blocosLigados();
+    if (!pp.length || !resp){ it.push(["Que partes têm ligação direta", false]); return it; }
+    it.push(["Começo da conferência", true]); n = pp.length - resp; it.push([n ? "Pares de partes sem dizer se têm ligação: " + n : "Que partes têm ligação direta", !n]);
+    if (bl.length){ n = porConferir(); it.push([n ? "Pares de formas ainda não conferidos: " + n : "Os pares de formas dos blocos ligados", !n]);
+      n = semMotivo().length; it.push([n ? "Pares que não podem sem tipo ou motivo: " + n : "O tipo e o motivo de cada par que não pode", !n]);
+      n = paresAtivos("D").length; if (n) it.push(["Pares em discussão: " + n, false]); }
+  }
+  if (id === "e5"){
+    c = conta(); it.push(["Pelo menos 1 combinação possível, depois de conferir pares", c.pronta && c.sobra > 0 && blocosLigados().length > 0]);
+    it.push(["Pelo menos 1 pergunta “e se?” guardada", estado.es.length >= 1]);
+  }
+  if (id === "e6"){
+    var cs = estado.combos; it.push(["Pelo menos 2 combinações possíveis e completas", falta(cs, possivel) >= 2]);
+    if (cs.length){ n = falta(cs, function(o){ return !preenchido(o.nome) || !preenchido(o.historia); }); it.push([n ? "Combinações sem nome ou sem história: " + n : "O nome e a história de cada combinação", !n]);
+      n = falta(cs, function(o){ return !completa(o); }); if (n) it.push(["Combinações incompletas: " + n, false]); n = falta(cs, function(o){ return xDaComb(o).length; }); if (n) it.push(["Combinações com um par que não pode: " + n, false]); }
+  }
+  if (id === "e7"){
+    it.push(["O que surpreendeu", preenchido(estado.surpresa)]); it.push(["O que se mostrou impossível", preenchido(estado.impossivel)]); it.push(["O que é mais apertado do que parecia", preenchido(estado.apertado)]);
+    var mp = maisPesam(); if (mp.length){ n = falta(mp, function(x){ return !estado.seguro[x.k]; }); it.push([n ? "Julgamentos que mais pesam sem dizer se o grupo está seguro: " + n : "Se o grupo está seguro dos julgamentos que mais pesam", !n]); }
+    paraConferir().forEach(function(k){ var x = estado.conferir[k] || {}; it.push(["Quem confere " + codPar(k) + " e até quando", preenchido(x.quem) && preenchido(x.quando)]); });
+    it.push(["Para onde o estudo vai agora", !!estado.destino]);
+  }
+  return it;
+}
+function situacao(id){
+  var it = itensEtapa(id); if (!it.length) return "vazio";
+  var n = it.filter(function(x){ return x[1]; }).length;
+  return n === 0 ? "vazio" : (n === it.length ? "completo" : "andamento");
+}
+
+/* =====================================================================
+   FERRAMENTAS DE DESENHO DA TELA
+   ===================================================================== */
+function $(id){ return document.getElementById(id); }
+function el(tag, attrs){
+  var e = document.createElement(tag);
+  if (attrs) Object.keys(attrs).forEach(function(k){
+    var v = attrs[k];
+    if (v === null || v === undefined || v === false) return;
+    if (k === "class") e.className = v; else if (k === "style") e.setAttribute("style", v);
+    else if (k.indexOf("on") === 0) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? "" : v);
+  });
+  var filhosEl = Array.prototype.slice.call(arguments, 2);
+  (function anexar(lista){
+    lista.forEach(function(f){
+      if (f === null || f === undefined || f === false) return;
+      if (Array.isArray(f)) anexar(f);
+      else e.appendChild(f.nodeType ? f : document.createTextNode(String(f)));
+    });
+  })(filhosEl);
+  return e;
+}
+function trocarFilhos(alvo, origem){ alvo.innerHTML = ""; Array.prototype.slice.call(origem.childNodes).forEach(function(n){ alvo.appendChild(n); }); }
+function saiba(titulo){ return el("details",{class:"saiba"}, el("summary",null,titulo || "Saiba mais"), el.apply(null, ["div", null].concat(Array.prototype.slice.call(arguments,1)))); }
+function pratica(){ return el.apply(null, ["details",{class:"saiba pratica"}, el("summary",null,"Como fazer, na prática"), el.apply(null, ["div", null].concat(Array.prototype.slice.call(arguments)))]); }
+function selo(texto){ return el("span",{class:"selo", style:"color:var(--primaria)", title:"Termo técnico do método"}, texto); }
+function bloco(n, titulo, pergunta, termo){
+  return el("div",{class:"bloco"}, el("span",{class:"num"}, String(n)), el("h3",null,titulo), termo ? selo(termo) : null,
+    pergunta ? el("p",{class:"guia", style:"margin-top:6px"}, pergunta) : null);
+}
+function caixaTexto(id, valor, placeholder, aoMudar, linhas){
+  var ta = el("textarea",{id:id, rows: linhas || 2, placeholder: placeholder || ""});
+  ta.value = valor || "";
+  function ajustar(){ if (!ta.scrollHeight) return; ta.style.height = "auto"; ta.style.height = (ta.scrollHeight + 2) + "px"; }
+  ta.addEventListener("input", function(){ aoMudar(ta.value); alterou(); ajustar(); });
+  setTimeout(ajustar, 0);
+  return ta;
+}
+function campo(id, valor, placeholder, aoMudar, attrs){
+  var a = {type:"text", id:id, placeholder: placeholder || ""};
+  if (attrs) Object.keys(attrs).forEach(function(k){ a[k] = attrs[k]; });
+  var i = el("input", a); i.value = valor || "";
+  i.addEventListener("input", function(){ aoMudar(i.value); alterou(); });
+  return i;
+}
+/* Campo de "acrescentar": um texto e um botão (Enter também acrescenta) */
+function campoAdd(id, placeholder, rotuloBotao, attrsBotao, aoAdd){
+  var i = el("input",{type:"text", id:id, placeholder:placeholder || ""});
+  function add(){ var t = i.value.trim(); if (!t) { i.focus(); return; } aoAdd(t); }
+  i.addEventListener("keydown", function(ev){ if (ev.key === "Enter"){ ev.preventDefault(); add(); } });
+  var ab = {class:"primario", onclick:add}; Object.keys(attrsBotao || {}).forEach(function(k){ ab[k] = attrsBotao[k]; });
+  return el("div",{class:"linha-add"}, i, el("button", ab, rotuloBotao));
+}
+function focar(id){ var e = $(id); if (e) e.focus(); }
+
+/* =====================================================================
+   CAIXAS DE DIÁLOGO (substituem as janelinhas do navegador)
+   ===================================================================== */
+function perguntar(msg, op){
+  op = op || {};
+  return new Promise(function(resolver){
+    var m = $("modal"), bOk = $("modalOk"), bCan = $("modalCancelar");
+    $("modalMsg").textContent = msg; $("modalExtra").innerHTML = ""; if (op.extra) $("modalExtra").appendChild(op.extra);
+    bOk.textContent = op.ok || "OK";
+    bCan.hidden = !!op.soAviso; bCan.textContent = op.cancelar || "Cancelar";
+    bOk.style.background = op.perigo ? "var(--perigo)" : "";
+    bOk.style.borderColor = op.perigo ? "var(--perigo)" : "";
+    m.hidden = false;
+    try { (op.foco || bOk).focus(); if (op.foco && op.foco.select) op.foco.select(); } catch(e){}
+    function fechar(v){ m.hidden = true; bOk.onclick = bCan.onclick = null; document.removeEventListener("keydown", teclas, true); resolver(v); }
+    function teclas(ev){ if (ev.key === "Escape"){ ev.preventDefault(); fechar(false); } else if (ev.key === "Enter" && !(ev.target && ev.target.tagName === "TEXTAREA") && ev.target !== bCan){ ev.preventDefault(); fechar(true); } }
+    bOk.onclick = function(){ fechar(true); };
+    bCan.onclick = function(){ fechar(false); };
+    document.addEventListener("keydown", teclas, true);
+  });
+}
+function avisar(msg){ return perguntar(msg, {soAviso:true}); }
+
+/* =====================================================================
+   MENU E NAVEGAÇÃO (abas livres: nenhuma etapa fica bloqueada)
+   ===================================================================== */
+function desenharMenu(){
+  var m = $("menu"); m.innerHTML = "";
+  m.appendChild(el("button",{class: pagina === "inicio" ? "ativo" : "", "data-pagina":"inicio", onclick:function(){ irPara("inicio"); }}, "Início: como usar"));
+  m.appendChild(el("div",{class:"grupo-nav"},"Etapas do método"));
+  ETAPAS.forEach(function(et){
+    var b = situacao(et.id);
+    m.appendChild(el("button",{class: pagina === et.id ? "ativo" : "", "data-pagina":et.id, onclick:function(){ irPara(et.id); }},
+      el("span",{class:"bola " + b, title:{vazio:"vazio",andamento:"em andamento",completo:"preenchido"}[b]}), et.n + ". " + et.curto));
+  });
+  m.appendChild(el("div",{class:"grupo-nav"},"Resultado"));
+  m.appendChild(el("button",{class: pagina === "relatorio" ? "ativo" : "", "data-pagina":"relatorio", onclick:function(){ irPara("relatorio"); }}, "Relatório (PDF e Word)"));
+  m.appendChild(el("button",{class: pagina === "glossario" ? "ativo" : "", "data-pagina":"glossario", onclick:function(){ irPara("glossario"); }}, "Glossário"));
+}
+function irPara(p){ pagina = p; desenharMenu(); desenharPagina(); window.scrollTo(0,0); }
+var ORDEM = ["inicio","e1","e2","e3","e4","e5","e6","e7","relatorio"];
+function nomePagina(id){
+  if (id === "inicio") return "Início";
+  if (id === "relatorio") return "Relatório";
+  return "Etapa " + etapaPorId(id).n;
+}
+function navegacaoEtapas(atual){
+  var i = ORDEM.indexOf(atual); if (i < 0) return el("span");
+  var ant = ORDEM[i-1], prox = ORDEM[i+1];
+  return el("div",{class:"passos nao-imprimir"},
+    ant ? el("button",{onclick:function(){ irPara(ant); }}, "← " + nomePagina(ant)) : el("span"),
+    prox ? el("button",{class:"primario", onclick:function(){ irPara(prox); }}, "Próximo: " + nomePagina(prox) + " →") : el("span"));
+}
+var PAGINAS = {};
+function desenharPagina(){
+  var c = $("conteudo"); c.innerHTML = "";
+  if (pagina === "inicio") paginaInicio(c);
+  else if (PAGINAS[pagina]) PAGINAS[pagina](c);
+  else if (pagina === "relatorio") paginaRelatorio(c);
+  else if (pagina === "glossario") c.appendChild(cartaoGlossario());
+  if (pagina === "relatorio") c.insertBefore(navegacaoEtapas(pagina), $("relatorio"));
+  else if (pagina !== "inicio" && pagina !== "glossario") c.appendChild(navegacaoEtapas(pagina));
+  document.title = (estado.estudo.titulo ? estado.estudo.titulo + " | " : "") + "Guia Análise Morfológica";
+}
+function cabecalhoEtapa(id){
+  var et = etapaPorId(id);
+  return [el("h2",null,"Etapa " + et.n + ": " + et.curto, el("span",{class:"nomeTec"}, et.tec)),
+          el("p",{class:"guia"},"“" + et.guia + "”"),
+          blocoExplica(id)];
+}
+function cartaoEtapa(id){ return el.apply(null, ["section",{class:"cartao", id:"cartao_" + id}].concat(cabecalhoEtapa(id))); }
+function semDados(c, msg, destino, rotuloBotao){
+  c.appendChild(el("div",{class:"avisos", id:"semDados"}, msg,
+    destino ? el("div",{class:"acoes"}, el("button",{class:"primario", onclick:function(){ irPara(destino); }}, rotuloBotao)) : null));
+}
+
+/* =====================================================================
+   AUTORIA E REFERÊNCIAS
+   ===================================================================== */
+function busca(t){ return "https://scholar.google.com/scholar?q=" + encodeURIComponent(t); }
+var REFS = {
+  joh2018:{abnt:["JOHANSEN, I. Scenario modelling with morphological analysis. ", el, "Technological Forecasting and Social Change", ", v. 126, p. 116-125, 2018."], doi:"10.1016/j.techfore.2017.05.016"},
+  rit2002:{abnt:["RITCHEY, T. ", el, "General morphological analysis: a general method for non-quantified modelling", ". Swedish Morphological Society, 2002, revisto em 2013. Adaptado de trabalho apresentado na 16th EURO Conference, Bruxelas, 1998."], url:"https://www.swemorph.com"},
+  rit2006:{abnt:["RITCHEY, T. Problem structuring using computer-aided morphological analysis. ", el, "Journal of the Operational Research Society", ", v. 57, n. 7, p. 792-801, 2006."], doi:"10.1057/palgrave.jors.2602177"},
+  rit2011:{abnt:["RITCHEY, T. ", el, "Wicked problems, social messes: decision support modelling with morphological analysis", ". Berlin: Springer, 2011."], doi:"10.1007/978-3-642-19653-9"},
+  rit2015:{abnt:["RITCHEY, T. Principles of cross-consistency assessment in general morphological modelling. ", el, "Acta Morphologica Generalis", ", v. 4, n. 2, p. 1-20, 2015."], url:"https://www.swemorph.com/pdf/amg-4-2-2015.pdf"},
+  ritpor:{abnt:["RITCHEY, T. ", el, "Análise morfológica geral: uma panorâmica", ". Estocolmo: Swedish Morphological Society."], url:"https://swemorph.com/blurbs/gma-blurb-por.pdf"},
+  sil2011:{abnt:["SILVA, L. L. C. da. Análise morfológica da introdução de veículos elétricos no tráfego urbano de São Paulo. ", el, "Future Studies Research Journal", ", v. 3, n. 1, p. 14-37, 2011."], url:"https://future.emnuvens.com.br/FSRJ/article/download/66/115/298"},
+  vor2009:{abnt:["VOROS, J. Morphological prospection: profiling the shapes of things to come. ", el, "Foresight", ", v. 11, n. 6, p. 4-20, 2009."], doi:"10.1108/14636680911004939"},
+  zwi1969:{abnt:["ZWICKY, F. ", el, "Discovery, invention, research: through the morphological approach", ". Toronto: Macmillan, 1969."], busca:"Zwicky 1969 Discovery, invention, research through the morphological approach"},
+  zw1967:{abnt:["ZWICKY, F.; WILSON, A. G. (ed.). ", el, "New methods of thought and procedure", ". Berlin: Springer, 1967."], busca:"Zwicky Wilson 1967 New methods of thought and procedure"}
+};
+var ORDEM_REFS = ["joh2018","rit2002","rit2006","rit2011","rit2015","ritpor","sil2011","vor2009","zwi1969","zw1967"];
+function refABNT(id){
+  var r = REFS[id], partes = [];
+  r.abnt.forEach(function(x, i){ if (x === el) return; partes.push(r.abnt[i-1] === el ? el("em",null,x) : x); });
+  var alvo = {target:"_blank", rel:"noopener noreferrer"}, txt;
+  if (r.doi){ alvo.href = "https://doi.org/" + r.doi; txt = "DOI: " + r.doi; }
+  else if (r.url){ alvo.href = r.url; txt = "Disponível em: " + r.url; }
+  else { alvo.href = busca(r.busca); txt = "buscar no Google Acadêmico"; }
+  return el("span",{class:"ref"}, partes, " ", el("a", alvo, txt), ".");
+}
+function faixaAutoria(){
+  return el("div",{class:"faixa", id:"faixaAutoria"}, "Análise Morfológica, método proposto por ", el("strong",null,"Fritz Zwicky"), " (1969). A versão com verificação cruzada de consistência, feita em grupo e com computador, é de ", el("strong",null,"Tom Ritchey"), " (1998, 2011).");
+}
+var BASE_LIDA = "Este guia foi escrito a partir de textos abertos: o texto geral de Ritchey (2002, revisto em 2013), o artigo dele de 2006, o de 2015 sobre a conferência dos pares, um texto dele sobre Zwicky, o artigo de Johansen (2018), o de Silva (2011) e o resumo do método em português. Os livros de Zwicky (1969) e de Ritchey (2011) são pagos e não foram consultados: os passos de Zwicky vieram citados por Ritchey.";
+var CRITICAS = ["Toma tempo e pede boa condução. Ritchey fala em 2 a 15 dias de oficina.", "Apoia-se em muitos julgamentos: mudar um X muda o resultado.", "Não garante que nenhuma parte ou forma foi esquecida.", "Não explica causas. Só diz se as formas podem existir juntas.", "Pode sobrar combinação demais para analisar."];
+function conteudoAutores(){
+  function item(rotulo, id, nota){ return el("li",null, el("strong",null,rotulo + ": "), refABNT(id), el("div",{class:"dica"}, nota)); }
+  return el("div",null,
+    el("p",{class:"dica"},"Os links só abrem quando você clica. A ferramenta não faz nenhuma conexão sozinha."),
+    el("div",{class:"artigo", id:"livroBase"}, el("span",{class:"tag"},"OBRA DE ORIGEM (BASE)"), el("p",{style:"margin:4px 0"}, refABNT("zwi1969")), el("p",{class:"dica", style:"margin:4px 0 0"},"O livro em que Zwicky explica o método, com a caixa morfológica. A edição alemã é de 1966.")),
+    el("div",{class:"avisos", id:"baseLida"}, BASE_LIDA + " Se você for citar os autores num trabalho, confira nas obras deles."),
+    el("ul",{class:"refs"},
+      item("O texto que apresenta o método, de graça", "rit2002", "O que é, como se confere os pares e para que serve o quadro. Bom para começar."),
+      item("O artigo na revista de Pesquisa Operacional", "rit2006", "O método em grupo e com computador, com tamanho de grupo e tempo de oficina."),
+      item("O livro de referência", "rit2011", "O método aplicado a problemas sociais e de política pública."),
+      item("As regras para conferir os pares, de graça", "rit2015", "Os sinais -, K e X, a ligação direta e os erros comuns."),
+      item("Os usos em várias áreas", "zw1967", "Trabalhos reunidos por Zwicky e Wilson."),
+      item("O uso em cenários", "joh2018", "Um caso real, com os limites do método ditos com clareza."),
+      item("O uso em estudos do futuro", "vor2009", "A história do método nesse campo."),
+      item("Em português, de graça", "sil2011", "Uma aplicação aos veículos elétricos em São Paulo."),
+      item("Resumo em português, de graça", "ritpor", "Poucas páginas, escritas pelo próprio Ritchey.")));
+}
+
+/* =====================================================================
+   PÁGINA: INÍCIO
+   ===================================================================== */
+function estudoVazio(){ return !preenchido(autor) && JSON.stringify(estado) === JSON.stringify(novoEstudo()); }
+function carregarExemplo(){
+  confirmaTroca("Carregar o exemplo fictício da moradia para estudantes?").then(function(ok){
+    if (!ok) return; estado = novoEstudo(); autor = ""; limparTela(); exemplo(); guardarLocal(); irPara("e1");
+    notificar("Exemplo fictício carregado. Percorra as etapas 1 a 7 pelo menu à esquerda.");
+  });
+}
+var DIF_SCA = [
+  ["Serve para", "Abrir o leque e conhecer o terreno inteiro.", "Fechar decisões que dependem umas das outras."],
+  ["O que vai em cada coluna", "Qualquer parte do assunto, inclusive o que ninguém ali controla (ex.: como estará a economia).", "Uma decisão que o grupo precisa tomar."],
+  ["Quantas colunas", "O assunto inteiro de uma vez, de 3 a 8 partes.", "Um foco pequeno, de 2 a 4 decisões por vez."],
+  ["A marca do meio", "“Pode, com ressalva”: é possível, mas não é o ideal.", "“Talvez”: o grupo não sabe se combina."],
+  ["O que se faz com o que sobra", "Explora com “e se?” e dá nome às combinações interessantes.", "Compara os caminhos por critérios e trata as incertezas."],
+  ["O que sai no fim", "Um quadro do que é possível, com algumas combinações típicas.", "Um pacote: decidir agora, investigar, deixar para depois."],
+  ["Tempo", "Não diz o que fazer primeiro.", "O que fazer primeiro é o centro do método."]
+];
+function linkSCA(t){ return el("a",{href:"../02-guia-sca/index.html", "data-link":"sca", onclick:guardarLocal}, t); }
+function paginaInicio(c){
+  var tit = el("input",{type:"text", id:"f_titulo", placeholder:"Ex.: Que formas pode ter a biblioteca do bairro?"});
+  tit.value = estado.estudo.titulo;
+  tit.addEventListener("input", function(){ estado.estudo.titulo = tit.value; alterou(); });
+  var vazio = estudoVazio();
+  function recolhido(titulo, id){
+    var filhosR = Array.prototype.slice.call(arguments, 2);
+    return el("section",{class:"cartao inicio-extra", id:id},
+      el("details",{class:"recolhe"}, el("summary",null,titulo), el.apply(null, ["div",{class:"recolhe-corpo"}].concat(filhosR))));
+  }
+  c.appendChild(el("section",{class:"cartao", id:"cartaoComecar"},
+    el("h2",null,"Bem-vindo ao Guia Análise Morfológica"),
+    el("p",null,"Um passo a passo para ver todas as formas que algo pode ter e tirar as que não funcionam, método de ", el("strong",null,"Fritz Zwicky"), ", desenvolvido por ", el("strong",null,"Tom Ritchey"), "."),
+    el("label",{class:"rotulo",for:"f_titulo"},"Título do estudo", el("span",{class:"pergunta"},"Um nome curto para o estudo. Aparece no relatório.")),
+    tit,
+    el("div",{style:"margin-top:14px"}, el("button",{class:"primario grande", id:"btnEmBranco", onclick:function(){ irPara("e1"); }}, vazio ? "Começar pela etapa 1 →" : "Continuar pela etapa 1 →")),
+    el("p",{class:"dica", id:"avisoCiclo", style:"margin:12px 0 0"},"Se um par for difícil de julgar, talvez uma das partes esteja mal explicada. Volte e reescreva.")));
+  c.appendChild(recolhido("O que é a Análise Morfológica?", "sobreMorfo",
+    faixaAutoria(),
+    el("p",null,"A ", el("strong",null,"Análise Morfológica Geral"), " (em inglês, ", el("em",null,"General Morphological Analysis"), ") ajuda a enxergar todas as formas que um problema ou uma solução pode tomar. A ideia cabe em quatro passos:"),
+    el("ol",null, el("li",null, el("strong",null,"Dividir"), " o assunto em partes."), el("li",null, el("strong",null,"Listar"), " as formas que cada parte pode tomar."), el("li",null, el("strong",null,"Riscar"), " os pares de formas que não podem existir juntos."), el("li",null, el("strong",null,"Ver"), " que combinações sobram e explorar com perguntas do tipo “e se?”.")),
+    desenho(figuraMetodo(), "figMetodo"),
+    el("p",{class:"dica"},"Um quadro pequeno, sobre uma festa. Uma combinação é uma forma de cada parte: aqui, as marcadas com ●. “Na praça” não combina com “de madrugada”, por causa do barulho."),
+    el("p",null,"O truque é conferir ", el("strong",null,"pares"), ", e não combinações. Um par que não pode derruba, de uma vez, todas as combinações que o contêm."),
+    el("h3",null,"As 7 etapas"),
+    el("ol",null, ETAPAS.map(function(et){ return el("li",null, el("strong",null, et.curto + " "), "(" + et.tec + "). “" + et.guia + "”"); })),
+    el("h3",null,"Limites do método"), el("ul",{id:"limites"}, CRITICAS.map(function(t){ return el("li",null,t); })),
+    el("div",{class:"explica"}, el("p",null, el("strong",null,"A ideia central, em uma frase: "), "conheça tudo o que é possível antes de escolher."), el("p",null,"A ferramenta não diz qual combinação é a melhor. Sobrar no quadro só quer dizer que nada a impediu."))));
+  c.appendChild(recolhido("Como usar", "comoUsar",
+    el("ol",null,
+      el("li",null,"As 7 etapas ficam no menu à esquerda e ", el("strong",null,"podem ser abertas a qualquer momento"), ". A bolinha mostra a situação: ", el("strong",null,"cinza"), " = vazio, ", el("strong",null,"amarela"), " = em andamento, ", el("strong",null,"verde"), " = preenchido. É só informação: nada fica bloqueado."),
+      el("li",null,"Para aprender antes, clique em ", el("strong",null,"Carregar exemplo"), " no alto da página: abre um estudo fictício já preenchido (a moradia para estudantes de uma universidade). A ferramenta serve para qualquer assunto."),
+      el("li",null, el("strong",null,"Em grupo: "), "até 6 ou 7 pessoas que conheçam o assunto. Projete a tela, e uma pessoa digita enquanto o grupo conversa."),
+      el("li",null, el("strong",null,"Sozinho: "), "funciona, mas mostre os pares riscados a outra pessoa. É ali que os enganos se escondem."),
+      el("li",null,"Mudar um texto ou a ordem não apaga marcações. Uma forma nova entra com os pares “ainda não conferidos”."),
+      el("li",null,"Em cada etapa, a caixa “O que é esta etapa?” resume a etapa. Abra “Explicação mais detalhada” para saber mais."),
+      el("li",null,"Em cada passo, abra “Como fazer, na prática” para ver uma dica e “Saiba mais” para ver a explicação técnica e o erro mais comum."),
+      el("li",null,"Os termos técnicos aparecem num selo ao lado de cada passo. O significado de todos está no ", el("strong",null,"Glossário"), " (botão “?” no alto)."),
+      el("li",null,"Seu trabalho é guardado sozinho neste navegador. Use ", el("strong",null,"Salvar arquivo"), " para ter uma cópia de segurança ou levar a outro computador."),
+      el("li",null,"Ao final, vá em ", el("strong",null,"Relatório"), " e clique em ", el("strong",null,"Imprimir / Salvar em PDF"), " ou em ", el("strong",null,"Baixar em Word (.docx)"), ".")),
+    el("p",{class:"dica"},"Privacidade: indique participantes e responsáveis sempre por papel (“Pró-reitoria de assuntos estudantis”), nunca pelo nome.")));
+  c.appendChild(recolhido("Qual a diferença para o Guia SCA?", "difSCA",
+    el("p",null,"Os dois listam alternativas, marcam os pares que não combinam e deixam o computador montar o resto. O que muda é o que entra e o que sai."),
+    el("div",{class:"explica"}, el("p",null, el("strong",null,"Em uma frase: "), "a Análise Morfológica pergunta “que formas isto pode ter?”. O SCA pergunta “o que nós decidimos, e quando?”.")),
+    el("div",{class:"tabela-wrap"}, el("table",{id:"tabDif"}, el("thead",null, el("tr",null, ["","Análise Morfológica","SCA (Escolha Estratégica)"].map(function(t){ return el("th",null,t); }))),
+      el("tbody",null, DIF_SCA.map(function(x){ return el("tr",null, el("td",null, el("strong",null,x[0])), el("td",null,x[1]), el("td",null,x[2])); })))),
+    el("h3",null,"Como escolher, em três perguntas"),
+    el("ol",{id:"tresPerguntas"}, el("li",null,"Alguma coluna é algo que o grupo não decide? Se sim, fique com a Análise Morfológica."), el("li",null,"O grupo já sabe quais são as decisões e precisa sair com um compromisso? Se sim, vá para o ", linkSCA("Guia SCA"), "."), el("li",null,"Ainda não se sabe bem o que é possível? Comece aqui e, depois, leve para o SCA as poucas decisões que restarem.")),
+    el("p",null, el("strong",null,"O mesmo assunto nos dois: "), "na moradia para estudantes, a Análise Morfológica mostra que há 363 desenhos possíveis e que, com pressa, só servem a casa alugada e o auxílio em dinheiro. O SCA vem depois: onde alugar, com que contrato, com que dinheiro e o que ainda investigar."),
+    el("p",{class:"dica"},"Esta comparação foi feita para esta suíte, a partir dos textos dos dois métodos.")));
+  c.appendChild(recolhido("Autores e textos originais do método", "cartaoAutores", conteudoAutores()));
+  c.appendChild(recolhido("Glossário", "glossarioInicio",
+    el("dl",{class:"glossario"}, GLOSSARIO.map(function(x){ return [el("dt",null,x[0]), el("dd",null,x[1])]; }))));
+}
+
+/* =====================================================================
+   "O QUE É ESTA ETAPA?" E EXPLICAÇÃO MAIS DETALHADA DE CADA ETAPA
+   ===================================================================== */
+var BREVE = {
+  e1:"Você escreve o que quer conhecer por inteiro e diz o que fica de fora.",
+  e2:"Você divide o assunto em partes: as coisas que podem mudar de um caso para outro.",
+  e3:"Você lista as formas que cada parte pode ter, e o quadro se monta sozinho.",
+  e4:"Você diz que partes têm ligação direta e, nelas, que pares de formas não podem existir juntos.",
+  e5:"Você vê quantas combinações sobraram e clica no quadro para perguntar “e se?”.",
+  e6:"Você escolhe algumas combinações bem diferentes entre si e dá um nome a cada uma.",
+  e7:"Você registra o que o quadro mostrou, o que ainda precisa ser conferido e o próximo passo."
+};
+var DETALHE = {
+  e1:[
+    ["Para que serve", "Combinar, antes de tudo, qual é o assunto e até onde ele vai."],
+    ["Como fazer", "Escreva uma pergunta curta e exata, como Zwicky pede. Depois diga para que serve o resultado e o que não entra."],
+    ["A pergunta é aberta", "Ela pede o conjunto das formas possíveis: “que formas pode ter...?”."],
+    ["Cuidado", "O erro mais comum é perguntar qual é a melhor solução. Isso vem depois. Aqui se quer conhecer o conjunto."]
+  ],
+  e2:[
+    ["Para que serve", "Quebrar um assunto grande em partes que dá para pensar uma a uma."],
+    ["Como fazer", "Pergunte o que pode variar de um caso para outro. Dê a cada parte um nome curto e uma pergunta. Fique entre 3 e 8."],
+    ["Uma parte pode ser algo que ninguém controla", "A renda das famílias ou a lei em vigor também são partes. É isso que permite usar o método para montar cenários."],
+    ["Cuidado", "O erro mais comum é pôr partes demais. Cada parte nova multiplica as combinações, e duas partes que dizem a mesma coisa só dão trabalho."]
+  ],
+  e3:[
+    ["Para que serve", "Montar o quadro com tudo o que é imaginável, antes de julgar."],
+    ["Como fazer", "Em cada parte, escreva de 2 a 7 formas. Comece pelos extremos e preencha o meio. Inclua as estranhas."],
+    ["Cobrir tudo, sem misturar", "Todo caso deve caber em alguma forma, e só em uma. Quando a parte pode não existir, crie a forma “não se aplica”."],
+    ["Cuidado", "O erro mais comum é detalhar mais do que se sabe, com faixas exatas sem ter dados. Outro é apagar cedo a forma que parece absurda."]
+  ],
+  e4:[
+    ["Para que serve", "Tirar do caminho as combinações impossíveis, sem ter de olhar uma por uma."],
+    ["Como fazer", "Primeiro diga que partes têm ligação direta. Depois, em cada bloco, marque X no que não pode e K no que pode com ressalva. O resto pode."],
+    ["A pergunta é só: podem existir juntas?", "Não importa qual causa qual. Ritchey chama esta conferência de “detector de lixo”, porque ela mostra as partes e formas mal explicadas."],
+    ["Cuidado", "O erro mais comum é marcar X porque a combinação é ruim ou cara. X é para o impossível. O que é só indesejado tem lugar próprio, na etapa 5."]
+  ],
+  e5:[
+    ["Para que serve", "Descobrir o que ainda é possível quando algo já está dado."],
+    ["Como fazer", "Clique numa forma para fixá-la e olhe as outras colunas. Fixe outra. Clique numa forma que ficou de fora para saber o motivo. Guarde as perguntas que ensinaram algo."],
+    ["Qualquer parte pode ser o ponto de partida", "Hoje o grupo fixa o prazo e olha o lugar. Amanhã fixa o lugar e olha o prazo. O quadro é o mesmo."],
+    ["Cuidado", "O erro mais comum é tratar o que sobrou como recomendação. Sobrar só quer dizer que nada foi riscado."]
+  ],
+  e6:[
+    ["Para que serve", "Trocar centenas de combinações por poucos tipos, de que dá para conversar."],
+    ["Como fazer", "Guarde de 2 a 8 combinações, pela etapa 5 ou montando aqui. Dê um nome fácil de lembrar e conte a história de cada uma em duas ou três frases."],
+    ["Procure o contraste", "As combinações ensinam mais quando são bem diferentes. Inclua uma que surpreenda."],
+    ["Cuidado", "O erro mais comum é escolher só as que o grupo já tinha em mente antes de começar."]
+  ],
+  e7:[
+    ["Para que serve", "Transformar o quadro em aprendizado e em próximo passo."],
+    ["Como fazer", "Escreva o que surpreendeu, o que se mostrou impossível e o que ficou mais apertado. Veja que X mais pesam e combine quem confere os inseguros."],
+    ["O quadro vale tanto quanto os julgamentos", "Mudar um só X pode trazer de volta dezenas de combinações. Por isso a ferramenta mostra quais pesam mais."],
+    ["Cuidado", "O erro mais comum é apresentar o número de combinações como prova. Ele depende das partes e formas que o grupo escreveu."]
+  ]
+};
+function blocoExplica(id){
+  return el("div",{class:"explica"}, el("p",null, el("strong",null,"O que é esta etapa? "), BREVE[id]),
+    el("details",{class:"saiba explica-mais", id:"mais_" + id}, el("summary",null,"Explicação mais detalhada"),
+      el("div",null, DETALHE[id].map(function(x){ return el("p",null, el("strong",null, x[0] + ": "), x[1]); }))));
+}
+var GLOSSARIO = [
+  ["Análise morfológica geral","Método para montar e examinar todas as combinações possíveis das partes de um problema. Em inglês, general morphological analysis (GMA)."],
+  ["Bloco","A tabela com os pares de formas de duas partes."],
+  ["Campo morfológico","O quadro com uma coluna por parâmetro e os valores embaixo. Zwicky chama de caixa morfológica. Neste guia, “quadro”."],
+  ["Configuração","Uma combinação com um valor de cada parâmetro. Neste guia, “combinação”."],
+  ["Contradição lógica","Par que não pode porque uma ideia nega a outra. Neste guia, “contradição”."],
+  ["Espaço do problema","Todas as combinações do quadro, antes de riscar os pares."],
+  ["Espaço solução","As combinações que sobram, sem nenhum par impossível."],
+  ["Inconsistência empírica","Par que não pode porque, pelo que se sabe hoje, não funciona na prática."],
+  ["K","Marca de Ritchey para o par que é possível, mas não é o ideal ou está no limite. Neste guia, “pode, com ressalva”."],
+  ["Ligação direta","Quando a forma de uma parte limita, sem intermediário, a forma de outra. Só os blocos com ligação direta são conferidos."],
+  ["Modelo de inferência","O quadro usado para perguntas do tipo “e se?”: fixam-se alguns valores e observam-se os outros."],
+  ["Parâmetro","Uma dimensão do problema, algo que pode variar. Neste guia, “parte”."],
+  ["Restrição normativa","Par possível, mas inaceitável por valores ou regras. Neste guia, “o que não queremos”, com um botão para ligar e desligar."],
+  ["Valor","Um dos estados que um parâmetro pode ter. Neste guia, “forma”."],
+  ["Verificação cruzada de consistência","A conferência dos pares de valores. Em inglês, cross-consistency assessment (CCA)."],
+  ["X","Marca do par impossível. Elimina todas as combinações que o contêm."]
+];
+/* ---------- textos dentro dos desenhos ---------- */
+function largura(t){ var s = 0; for (var i = 0; i < t.length; i++) s += /[MWmw@]/.test(t[i]) ? 1.65 : /[A-ZÀ-Ý]/.test(t[i]) ? 1.35 : 1; return s; }
+/* Quebra um texto em linhas de até n letras. Se passar de max linhas, corta com reticências */
+function linhasDe(t, n, max){
+  var r = [], a = "";
+  function cabe(p, m){ var k = p.length; while (k > 1 && largura(p.slice(0, k)) > m) k--; return k; }
+  String(t || "").trim().split(/\s+/).forEach(function(p){
+    while (largura(p) > n){ if (a){ r.push(a); a = ""; } var k = cabe(p, n - 1); r.push(p.slice(0, k) + "-"); p = p.slice(k); }
+    if (!a) a = p; else if (largura(a + " " + p) <= n) a += " " + p; else { r.push(a); a = p; }
+  });
+  if (a) r.push(a);
+  if (r.length > max){ r = r.slice(0, max); r[max - 1] = r[max - 1].slice(0, cabe(r[max - 1], n - 1)).replace(/[\s-]+$/, "") + "…"; }
+  return r;
+}
+function txtSVG(x, y, ls, o){ o = o || {}; var h = o.h || 16; y = y - (ls.length - 1) * h / 2;
+  return ls.map(function(l, i){ return '<text x="' + x + '" y="' + (y + i * h) + '" text-anchor="' + (o.a || "middle") + '" font-size="' + (o.s || 13) + '"' + (o.b ? ' font-weight="bold"' : "") + ' fill="' + (o.c || "#1f2937") + '">' + esc(l) + '</text>'; }).join(""); }
+function abreSVG(W, H, rotulo, cm){ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '"' + (cm ? ' data-altura-cm="' + cm + '"' : "") + ' role="img" aria-label="' + esc(rotulo) + '" font-family="Arial, sans-serif"><rect width="' + W + '" height="' + H + '" fill="#fff"/>'; }
+function desenho(svg, id, classe){ var d = el("div",{class:"mapa " + (classe || ""), id:id || null}); d.innerHTML = svg; return d; }
+
+
+/* =====================================================================
+   DESENHO DO QUADRO (SVG, para o relatório e o Início)
+   op.marca: formas em destaque. op.cont: número em cada forma.
+   ===================================================================== */
+function quadroSVG(partes, op){
+  op = op || {}; var n = partes.length, porL = n > 6 ? Math.ceil(n / 2) : n, W = 740, cw = W / Math.max(porL, 1), larg = Math.min(cw, 220), nl = Math.floor((larg - 18) / 7), y = 6, s = "";
+  W = Math.max(larg * porL, 320);
+  for (var g = 0; g < n; g += porL){
+    var pg = partes.slice(g, g + porL), cab = pg.map(function(p){ return linhasDe(p.rot, nl, 3); }), hc = 12 + 16 * Math.max.apply(null, cab.map(function(l){ return l.length; }));
+    pg.forEach(function(p, i){ s += '<rect x="' + (i * larg + 3) + '" y="' + y + '" width="' + (larg - 6) + '" height="' + hc + '" rx="4" fill="#0b5f7a"/>' + txtSVG(i * larg + larg / 2, y + hc / 2 + 4, cab[i], {b:true, c:"#ffffff"}); });
+    y += hc + 5;
+    var mf = Math.max.apply(null, pg.map(function(p){ return p.formas.length; }));
+    for (var k = 0; k < mf; k++){
+      var ls = pg.map(function(p){ var f = p.formas[k]; if (!f) return null; var m = op.marca && op.marca[f.id]; return linhasDe((m ? "● " : "") + f.rot, nl, 6); }), hl = 12 + 15 * Math.max.apply(null, ls.map(function(l){ return l ? l.length : 0; })) + (op.cont ? 15 : 0);
+      pg.forEach(function(p, i){ var f = p.formas[k]; if (!f) return; var m = op.marca && op.marca[f.id], zero = op.cont && op.cont[f.id] === 0, x = i * larg;
+        s += '<g data-forma="' + esc(f.id) + '"><rect data-caixa="1" x="' + (x + 3) + '" y="' + y + '" width="' + (larg - 6) + '" height="' + hl + '" rx="4" fill="' + (m ? "#bfe3ef" : zero ? "#eceef1" : "#ffffff") + '" stroke="' + (m ? "#0b5f7a" : "#9ca3af") + '" stroke-width="' + (m ? 2.5 : 1) + '"' + (zero ? ' stroke-dasharray="5 4"' : "") + '/>'
+          + txtSVG(x + larg / 2, y + (hl - (op.cont ? 15 : 0)) / 2 + 4, ls[i], {b:m, h:15, s:12.5, c:zero ? "#5b6370" : "#1f2937"}) + (op.cont ? txtSVG(x + larg / 2, y + hl - 6, [zero ? "de fora" : op.cont[f.id] === null ? "-" : fmt(op.cont[f.id])], {s:12, c:zero ? "#5b6370" : "#0b5f7a", b:!zero}) : "") + '</g>'; });
+      y += hl + 5;
+    }
+    y += 8;
+  }
+  return abreSVG(Math.round(W), Math.round(y), op.rotulo || "Quadro morfológico") + s + "</svg>";
+}
+/* Para o papel: se o quadro ficar alto demais para a folha, divide em dois */
+function quadrosSVG(partes, op){
+  var s = quadroSVG(partes, op), m = /viewBox="0 0 (\d+) (\d+)"/.exec(s), h = Math.ceil(partes.length / 2);
+  return +m[2] / +m[1] > 1.3 && partes.length > 2 ? quadrosSVG(partes.slice(0, h), op).concat(quadrosSVG(partes.slice(h), op)) : [s];
+}
+function partesSVG(){ return estado.partes.map(function(p){ return {rot:rotP(p), formas:p.formas.map(function(f){ return {id:f.id, rot:rotF(f.id)}; })}; }); }
+function figuraMetodo(){
+  function q(l, nome, fs){ return {rot:l + ". " + nome, formas:fs.map(function(t, i){ return {id:l + (i + 1), rot:l + (i + 1) + ". " + t}; })}; }
+  return quadroSVG([q("A","Onde",["Na praça","No salão","Na casa de alguém"]), q("B","Quando",["À tarde","À noite","De madrugada"]), q("C","Quem paga",["Cada um leva algo","Entrada paga"])], {marca:{A2:1, B2:1, C1:1}, rotulo:"Quadro pequeno com três partes: onde, quando e quem paga"});
+}
+
+/* =====================================================================
+   PEÇAS DA TELA
+   ===================================================================== */
+function fim(){ alterou(); redesenharMantendo(); }
+/* Redesenha a página sem perder a posição nem o foco do teclado */
+function redesenharMantendo(){
+  var y = window.pageYOffset, a = document.activeElement, s = "", ab = {};
+  if (a && a !== document.body && $("conteudo").contains(a)){ if (a.id) s = "#" + a.id; else ["data-op","data-forma","data-liga"].some(function(k){ if (a.getAttribute(k)){ s = "[" + k + '="' + a.getAttribute(k) + '"]'; return true; } return false; }); }
+  var q = document.querySelector(".quadro"), xq = q ? q.scrollLeft : 0;
+  Array.prototype.forEach.call(document.querySelectorAll("#conteudo details[id]"), function(d){ ab[d.id] = d.open; });
+  desenharPagina();
+  Object.keys(ab).forEach(function(k){ if ($(k)) $(k).open = ab[k]; });
+  q = document.querySelector(".quadro"); if (q) q.scrollLeft = xq;
+  if (s){ var e = document.querySelector("#conteudo " + s); if (e && !e.disabled) e.focus(); }
+  window.scrollTo(0, y);
+}
+function rotulo(para, t, dica){ return el("label",{class:"rotulo", for:para}, t, dica ? el("span",{class:"pergunta"}, dica) : null); }
+function erro(t){ return el("p",null, el("strong",null,"Erro comum: "), t); }
+function par(t){ return el("p",null,t); }
+function por(cart, bs){ bs.forEach(function(b){ if (b) cart.appendChild(b); }); }
+function escolhas(pre, atual, ops, aoMudar){
+  return el("div",{class:"acoes"}, ops.map(function(x){ var on = atual === x[0];
+    return el("button",{class:"escolha " + (x[2] || "bneu"), "data-op":pre + "-" + x[0], "aria-pressed":on ? "true" : "false", onclick:function(){ aoMudar(on ? "" : x[0]); fim(); }}, x[1]); }));
+}
+function lista(id, atual, ops, aoMudar, rot){
+  function op(o){ return el("option",{value:o[0], selected:o[0] === atual}, o[1]); }
+  var s = el("select",{id:id, "aria-label":rot || null}, ops.map(function(o){ return o.grupo ? el("optgroup",{label:o.grupo}, o.itens.map(op)) : op(o); }));
+  s.addEventListener("change", function(){ aoMudar(s.value); }); return s;
+}
+function listaFormas(id, atual, vazioTxt, aoMudar, rot, so){
+  return lista(id, atual, [["", vazioTxt]].concat((so || estado.partes).filter(function(p){ return p.formas.length; }).map(function(p){ return {grupo:rotP(p), itens:p.formas.map(function(f){ return [f.id, curto(rotF(f.id), 70)]; })}; })), aoMudar, rot);
+}
+function addLinhas(id, dica, rot, idBotao, aoAdd){       // aceita várias linhas coladas
+  var t = el("textarea",{id:id, rows:1, class:"curta", placeholder:dica, "aria-label":rot});
+  function add(){ var l = t.value.split(/\n+/).map(function(x){ return x.replace(/^\s*(?:[-*•]|\d+[.)])\s+/, "").trim(); }).filter(preenchido); if (!l.length){ t.focus(); return; } var ok = l.every(aoAdd); fim(); if (ok) focar(id); }
+  t.addEventListener("keydown", function(ev){ if (ev.key === "Enter" && !ev.shiftKey){ ev.preventDefault(); add(); } });
+  t.addEventListener("input", function(){ t.style.height = "auto"; t.style.height = (t.scrollHeight + 2) + "px"; });
+  return el("div",{class:"linha-add"}, t, el("button",{class:"primario", id:idBotao, onclick:add}, rot));
+}
+function listaPapeis(){
+  var v = {}, l = [];
+  function mais(t){ t = String(t || "").trim(); if (t && !v[sem(t)]){ v[sem(t)] = true; l.push(t); } }
+  estado.participantes.forEach(function(x){ mais(x.nome); }); Object.keys(estado.conferir).forEach(function(k){ mais(estado.conferir[k].quem); });
+  return el("datalist",{id:"papeis"}, l.map(function(t){ return el("option",{value:t}); }));
+}
+function mk(m){ return el("span",{class:"mk m-" + m}, SINAL[m]); }
+function setas(cod, i, n, aoMudar){ return [el("button",{"data-op":"sobe-" + cod, "aria-label":"Mudar " + cod + " para antes", title:"Mudar para antes", disabled:i === 0, onclick:function(){ aoMudar(-1); fim(); }},"↑"), el("button",{"data-op":"desce-" + cod, "aria-label":"Mudar " + cod + " para depois", title:"Mudar para depois", disabled:i === n - 1, onclick:function(){ aoMudar(1); fim(); }},"↓")]; }
+function semQuadro(cart){
+  var c = conta();
+  if (c.grande){ semDados(cart, "O quadro tem " + comb(c.total) + ", e o limite é de " + fmt(MAX_TOTAL) + ". Junte formas parecidas, tire uma parte que mude pouco ou divida o estudo em dois.", "e3", "Ir para a etapa 3"); return true; }
+  if (!c.pronta){ semDados(cart, estado.partes.length < 2 ? "Esta etapa usa o quadro, que precisa de pelo menos 2 partes com formas." : "Há parte sem nenhuma forma: " + juntar(estado.partes.filter(function(p){ return !p.formas.length; }).map(rotP)) + ". Escreva as formas dela para o quadro funcionar.", estado.partes.length < 2 ? "e2" : "e3", estado.partes.length < 2 ? "Ir para a etapa 2" : "Ir para a etapa 3"); return true; }
+  return false;
+}
+function placarTotal(){ var ps = estado.partes, t = totalComb(); return ps.length && t ? ps.map(function(p){ return p.formas.length; }).join(" x ") + " = " + comb(t) : ""; }
+
+/* =====================================================================
+   ETAPA 1: Qual é a pergunta?
+   ===================================================================== */
+function pedeMelhor(t){ return /\b(melhor|melhores|pior|ideal|devemos|deveriamos|vale a pena)\b/.test(sem(t)); }
+PAGINAS.e1 = function(c){
+  var cart = cartaoEtapa("e1"); c.appendChild(cart);
+  var b1 = bloco(1, "O que queremos conhecer por inteiro?", "Uma pergunta aberta, curta e exata.", "formulação do problema");
+  var av = el("div"); function avisa(){ av.innerHTML = ""; if (pedeMelhor(estado.pergunta)) av.appendChild(el("div",{class:"avisos", id:"avisoMelhor"},"A pergunta já pede uma escolha. Aqui se quer conhecer o conjunto. Tente “Que formas pode ter...?”. A escolha vem depois, com o quadro pronto.")); }
+  var ta = caixaTexto("c_pergunta", estado.pergunta, "Ex.: Que formas pode ter a biblioteca do bairro?", function(v){ estado.pergunta = v; avisa(); }); avisa();
+  por(b1, [el("div",{class:"chips"}, ["Que formas pode ter ", "Que futuros são possíveis para ", "Que tipos existem de "].map(function(t){ return el("button",{class:"chip", "data-comeco":t.trim(), onclick:function(){ if (preenchido(estado.pergunta)){ ta.focus(); return; } ta.value = t; estado.pergunta = t; alterou(); ta.focus(); }}, t + "...?"); })), ta, av,
+    pratica(par("Leia a pergunta em voz alta. Se a resposta couber numa só frase, ela ainda está pedindo uma solução. Se pedir uma lista de possibilidades, está boa.")), saiba(null, par("Zwicky pede que o problema seja escrito de forma curta e exata antes de qualquer outra coisa. A pergunta pode mudar mais tarde: ao montar as partes, é comum perceber que o assunto era outro."), erro("perguntar “qual é a melhor...?”."))]);
+  var b2 = bloco(2, "Para que vai servir o resultado?", "Só ajusta os exemplos da tela.", "uso do modelo");
+  por(b2, [escolhas("uso", estado.uso, USOS, function(v){ estado.uso = v; }), saiba(null, par("O mesmo método serve para criar um serviço, montar cenários de futuro ou organizar tipos de um fenômeno numa pesquisa. O que muda é o que entra nas partes."))]);
+  var b3 = bloco(3, "O que fica de fora?", "Os limites do estudo.", "delimitação");
+  por(b3, [caixaTexto("c_fora", estado.fora, "Ex.: O acervo e a contratação de funcionários.", function(v){ estado.fora = v; }), pratica(par("Escreva o que alguém poderia esperar encontrar no quadro e não vai encontrar.")), saiba(null, par("Dizer o que não entra evita que as partes cresçam sem parar na etapa 2."), erro("deixar em branco e discutir o limite no meio da conferência dos pares."))]);
+  var b4 = bloco(4, "Quem participa?", "Por papel, e não pelo nome.", "grupo de trabalho");
+  estado.participantes.forEach(function(x, i){ b4.appendChild(el("div",{class:"linha-add"}, campo("part_" + (i + 1), x.nome, "Papel", function(v){ x.nome = v; }, {"aria-label":"Participante " + (i + 1)}), campo("sabe_" + (i + 1), x.sabe, "O que conhece do assunto", function(v){ x.sabe = v; }, {"aria-label":"O que o participante " + (i + 1) + " conhece"}), el("button",{class:"perigo", "data-tira-part":i + 1, onclick:function(){ estado.participantes.splice(i, 1); fim(); }},"Apagar"))); });
+  if (estado.participantes.length < MAX_PART) b4.appendChild(campoAdd("part_novo", "Ex.: Bibliotecária", "+ Acrescentar", {id:"btnAdd_part"}, function(t){ estado.participantes.push({id:novoId("w"), nome:t, sabe:""}); fim(); focar("part_novo"); })); else b4.appendChild(el("p",{class:"dica"},"Limite de " + MAX_PART + "."));
+  por(b4, [pratica(par("Junte gente que conhece lados diferentes do assunto. É a mistura que faz a conferência dos pares valer.")), saiba(null, par("Ritchey recomenda grupos de até 6 ou 7 pessoas que conheçam o assunto, com alguém de fora para conduzir."), erro("chamar só quem já concorda."))]);
+  por(cart, [b1, b2, b3, b4]);
+};
+
+/* =====================================================================
+   ETAPA 2: De que partes isto é feito?
+   ===================================================================== */
+function criarParte(t){
+  if (estado.partes.length >= MAX_PARTES){ avisar("O limite é de " + MAX_PARTES + " partes. Junte duas que andam sempre juntas ou deixe uma de fora."); return false; }
+  estado.partes.push(novaParte(t)); return true;
+}
+function apagarParte(p){
+  var us = resumoUsos(p.formas), l = (p.formas.length ? [plural(p.formas.length, "forma", "formas")] : []).concat(us);
+  if (!l.length){ tirarParte(p); fim(); return; }
+  perguntar("Apagar a parte " + rotP(p) + "?\n\nIsto também sai:\n• " + l.join(";\n• ") + ".", {ok:"Apagar", perigo:true}).then(function(ok){ if (ok){ tirarParte(p); fim(); } });
+}
+PAGINAS.e2 = function(c){
+  var cart = cartaoEtapa("e2"), ps = estado.partes; c.appendChild(cart);
+  var b1 = bloco(1, "Liste as partes", "De " + MIN_PARTES + " a " + MAX_PARTES + ". Um nome curto para cada uma.", "parâmetros");
+  if (ps.length < MAX_PARTES) b1.appendChild(addLinhas("parte_nova", "Ex.: " + (EX_USO[estado.uso] || EX_USO.criar).split(", ")[0], "Acrescentar", "btnAdd_parte", criarParte)); else b1.appendChild(el("p",{class:"dica"},"Limite de " + MAX_PARTES + " partes."));
+  por(b1, [el("p",{class:"dica"},"Ideias para este uso: " + (EX_USO[estado.uso] || EX_USO.criar) + ". Dá para colar várias linhas de uma vez."),
+    pratica(par("Pense em dois casos bem diferentes do seu assunto. Tudo o que muda de um para o outro é candidato a parte.")), saiba(null, par("Teste da troca: se mudar esta parte não muda o assunto, ela pode sair. Se duas partes mudam sempre juntas, talvez sejam uma só."), par("Ritchey costuma trabalhar com 6 a 10 partes. Aqui o limite é " + MAX_PARTES + ", para o quadro caber na tela e na folha."), erro("escrever uma forma no lugar da parte. “Prédio no centro” é uma forma. A parte é “lugar”."))]);
+  var b2 = bloco(2, "Explique cada parte", "Quem não estava na conversa precisa entender.", "definição dos parâmetros");
+  if (!ps.length) b2.appendChild(el("p",{class:"dica"},"Aparece depois que você listar a primeira parte."));
+  ps.forEach(function(p, i){ var L = letra(p);
+    b2.appendChild(el("div",{class:"item-card", id:"parte_" + L}, el("div",{class:"item-linha"}, el("span",{class:"rot"}, L), campo("nome_" + L, p.nome, "Nome da parte", function(v){ p.nome = v; }, {"aria-label":"Nome da parte " + L}), setas(L, i, ps.length, function(d){ troca(ps, i, d); }), el("button",{class:"perigo", "data-apagar":L, onclick:function(){ apagarParte(p); }},"Apagar")),
+      rotulo("perg_" + L, "Que pergunta esta parte responde?"), campo("perg_" + L, p.perg, "Ex.: Onde fica?", function(v){ p.perg = v; }),
+      rotulo("expl_" + L, "Explicação", "Opcional. O que entra e o que não entra nela."), campo("expl_" + L, p.expl, "", function(v){ p.expl = v; }),
+      el("div",{class:"q", style:"margin-top:8px"}, el("strong",null,"O grupo controla esta parte?"), escolhas("controle_" + L, p.controle, CONTROLE, function(v){ p.controle = v; })))); });
+  por(b2, [pratica(par("Se o grupo discutir muito o que a parte quer dizer, ótimo. Escreva o combinado na explicação.")), saiba(null, par("Dizer se o grupo controla a parte ajuda a separar o que se escolhe do que só se acompanha. Se todas forem controladas e já for hora de decidir, o "), el("p",null, linkSCA("Guia SCA"), " pode ajudar mais."), erro("deixar duas partes que respondem à mesma pergunta."))]);
+  por(cart, [b1, b2]);
+};
+
+/* =====================================================================
+   ETAPA 3: Que formas cada parte pode ter?
+   ===================================================================== */
+function criarForma(p, t){
+  if (p.formas.length >= MAX_FORMAS){ avisar("O limite é de " + MAX_FORMAS + " formas por parte. Junte as parecidas."); return false; }
+  p.formas.push({id:novoId("f"), nome:t}); return true;
+}
+function apagarForma(p, f){
+  var us = resumoUsos([f]); if (!us.length){ tirarForma(f.id); fim(); return; }
+  perguntar("Apagar a forma " + rotF(f.id) + "?\n\nIsto também sai:\n• " + us.join(";\n• ") + ".", {ok:"Apagar", perigo:true}).then(function(ok){ if (ok){ tirarForma(f.id); fim(); } });
+}
+var RE_NA = /^(nao se aplica|nenhum[a]? d[ao]s anteriores)/;
+function quadroSimples(id){ return el("div",{class:"quadro", id:id}, estado.partes.map(function(p){ return el("div",null, el("div",{class:"cab"}, rotP(p), p.controle ? el("small",null,CONTROLE_CAB[p.controle]) : null), p.formas.map(function(f){ return el("div",{class:"fm"}, el("b",null,codF(f.id)), nomeF(f.id)); })); })); }
+PAGINAS.e3 = function(c){
+  var cart = cartaoEtapa("e3"), ps = estado.partes, t = totalComb(); c.appendChild(cart);
+  if (!ps.length){ semDados(cart, "As formas dependem das partes, e ainda não há nenhuma.", "e2", "Ir para a etapa 2"); return; }
+  var b1 = bloco(1, "Escreva as formas de cada parte", "De 2 a " + MAX_FORMAS + " em cada uma. Inclua as estranhas.", "valores");
+  ps.forEach(function(p){ var L = letra(p);
+    b1.appendChild(el("div",{class:"item-card", id:"formas_" + L}, el("strong",null, rotP(p)), preenchido(p.perg) ? el("span",{class:"pergunta"}, p.perg) : null,
+      p.formas.map(function(f, i){ var q = codF(f.id); return el("div",{class:"item-linha"}, el("span",{class:"rot"}, q), campo("forma_" + q, f.nome, "", function(v){ f.nome = v; }, {"aria-label":"Texto da forma " + q}), setas(q, i, p.formas.length, function(d){ troca(p.formas, i, d); }), el("button",{class:"perigo", "data-apagar":q, onclick:function(){ apagarForma(p, f); }},"Apagar")); }),
+      p.formas.length < MAX_FORMAS ? addLinhas("nova_" + L, "Uma forma por linha", "Acrescentar", "btnAdd_" + L, function(x){ return criarForma(p, x); }) : el("p",{class:"dica"},"Limite de " + MAX_FORMAS + " formas."),
+      p.formas.length < MAX_FORMAS && !p.formas.some(function(f){ return RE_NA.test(sem(f.nome)); }) ? el("div",{class:"acoes miudas"}, el("button",{"data-na":L, onclick:function(){ if (criarForma(p, "Não se aplica")) fim(); }},"+ Não se aplica")) : null,
+      el("div",{class:"q"}, el("strong",null,"Todo caso cabe em alguma destas formas?"), escolhas("cobre_" + L, p.cobre, SNN, function(v){ p.cobre = v; })), p.cobre === "nao" ? el("div",{class:"avisos"},"Acrescente a forma que falta. Se for raro demais para detalhar, use “Outra” ou “Não se aplica”.") : null,
+      el("div",{class:"q"}, el("strong",null,"Um caso pode estar em duas ao mesmo tempo?"), escolhas("exclui_" + L, p.exclui, [["nao","Não","bsim"],["sim","Sim","bnao"],["ns","Não sei","bneu"]], function(v){ p.exclui = v; })), p.exclui === "sim" ? el("div",{class:"avisos"},"Se as duas podem valer juntas, crie uma forma “as duas” ou separe em duas partes. Cada combinação leva só uma forma de cada parte.") : null)); });
+  por(b1, [pratica(par("Escreva primeiro os dois extremos e depois o que há entre eles. Se alguém disser “isso é impossível”, anote mesmo assim: quem diz se é impossível é a etapa 4.")), saiba(null, par("Juntas, as formas devem cobrir todos os casos. Separadas, não devem se misturar. Johansen (2018) lembra que não há uma receita pronta para isso: é julgamento do grupo."), par("“Não se aplica” serve para quando a parte pode não existir. Sem ela, uma parte inteira pode ficar sem nenhum par possível."), erro("usar mais precisão do que o grupo tem, como preços exatos sem pesquisa."))]);
+  var b2 = bloco(2, "O quadro", "Uma coluna por parte. Uma combinação é uma forma de cada coluna.", "campo morfológico");
+  por(b2, [quadroSimples("quadro3"), el("p",{class:"placar", id:"contaTotal"}, t ? placarTotal() : "A conta aparece quando todas as partes tiverem formas."),
+    t > MAX_TOTAL ? el("div",{class:"avisos", id:"avisoGrande"},"Passou do limite de " + fmt(MAX_TOTAL) + " combinações. O quadro continua editável, mas a etapa 5 espera a redução. Junte formas parecidas, tire uma parte ou divida o estudo em dois.") : t > MAX_TOTAL / 2 ? el("div",{class:"avisos", id:"avisoPerto"},"O quadro está perto do limite de " + fmt(MAX_TOTAL) + " combinações. Antes de crescer, veja se há formas para juntar.") : null,
+    saiba(null, par("Cada parte nova multiplica o número de combinações, mas só soma alguns pares para conferir. É isso que torna o método possível."))]);
+  por(cart, [b1, b2]);
+};
+
+/* =====================================================================
+   ETAPA 4: O que não pode andar junto?
+   ===================================================================== */
+function marcar(k, m){
+  if (!m){ delete estado.pares[k]; return; }
+  var x = estado.pares[k] || {m:"", tipo:"", motivo:""}; x.m = m; estado.pares[k] = x;
+}
+function rotBloco(b){ return letra(b.p) + letra(b.q) + ". " + nomeP(b.p) + " x " + nomeP(b.q); }
+function tabelaBloco(b){
+  return el("div",{class:"tabela-wrap"}, el("table",{class:"tab-pares", id:"tabBloco"}, el("thead",null, el("tr",null, el("th",null,""), b.q.formas.map(function(g){ return el("th",{scope:"col"}, rotF(g.id)); }))),
+    el("tbody",null, b.p.formas.map(function(f){ return el("tr",null, el("th",{scope:"row"}, rotF(f.id)), b.q.formas.map(function(g){
+      var k = chave(f.id, g.id), m = marcaK(k), s = lista("par_" + codF(f.id) + "_" + codF(g.id), m, MARCAS, function(v){ marcar(k, v); fim(); }, rotF(f.id) + " com " + rotF(g.id));
+      s.addEventListener("keydown", function(ev){ var v = {"-":"P", "k":"K", "x":"X", "?":"D"}[ev.key.toLowerCase()]; if (v && !ev.ctrlKey && !ev.metaKey && !ev.altKey){ ev.preventDefault(); marcar(k, v); fim(); } });
+      return el("td",{class:m ? "m-" + m : null}, s); })); }))));
+}
+function matrizInteira(){
+  var ps = estado.partes, cols = ps.slice(1), lin = ps.slice(0, -1);
+  return el("div",{class:"tabela-wrap"}, el("table",{id:"matriz"}, el("thead",null, el("tr",null, el("th",null,""), cols.map(function(q){ return q.formas.map(function(g){ return el("th",{title:nomeF(g.id)}, codF(g.id)); }); }))),
+    el("tbody",null, lin.map(function(p, i){ return p.formas.map(function(f){ return el("tr",null, el("th",null, curto(rotF(f.id), 40)), cols.map(function(q, j){ return q.formas.map(function(g){ if (j < i) return el("td",{style:"background:#e5e7eb"}, ""); var lg = liga(p, q) === "sim", m = lg ? marca(f.id, g.id) : ""; return el("td",{class:m ? "m-" + m : null, title:codF(f.id) + " com " + codF(g.id)}, lg ? (m ? SINAL[m] : "...") : ""); }); })); }); }))));
+}
+PAGINAS.e4 = function(c){
+  var cart = cartaoEtapa("e4"), pp = paresDePartes(), bl = blocosLigados().filter(function(b){ return b.p.formas.length && b.q.formas.length; }); c.appendChild(cart);
+  if (estado.partes.length < 2 || !estado.partes.some(function(p){ return p.formas.length; })){ semDados(cart, "Para conferir pares, é preciso ter pelo menos 2 partes com formas.", estado.partes.length < 2 ? "e2" : "e3", estado.partes.length < 2 ? "Ir para a etapa 2" : "Ir para a etapa 3"); return; }
+  var b1 = bloco(1, "Que partes têm ligação direta?", "Escolher uma forma aqui limita as formas possíveis ali?", "blocos de parâmetros"), falta = pp.filter(function(b){ return !estado.ligas[b.k]; });
+  pp.forEach(function(b){ var v = estado.ligas[b.k] || "", cb = letra(b.p) + letra(b.q);
+    b1.appendChild(el("div",{class:"par-linha"}, el("span",null, el("strong",null, cb + ". "), nomeP(b.p) + " e " + nomeP(b.q)), escolhas("liga_" + cb, v, [["sim","Sim","bsim"],["nao","Não","bneu"]], function(n){
+      if (n) estado.ligas[b.k] = n; else delete estado.ligas[b.k]; var ms = paresDoBloco(b).filter(marcaK).length;
+      if (ms) notificar(n === "sim" ? "As marcações do bloco " + cb + " voltaram a valer." : "O bloco " + cb + " deixou de valer. As " + ms + " marcações dele ficam guardadas e voltam se você disser “Sim”."); }))); });
+  por(b1, [falta.length ? el("div",{class:"acoes"}, el("button",{id:"btnRestoNao", onclick:function(){ falta.forEach(function(b){ estado.ligas[b.k] = "nao"; }); fim(); }}, "As outras " + falta.length + " não têm ligação direta")) : null,
+    pratica(par("Pergunte só pela ligação direta. Se o lugar limita o prazo, e o prazo limita o preço, marque lugar com prazo e prazo com preço. Não marque lugar com preço por causa disso.")), saiba(null, par("Só os blocos com “Sim” são conferidos. Os outros ficam livres: qualquer forma de uma combina com qualquer forma da outra."), par("Ritchey insiste na palavra “diretamente”. Uma ligação que passa por uma terceira parte já é tratada nos outros blocos, e marcá-la de novo riscaria duas vezes a mesma coisa."), erro("marcar “Sim” em tudo. O quadro fica apertado demais, e o trabalho cresce."))]);
+  var b2 = bloco(2, "Confira os pares, um bloco por vez", "Estas duas formas podem existir ao mesmo tempo?", "verificação cruzada de consistência");
+  if (!bl.length) b2.appendChild(el("p",{class:"dica", id:"semBloco"},"Aparece quando houver pelo menos uma ligação direta entre partes com formas."));
+  else {
+    var b = bl.filter(function(x){ return x.k === ui.bloco; })[0] || bl[0], i = bl.indexOf(b), ks = paresDoBloco(b), br = ks.filter(function(k){ return !marcaK(k); }), vai = function(k){ ui.bloco = k; redesenharMantendo(); };
+    por(b2, [el("div",{class:"linha-add"}, el("button",{id:"bl_ant", disabled:i <= 0, "aria-label":"Bloco anterior", onclick:function(){ vai(bl[i - 1].k); }},"←"),
+      lista("bl_qual", b.k, bl.map(function(x){ var n = paresDoBloco(x).filter(function(k){ return !marcaK(k); }).length; return [x.k, rotBloco(x) + (n ? " (faltam " + n + ")" : " ✔")]; }), vai, "Escolher o bloco"), el("button",{id:"bl_prox", disabled:i >= bl.length - 1, "aria-label":"Próximo bloco", onclick:function(){ vai(bl[i + 1].k); }},"→")),
+      el("p",{class:"dica"}, "- pode. K pode, com ressalva. X não pode. ? em discussão. Com o par selecionado, dá para digitar o sinal."),
+      tabelaBloco(b),
+      br.length ? el("div",{class:"acoes"}, el("button",{class:"primario", id:"btnResto", onclick:function(){ perguntar("Marcar com “pode” os " + br.length + " pares em branco do bloco " + rotBloco(b) + "?\n\nConfirme só se o grupo já leu o bloco inteiro e marcou os X e os K.", {ok:"Já lemos, o resto pode"}).then(function(ok){ if (!ok) return; br.forEach(function(k){ marcar(k, "P"); }); fim(); }); }}, "O resto pode (" + br.length + ")")) : el("p",{class:"dica"},"✔ Bloco conferido.")]);
+    if (blocosComMuitoX().indexOf(b) >= 0 || blocosComMuitoX().some(function(x){ return x.k === b.k; })) b2.appendChild(el("div",{class:"avisos", id:"avisoMuitoX"},"Mais da metade dos pares deste bloco não pode. Confira se a ligação é mesmo direta e se algum X não é só “ruim” ou “caro”."));
+    var cm = ks.filter(function(k){ return ["X","K","D"].indexOf(marcaK(k)) >= 0; });
+    if (cm.length) b2.appendChild(el("h4",null,"Por quê?"));
+    cm.forEach(function(k, j){ var x = estado.pares[k], de = j ? estado.pares[cm[j - 1]] : null, cp = codPar(k).replace(" com ", "_");
+      b2.appendChild(el("div",{class:"item-card", "data-motivo":cp}, el("div",null, mk(x.m), rotPar(k)), x.m === "X" ? escolhas("tipo_" + cp, x.tipo, TIPOS_X, function(v){ x.tipo = v; }) : null,
+        campo("mot_" + cp, x.motivo, x.m === "D" ? "O que falta saber para decidir?" : x.m === "K" ? "Qual é a ressalva?" : "Por que não podem existir juntas?", function(v){ x.motivo = v; }, {"aria-label":"Motivo de " + codPar(k)}),
+        de && de.m === x.m && preenchido(de.motivo) && !preenchido(x.motivo) ? el("div",{class:"acoes miudas"}, el("button",{"data-repete":cp, onclick:function(){ x.motivo = de.motivo; if (!x.tipo) x.tipo = de.tipo; fim(); }},"Repetir o motivo de cima")) : null)); });
+  }
+  por(b2, [pratica(par("Marque só os X e os K. Depois clique em “O resto pode”. Se o grupo travar num par, marque “?” e siga: ele não elimina nada e vai para a lista do que conferir.")), saiba(null, par("Um X pode ser uma contradição (uma ideia nega a outra) ou algo que não funciona na prática (pelo que se sabe hoje, não há como). Os sinais -, K e X são os de Ritchey."), par("O “?” é da ferramenta. K, “?” e par em branco não eliminam combinações."), erro("marcar X no que é só ruim ou caro. Isso vai para “o que não queremos”, na etapa 5."))]);
+  var b3 = bloco(3, "Veja se está tudo certo", "Avisos e a tabela inteira.", "matriz de consistência"), av = [], n = porConferir();
+  if (n) av.push("Faltam conferir " + plural(n, "par", "pares") + " nos blocos ligados. Enquanto isso, eles contam como possíveis."); if (semMotivo().length) av.push("Pares que não podem sem tipo ou motivo: " + semMotivo().map(codPar).join("; ") + ".");
+  formasSemPar().forEach(function(x){ av.push("A forma " + rotF(x.f) + " não combina com nenhuma de " + aspas(nomeP(x.q)) + ". Reveja os X dela ou crie a forma “não se aplica” em " + aspas(nomeP(x.q)) + "."); });
+  por(b3, [av.length ? el("div",{class:"avisos", id:"avisos4"}, el("ul",null, av.map(function(t){ return el("li",null,t); }))) : el("div",{class:"avisos ok", id:"avisos4"}, blocosLigados().length ? "Todos os pares dos blocos ligados foram conferidos, e cada X tem motivo." : "Nenhum bloco ligado até agora."),
+    el("details",{class:"saiba", id:"verMatriz"}, el("summary",null,"Ver a tabela inteira"), el("div",null, el("p",null,"Só para leitura. Os espaços em branco são blocos sem ligação direta, e “...” é par ainda não conferido."), matrizInteira()))]);
+  por(cart, [b1, b2, b3]);
+};
+
+/* =====================================================================
+   ETAPA 5: O que sobra, e se...?
+   ===================================================================== */
+function mudarNaoquer(){
+  var a = ui.na, b = ui.nb, m = $("nq_motivo").value.trim(); if (!a || !b){ avisar("Escolha as duas formas do par."); return; }
+  if (parteDe(a) === parteDe(b)){ avisar("As duas formas são da mesma parte, e uma combinação nunca leva as duas. Escolha formas de partes diferentes."); return; }
+  var k = chave(a, b); if (ativo(k) && marcaK(k) === "X"){ avisar("Este par já está marcado como X na etapa 4: não pode. Aqui entram só os pares possíveis, mas que o grupo não aceita."); return; }
+  if (Object.keys(estado.naoquer).length >= MAX_NQ && !estado.naoquer.hasOwnProperty(k)){ avisar("O limite é de " + MAX_NQ + " pares."); return; }
+  estado.naoquer[k] = m; ui.na = ui.nb = ""; fim();
+}
+function guardarES(){
+  var fs = Object.keys(ui.fixas); if (!fs.length){ avisar("Fixe pelo menos uma forma no quadro antes de guardar a pergunta."); return; }
+  if (estado.es.length >= MAX_ES){ avisar("O limite é de " + MAX_ES + " perguntas guardadas. Apague uma antes."); return; }
+  var sig = fs.slice().sort().join() + estado.filtros.querer + estado.filtros.ressalva;
+  if (estado.es.some(function(q){ return q.fixas.slice().sort().join() + q.querer + q.ressalva === sig; })){ avisar("Esta pergunta já está guardada, logo abaixo."); return; }
+  estado.es.push({id:novoId("q"), fixas:fs, querer:estado.filtros.querer, ressalva:estado.filtros.ressalva, coment:""}); fim(); notificar("Pergunta guardada. Escreva embaixo o que ela mostrou.");
+}
+function guardarCombo(formas){
+  if (estado.combos.length >= MAX_COMBOS){ avisar("O limite é de " + MAX_COMBOS + " combinações com nome. Apague uma na etapa 6 antes."); return false; }
+  var novo = {id:novoId("c"), nome:"", historia:"", formas:formas || {}};
+  if (formas && estado.combos.some(function(o){ return completa(o) && !difere(o, novo); })){ avisar("Esta combinação já está na etapa 6."); return false; }
+  estado.combos.push(novo); return true;
+}
+function painelPorque(){
+  var id = ui.porque; if (!id || !forma(id)) return null;
+  var ms = motivosFora(id, ui.fixas, estado.filtros);
+  return el("div",{class:"foco", id:"porque", "aria-live":"polite"}, el("strong",null,"Por que " + rotF(id) + " ficou de fora?"),
+    ms.length ? ms.map(function(m){ return el("div",null, el("p",{style:"margin:6px 0 2px"}, m.fixa ? "Por causa do que está fixo em " + aspas(nomeP(m.q)) + ":" : "Porque nenhuma forma de " + aspas(nomeP(m.q)) + " serve:"), el("ul",{style:"margin:2px 0"}, m.itens.map(function(x){ return el("li",null, el("strong",null, codPar(x.k) + ". "), motivoPar(x.k, x.b)); }))); })
+      : el("p",{id:"porqueConjunto", style:"margin:6px 0"},"Nenhum par sozinho explica. É o conjunto que impede: cada forma que restaria nas outras partes esbarra em mais de um limite ao mesmo tempo. Solte uma das formas fixas para ver qual pesa."),
+    el("div",{class:"acoes"}, el("button",{id:"btnSoEsta", onclick:function(){ ui.fixas = {}; ui.fixas[id] = true; ui.porque = ""; ui.pag = 0; redesenharMantendo(); }},"Fixar esta e soltar as outras"), el("button",{id:"btnFechaPorque", onclick:function(){ ui.porque = ""; redesenharMantendo(); }},"Fechar")));
+}
+function quadroVivo(r){
+  return el("div",{class:"quadro", id:"quadro5"}, estado.partes.map(function(p){ var tem = p.formas.some(function(f){ return ui.fixas[f.id]; });
+    return el("div",null, el("div",{class:"cab"}, rotP(p), p.controle ? el("small",null,CONTROLE_CAB[p.controle]) : null), p.formas.map(function(f){
+      var n = r.cont[f.id], fx = !!ui.fixas[f.id], fora = !n && !fx;
+      return el("button",{class:"fm" + (fx ? " fixa" : fora ? " fora" : ""), "data-forma":codF(f.id), "aria-pressed":fx ? "true" : "false", onclick:function(){
+        ui.pag = 0; if (fx){ delete ui.fixas[f.id]; ui.porque = ""; } else if (fora) ui.porque = f.id; else { ui.fixas[f.id] = true; ui.porque = ""; } redesenharMantendo(); }},
+        el("b",null, codF(f.id) + ". " + nomeF(f.id)), el("small",null, fx ? "● fixa: " + fmt(n) : fora ? "✕ ficou de fora" : tem ? "+ incluir: " + fmt(n) : "ainda possível: " + fmt(n))); })); }));
+}
+var TXT_SINAL = {
+  nada:function(){ return el("div",{class:"avisos", "data-sinal":"nada"}, el("strong",null,"Nenhuma combinação sobrou. "), "Reveja primeiro os X. " + (maisPesam().length ? "Os que mais pesam: " + maisPesam().map(function(x){ return codPar(x.k); }).join("; ") + ". " : "Nenhum X, tirado sozinho, resolve: há mais de um impedimento em cada combinação. ") + (formasSemPar().length ? "Formas sem par possível: " + formasSemPar().map(function(x){ return codF(x.f); }).join(", ") + "." : ""), el("div",{class:"acoes"}, el("button",{class:"primario", onclick:function(){ irPara("e4"); }},"Ir para a etapa 4"))); },
+  muitas:function(){ return el("div",{class:"avisos", "data-sinal":"muitas"}, el("strong",null,"Sobrou mais de 10%. "), "Ritchey costuma ver entre 1% e 10%. Não é um erro: pode faltar conferir pares, ou o assunto é aberto mesmo. Explore por partes, com as perguntas “e se?”."); },
+  nunca:function(){ return el("div",{class:"avisos", "data-sinal":"nunca"}, el("strong",null,"Formas que nunca aparecem: "), nuncaAparecem().map(rotF).join("; ") + ". Reveja os X delas, ou registre na etapa 7 que são impossíveis."); }
+};
+PAGINAS.e5 = function(c){
+  var cart = cartaoEtapa("e5"); c.appendChild(cart); if (semQuadro(cart)) return;
+  var k = conta(), f = estado.filtros, r = explorar(ui.fixas, f, true), nq = Object.keys(estado.naoquer), fx = Object.keys(ui.fixas), falta = porConferir();
+  var b1 = bloco(1, "Quantas combinações sobraram?", "", "espaço solução");
+  por(b1, [el("p",{class:"placar", id:"placar"}, "De " + comb(k.total) + ", sobraram " + fmt(k.sobra) + " (" + pct(k.sobra, k.total) + ")."), el("p",{id:"placar2"}, "Sem nenhuma ressalva: " + fmt(k.limpas) + "." + (nq.length ? " Tirando o que não queremos: " + fmt(k.queridas) + "." : "")),
+    falta ? el("div",{class:"avisos", id:"faltaPares"}, "Faltam conferir " + plural(falta, "par", "pares") + " na etapa 4. Por enquanto, contam como possíveis.") : null, !blocosLigados().length ? el("div",{class:"avisos", id:"semLigas"}, "Nenhuma ligação direta foi marcada na etapa 4. Por isso, tudo ainda parece possível.") : null].concat(sinaisEspaco().map(function(s){ return TXT_SINAL[s](); })));
+  b1.appendChild(saiba(null, par("O número depende das partes e formas que o grupo escreveu. Serve para orientar a conversa, e não como prova."), erro("achar que as que sobraram são recomendadas.")));
+  var b2 = bloco(2, "E se...?", "Clique numa forma para fixá-la e veja o que ainda é possível nas outras colunas.", "modelo de inferência");
+  por(b2, [el("p",{class:"contagem", id:"resta", "aria-live":"polite"}, (fx.length ? "Com o que está fixo, restam " + comb(r.resta) : "Nada fixo: " + comb(r.resta)) + (filtroTxt(f) ? ", " + filtroTxt(f) : "") + "."), quadroVivo(r), painelPorque(),
+    el("div",{class:"acoes"}, el("button",{id:"btnSoltar", disabled:!fx.length, onclick:function(){ ui.fixas = {}; ui.porque = ""; ui.pag = 0; redesenharMantendo(); }},"Soltar tudo"), el("button",{class:"primario", id:"btnGuardarES", disabled:!fx.length, onclick:guardarES},"Guardar esta pergunta")),
+    pratica(par("Comece pelo que já está dado: o prazo, o dinheiro, a lei. Depois troque o ponto de partida. Clique numa forma riscada para ver o motivo.")), saiba(null, par("O número em cada forma diz quantas combinações restam com ela. Numa coluna que já tem uma forma fixa, “+ incluir” mostra quantas a outra forma acrescentaria: duas fixas na mesma coluna valem como “uma ou outra”."), erro("fixar de uma vez a combinação preferida e não olhar o resto."))]);
+  var b3 = bloco(3, "O que não queremos?", "Pares possíveis, mas que o grupo não aceita.", "restrição normativa");
+  nq.forEach(function(q){ var cp = codPar(q).replace(" com ", "_"); b3.appendChild(el("div",{class:"item-card"}, rotPar(q), el("div",{class:"linha-add"}, campo("nqm_" + cp, estado.naoquer[q], "Por que o grupo não aceita?", function(v){ estado.naoquer[q] = v; }, {"aria-label":"Motivo de não querer " + codPar(q)}), el("button",{class:"perigo", "data-tira-nq":cp, onclick:function(){ delete estado.naoquer[q]; fim(); }},"Apagar")))); });
+  por(b3, [el("div",{class:"grade2 iguais"}, el("div",null, listaFormas("nq_a", ui.na, "Escolha uma forma", function(v){ ui.na = v; }, "Primeira forma do par")), el("div",null, listaFormas("nq_b", ui.nb, "e outra, de outra parte", function(v){ ui.nb = v; }, "Segunda forma do par"))), el("div",{class:"linha-add"}, el("input",{type:"text", id:"nq_motivo", placeholder:"Por que o grupo não aceita?", "aria-label":"Motivo"}), el("button",{class:"primario", id:"btnAdd_nq", onclick:mudarNaoquer},"Acrescentar")),
+    el("div",{class:"acoes"}, el("button",{class:"escolha bneu", "data-op":"filtro-querer", "aria-pressed":f.querer ? "true" : "false", onclick:function(){ f.querer = !f.querer; ui.porque = ""; ui.pag = 0; fim(); }}, (f.querer ? "✔ " : "") + "Esconder o que não queremos"), el("button",{class:"escolha bneu", "data-op":"filtro-ressalva", "aria-pressed":f.ressalva ? "true" : "false", onclick:function(){ f.ressalva = !f.ressalva; ui.porque = ""; ui.pag = 0; fim(); }}, (f.ressalva ? "✔ " : "") + "Esconder as que têm ressalva")),
+    pratica(par("Ligue e desligue o botão e compare os números. A diferença mostra quanto custa cada valor que o grupo defende.")), saiba(null, par("Ritchey avisa que o julgamento de valor não deve entrar na primeira conferência: antes é preciso saber o que é possível, para depois julgar o que é desejável. Por isso ele fica aqui, e não na etapa 4."), erro("esconder o indesejado sem escrever o motivo."))]);
+  var b4 = bloco(4, "Perguntas guardadas", "O que cada “e se?” mostrou.", "uso do modelo");
+  if (!estado.es.length) b4.appendChild(el("p",{class:"dica"},"Nenhuma ainda. Fixe uma forma no quadro e clique em “Guardar esta pergunta”."));
+  estado.es.forEach(function(q, i){ var x = explorar(fixasDe(q), q); b4.appendChild(el("div",{class:"item-card", id:"es_" + (i + 1)}, el("strong",null, nomeES(q)), el("p",{style:"margin:2px 0"}, resumoES(q, x)), caixaTexto("esc_" + (i + 1), q.coment, "O que isto ensinou?", function(v){ q.coment = v; }, 1),
+    el("div",{class:"acoes miudas"}, el("button",{"data-ver-es":i + 1, onclick:function(){ ui.fixas = fixasDe(q); f.querer = q.querer; f.ressalva = q.ressalva; ui.porque = ""; ui.pag = 0; fim(); $("quadro5").scrollIntoView(); }},"Ver no quadro"), el("button",{class:"perigo", "data-tira-es":i + 1, onclick:function(){ estado.es.splice(i, 1); fim(); }},"Apagar")))); });
+  var b5 = bloco(5, "Lista das combinações", "As que restam com o que está fixo e com os filtros ligados.", "configurações"), np = Math.max(1, Math.ceil(r.lista.length / POR_PAGINA)); ui.pag = Math.min(ui.pag, np - 1);
+  if (!r.lista.length) b5.appendChild(el("p",{class:"dica"},"Nenhuma combinação para listar."));
+  else por(b5, [el("div",{class:"tabela-wrap"}, el("table",{id:"tabComb"}, el("thead",null, el("tr",null, el("th",null,"Combinação"), el("th",null,"Ressalvas"), el("th",null,""))), el("tbody",null, r.lista.slice(ui.pag * POR_PAGINA, (ui.pag + 1) * POR_PAGINA).map(function(s){ var o = {formas:combDaLista(s)}, cd = codC(o); return el("tr",null, el("td",{class:"combo-txt"}, el("strong",null, cd), el("br"), estado.partes.map(function(p){ return nomeF(o.formas[p.id]); }).join("; ")), el("td",null, String(k.k[s] || "-")), el("td",null, el("button",{"data-guardar":cd.replace(/ /g, ""), onclick:function(){ if (guardarCombo(o.formas)){ fim(); notificar("Combinação guardada. Dê um nome a ela na etapa 6."); } }},"Guardar"))); })))),
+    np > 1 ? el("div",{class:"acoes"}, el("button",{id:"pag_ant", disabled:ui.pag <= 0, onclick:function(){ ui.pag--; redesenharMantendo(); }},"← Anteriores"), el("span",{style:"padding:6px"}, "Página " + (ui.pag + 1) + " de " + fmt(np)), el("button",{id:"pag_prox", disabled:ui.pag >= np - 1, onclick:function(){ ui.pag++; redesenharMantendo(); }},"Próximas →")) : null]);
+  b5.appendChild(saiba(null, par("Não leia a lista toda. Fixe formas no quadro até restarem poucas e guarde as que chamarem a atenção. A ordem é a do quadro, e não de preferência.")));
+  por(cart, [b1, b2, b3, b4, b5]);
+};
+function resumoES(q, x){
+  var t = "Restam " + comb(x.resta) + (filtroTxt(q) ? ", " + filtroTxt(q) : "") + ". ", fora = [];
+  if (!x.resta) return t; var fx = fixasDe(q);
+  estado.partes.forEach(function(p){ if (p.formas.some(function(f){ return fx[f.id]; })) return; p.formas.forEach(function(f){ if (!x.cont[f.id]) fora.push(f.id); }); });
+  return t + (fora.length ? "Ficam de fora: " + fora.map(function(id){ return codF(id) + " (" + nomeF(id) + ")"; }).join("; ") + "." : "Nenhuma forma das outras partes fica de fora.");
+}
+
+/* =====================================================================
+   ETAPA 6: Que combinações merecem um nome?
+   ===================================================================== */
+function ressalvasDe(o){
+  return kDaComb(o).map(function(k){ return "K " + codPar(k) + ". " + motivoPar(k, "K"); }).concat(nDaComb(o).map(function(k){ return "Não queremos " + codPar(k) + ". " + motivoPar(k, "N"); }));
+}
+PAGINAS.e6 = function(c){
+  var cart = cartaoEtapa("e6"), cs = estado.combos; c.appendChild(cart); if (semQuadro(cart)) return;
+  var b1 = bloco(1, "As combinações escolhidas", "De 2 a " + MAX_COMBOS + ", bem diferentes entre si.", "configurações");
+  if (!cs.length) b1.appendChild(el("p",{class:"dica"},"Nenhuma ainda. Guarde uma pela lista da etapa 5 ou monte aqui, forma por forma."));
+  cs.forEach(function(o, i){ var x = xDaComb(o), rs = ressalvasDe(o), n = i + 1;
+    b1.appendChild(el("div",{class:"item-card" + (x.length ? " impossivel" : ""), id:"combo_" + n}, el("div",{class:"item-linha"}, el("span",{class:"rot"}, String(n)), campo("cb_nome_" + n, o.nome, "Um nome fácil de lembrar", function(v){ o.nome = v; }, {"aria-label":"Nome da combinação " + n}), el("button",{class:"perigo", "data-tira-combo":n, onclick:function(){ perguntar("Apagar " + aspas(nomeC(o)) + " da lista? A combinação continua no quadro.", {ok:"Apagar", perigo:true}).then(function(ok){ if (ok){ cs.splice(i, 1); fim(); } }); }},"Apagar")),
+      el("div",{class:"grade2 iguais"}, estado.partes.map(function(p){ return el("div",null, rotulo("cb_" + n + "_" + letra(p), rotP(p)), listaFormas("cb_" + n + "_" + letra(p), o.formas[p.id] || "", "Escolha", function(v){ if (v) o.formas[p.id] = v; else delete o.formas[p.id]; fim(); }, null, [p])); })),
+      x.length ? el("div",{class:"avisos", "data-impossivel":n}, el("strong",null,"Esta combinação não é possível. "), "Ela fica guardada, mas não conta como possível:", el("ul",null, x.map(function(k){ return el("li",null, codPar(k) + ". " + motivoPar(k, "X")); }))) : !completa(o) ? el("p",{class:"dica"},"Falta escolher uma forma em: " + juntar(estado.partes.filter(function(p){ return !o.formas[p.id]; }).map(nomeP)) + ".") : rs.length ? el("div",{class:"ja-sabe"}, "Ressalvas que ela traz:", el("ul",null, rs.map(function(t){ return el("li",null,t); }))) : el("p",{class:"dica"},"Possível, sem ressalvas."),
+      rotulo("cb_hist_" + n, "A história dela", "Como seria, na vida real? Duas ou três frases."), caixaTexto("cb_hist_" + n, o.historia, "", function(v){ o.historia = v; }))); });
+  por(b1, [cs.length < MAX_COMBOS ? el("div",{class:"acoes"}, el("button",{class:"primario", id:"btnNovoCombo", onclick:function(){ if (guardarCombo(null)) fim(); }},"+ Montar uma combinação"), el("button",{onclick:function(){ irPara("e5"); }},"Escolher na lista da etapa 5")) : el("p",{class:"dica"},"Limite de " + MAX_COMBOS + "."),
+    pratica(par("Dê nomes que contem a ideia, como “Socorro rápido” ou “Vida no centro”. Nome bom é o que o grupo começa a usar sem perceber.")), saiba(null, par("Johansen (2018) partiu de 768 combinações, ficou com 12 e as juntou em 6 tipos. O papel desta etapa é o mesmo: reduzir a poucos tipos que dá para comparar."), erro("escolher variações da mesma ideia."))]);
+  var b2 = bloco(2, "O que as separa?", "As escolhidas lado a lado.", "comparação"), cc = cs.filter(completa);
+  if (cc.length < 2) b2.appendChild(el("p",{class:"dica"},"Aparece com pelo menos 2 combinações completas."));
+  else {
+    b2.appendChild(el("div",{class:"tabela-wrap"}, el("table",{id:"tabLado"}, el("thead",null, el("tr",null, el("th",null,"Parte"), cc.map(function(o){ return el("th",null, nomeC(o)); }))), el("tbody",null, estado.partes.map(function(p){ return el("tr",null, el("td",null, el("strong",null, rotP(p))), cc.map(function(o){ return el("td",null, rotF(o.formas[p.id])); })); })))));
+    b2.appendChild(el("h4",null,"Em quantas partes cada duas diferem")); b2.appendChild(el("ul",{id:"diferencas"}, duplas(cc).map(function(d){ return el("li",null, nomeC(d[0]) + " e " + nomeC(d[1]) + ": " + d[2] + " de " + estado.partes.length); })));
+    var pert = duplas(cc).filter(function(d){ return d[2] <= 1; }); if (pert.length) b2.appendChild(el("div",{class:"avisos", id:"avisoIguais"}, pert.map(function(d){ return nomeC(d[0]) + " e " + nomeC(d[1]); }).join("; ") + (pert.length === 1 ? " diferem" : ": cada dupla difere") + " em no máximo uma parte. São mesmo tipos diferentes?"));
+  }
+  b2.appendChild(saiba(null, par("O número só ajuda a ver se há contraste. Não é nota, e não diz qual é a melhor.")));
+  var b3 = bloco(3, "O que ficou sem representante?", "Formas possíveis que não estão em nenhuma das escolhidas.", "cobertura"), sr = semRepresentante();
+  por(b3, [!cs.some(possivel) ? el("p",{class:"dica"},"Aparece quando houver uma combinação possível e completa.") : sr.length ? el("ul",{id:"semRep"}, sr.map(function(id){ return el("li",null, rotF(id) + " (" + nomeP(parteDe(id)) + ")"); })) : el("div",{class:"avisos ok", id:"semRep"},"Toda forma possível aparece em pelo menos uma das escolhidas."), pratica(par("Olhe a lista e pergunte: alguma destas merece uma combinação só para ela? Não é preciso cobrir todas."))]);
+  por(cart, [b1, b2, b3]);
+};
+function duplas(l){ var r = []; l.forEach(function(a, i){ l.slice(i + 1).forEach(function(b){ r.push([a, b, difere(a, b)]); }); }); return r; }
+
+/* =====================================================================
+   ETAPA 7: O que aprendemos?
+   ===================================================================== */
+PAGINAS.e7 = function(c){
+  var cart = cartaoEtapa("e7"); c.appendChild(cart);
+  var b1 = bloco(1, "O que o quadro mostrou?", "Com as palavras do grupo.", "interpretação");
+  if (estado.es.length && conta().pronta) b1.appendChild(el("div",{class:"ja-sabe"}, "Perguntas que o grupo guardou:", el("ul",null, estado.es.map(function(q){ return el("li",null, nomeES(q) + " Restam " + fmt(explorar(fixasDe(q), q).resta) + "."); }))));
+  por(b1, [rotulo("c_surpresa", "O que surpreendeu?"), caixaTexto("c_surpresa", estado.surpresa, "", function(v){ estado.surpresa = v; }), rotulo("c_impossivel", "O que se mostrou impossível?"), caixaTexto("c_impossivel", estado.impossivel, "", function(v){ estado.impossivel = v; }), rotulo("c_apertado", "O que é mais apertado do que parecia?"), caixaTexto("c_apertado", estado.apertado, "", function(v){ estado.apertado = v; }),
+    pratica(par("Pergunte: o que alguém do grupo pensava antes e não pensa mais?")), saiba(null, erro("citar o número de combinações como prova. Ele depende do que o grupo escreveu."))]);
+  var b2 = bloco(2, "Que julgamentos pesam mais?", "Os X que, sozinhos, seguram mais combinações.", "sensibilidade"), mp = conta().pronta ? maisPesam() : [];
+  paraConferir().forEach(function(k){ if (marcaK(k) === "X" && !mp.some(function(x){ return x.k === k; })) mp.push({k:k, volta:conta().volta[k] || 0}); });   // um X inseguro continua à vista, mesmo que outros pesem mais
+  if (!mp.length) b2.appendChild(el("p",{class:"dica"},"Aparece quando houver pares que não podem na etapa 4."));
+  mp.forEach(function(x){ var cp = codPar(x.k).replace(" com ", "_"); b2.appendChild(el("div",{class:"item-card", "data-pesa":cp}, mk("X"), rotPar(x.k), el("p",{style:"margin:2px 0"}, motivoPar(x.k, "X") + " Sem este X, " + (x.volta === 1 ? "voltaria 1 combinação." : "voltariam " + fmt(x.volta) + " combinações.")), el("strong",null,"O grupo está seguro disto?"), escolhas("seguro_" + cp, estado.seguro[x.k] || "", SNN, function(v){ if (v) estado.seguro[x.k] = v; else delete estado.seguro[x.k]; }))); });
+  b2.appendChild(saiba(null, par("Johansen (2018) recomenda testar o que muda quando um julgamento muda. A ferramenta faz a conta para cada X, um de cada vez.")));
+  var b3 = bloco(3, "O que conferir antes de seguir?", "Pares em discussão e julgamentos sem segurança.", "verificação"), pc = paraConferir();
+  if (!pc.length) b3.appendChild(el("p",{class:"dica"},"Nada na lista. Entram aqui os pares marcados com “?” na etapa 4 e os X de que o grupo não está seguro."));
+  pc.forEach(function(k){ var x = estado.conferir[k] || {quem:"", quando:""}, cp = codPar(k).replace(" com ", "_"); b3.appendChild(el("div",{class:"item-card", "data-conferir":cp}, mk(marcaK(k)), rotPar(k), el("div",{class:"grade2 iguais"}, el("div",null, rotulo("cf_quem_" + cp, "Quem confere, por papel"), campo("cf_quem_" + cp, x.quem, "", function(v){ x.quem = v; estado.conferir[k] = x; }, {list:"papeis"})), el("div",null, rotulo("cf_quando_" + cp, "Até quando"), campo("cf_quando_" + cp, x.quando, "", function(v){ x.quando = v; estado.conferir[k] = x; }))))); });
+  var b4 = bloco(4, "Para onde vai agora?", "O próximo passo do estudo.", "continuação");
+  por(b4, [escolhas("destino", estado.destino, DESTINOS, function(v){ estado.destino = v; }), estado.destino === "sca" ? el("p",{class:"dica"}, "Leve só as poucas decisões que restaram. Os dados não passam sozinhos: copie do relatório. ", linkSCA("Abrir o Guia SCA")) : estado.destino === "vft" ? el("p",{class:"dica"}, "Lá o grupo diz o que valoriza e compara as combinações com nome. ", el("a",{href:"../04-guia-vft/index.html", onclick:guardarLocal},"Abrir o Guia VFT")) : null,
+    rotulo("c_passo", "O primeiro passo, em uma frase", "Opcional."), campo("c_passo", estado.passo, "", function(v){ estado.passo = v; })]);
+  por(cart, [listaPapeis(), b1, b2, b3, b4]);
+};
+function cartaoGlossario(){
+  return el("section",{class:"cartao", id:"glossario"}, el("h2",null,"Glossário"),
+    el("p",{class:"dica"},"O significado dos termos técnicos usados neste guia."),
+    el("dl",{class:"glossario"}, GLOSSARIO.map(function(x){ return [el("dt",null,x[0]), el("dd",null,x[1])]; })));
+}
+
+/* =====================================================================
+   PÁGINA: RELATÓRIO
+   ===================================================================== */
+function nomeArquivo(){
+  var nome = (estado.estudo.titulo || "estudo-morfologico").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-zA-Z0-9]+/g,"-").replace(/^-|-$/g,"").toLowerCase().slice(0,50) || "estudo-morfologico";
+  return nome.replace(/-+$/, "");
+}
+function baixarWord(botao, rel){
+  var nome = nomeArquivo();
+  var textoBotao = botao.textContent;
+  botao.disabled = true; botao.textContent = "Gerando o arquivo do Word...";
+  GeradorWord.baixar(rel, nome + "-relatorio", estado.estudo.titulo.trim() || "Relatório").then(function(){
+    notificar("Arquivo “" + nome + "-relatorio.docx” baixado. Ele abre no Word, no LibreOffice e no Google Docs.");
+  }, function(e){
+    avisar("Não foi possível gerar o arquivo do Word neste navegador. O relatório em PDF continua disponível. Detalhe: " + (e && e.message ? e.message : e));
+  }).then(function(){ botao.disabled = false; botao.textContent = textoBotao; });
+}
+function paginaRelatorio(c){
+  var inAutor = el("input",{type:"text", id:"f_autor", placeholder:"Opcional"}); inAutor.value = autor;
+  inAutor.addEventListener("input", function(){ autor = inAutor.value; montar(); });   // não chama alterou(): não vai para a guarda automática
+  var inInst = el("input",{type:"text", id:"f_inst", placeholder:"Opcional"}); inInst.value = estado.estudo.instituicao;
+  inInst.addEventListener("input", function(){ estado.estudo.instituicao = inInst.value; alterou(); montar(); });
+  var inVer = el("input",{type:"text", id:"f_versao"}); inVer.value = estado.estudo.versaoRelatorio;
+  inVer.addEventListener("input", function(){ estado.estudo.versaoRelatorio = inVer.value; alterou(); montar(); });
+  var rel = el("div",{id:"relatorio"});
+  function montar(){ trocarFilhos(rel, montarRelatorio()); }
+  c.appendChild(el("section",{class:"cartao nao-imprimir"},
+    el("h2",null,"Relatório do estudo"),
+    el("p",{class:"dica"},"Confira os dados da capa e revise a prévia abaixo. Depois escolha: “Imprimir / Salvar em PDF” (na janela de impressão, escolha “Salvar como PDF”) ou “Baixar em Word (.docx)”, um arquivo editável, com títulos, tabelas e figuras prontos para copiar para o seu artigo, dissertação ou tese. O relatório sai mesmo com o estudo incompleto: o que faltar aparece como pendência."),
+    el("label",{class:"rotulo", for:"f_autor"},"Autor(es)", el("span",{class:"pergunta"},"Opcional. Por privacidade, o nome não é guardado automaticamente: só vai para o relatório e para o arquivo que você salvar.")), inAutor,
+    el("label",{class:"rotulo", for:"f_inst"},"Instituição", el("span",{class:"pergunta"},"Opcional.")), inInst,
+    el("label",{class:"rotulo", for:"f_versao"},"Versão do relatório", el("span",{class:"pergunta"},"Ex.: 1.0, 1.1. Ajuda a controlar revisões.")), inVer,
+    el("div",{class:"acoes", style:"margin-top:12px"}, el("button",{class:"primario", id:"btnImprimir", onclick:function(){ window.print(); }},"Imprimir / Salvar em PDF"),
+      el("button",{class:"primario", id:"btnWord", onclick:function(ev){ baixarWord(ev.currentTarget, rel); }},"Baixar em Word (.docx)"))));
+  c.appendChild(rel);
+  montar();
+}
+/* =====================================================================
+   MONTAGEM DO RELATÓRIO
+   ===================================================================== */
+function montarRelatorio(){
+  var r = el("div"), hoje = new Date().toLocaleDateString("pt-BR",{day:"2-digit",month:"long",year:"numeric"}), nTab = 0, nFig = 0;
+  function p(t){ return el("p",null,t); }
+  function tituloTab(t){ return el("p",{class:"titulo-tab"}, "Tabela " + (++nTab) + ": " + t); }
+  function vazioP(t){ return el("p",{style:"color:#777;font-style:italic"}, t); }
+  function texto(t, v){ return preenchido(t) ? el("p",{class:"pre"}, String(t).trim()) : vazioP(v || "Não preenchido."); }
+  function cel(t){ return el("td",{class:"pre"}, preenchido(t) ? String(t).trim() : "-"); }
+  function tr(l){ return el("tr",null, l.map(cel)); }
+  function tabela(cabs, linhas, larguras){
+    return el("div",{class:"tab-rel"}, el("table",null, el("thead",null, el("tr",null, cabs.map(function(t, i){ return el("th", larguras && larguras[i] ? {style:"width:" + larguras[i]} : null, t); }))), el("tbody",null, linhas))); }
+  function figura(l, leg){ return el("div",null, l.map(function(svg, i){ return el("div",{class:"bloco-fig"}, desenho(svg), el("p",{class:"legenda-fig", style:"font-size:10pt;text-align:center;margin:4px 0 12px"}, "Figura " + (++nFig) + ": " + (l.length > 1 ? "(parte " + (i + 1) + " de " + l.length + ") " : "") + leg)); })); }
+  var ZR = "Fritz Zwicky (1969) e Tom Ritchey (2002, 2006, 2011)";
+  var PROPOSTO = {geral:ZR + ".", e1:"Fritz Zwicky (1969), primeiro passo do método, conforme Ritchey.", e2:ZR + ".", e3:ZR + ". Zwicky chama o quadro de caixa morfológica.", e4:"Tom Ritchey (2002, 2015).", e5:"Tom Ritchey (2002, 2006). A separação das restrições normativas segue Ritchey (2002).", e6:"Tom Ritchey (2006) e Iver Johansen (2018), sobre reduzir o espaço solução a poucos tipos.", e7:"Iver Johansen (2018), sobre a sensibilidade aos julgamentos. A forma de mostrar é da ferramenta."};
+  function proposto(id){ return el("p",{class:"proposto"}, el("strong",null,"Proposto por: "), PROPOSTO[id]); }
+  var caps = ["Introdução", "Formulação do problema", "Parâmetros", "Valores e campo morfológico", "Verificação cruzada de consistência", "Espaço solução", "Configurações escolhidas", "Uso dos resultados", "Quadro de pendências", "Limites do método", "Glossário", "Referências"];
+  function h2(i){ return el("h2",{class: i >= 1 && i <= 7 ? "novo-cap" : null}, (i + 1) + ". " + caps[i]); }
+  function add(){ Array.prototype.forEach.call(arguments, function(x){ if (x) r.appendChild(x); }); }
+  function listaP(l){ return el("ul",null, l.map(function(t){ return el("li",null,t); })); }
+  function h3(t){ return el("h3",null,t); }
+  /* numa coluna com valor fixo, os outros valores não recebem número */
+  function contFig(q, x){ var o = {}, fx = fixasDe(q); estado.partes.forEach(function(y){ var tem = y.formas.some(function(f){ return fx[f.id]; }); y.formas.forEach(function(f){ o[f.id] = tem && !fx[f.id] ? null : x.cont[f.id]; }); }); return o; }
+  function marcaDe(ids){ var o = {}; ids.forEach(function(i){ o[i] = true; }); return o; }
+  var ps = estado.partes, tituloE = estado.estudo.titulo.trim() || "estudo sem título", k = conta(), total = totalComb(), comForma = ps.filter(function(x){ return x.formas.length; }).length > 0;
+
+  add(el("div",{class:"capa quebra"}, el("h1",null, estado.estudo.titulo.trim() || "Estudo sem título"), el("div",{class:"sub"},"Relatório de Análise Morfológica Geral"),
+    el("div",{class:"meta"}, preenchido(autor) ? el("div",null, el("strong",null,"Autor(es): "), autor.trim()) : null, preenchido(estado.estudo.instituicao) ? el("div",null, el("strong",null,"Instituição: "), estado.estudo.instituicao.trim()) : null,
+      el("div",null, el("strong",null,"Data: "), hoje), el("div",null, el("strong",null,"Versão do relatório: "), estado.estudo.versaoRelatorio.trim() || "1.0"))));
+  add(el("div",{class:"sumario quebra"}, el("h2",null,"Sumário"), el("ol",null, caps.map(function(t){ return el("li",null,t); }))));
+  // 1
+  add(h2(0), proposto("geral"), p("Este relatório registra o estudo “" + tituloE + "”, feito com a Análise Morfológica Geral (General Morphological Analysis). O método divide o problema em parâmetros, lista os valores que cada um pode ter e monta o campo morfológico com todas as configurações possíveis. Em seguida, confere os valores dois a dois e elimina as configurações que contêm algum par impossível. O que sobra é o espaço solução, usado para responder a perguntas do tipo “e se?”."),
+    p("O método não aponta a melhor configuração nem explica causas: indica apenas se os valores podem coexistir. Não há nota, peso nem ordem de preferência neste relatório."),
+    h3("O que é próprio da ferramenta"), p("Alguns recursos foram criados para a ferramenta e não fazem parte do método original: a divisão em 7 etapas (Zwicky descreve cinco passos), os limites de " + MIN_PARTES + " a " + MAX_PARTES + " parâmetros, " + MAX_FORMAS + " valores por parâmetro e " + fmt(MAX_TOTAL) + " configurações, a situação “em discussão”, que não elimina nada, o filtro reversível das restrições normativas, a lista dos julgamentos que mais pesam e a contagem de parâmetros em que duas configurações diferem."),
+    p(BASE_LIDA.replace("Este guia foi escrito", "A ferramenta foi escrita")));
+  // 2
+  add(h2(1), proposto("e1"), h3("Pergunta do estudo"), texto(estado.pergunta), h3("Finalidade"), estado.uso ? p(nomeDe(USOS, estado.uso) + ".") : vazioP("Não registrada."), h3("O que fica de fora"), texto(estado.fora), h3("Participantes, por papel"));
+  var pt = validos(estado.participantes); if (pt.length) add(tituloTab("Participantes do estudo"), tabela(["Papel","O que conhece do assunto"], pt.map(function(x){ return tr([x.nome, x.sabe]); }), ["40%"])); else add(vazioP("Nenhum registrado."));
+  // 3
+  add(h2(2), proposto("e2"), el("p",{class:"explicacao"},"Os parâmetros são as dimensões do problema, isto é, o que pode variar de um caso para outro. Podem incluir fatores que o grupo não controla."));
+  if (ps.length) add(tituloTab("Parâmetros do estudo"), tabela(["Código","Parâmetro","Pergunta que responde","Explicação","O grupo controla?"], ps.map(function(x){ return tr([letra(x), nomeP(x), x.perg, x.expl, nomeDe(CONTROLE, x.controle).toLowerCase()]); }), ["10%", "20%", null, "26%", "14%"])); else add(vazioP("Nenhum parâmetro registrado."));
+  // 4
+  add(h2(3), proposto("e3"), el("p",{class:"explicacao"},"Os valores são os estados que cada parâmetro pode ter. Uma configuração reúne um valor de cada parâmetro."));
+  if (comForma){
+    add(figura(quadrosSVG(partesSVG().filter(function(x){ return x.formas.length; })), "Campo morfológico do estudo, com um parâmetro por coluna."));
+    if (total) add(p("Tamanho do espaço do problema: " + placarTotal() + "."));
+    add(tituloTab("Valores de cada parâmetro"), tabela(["Parâmetro","Valores","Cobre todos os casos?","Um caso pode ter dois?"], ps.map(function(x){ return tr([rotP(x), x.formas.map(function(f){ return rotF(f.id); }).join("\n"), SNN_NOME[x.cobre], SNN_NOME[x.exclui]]); }), ["24%", null, "15%", "15%"]));
+  } else add(vazioP("Nenhum valor registrado."));
+  // 5
+  add(h2(4), proposto("e4"), el("p",{class:"explicacao"},"Para cada par de valores, pergunta-se apenas se os dois podem coexistir, sem tratar de causa. Só são conferidos os pares de parâmetros com ligação direta."));
+  add(tituloTab("Marcas usadas"), tabela(["Marca","Significado","Efeito"], [tr(["-", "Os dois valores podem coexistir", "Não elimina"]), tr(["K", "É possível, mas não é o ideal ou está no limite", "Não elimina, e fica anotado"]), tr(["X", "É impossível: contradição lógica ou inviável na prática", "Elimina toda configuração que contém o par"]), tr(["?", "Em discussão no grupo", "Não elimina, e vai para a lista de pendências"])], ["12%", null, "36%"]));
+  var bl = blocosLigados().filter(function(b){ return b.p.formas.length && b.q.formas.length; }), pp = paresDePartes();
+  if (pp.length) add(p("Blocos com ligação direta: " + (bl.length ? bl.map(function(b){ return letra(b.p) + letra(b.q); }).join(", ") : "nenhum") + ". São " + bl.length + " de " + pp.length + ", com " + plural(bl.reduce(function(s, b){ return s + paresDoBloco(b).length; }, 0), "par de valores", "pares de valores") + " para conferir."));
+  if (bl.length) add(h3("Blocos conferidos"));
+  bl.forEach(function(b){ add(tituloTab("Bloco " + letra(b.p) + letra(b.q) + ", " + nomeP(b.p) + " e " + nomeP(b.q)), tabela([""].concat(b.q.formas.map(function(g){ return rotF(g.id); })), b.p.formas.map(function(f){ return tr([rotF(f.id)].concat(b.q.formas.map(function(g){ var m = marca(f.id, g.id); return m === "P" ? "-" : m ? SINAL[m] : "..."; }))); }), ["30%"])); });
+  if (porConferir()) add(p("“...” indica par ainda não conferido, que conta como possível."));
+  var xs = paresAtivos("X"), kr = paresAtivos("K"), ds = paresAtivos("D");
+  add(h3("Pares impossíveis")); if (xs.length) add(tituloTab("Pares que não podem coexistir"), tabela(["Par","Tipo","Motivo"], xs.map(function(x){ var o = estado.pares[x]; return tr([rotPar(x), TIPO_TEC[o.tipo], o.motivo]); }), ["40%", "20%"])); else add(vazioP("Nenhum."));
+  if (kr.length) add(h3("Pares com ressalva"), tituloTab("Pares possíveis, com ressalva"), tabela(["Par","Ressalva"], kr.map(function(x){ return tr([rotPar(x), estado.pares[x].motivo]); }), ["48%"]));
+  if (ds.length) add(h3("Pares em discussão"), tituloTab("Pares em discussão no grupo"), tabela(["Par","O que falta saber"], ds.map(function(x){ return tr([rotPar(x), estado.pares[x].motivo]); }), ["48%"]));
+  // 6
+  var nq = Object.keys(estado.naoquer);
+  add(h2(5), proposto("e5"), el("p",{class:"explicacao"},"O espaço solução reúne as configurações sem nenhum par impossível. Estar nele não significa ser recomendado."));
+  if (k.pronta){
+    var li = [tr(["Espaço do problema (todas as configurações)", fmt(k.total), "100%"]), tr(["Espaço solução (sem par impossível)", fmt(k.sobra), pct(k.sobra, k.total)]), tr(["Espaço solução sem nenhuma ressalva", fmt(k.limpas), pct(k.limpas, k.total)])]; if (nq.length) li.push(tr(["Espaço solução sem as restrições normativas", fmt(k.queridas), pct(k.queridas, k.total)]));
+    add(tituloTab("Quantas configurações sobraram"), tabela(["Conjunto","Configurações","Parte do total"], li, [null, "20%", "20%"]));
+    var sn = sinaisEspaco(); if (sn.indexOf("nada") >= 0) add(p("Nenhuma configuração sobrou. Os pares impossíveis precisam ser revistos.")); if (sn.indexOf("muitas") >= 0) add(p("Sobraram mais de 10% das configurações. Ritchey costuma encontrar entre 1% e 10%. Nesse caso, convém explorar o quadro por partes, com perguntas do tipo “e se?”.")); if (sn.indexOf("nunca") >= 0) add(p("Valores que não aparecem em nenhuma configuração possível: " + nuncaAparecem().map(rotF).join("; ") + "."));
+    var li0 = explorar({}, {}); add(tituloTab("Configurações possíveis com cada valor"), tabela(["Parâmetro","Valor","Configurações"], ps.reduce(function(l, x){ return l.concat(x.formas.map(function(f){ return tr([rotP(x), rotF(f.id), fmt(li0.cont[f.id])]); })); }, []), ["28%", null, "20%"]));
+  } else add(vazioP(k.grande ? "O campo tem " + comb(k.total) + ", acima do limite de " + fmt(MAX_TOTAL) + " da ferramenta. O espaço solução não foi calculado." : "O campo morfológico ainda não está completo."));
+  if (nq.length) add(h3("Restrições normativas"), p("Pares possíveis que o grupo não aceita. Ficam separados dos impossíveis e podem ser ligados ou desligados."), tituloTab("O que o grupo não quer"), tabela(["Par","Motivo"], nq.map(function(x){ return tr([rotPar(x), estado.naoquer[x]]); }), ["48%"]));
+  add(h3("Perguntas do tipo “e se?”")); if (!estado.es.length || !k.pronta) add(vazioP("Nenhuma pergunta registrada."));
+  else estado.es.forEach(function(q){ var x = explorar(fixasDe(q), q); add(el("p",null, el("strong",null, nomeES(q)), " " + resumoES(q, x)), preenchido(q.coment) ? p(q.coment.trim()) : null, figura(quadrosSVG(partesSVG(), {marca:fixasDe(q), cont:contFig(q, x)}), nomeES(q).replace(/\?$/, "") + ". O sinal ● e a borda grossa marcam o que foi fixado. O número é o de configurações que restam com cada valor.")); });
+  if (k.pronta && k.sobra){ add(h3("Lista das configurações")); if (k.sobra <= LISTA_REL){ var ls = []; for (var s = 0; s < k.sobra; s++) ls.push(tr([String(s + 1), codC({formas:combDaLista(s)}), String(k.k[s] || "-")])); add(tituloTab("Todas as configurações possíveis"), tabela(["Número","Configuração","Ressalvas"], ls, ["14%", null, "18%"])); }
+    else add(p("São " + fmt(k.sobra) + " configurações, e a lista completa só entra no relatório até " + LISTA_REL + ". Para refazer a conta, combine um valor de cada parâmetro e descarte toda combinação que tenha algum par da tabela dos pares que não podem coexistir.")); }
+  // 7
+  var cs = estado.combos, cc = cs.filter(completa);
+  add(h2(6), proposto("e6"), el("p",{class:"explicacao"},"Poucas configurações, bem diferentes entre si, representam os tipos encontrados. A ordem não indica preferência."));
+  if (!cs.length) add(vazioP("Nenhuma configuração escolhida."));
+  cs.forEach(function(o, i){ var x = xDaComb(o), rs = ressalvasDe(o); add(h3((i + 1) + ". " + nomeC(o)), texto(o.historia, "História não escrita."));
+    if (x.length) add(p("Esta configuração não é possível. Contém: " + x.map(function(q){ return codPar(q) + " (" + motivoPar(q, "X") + ")"; }).join("; ") + ".")); else if (!completa(o)) add(p("Configuração incompleta."));
+    if (Object.keys(o.formas).length) add(figura(quadrosSVG(partesSVG().filter(function(y){ return y.formas.length; }), {marca:marcaDe(Object.keys(o.formas).map(function(y){ return o.formas[y]; }))}), "Configuração “" + nomeC(o) + "” (" + codC(o) + ")."));
+    if (rs.length) add(p("Ressalvas:"), listaP(rs)); });
+  if (cc.length > 1){ add(h3("Comparação")); for (var g = 0; g < cc.length; g += 4){ var pc = cc.slice(g, g + 4); add(tituloTab("Configurações lado a lado" + (cc.length > 4 ? " (parte " + (g / 4 + 1) + ")" : "")), tabela(["Parâmetro"].concat(pc.map(nomeC)), ps.map(function(x){ return tr([rotP(x)].concat(pc.map(function(o){ return rotF(o.formas[x.id]); }))); }), ["20%"])); }
+    add(tituloTab("Em quantos parâmetros cada dupla difere"), tabela(["Dupla","Diferenças"], duplas(cc).map(function(d){ return tr([nomeC(d[0]) + " e " + nomeC(d[1]), d[2] + " de " + ps.length]); }), [null, "24%"])); }
+  if (cs.some(possivel)){ var sr = semRepresentante(); add(p(sr.length ? "Valores possíveis sem representante entre as escolhidas: " + sr.map(rotF).join("; ") + "." : "Todo valor possível aparece em pelo menos uma das configurações escolhidas.")); }
+  // 8
+  add(h2(7), proposto("e7"), h3("O que surpreendeu"), texto(estado.surpresa), h3("O que se mostrou impossível"), texto(estado.impossivel), h3("O que é mais apertado do que parecia"), texto(estado.apertado), h3("Julgamentos que mais pesam"));
+  var mp = k.pronta ? maisPesam() : []; if (mp.length) add(tituloTab("Pares impossíveis que, sozinhos, seguram mais configurações"), tabela(["Par","Configurações que voltariam sem ele","O grupo está seguro?"], mp.map(function(x){ return tr([rotPar(x.k), fmt(x.volta), SNN_NOME[estado.seguro[x.k]]]); }), [null, "24%", "18%"])); else add(vazioP("Não se aplica: não há pares impossíveis com esse efeito."));
+  add(h3("O que conferir antes de seguir")); var cf = paraConferir(); if (cf.length) add(tituloTab("Pares para conferir"), tabela(["Par","Marca","Quem confere","Até quando"], cf.map(function(x){ var o = estado.conferir[x] || {}; return tr([rotPar(x), SINAL[marcaK(x)], o.quem, o.quando]); }), [null, "10%", "22%", "18%"])); else add(p("Nenhum par ficou para conferir."));
+  add(h3("Continuação"), estado.destino ? p(nomeDe(DESTINOS, estado.destino) + "." + (preenchido(estado.passo) ? " Primeiro passo: " + estado.passo.trim() : "")) : vazioP("Não definida."));
+  // 9
+  var pend = []; ETAPAS.forEach(function(et){ itensEtapa(et.id).filter(function(x){ return !x[1]; }).forEach(function(x){ pend.push([String(et.n), x[0]]); }); });
+  add(h2(8), p("Itens ainda não preenchidos, listados para orientar a continuação do estudo."));
+  if (pend.length) add(tituloTab("Pendências por etapa"), tabela(["Etapa","Item"], pend.map(tr), ["12%"])); else add(p("Não há pendências."));
+  add(h2(9), p("Limites da Análise Morfológica apontados pela literatura (Ritchey, 2006, 2015; Johansen, 2018):"), listaP(CRITICAS));
+  add(h2(10), el("dl",{class:"glossario"}, GLOSSARIO.map(function(x){ return [el("dt",null,x[0]), el("dd",null,x[1])]; })), h2(11));
+  ORDEM_REFS.forEach(function(id){ add(el("p",{class:"ref"}, refABNT(id))); });
+  add(el("div",{class:"rodape-rel"}, "Relatório gerado em " + hoje + " pelo Guia Análise Morfológica, versão " + VERSAO_APP + ". Processamento realizado inteiramente no navegador do usuário."));
+  return r;
+}
+
+/* =====================================================================
+   ARQUIVO: SALVAR / ABRIR / VALIDAR
+   ===================================================================== */
+function validar(d){
+  if (!d || d.formato !== "guia-morfologica") throw new Error("este arquivo não foi criado pelo Guia Análise Morfológica.");
+  function tx(v){ return typeof v === "string" ? v : ""; }
+  function idOk(v){ return typeof v === "string" && /^[a-z0-9_]{1,40}$/i.test(v) && !(v in {}); }
+  function li(v){ return Array.isArray(v) ? v : []; }
+  function obj(v){ return v && typeof v === "object" && !Array.isArray(v) ? v : {}; }
+  function um(v, ops){ v = tx(v); return ops.some(function(o){ return o[0] === v; }) ? v : ""; }
+  var b = novoEstudo(), es = obj(d.estudo), vistos = {}, dono = {}, partes = {};
+  function novos(v, max){ return li(v).filter(function(x){ if (!x || !idOk(x.id) || vistos[x.id]) return false; vistos[x.id] = true; return true; }).slice(0, max); }
+  b.estudo = {titulo:tx(es.titulo), instituicao:tx(es.instituicao), versaoRelatorio:tx(es.versaoRelatorio) || "1.0"};
+  ["pergunta","fora","surpresa","impossivel","apertado","passo"].forEach(function(k){ b[k] = tx(d[k]); }); b.uso = um(d.uso, USOS); b.destino = um(d.destino, DESTINOS);
+  b.participantes = novos(d.participantes, MAX_PART).map(function(x){ return {id:x.id, nome:tx(x.nome), sabe:tx(x.sabe)}; });
+  b.partes = novos(d.partes, MAX_PARTES).map(function(x){ partes[x.id] = true; return {id:x.id, nome:tx(x.nome), perg:tx(x.perg), expl:tx(x.expl), controle:um(x.controle, CONTROLE), cobre:um(x.cobre, SNN), exclui:um(x.exclui, SNN),
+    formas:novos(x.formas, MAX_FORMAS).map(function(f){ dono[f.id] = x.id; return {id:f.id, nome:tx(f.nome)}; })}; });
+  /* um par só vale entre duas formas conhecidas, de partes diferentes, com a chave em ordem */
+  function parOk(k, mapa){ var v = k.split("|"); return v.length === 2 && v[0] < v[1] && mapa.hasOwnProperty(v[0]) && mapa.hasOwnProperty(v[1]) && (mapa !== dono || dono[v[0]] !== dono[v[1]]); }
+  Object.keys(obj(d.ligas)).forEach(function(k){ if (parOk(k, partes) && (d.ligas[k] === "sim" || d.ligas[k] === "nao")) b.ligas[k] = d.ligas[k]; });
+  Object.keys(obj(d.pares)).forEach(function(k){ var x = obj(d.pares[k]), m = um(x.m, MARCAS); if (parOk(k, dono) && m) b.pares[k] = {m:m, tipo:um(x.tipo, TIPOS_X), motivo:tx(x.motivo)}; });
+  Object.keys(obj(d.naoquer)).filter(function(k){ return parOk(k, dono); }).slice(0, MAX_NQ).forEach(function(k){ b.naoquer[k] = tx(d.naoquer[k]); });
+  Object.keys(obj(d.seguro)).forEach(function(k){ if (parOk(k, dono) && um(d.seguro[k], SNN)) b.seguro[k] = d.seguro[k]; });
+  Object.keys(obj(d.conferir)).forEach(function(k){ var x = obj(d.conferir[k]); if (parOk(k, dono)) b.conferir[k] = {quem:tx(x.quem), quando:tx(x.quando)}; });
+  b.filtros = {querer:obj(d.filtros).querer === true, ressalva:obj(d.filtros).ressalva === true};
+  b.es = novos(d.es, MAX_ES).map(function(q){ return {id:q.id, fixas:li(q.fixas).filter(function(f, i, v){ return typeof f === "string" && dono.hasOwnProperty(f) && v.indexOf(f) === i; }), querer:q.querer === true, ressalva:q.ressalva === true, coment:tx(q.coment)}; }).filter(function(q){ return q.fixas.length; });
+  b.combos = novos(d.combos, MAX_COMBOS).map(function(o){ var f = {}; Object.keys(obj(o.formas)).forEach(function(p){ var x = o.formas[p]; if (typeof x === "string" && partes.hasOwnProperty(p) && dono.hasOwnProperty(x) && dono[x] === p) f[p] = x; }); return {id:o.id, nome:tx(o.nome), historia:tx(o.historia), formas:f}; });
+  return b;
+}
+function confirmaTroca(msg){
+  if (estudoVazio()) return Promise.resolve(true);
+  return perguntar(msg + "\n\nO estudo atual será substituído. Se quiser mantê-lo, cancele e use “Salvar arquivo” antes.", {ok:"Continuar"});
+}
+function salvarArquivo(){
+  var dados = JSON.parse(JSON.stringify(estado));
+  if (preenchido(autor)) dados.autor = autor;
+  var blob = new Blob([JSON.stringify(dados, null, 2)], {type:"application/json"});
+  var nome = nomeArquivo();
+  var a = el("a",{href:URL.createObjectURL(blob), download: nome + ".morfo.json"});
+  document.body.appendChild(a); a.click(); a.parentNode.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  notificar("Arquivo “" + nome + ".morfo.json” baixado. Guarde-o em local seguro.");
+}
+$("btnSalvar").addEventListener("click", salvarArquivo);
+$("btnAbrir").addEventListener("click", function(){ $("arquivo").value = ""; $("arquivo").click(); });
+$("arquivo").addEventListener("change", function(ev){
+  var f = ev.target.files[0]; if (!f) return;
+  confirmaTroca("Abrir o arquivo “" + f.name + "”?").then(function(ok){
+    if (!ok) return;
+    var r = new FileReader();
+    r.onload = function(){
+      try { var d = JSON.parse(r.result); estado = validar(d); autor = typeof d.autor === "string" ? d.autor : ""; limparTela(); guardarLocal(); irPara("inicio"); notificar("Arquivo “" + f.name + "” aberto."); }
+      catch(err){ avisar("Não foi possível abrir o arquivo: " + err.message); }
+    };
+    r.readAsText(f, "utf-8");
+  });
+});
+$("btnNovo").addEventListener("click", function(){
+  if (estudoVazio()){ irPara("e1"); notificar("O estudo já está em branco, pronto para preencher. Comece pela etapa 1, abaixo."); return; }
+  perguntar("Resetar o estudo? Todos os campos serão apagados e você voltará à etapa 1.\n\nSe quiser manter o estudo atual, cancele e use “Salvar arquivo” antes.", {ok:"Resetar", perigo:true}).then(function(ok){
+    if (!ok) return; estado = novoEstudo(); autor = ""; limparTela(); guardarLocal(); irPara("e1");
+    notificar("Estudo resetado. Comece pela etapa 1, abaixo.");
+  });
+});
+/* Voltar à tela inicial da suíte: guarda antes de sair e avisa se não der para guardar */
+$("btnTodosGuias").addEventListener("click", function(ev){
+  guardarLocal();
+  if ($("avisoLocal").classList.contains("erro") && !confirm("Não foi possível guardar o estudo neste navegador. Se sair agora, você perde o que escreveu. Use antes o botão “Salvar arquivo”. Sair mesmo assim?")) ev.preventDefault();
+});
+$("btnExemplo").addEventListener("click", carregarExemplo);
+$("btnGlossario").addEventListener("click", function(){ irPara("glossario"); });
+$("btnApagar").addEventListener("click", function(){
+  perguntar("Apagar o estudo guardado neste navegador?\n\nIsso remove a cópia automática deste computador. Arquivos que você salvou não são afetados.", {ok:"Apagar", perigo:true}).then(function(ok){
+    if (!ok) return;
+    try { localStorage.removeItem(CHAVE_LOCAL); } catch(e){}
+    clearTimeout(timerGuarda); timerGuarda = null;
+    estado = novoEstudo(); autor = ""; limparTela(); irPara("inicio");
+    var a = $("avisoLocal"); a.className = "aviso-local"; a.textContent = "Dados apagados deste navegador. O que você digitar a partir de agora volta a ser guardado automaticamente (só neste computador).";
+  });
+});
+
+
+/* =====================================================================
+   EXEMPLO FICTÍCIO: a moradia para estudantes da Universidade Serra do Juá
+   (nomes e situações inventados)
+   ===================================================================== */
+function exemplo(){
+  var e = estado, id = {};
+  e.estudo.titulo = "A moradia para estudantes da Universidade Serra do Juá (caso fictício)"; e.estudo.instituicao = "Universidade Serra do Juá (fictícia)";
+  e.pergunta = "Que formas pode ter a moradia para estudantes da universidade?"; e.uso = "criar"; e.fora = "O transporte até o campus e as bolsas que já existem.";
+  e.participantes = [["Pró-reitoria de assuntos estudantis","As regras do auxílio e o perfil dos alunos"],["Prefeitura do campus","Obras, reformas e manutenção"],["Diretório dos estudantes","A vida de quem mora longe da família"],["Setor de contratos","Aluguéis, licitações e prazos"]].map(function(x){ return {id:novoId("w"), nome:x[0], sabe:x[1]}; });
+  [["Lugar","Onde os estudantes vão morar?","Inclui o caso em que a universidade não oferece o imóvel.","sim",["Prédio novo no campus","Prédio vazio reformado no centro","Casas alugadas pela universidade","Auxílio em dinheiro, e o aluno aluga onde quiser"]],
+   ["Quem cuida","Quem cuida do dia a dia da moradia?","Limpeza, consertos, regras e conflitos.","sim",["Servidores da universidade","Empresa contratada","Associação dos estudantes moradores (a criar)","Não se aplica: cada um cuida da sua"]],
+   ["Quem pode morar","Quem tem direito a uma vaga?","","sim",["Só alunos de baixa renda","Baixa renda primeiro, depois os demais","Qualquer aluno, por sorteio"]],
+   ["Quanto o aluno paga","Quanto o aluno paga à universidade por mês?","Não conta a comida.","sim",["Nada","Uma taxa pequena","Um valor que cobre os custos"]],
+   ["Como se mora","Como é o espaço de cada aluno?","","sim",["Quarto individual","Quarto para duas a quatro pessoas","Casa inteira dividida"]],
+   ["Quando começa","Em quanto tempo os primeiros alunos entram?","Depende de obra, contrato e orçamento.","parte",["Em até 6 meses","De 1 a 2 anos","Em 3 anos ou mais"]]].forEach(function(x, i){
+    var p = novaParte(x[0]), L = String.fromCharCode(65 + i); p.perg = x[1]; p.expl = x[2]; p.controle = x[3]; p.cobre = "sim"; p.exclui = "nao"; id[L] = p.id;
+    x[4].forEach(function(t, j){ var f = {id:novoId("f"), nome:t}; p.formas.push(f); id[L + (j + 1)] = f.id; }); e.partes.push(p); });
+  function k2(a, b){ return chave(id[a], id[b]); }
+  paresDePartes().forEach(function(b){ e.ligas[b.k] = "nao"; });
+  ["AB","AD","AE","AF","BD","BF","CD"].forEach(function(b){ e.ligas[k2(b[0], b[1])] = "sim"; });
+  blocosLigados().forEach(function(b){ paresDoBloco(b).forEach(function(k){ e.pares[k] = {m:"P", tipo:"", motivo:""}; }); });
+  [["A1 A2 A3","B4","pratica","Um imóvel da universidade, ou alugado por ela, precisa de quem cuide"],["A4","B1 B2 B3","logica","No auxílio não há imóvel da universidade para cuidar"],["A4","D2 D3","logica","O aluno recebe o dinheiro, e não paga à universidade"],["A1 A2","E3","logica","Um prédio de quartos não é uma casa inteira"],["A1","F1 F2","pratica","Projeto, licitação e obra não cabem no prazo"],["A2","F1","pratica","A reforma não termina em 6 meses"],["B3","F1","pratica","A associação ainda precisa ser criada"],["C1","D3","pratica","O aluno de baixa renda não consegue pagar o custo cheio"]].forEach(function(x){
+    x[0].split(" ").forEach(function(a){ x[1].split(" ").forEach(function(b){ e.pares[k2(a, b)] = {m:"X", tipo:x[2], motivo:x[3]}; }); }); });
+  [["A3","E1","As casas têm poucos quartos"],["A3","F1","É preciso achar várias casas depressa"],["B2","D1","A universidade paga a empresa sozinha"],["C2","D3","Afasta parte de quem mais precisa"]].forEach(function(x){ e.pares[k2(x[0], x[1])] = {m:"K", tipo:"", motivo:x[2]}; });
+  e.naoquer[k2("C3", "D1")] = "O dinheiro público deixaria de ir primeiro a quem precisa";
+  [[["F1"],"A pressa decide quase tudo: só servem as casas alugadas e o auxílio."],[["B3"],"A gestão pelos estudantes pede tempo. Não dá para começar por ela."],[["C1","F1"],"Sem ressalvas, só o auxílio em dinheiro."]].forEach(function(x){ e.es.push({id:novoId("q"), fixas:x[0].map(function(f){ return id[f]; }), querer:false, ressalva:false, coment:x[1]}); });
+  [["Socorro rápido","A4 B4 C1 D1 E3 F1","O aluno de baixa renda recebe o auxílio já no próximo semestre e divide uma casa com colegas. A universidade só confere os papéis."],["Casas espalhadas","A3 B1 C1 D2 E3 F1","A universidade aluga casas perto do campus, e os servidores cuidam delas. O aluno paga uma taxa pequena."],["Vida no centro","A2 B3 C2 D2 E2 F2","Um prédio vazio do centro é reformado, e a associação dos moradores cuida do dia a dia. As vagas que sobram vão para os demais alunos."],["Casa no campus","A1 B1 C1 D1 E2 F3","Um prédio novo no campus, de graça, só para baixa renda. Demora, mas fica para sempre."]].forEach(function(x){
+    var o = {id:novoId("c"), nome:x[0], historia:x[2], formas:{}}; x[1].split(" ").forEach(function(f){ o.formas[id[f[0]]] = id[f]; }); e.combos.push(o); });
+  e.surpresa = "A pressa pesa mais do que o dinheiro. Quem quer moradia já no próximo semestre abre mão, sem perceber, do prédio próprio."; e.impossivel = "Começar em até 6 meses com a associação dos estudantes cuidando da moradia."; e.apertado = "O prédio no campus: só cabe para daqui a 3 anos ou mais.";
+  maisPesam().forEach(function(x){ e.seguro[x.k] = "sim"; });
+  e.seguro[k2("C1", "D3")] = "ns"; e.conferir[k2("C1", "D3")] = {quem:"Pró-reitoria de assuntos estudantis", quando:"Em 1 mês"};
+  e.destino = "sca"; e.passo = "Decidir se o auxílio começa já, enquanto se prepara a reforma do prédio do centro.";
+  ui.fixas = {}; ui.fixas[id.F1] = true;       // a etapa 5 abre com a primeira pergunta do exemplo
+}
+
+/* Usado só pelos testes automáticos */
+var MORFO_TESTE = {estado:function(){ return estado; }, conta:function(){ var c = conta(); return {total:c.total, sobra:c.sobra, limpas:c.limpas, queridas:c.queridas, pronta:c.pronta, volta:c.volta}; },
+  explorar:function(fx, f){ var o = {}; fx.forEach(function(x){ o[x] = true; }); var r = explorar(o, f || {}); return {resta:r.resta, cont:r.cont}; },
+  por:function(d){ estado = validar(d); limparTela(); irPara(pagina); }};
+
+/* =====================================================================
+   INÍCIO
+   ===================================================================== */
+var guardado = lerLocal();
+if (guardado) estado = guardado;
+irPara("inicio");
+</script>
+</body>
+</html>
