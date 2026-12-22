@@ -836,3 +836,35 @@ Com isso, ficam resolvidos os dois pontos em aberto da tela inicial.
 - Professor usar o guia e dizer o que mudar.
 - Conferir com Ritchey (2006), se o professor tiver acesso ao artigo. Os livros
   de Zwicky (1969) e Ritchey (2011) são pagos e não entram no repositório.
+
+## Sessão 28: 22/12/2026, Guia Planejamento Interativo versão 1.0
+
+**Decisão do professor**
+- Aprovou a spec, com o exemplo da cooperativa de leite.
+
+**Feito**
+- `13-guia-interativo/index.html` com as 7 etapas, projeções com limite de
+  perigo, desenho idealizado com versões, quadro do caminho, conta de prazos de
+  trás para frente, escada de volta, recursos por período, diário do plano,
+  relatório em PDF e Word e exemplo completo.
+- Bloco "Qual a diferença para os outros guias?" no Início.
+- Testes: 137 dos critérios de aceite e 18 de ponta a ponta, com um caso novo
+  (o mercado público de uma cidade pequena, fictício). Todos passaram.
+- Cartão e imagem na tela inicial. Com este, a versão 1 da suíte tem os 13
+  guias.
+
+**Escolhas feitas na construção, para o professor rever**
+- Ackoff propõe planejar de trás para frente, mas não dá uma fórmula. A conta
+  de datas vem do método do caminho crítico (CPM), e o guia avisa isso.
+- A projeção é simples: a mesma mudança todo ano, em valor ou em porcentagem.
+- A conta de recursos não tem juros nem inflação, e a sobra de um ano não passa
+  sozinha para o seguinte.
+- Só os meios marcados como "escolhido" entram na conta. Os outros ficam no
+  relatório, com o motivo.
+- "Aqui não vão deixar" não reprova uma peça do desenho.
+- O diário vazio não conta como pendência.
+
+**Em aberto**
+- Professor usar o guia e dizer o que mudar.
+- Conferir com Ackoff (1981), se o professor tiver o livro. Ele é pago e não
+  entra no repositório.

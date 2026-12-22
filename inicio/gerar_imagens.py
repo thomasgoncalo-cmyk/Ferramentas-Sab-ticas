@@ -25,6 +25,7 @@ RECEITAS = {
     "10-guia-enlace": ("5. ", "#mapa svg", 760),
     "11-guia-ibis": ("Relatório", "Figura 3", 760),
     "12-guia-morfologica": ("5. ", "#quadro5", 960),
+    "13-guia-interativo": ("5. ", "#escada svg", 760),
 }
 ACHAR = """n => {
   const leg = [...document.querySelectorAll('.titulo-tab,.legenda-fig')].find(e => e.innerText.startsWith(n + ':'));
