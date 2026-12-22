@@ -598,3 +598,22 @@
 - Guia SCA: no mapa das decisões com 5 perguntas, o círculo de cima sai um
   pouco cortado (aparece no exemplo, na tela e no relatório). Falta corrigir.
 - Os guias ainda não têm um botão para voltar à tela inicial.
+
+## Sessão 18: 21/12/2026, spec do Guia SAST
+
+**Decisão do professor**
+- A versão 1 da suíte terá mais seis guias. O SAST (Mason e Mitroff) é o
+  primeiro.
+
+**Feito**
+- `08-guia-sast/spec.md`, nos moldes dos outros guias: 7 etapas em abas
+  livres (questão, grupos, partes interessadas, pressupostos, avaliação,
+  debate e síntese).
+- Base: textos abertos (Leeuw, 2003; Chowdhury, 2021; página da Universidade
+  de Cambridge; resumo de aula do capítulo de Flood e Jackson, 1991). O livro
+  de 1981 e os artigos originais são pagos e não foram lidos.
+- As regiões do mapa no exemplo proposto foram conferidas por programa.
+
+**Em aberto**
+- Professor escolher o caso do exemplo e aprovar a spec.
+- Plano e tarefas só depois da aprovação.
