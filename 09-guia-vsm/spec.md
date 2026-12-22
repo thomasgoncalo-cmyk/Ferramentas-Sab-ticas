@@ -1,6 +1,6 @@
 # Spec: 09 · Guia VSM (Modelo do Sistema Viável)
 
-**Status:** aguardando aprovação do professor (21/12/2026)
+**Status:** aprovada pelo professor e implementada na versão 1.0 (22/12/2026)
 **Pasta:** `/09-guia-vsm/`
 
 ---
@@ -232,7 +232,7 @@ O VSM é muito citado e pouco usado, porque o desenho original assusta e o vocab
 - **A regra da situação e a dos sinais escritas por extenso**, para que qualquer pesquisador possa refazer.
 - Usa os **nomes técnicos** do método, com o glossário no final. O que estiver vazio aparece como pendência.
 
-### 7.9 Exemplo fictício (proposta, o professor escolhe)
+### 7.9 Exemplo fictício
 O exemplo só serve para mostrar a ferramenta preenchida. Ele entra com **Carregar exemplo** e sai com **Resetar**.
 
 **Padarias Pão da Praça, rede fictícia de uma família: por que tudo passou a depender da fundadora depois que a terceira loja abriu?**
@@ -267,7 +267,6 @@ O exemplo só serve para mostrar a ferramenta preenchida. Ele entra com **Carreg
 - **O que o exemplo mostra:** o problema parecia ser "falta de gente boa nas lojas". O diagnóstico mostra que as lojas não podem decidir. A fundadora cobre três funções ao mesmo tempo, e por isso ninguém cuida do futuro.
 - Só nomes e dados inventados.
 
-**Outras duas opções de exemplo:** uma associação de catadores com três galpões, ou a pró-reitoria de extensão de uma universidade fictícia.
 
 ## 8. Critérios de aceite
 
@@ -331,4 +330,4 @@ Fica escrito na tela ("Saiba mais") e no relatório:
 ## 13. Decisões do professor
 
 - **21/12/2026:** pedido do professor: implementar seis guias novos para fechar a versão 1 da suíte. O VSM é o segundo. Pasta `09-guia-vsm/`. Padrões do `PADROES.md` aplicados desde o início.
-- **Pendente:** aprovar a spec e escolher o exemplo fictício.
+- **22/12/2026:** spec aprovada, com o exemplo da rede de padarias (Pão da Praça) ✔ (em vez da associação de catadores ou da pró-reitoria de extensão).

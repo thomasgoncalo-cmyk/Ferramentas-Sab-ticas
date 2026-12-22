@@ -706,3 +706,29 @@ Com isso, ficam resolvidos os dois pontos em aberto da tela inicial.
 - Conferir com Sterman (2000), caps. 4 e 5, e Vennix (1996), cap. 6, se o
   professor tiver os livros. Não entram no repositório.
 - Plano e tarefas só depois da aprovação.
+
+## Sessão 23: 22/12/2026, Guia VSM versão 1.0
+
+**Decisão do professor**
+- Aprovou a spec, com o exemplo da rede de padarias.
+
+**Feito**
+- `09-guia-vsm/index.html` com as 7 etapas, desenho do modelo, 15 sinais de
+  alerta, relatório em PDF e Word e exemplo das Padarias Pão da Praça.
+- Testes: 88 dos critérios de aceite e 14 de ponta a ponta, com um caso novo
+  (uma biblioteca pública, fictícia). Todos passaram.
+- Cartão e imagem na tela inicial (81 testes passaram).
+
+**Escolhas feitas na construção, para o professor rever**
+- Marcar "Ninguém faz" esconde as perguntas da função, mas guarda o que já
+  estava escrito.
+- Um sinal que deixa de aparecer não apaga a mudança escrita para ele. A
+  ferramenta avisa e só descarta com confirmação.
+- A conferência final é uma pergunta para cada mudança, e não uma só para
+  todas.
+- Mudar uma parte principal para apoio apaga as respostas dela, com aviso.
+
+**Em aberto**
+- Professor usar o guia e dizer o que mudar.
+- Conferir com Beer (1984) completo e Pérez Ríos (2010), se o professor
+  conseguir os PDFs.

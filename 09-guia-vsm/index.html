@@ -1,0 +1,1898 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia VSM: Modelo do Sistema Viável</title>
+<style>
+  :root{
+    --fundo:#f6f7f9; --papel:#fff; --texto:#1f2937; --suave:#6b7280; --borda:#d8dce3;
+    --primaria:#74401f; --primaria-clara:#f7ede6; --aviso:#8a5a00; --aviso-fundo:#fff6e0; --perigo:#a12626;
+    --m1:#1f6feb; --m2:#c2410c; --m3:#7c3aed; --m4:#15803d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.5}
+  header{background:var(--primaria);color:#fff;padding:12px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  header > div{margin:4px 0}
+  header h1{font-size:1.2rem;margin:0}
+  header .voltar{color:#fff;font-size:.88rem;display:inline-block;padding:2px 0}
+  header .voltar:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  .barra{display:flex;flex-wrap:wrap;margin:-3px}
+  .barra > *{margin:3px}
+  button{font:inherit;cursor:pointer;border:1px solid var(--borda);background:#fff;color:var(--texto);padding:6px 12px;border-radius:6px}
+  button:hover{background:#f0f2f5}
+  button:disabled{opacity:.5;cursor:default}
+  header button{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.35)}
+  header button:hover{background:rgba(255,255,255,.25)}
+  button.primario{background:var(--primaria);color:#fff;border-color:var(--primaria)}
+  button.perigo{color:var(--perigo);border-color:#e6b8b8}
+  header button.perigo{color:#ffd6d6;border-color:rgba(255,180,180,.5)}
+  button.grande{font-size:1.05rem;padding:10px 18px}
+  a{color:var(--primaria)}
+  .aviso-local{background:#eef5ec;border-bottom:1px solid #cfe3c9;color:#245b1d;font-size:.85rem;padding:6px 20px}
+  .aviso-local.erro{background:var(--aviso-fundo);color:var(--aviso);border-color:#f0d58c}
+  .layout{display:grid;grid-template-columns:240px minmax(0,1fr);max-width:1280px;margin:0 auto;padding:18px}
+  .layout > nav{margin-right:18px}
+  @media (max-width:820px){.layout{grid-template-columns:150px minmax(0,1fr);padding:10px} .layout > nav{margin-right:10px} nav button{padding:7px 6px;font-size:.88rem} .breve-txt{display:none}}
+  nav{background:var(--papel);border:1px solid var(--borda);border-radius:10px;padding:8px;align-self:start;position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto}
+  nav button{display:flex;align-items:center;width:100%;text-align:left;border:none;background:none;padding:8px 10px;border-radius:6px}
+  nav button.ativo{background:var(--primaria-clara);color:var(--primaria);font-weight:600}
+  nav .grupo-nav{font-size:.75rem;color:var(--suave);text-transform:uppercase;letter-spacing:.04em;margin:10px 10px 2px}
+  .bola{flex:0 0 10px;width:10px;margin-right:8px;height:10px;border-radius:50%;background:#cbd2db}
+  .bola.andamento{background:#e0a800} .bola.completo{background:#1f9d55} .bola.breve{background:none;border:1px dashed #b8bfc9}
+  .breve-txt{font-size:.72rem;color:var(--suave);margin-left:auto;padding-left:6px}
+  .modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+  .modal[hidden]{display:none}
+  .caixa-modal{background:#fff;border-radius:12px;padding:18px 20px;max-width:480px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .caixa-modal p{margin:0 0 12px}
+  .caixa-modal .acoes{justify-content:flex-end;margin-top:12px}
+  section.cartao{background:var(--papel);border:1px solid var(--borda);border-radius:10px;padding:16px 18px;margin-bottom:18px}
+  h2{font-size:1.15rem;margin:0 0 6px;color:var(--primaria)}
+  h3{font-size:1rem;margin:16px 0 6px}
+  .nomeTec{font-size:.8rem;font-weight:400;color:var(--suave);margin-left:6px}
+  .guia{font-style:italic;color:var(--suave);margin:0 0 10px}
+  .dica{color:var(--suave);font-size:.92rem;margin:0 0 10px}
+  .explica{background:var(--primaria-clara);border-radius:8px;padding:10px 14px;margin:6px 0 12px;font-size:.95rem}
+  .explica p{margin:4px 0}
+  .faixa{background:#512b13;color:#fff;border-radius:8px;padding:10px 14px;margin:10px 0;font-size:.95rem}
+  .faixa a{color:#ffd9bf}
+  .bloco{border:1px solid var(--borda);border-radius:8px;padding:12px 14px;margin:14px 0;background:#fcfcfd}
+  .bloco > .num{display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:var(--primaria);color:#fff;font-weight:700;margin-right:8px;font-size:.9rem}
+  .bloco > h3{display:inline;margin:0}
+  label.rotulo{display:block;font-weight:600;margin-top:10px}
+  .pergunta{display:block;color:var(--suave);font-size:.9rem;font-weight:400}
+  input[type=text],textarea{width:100%;font:inherit;padding:7px 9px;border:1px solid var(--borda);border-radius:6px;background:#fff}
+  textarea{min-height:52px;resize:vertical}
+  details.saiba{margin:6px 0 2px;font-size:.88rem}
+  details.saiba summary{cursor:pointer;color:var(--primaria)}
+  details.saiba > div{background:var(--primaria-clara);border-radius:6px;padding:8px 10px;margin-top:4px}
+  details.saiba p{margin:4px 0}
+  details.pratica summary{color:#1d6b38}
+  details.pratica > div{background:#eef7f0}
+  .selo{display:inline-block;font-size:.75rem;font-weight:600;border:1px solid currentColor;border-radius:10px;padding:0 8px;margin-left:6px;vertical-align:middle;white-space:nowrap}
+  .acoes{display:flex;flex-wrap:wrap;margin:3px -3px}
+  .acoes > *{margin:3px}
+  .passos{display:flex;justify-content:space-between;align-items:center;margin:0 0 18px;flex-wrap:wrap}
+  .passos > *{margin:3px 0}
+  .avisos{background:var(--aviso-fundo);border:1px solid #f0d58c;color:var(--aviso);border-radius:8px;padding:8px 12px;margin-top:14px;font-size:.92rem}
+  .avisos ul{margin:4px 0 0 18px;padding:0}
+  .avisos.ok{background:#eaf7ee;border-color:#b6e0c2;color:#1d6b38}
+  .tab-rel{overflow-x:auto}
+  @media print{.tab-rel{overflow:visible}}
+  .q{border-top:1px dashed var(--borda);padding:10px 0 6px}
+  .refs li{margin:6px 0}
+  .artigo{border:2px solid var(--primaria);border-radius:10px;padding:10px 14px;margin:10px 0;background:#fff}
+  .artigo .tag{display:inline-block;background:var(--primaria);color:#fff;font-size:.75rem;font-weight:700;border-radius:4px;padding:1px 8px;margin-bottom:4px}
+  details.recolhe > summary{cursor:pointer;font-weight:700;color:var(--primaria);font-size:1.02rem}
+  .inicio-extra{padding-top:12px;padding-bottom:12px}
+  .recolhe-corpo{margin-top:10px}
+  details.explica-mais{font-size:.93rem;margin-top:6px}
+  details.explica-mais > div{background:#fff;padding:8px 12px}
+  details.explica-mais > div p{margin:6px 0}
+  .tabela-wrap{overflow-x:auto}
+  button.escolha{border-width:2px}
+  button.escolha[aria-pressed="true"].bsim{background:#15803d;color:#fff;border-color:#15803d}
+  button.escolha[aria-pressed="true"].bnao{background:#b91c1c;color:#fff;border-color:#b91c1c}
+  button.escolha[aria-pressed="true"].bneu{background:var(--primaria);color:#fff;border-color:var(--primaria)}
+  .mapa{overflow-x:auto;margin:6px 0}
+  .mapa svg{max-width:100%;height:auto;display:block}
+  table{border-collapse:collapse;width:100%;font-size:.92rem}
+  th,td{border:1px solid var(--borda);padding:7px 9px;vertical-align:top;text-align:left}
+  thead th{background:var(--primaria-clara)}
+  td.vazio{color:#b0b6bf;font-style:italic}
+  dl.glossario dt{font-weight:700;margin-top:8px}
+  dl.glossario dd{margin:0}
+  .pre{white-space:pre-wrap}
+  footer{max-width:1280px;margin:0 auto 30px;padding:0 18px;color:var(--suave);font-size:.85rem}
+  @media (max-width:620px){#relatorio{padding:14px 12px} #relatorio table{font-size:9pt} #relatorio td, #relatorio th{padding:4px 5px;word-break:break-word}}
+  /* ---------- peças comuns ---------- */
+  .linha-add{display:flex;align-items:center;margin:4px -3px}
+  .linha-add > *{margin:3px}
+  .linha-add input[type=text]{flex:1;min-width:0}
+  .linha-add button{white-space:nowrap}
+  @media (max-width:620px){.linha-add{flex-wrap:wrap} .linha-add input[type=text]{flex:1 1 100%}}
+  .etiqueta{font-size:.75rem;color:var(--suave);background:#f0f2f5;border-radius:10px;padding:1px 8px;white-space:nowrap}
+  @media (max-width:620px){.etiqueta{white-space:normal}}
+  .carrossel{border:2px solid var(--primaria);border-radius:10px;padding:10px 14px;background:#fff;margin:8px 0}
+  .perg-grande{font-size:1.08rem;font-weight:600;margin:6px 0}
+  .chips{display:flex;flex-wrap:wrap;margin:4px -3px}
+  .chips > *{margin:3px}
+  button.chip{border-radius:16px;padding:4px 12px;border-width:2px;font-size:.88rem;text-align:left}
+  button.chip[aria-pressed="true"]{background:var(--primaria);color:#fff;border-color:var(--primaria)}
+  .chip-txt{display:inline-block;border-radius:14px;background:#fce7f3;color:#831843;padding:2px 10px;font-size:.86rem}
+  h4{margin:14px 0 4px;font-size:.95rem}
+  .rot{display:inline-block;font-weight:700;font-size:.8rem;letter-spacing:.03em;border-radius:4px;padding:0 6px;background:#9ca3af;color:#fff;margin-right:6px}
+  .tipos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:6px -4px}
+  .tipos.tipos2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tipos > button{margin:4px;text-align:left;border-width:2px;border-radius:8px;padding:8px 10px}
+  .tipos > button[aria-pressed="true"]{border-color:var(--primaria);background:var(--primaria-clara)}
+  .tipos b{display:block;color:var(--primaria)}
+  .tipos small{display:block;color:var(--suave)}
+  @media (max-width:720px){.tipos, .tipos.tipos2{grid-template-columns:minmax(0,1fr)}}
+  .grade2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);margin:0 -4px}
+  .grade3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 -4px}
+  .grade2 > div, .grade3 > div{margin:0 4px}
+  .grade3 select{width:100%}
+  @media (max-width:620px){.grade2, .grade3{grid-template-columns:minmax(0,1fr)}}
+  .contagem{font-size:1.05rem;font-weight:600;margin:8px 0}
+  select{font:inherit;padding:6px 8px;border:1px solid var(--borda);border-radius:6px;background:#fff;max-width:100%}
+  @media (max-width:620px){.selo{white-space:normal}}
+  /* ---------- Guia VSM ---------- */
+  .item-card{border:1px solid var(--borda);border-radius:8px;padding:8px 12px 10px;margin:8px 0;background:#fff}
+  .item-linha{display:flex;align-items:center;margin:0 -3px}
+  .item-linha > *{margin:3px}
+  .item-linha input{flex:1;min-width:0}
+  @media (max-width:720px){.item-linha{flex-wrap:wrap} .item-linha input{flex:1 1 60%}}
+  .rot{flex:none;background:#4b5563}
+  .foco{border:2px solid var(--primaria);border-radius:10px;padding:10px 14px;background:var(--primaria-clara);margin:8px 0}
+  .sub-th{display:block;font-weight:400;font-size:.8rem;color:var(--suave);line-height:1.25;margin-top:3px}
+  button.escolha{font-size:.92rem;padding:4px 11px}
+  .liga{display:block;font-size:.9rem;color:var(--suave);cursor:pointer}
+  .reg{display:inline-block;border-radius:10px;padding:0 8px;font-size:.78rem;font-weight:600;border:1px solid transparent;white-space:nowrap}
+  .sit-falta{background:#fde2e2;color:#7f1d1d;border-color:#b91c1c;border-style:dashed} .sit-fraca{background:#fff0cc;color:#6b4200;border-color:#b7791f}
+  .sit-esclarecer{background:#eef0f3;color:#374151;border-color:#9ca3af} .sit-funciona{background:#e3f5e8;color:#14532d;border-color:#15803d}
+  button.escolha[aria-pressed="true"].bparte{background:#b45309;color:#fff;border-color:#b45309}
+  .mini{max-width:300px;margin:0 0 6px}
+  .sinal{border-left:6px solid #b7791f}
+  details.item-card > summary{cursor:pointer}
+  .marca{display:flex;align-items:center;width:100%;text-align:left;margin:4px 0;flex-wrap:wrap}
+  .marca > *{margin:2px 6px 2px 0}
+  .marca .caixa{flex:none;width:20px;height:20px;line-height:18px;text-align:center;border:2px solid var(--suave);border-radius:4px;font-weight:700;font-size:.85rem}
+  .marca[aria-pressed="true"]{border-color:var(--primaria);background:var(--primaria-clara)}
+  .marca[aria-pressed="true"] .caixa{background:var(--primaria);color:#fff;border-color:var(--primaria)}
+  .ja-sabe{font-size:.92rem;color:#374151;background:#f4f5f7;border-radius:6px;padding:6px 10px;margin:4px 0 6px}
+  .ja-sabe ul{margin:0;padding-left:18px}
+  ul.limpa{list-style:none;padding-left:0;margin:4px 0} ul.limpa li{margin:4px 0}
+  .linha-add select{flex:1;min-width:0}
+  .grade2.iguais{grid-template-columns:repeat(2,minmax(0,1fr))}
+  @media (max-width:620px){.grade2.iguais{grid-template-columns:minmax(0,1fr)}}
+  .mapa-vsm{max-width:760px}
+  @media print{#relatorio .mapa svg{max-height:20cm;margin:0 auto}}
+  .bloco-fig{break-inside:avoid;page-break-inside:avoid}
+  .ref{overflow-wrap:break-word;word-wrap:break-word}
+  @media (max-width:620px){.ref a{word-break:break-all}}
+  @media screen and (max-width:820px){.mapa-vsm svg{max-width:none;width:620px}}
+  /* ---------- Relatório ---------- */
+  #relatorio{background:#fff;border:1px solid var(--borda);border-radius:10px;padding:30px 40px;font-family:Georgia,"Times New Roman",serif;font-size:11.5pt;line-height:1.55;color:#111}
+  #relatorio h1{font-size:20pt;margin:0 0 8px;color:#111}
+  #relatorio h2{font-size:14pt;color:#111;border-bottom:1px solid #999;padding-bottom:3px;margin:26px 0 8px}
+  #relatorio h3{font-size:12pt;margin:14px 0 4px}
+  #relatorio table{font-size:10pt;margin:6px 0 4px}
+  #relatorio th, #relatorio td{border-color:#999}
+  #relatorio thead th{background:#eee}
+  #relatorio .grupo-linha td{background:#f3f3f3;font-weight:bold}
+  #relatorio .titulo-tab{font-size:10pt;margin:12px 0 2px;font-weight:bold}
+  #relatorio .explicacao{font-style:italic;color:#333}
+  #relatorio .proposto{font-size:10pt;color:#333;margin:-2px 0 8px}
+  .capa{min-height:24cm;display:flex;flex-direction:column;justify-content:center;text-align:center}
+  .capa .sub{font-size:13pt;margin-bottom:40px}
+  .capa .meta{font-size:11.5pt;line-height:1.9}
+  .sumario ol{padding-left:22px} .sumario li{margin:2px 0}
+  .quebra{break-after:page;page-break-after:always}
+  .rodape-rel{font-size:9pt;color:#555;margin-top:30px;border-top:1px solid #ccc;padding-top:6px}
+  @page{size:A4;margin:2cm}
+  @media print{
+    body{background:#fff}
+    header, nav, footer, .aviso-local, .nao-imprimir{display:none !important}
+    .layout{display:block;padding:0;max-width:none}
+    #conteudo > :not(#relatorio){display:none !important}
+    #relatorio{border:none;padding:0;border-radius:0}
+    #relatorio h2, #relatorio h3, #relatorio .titulo-tab{break-after:avoid;page-break-after:avoid}
+    #relatorio tr{break-inside:avoid;page-break-inside:avoid}
+    #relatorio thead{display:table-header-group}
+    #relatorio h2.novo-cap{break-before:page;page-break-before:always;margin-top:0}
+    #relatorio .proposto{break-after:avoid;page-break-after:avoid}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <a class="voltar" id="btnTodosGuias" href="../index.html" title="Voltar à tela inicial, com a lista de todos os guias">← Todos os guias</a>
+    <h1>Guia VSM: Modelo do Sistema Viável</h1>
+  </div>
+  <div class="barra">
+    <button id="btnNovo" title="Apagar todos os campos e recomeçar pela etapa 1">Resetar</button>
+    <button id="btnAbrir" title="Abrir um arquivo salvo antes">Abrir arquivo</button>
+    <button id="btnSalvar" title="Baixar um arquivo com todo o estudo (cópia de segurança)">Salvar arquivo</button>
+    <button id="btnExemplo" title="Carregar um estudo fictício para aprender">Carregar exemplo</button>
+    <button id="btnApagar" class="perigo" title="Apagar o estudo guardado neste navegador">Apagar dados deste navegador</button>
+    <button id="btnGlossario" title="Abrir o glossário: o significado de cada termo">? Glossário</button>
+    <input type="file" id="arquivo" accept=".json,application/json" hidden>
+  </div>
+</header>
+<div class="aviso-local" id="avisoLocal">Seu trabalho é guardado automaticamente <strong>apenas neste navegador, neste computador</strong>. Nada é enviado pela internet. Para levar a outro computador ou ter uma cópia de segurança, use “Salvar arquivo”.</div>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalMsg">
+  <div class="caixa-modal">
+    <p id="modalMsg" class="pre"></p>
+    <div class="acoes"><button id="modalCancelar">Cancelar</button><button id="modalOk" class="primario">OK</button></div>
+  </div>
+</div>
+
+<div class="layout">
+  <nav id="menu" aria-label="Etapas"></nav>
+  <main id="conteudo"></main>
+</div>
+
+<footer>
+  <strong>Privacidade:</strong> nada é coletado nem enviado. O estudo fica guardado só neste navegador (botão “Apagar dados deste navegador” para remover)
+  e no arquivo que você decidir salvar. O nome do autor nunca é guardado automaticamente. Indique responsáveis sempre por papel (“Gerente da loja”), nunca pelo nome de pessoas.
+</footer>
+
+<script>
+/* Se algo der errado, mostra uma mensagem na própria página (JavaScript antigo, roda em qualquer navegador) */
+window.onerror = function(msg, arq, linha){
+  var c = document.getElementById("conteudo");
+  if (c && !document.getElementById("caixaErro")){
+    var d = document.createElement("section");
+    d.id = "caixaErro"; d.className = "cartao"; d.style.borderColor = "#e6b8b8";
+    d.innerHTML = "<h2 style='color:#a12626'>Ocorreu um erro na ferramenta</h2>" +
+      "<p>Tente atualizar o navegador (no Chrome: menu ⋮ → Ajuda → Sobre o Google Chrome) ou abrir em outro navegador (Firefox, Edge).</p>" +
+      "<p>Se o problema continuar, envie a mensagem abaixo para quem desenvolveu a ferramenta:</p>";
+    var pre = document.createElement("pre");
+    pre.style.whiteSpace = "pre-wrap"; pre.style.background = "#f6f7f9"; pre.style.padding = "8px";
+    pre.textContent = String(msg) + " (linha " + linha + ")\nNavegador: " + navigator.userAgent;
+    d.appendChild(pre); c.insertBefore(d, c.firstChild); window.scrollTo(0,0);
+  }
+};
+window.onunhandledrejection = function(ev){
+  var r = ev && ev.reason; window.onerror((r && r.message) || String(r), "", "?");
+};
+</script>
+<script>
+/* =====================================================================
+   GERADOR DE WORD (.docx), versão 1.1
+   Transforma o relatório que está na tela (a mesma prévia usada para o
+   PDF) em um documento do Word editável: títulos com os estilos
+   "Título 1" e "Título 2", tabelas de verdade, figuras como imagens e
+   legendas com o estilo "Legenda". Tudo acontece no navegador, sem
+   internet e sem enviar nada a servidor.
+   Este bloco é igual em todas as ferramentas. A cópia de referência fica
+   em _comum/gerador-word.js no repositório.
+   Uso: GeradorWord.baixar(elementoDoRelatorio, "nome-do-arquivo", "Título")
+        devolve uma Promise.
+   1.1 (Guia SODA): uma figura pode pedir altura máxima maior que 14 cm com o
+   atributo data-altura-cm. Sem ele, o resultado é igual ao da versão 1.0,
+   que continua dentro dos Guias SSM, SCA, CSH, VFT e Drama Theory.
+   ===================================================================== */
+var GeradorWord = (function(){
+  "use strict";
+  // Página A4 com margens da ABNT (3 cm em cima e à esquerda, 2 cm embaixo e à direita)
+  var PAG_L = 11906, PAG_A = 16838, M_SUP = 1701, M_ESQ = 1701, M_DIR = 1134, M_INF = 1134;
+  var LARG_TEXTO = PAG_L - M_ESQ - M_DIR;            // 9071 (16 cm), em vigésimos de ponto
+  var CM_EMU = 360000, LARG_FIG_CM = 16, ALT_FIG_CM = 14;
+  var BLOCOS = {P:1,DIV:1,SECTION:1,ARTICLE:1,H1:1,H2:1,H3:1,H4:1,H5:1,H6:1,TABLE:1,UL:1,OL:1,DL:1,DT:1,DD:1,LI:1,FIGURE:1,FIGCAPTION:1,IMG:1,svg:1,SVG:1,PRE:1,BLOCKQUOTE:1};
+
+  /* ---------- pequenas ferramentas ---------- */
+  function xml(t){
+    return String(t).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]/g, "")
+      .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+  function utf8(t){ return new TextEncoder().encode(t); }
+  function temClasse(e, c){ return e.classList && e.classList.contains(c); }
+  function dentroDe(e, c){ while (e){ if (temClasse(e, c)) return true; e = e.parentNode; } return false; }
+  function corHex(css){
+    var m = /rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/.exec(css || "");
+    if (!m || (m[4] !== undefined && parseFloat(m[4]) < 0.1)) return null;
+    return [m[1],m[2],m[3]].map(function(n){ return ("0" + (+n).toString(16)).slice(-2); }).join("").toUpperCase();
+  }
+  function quaseCor(hex, minimo){        // true se a cor é clara (fundo) ou escura (texto) demais para valer a pena
+    var r = parseInt(hex.substr(0,2),16), g = parseInt(hex.substr(2,2),16), b = parseInt(hex.substr(4,2),16);
+    return minimo ? (r > 250 && g > 250 && b > 250) : (r < 70 && g < 70 && b < 70);
+  }
+
+  /* ---------- ZIP (o .docx é um arquivo zip), sem compressão ---------- */
+  var TAB_CRC = (function(){ var t = [], c, n, k; for (n = 0; n < 256; n++){ c = n; for (k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  function crc32(b){ var c = 0xFFFFFFFF; for (var i = 0; i < b.length; i++) c = TAB_CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+  function zip(arquivos){
+    var partes = [], central = [], pos = 0;
+    function cab(n){ return new DataView(new ArrayBuffer(n)); }
+    arquivos.forEach(function(a){
+      var nome = utf8(a.nome), dados = typeof a.dados === "string" ? utf8(a.dados) : a.dados, crc = crc32(dados);
+      var h = cab(30);
+      h.setUint32(0,0x04034b50,true); h.setUint16(4,20,true); h.setUint16(6,0x0800,true); h.setUint16(8,0,true);
+      h.setUint16(10,0,true); h.setUint16(12,0x5921,true); h.setUint32(14,crc,true);
+      h.setUint32(18,dados.length,true); h.setUint32(22,dados.length,true); h.setUint16(26,nome.length,true); h.setUint16(28,0,true);
+      partes.push(new Uint8Array(h.buffer), nome, dados);
+      var c = cab(46);
+      c.setUint32(0,0x02014b50,true); c.setUint16(4,20,true); c.setUint16(6,20,true); c.setUint16(8,0x0800,true); c.setUint16(10,0,true);
+      c.setUint16(12,0,true); c.setUint16(14,0x5921,true); c.setUint32(16,crc,true); c.setUint32(20,dados.length,true); c.setUint32(24,dados.length,true);
+      c.setUint16(28,nome.length,true); c.setUint32(42,pos,true);
+      central.push(new Uint8Array(c.buffer), nome);
+      pos += 30 + nome.length + dados.length;
+    });
+    var tam = 0; central.forEach(function(p){ tam += p.length; });
+    var fim = cab(22);
+    fim.setUint32(0,0x06054b50,true); fim.setUint16(8,arquivos.length,true); fim.setUint16(10,arquivos.length,true);
+    fim.setUint32(12,tam,true); fim.setUint32(16,pos,true);
+    return new Blob(partes.concat(central, [new Uint8Array(fim.buffer)]), {type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"});
+  }
+
+  /* ---------- figuras: cada imagem ou desenho vira um PNG ---------- */
+  function dataUrlParaBytes(url){
+    var b = atob(url.split(",")[1]), u = new Uint8Array(b.length);
+    for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+    return u;
+  }
+  function prepararFigura(e){
+    return new Promise(function(ok){
+      var caixa = e.getBoundingClientRect(), src;
+      if (e.tagName.toLowerCase() === "svg"){
+        var copia = e.cloneNode(true);
+        if (!copia.getAttribute("xmlns")) copia.setAttribute("xmlns","http://www.w3.org/2000/svg");
+        src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(copia));
+      } else src = e.currentSrc || e.src;
+      var vb = e.viewBox && e.viewBox.baseVal;
+      var img = new Image();
+      img.onload = function(){
+        var w = img.naturalWidth || (vb && vb.width) || caixa.width || 600;
+        var h = img.naturalHeight || (vb && vb.height) || caixa.height || 400;
+        if (caixa.width > 0 && caixa.height > 0) h = w * caixa.height / caixa.width;   // mantém a proporção vista na tela
+        var escala = Math.min(4, 1800 / w);                                            // boa resolução para impressão
+        var cv = document.createElement("canvas");
+        cv.width = Math.round(w * escala); cv.height = Math.round(h * escala);
+        var ctx = cv.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, cv.width, cv.height);
+        try {
+          ctx.drawImage(img, 0, 0, cv.width, cv.height);
+          ok({bytes: dataUrlParaBytes(cv.toDataURL("image/png")), w: cv.width, h: cv.height, alt: e.getAttribute("alt") || e.getAttribute("aria-label") || "Figura"});
+        } catch(err){ ok(null); }
+      };
+      img.onerror = function(){ ok(null); };
+      img.src = src;
+    });
+  }
+
+  /* ---------- montagem do documento ---------- */
+  function Montador(figuras){
+    this.figuras = figuras; this.corpo = []; this.links = []; this.imagens = []; this.idFig = 0;
+  }
+  Montador.prototype.estiloDe = function(e){
+    var t = e.tagName.toUpperCase();
+    if (t === "H1") return "Title";
+    if (t === "H2") return dentroDe(e, "sumario") ? "TituloSumario" : "Heading1";
+    if (t === "H3") return "Heading2";
+    if (t === "H4" || t === "H5" || t === "H6") return "Heading3";
+    if (temClasse(e,"titulo-tab") || temClasse(e,"legenda-fig") || t === "FIGCAPTION") return "Caption";
+    if (temClasse(e,"sub") && dentroDe(e,"capa")) return "Subtitle";
+    if (temClasse(e,"explicacao")) return "Explicacao";
+    if (temClasse(e,"rodape-rel")) return "Rodape";
+    if (temClasse(e,"ref")) return "Referencia";
+    if (t === "P" && /^(Figura|Tabela|Quadro) \d+:/.test((e.textContent || "").trim())) return "Caption";
+    if (t === "DT") return "Termo";
+    if (t === "DD") return "Definicao";
+    return null;
+  };
+  // Pedaços de texto (com negrito, itálico, cor e links) de um elemento
+  Montador.prototype.trechos = function(no, lista){
+    var self = this;
+    lista = lista || [];
+    Array.prototype.forEach.call(no.childNodes, function(f){
+      if (f.nodeType === 3){
+        var pai = f.parentNode, cs = getComputedStyle(pai), txt = f.nodeValue;
+        var pre = /pre/.test(cs.whiteSpace);
+        if (!pre) txt = txt.replace(/\s+/g, " ");
+        if (!txt) return;
+        var cor = corHex(cs.color);
+        var link = null, p = pai;
+        while (p && p !== no.ownerDocument.body){ if (p.tagName === "A" && /^https?:/.test(p.getAttribute("href") || "")){ link = p.href; break; } p = p.parentNode; }
+        lista.push({t: txt, b: parseInt(cs.fontWeight,10) >= 600, i: cs.fontStyle === "italic",
+          cor: cor && !quaseCor(cor) ? cor : null, link: link, pre: pre});
+      } else if (f.nodeType === 1){
+        if (getComputedStyle(f).display === "none") return;
+        if (f.tagName === "BR") lista.push({br: true});
+        else self.trechos(f, lista);
+      }
+    });
+    return lista;
+  };
+  Montador.prototype.runs = function(lista, base){
+    var self = this, saida = "", linkAtual = null, buf = "";
+    // tira espaços do começo e do fim do parágrafo
+    while (lista.length && !lista[0].br && !lista[0].pre && !(lista[0].t = lista[0].t.replace(/^\s+/,""))) lista.shift();
+    while (lista.length && !lista[lista.length-1].br && !lista[lista.length-1].pre && !(lista[lista.length-1].t = lista[lista.length-1].t.replace(/\s+$/,""))) lista.pop();
+    function fechaLink(){ if (linkAtual !== null){ saida += buf + "</w:hyperlink>"; buf = ""; linkAtual = null; } }
+    lista.forEach(function(x){
+      if (x.br){ fechaLink(); saida += "<w:r><w:br/></w:r>"; return; }
+      var rpr = "";
+      if (x.link) rpr += '<w:rStyle w:val="Hyperlink"/>';
+      if (x.b && !(base && base.b)) rpr += "<w:b/>";
+      if (x.i && !(base && base.i)) rpr += "<w:i/>";
+      if (x.cor && !x.link) rpr += '<w:color w:val="' + x.cor + '"/>';
+      var partes = x.t.split("\n"), r = "";
+      partes.forEach(function(p, k){
+        if (k) r += "<w:br/>";
+        if (p) r += '<w:t xml:space="preserve">' + xml(p) + "</w:t>";
+      });
+      r = "<w:r>" + (rpr ? "<w:rPr>" + rpr + "</w:rPr>" : "") + r + "</w:r>";
+      if (x.link){
+        if (linkAtual !== x.link){ fechaLink(); self.links.push(x.link); linkAtual = x.link; buf = '<w:hyperlink r:id="rIdL' + self.links.length + '" w:history="1">'; }
+        buf += r;
+      } else { fechaLink(); saida += r; }
+    });
+    fechaLink();
+    return saida;
+  };
+  Montador.prototype.paragrafo = function(estilo, conteudo, extra){
+    // texto com quebras de linha não fica justificado (evita linhas esticadas)
+    if (conteudo.indexOf("<w:br/>") >= 0 && !/<w:jc /.test(extra || "")) extra = (extra || "") + '<w:jc w:val="left"/>';
+    var ppr = (estilo ? '<w:pStyle w:val="' + estilo + '"/>' : "") + (extra || "");
+    return "<w:p>" + (ppr ? "<w:pPr>" + ppr + "</w:pPr>" : "") + conteudo + "</w:p>";
+  };
+  Montador.prototype.alinhamento = function(e){
+    var a = getComputedStyle(e).textAlign;
+    return a === "center" ? '<w:jc w:val="center"/>' : a === "right" || a === "end" ? '<w:jc w:val="right"/>' : "";
+  };
+  Montador.prototype.figura = function(e, emTabela){
+    var f = this.figuras.get(e);
+    if (!f) return this.paragrafo(null, '<w:r><w:t>[figura não disponível]</w:t></w:r>');
+    var maxL = emTabela ? 7 : LARG_FIG_CM, cmL = maxL, cmA = cmL * f.h / f.w;
+    var maxA = Math.min(22, parseFloat(e.getAttribute("data-altura-cm")) || ALT_FIG_CM);
+    if (cmA > maxA){ cmA = maxA; cmL = cmA * f.w / f.h; }
+    var cx = Math.round(cmL * CM_EMU), cy = Math.round(cmA * CM_EMU), id = ++this.idFig;
+    this.imagens.push(f.bytes);
+    var rid = "rIdI" + this.imagens.length;
+    var d = '<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="' + cx + '" cy="' + cy + '"/>' +
+      '<wp:docPr id="' + id + '" name="Figura ' + id + '" descr="' + xml(f.alt) + '"/>' +
+      '<wp:cNvGraphicFramePr><a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/></wp:cNvGraphicFramePr>' +
+      '<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
+      '<pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="' + id + '" name="imagem' + id + '.png"/><pic:cNvPicPr/></pic:nvPicPr>' +
+      '<pic:blipFill><a:blip r:embed="' + rid + '"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>' +
+      '<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="' + cx + '" cy="' + cy + '"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic>' +
+      '</a:graphicData></a:graphic></wp:inline></w:drawing></w:r>';
+    return this.paragrafo("Figura", d);
+  };
+  Montador.prototype.tabela = function(t){
+    var self = this, linhas = Array.prototype.slice.call(t.rows);
+    if (!linhas.length) return "";
+    // largura das colunas: a linha com mais células, medida na tela
+    var nCols = 0, ref = null;
+    linhas.forEach(function(l){
+      var n = 0; Array.prototype.forEach.call(l.cells, function(c){ n += c.colSpan || 1; });
+      if (n > nCols) nCols = n;
+      if (!ref && l.cells.length === n && n === nCols) ref = l;
+    });
+    linhas.forEach(function(l){ if (l.cells.length === nCols && !ref) ref = l; });
+    var largs = [], total = 0;
+    for (var k = 0; k < nCols; k++){ var w = ref && ref.cells[k] ? ref.cells[k].getBoundingClientRect().width : 1; largs.push(w || 1); total += w || 1; }
+    var pequena = parseFloat(getComputedStyle(t).fontSize) < 12.5;   // 9 pt na tela
+    // largura mínima: a maior palavra da coluna precisa caber sem ser quebrada no meio
+    var minimos = [];
+    for (k = 0; k < nCols; k++) minimos.push(420);
+    linhas.forEach(function(l){
+      var c0 = 0;
+      Array.prototype.forEach.call(l.cells, function(c){
+        if ((c.colSpan || 1) === 1){
+          var maior = 0; (c.textContent || "").split(/\s+/).forEach(function(p){ if (p.length > maior) maior = p.length; });
+          var bold = c.tagName === "TH" || parseInt(getComputedStyle(c).fontWeight, 10) >= 600;
+          minimos[c0] = Math.max(minimos[c0], Math.min(1700, Math.round(maior * (pequena ? 92 : 102) * (bold ? 1.08 : 1)) + 200));
+        }
+        c0 += c.colSpan || 1;
+      });
+    });
+    largs = largs.map(function(w){ return w / total * LARG_TEXTO; });
+    for (var volta = 0; volta < 4; volta++){
+      var falta = 0, folga = 0;
+      largs.forEach(function(w, j){ if (w < minimos[j]) falta += minimos[j] - w; else folga += w - minimos[j]; });
+      if (falta <= 0 || folga <= 0) break;
+      var fator = Math.min(1, falta / folga);
+      largs = largs.map(function(w, j){ return w < minimos[j] ? minimos[j] : w - (w - minimos[j]) * fator; });
+    }
+    largs = largs.map(function(w){ return Math.round(w); });
+    var soma = largs.reduce(function(a,b){ return a+b; }, 0);
+    largs[largs.length-1] += LARG_TEXTO - soma;
+    var borda = 'w:val="single" w:sz="4" w:space="0" w:color="999999"';
+    var s = '<w:tbl><w:tblPr><w:tblStyle w:val="TabelaRelatorio"/><w:tblW w:w="' + LARG_TEXTO + '" w:type="dxa"/>' +
+      '<w:tblBorders><w:top ' + borda + '/><w:left ' + borda + '/><w:bottom ' + borda + '/><w:right ' + borda + '/><w:insideH ' + borda + '/><w:insideV ' + borda + '/></w:tblBorders>' +
+      '<w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar><w:tblLook w:val="04A0" w:firstRow="1" w:lastRow="0" w:firstColumn="0" w:lastColumn="0" w:noHBand="0" w:noVBand="1"/></w:tblPr><w:tblGrid>';
+    largs.forEach(function(w){ s += '<w:gridCol w:w="' + w + '"/>'; });
+    s += "</w:tblGrid>";
+    linhas.forEach(function(l){
+      var cabecalho = l.parentNode && l.parentNode.tagName === "THEAD";
+      s += "<w:tr><w:trPr><w:cantSplit/>" + (cabecalho ? "<w:tblHeader/>" : "") + "</w:trPr>";
+      var col = 0;
+      Array.prototype.forEach.call(l.cells, function(c){
+        var span = c.colSpan || 1, w = 0;
+        for (var j = col; j < col + span && j < largs.length; j++) w += largs[j];
+        col += span;
+        var fundo = corHex(getComputedStyle(c).backgroundColor);
+        if (!fundo || quaseCor(fundo, true)) fundo = corHex(getComputedStyle(l).backgroundColor);
+        var tcpr = '<w:tcW w:w="' + w + '" w:type="dxa"/>' + (span > 1 ? '<w:gridSpan w:val="' + span + '"/>' : "") +
+          (fundo && !quaseCor(fundo, true) ? '<w:shd w:val="clear" w:color="auto" w:fill="' + fundo + '"/>' : "");
+        var dentro = self.blocos(c, {estiloTexto: pequena ? "TextoTabelaPequeno" : "TextoTabela", emTabela: true});
+        if (!/<\/w:p>$/.test(dentro)) dentro += self.paragrafo(pequena ? "TextoTabelaPequeno" : "TextoTabela", "");
+        s += "<w:tc><w:tcPr>" + tcpr + "</w:tcPr>" + dentro + "</w:tc>";
+      });
+      s += "</w:tr>";
+    });
+    return s + "</w:tbl>" + this.paragrafo("Espaco", "");
+  };
+  // Percorre um elemento e devolve o XML dos parágrafos, tabelas e figuras que ele contém
+  Montador.prototype.blocos = function(raiz, ctx){
+    var self = this, saida = "", soltos = [];
+    ctx = ctx || {};
+    function descarregar(){
+      if (!soltos.length) return;
+      var lista = [], tem = false, falso = {childNodes: soltos, ownerDocument: raiz.ownerDocument};
+      self.trechos(falso, lista);
+      lista.forEach(function(x){ if (x.br || /\S/.test(x.t)) tem = true; });
+      if (tem) saida += self.paragrafo(ctx.estiloTexto || null, self.runs(lista), dentroDe(raiz,"capa") ? '<w:spacing w:after="0"/><w:jc w:val="center"/>' : self.alinhamento(raiz));
+      soltos = [];
+    }
+    Array.prototype.forEach.call(raiz.childNodes, function(f){
+      if (f.nodeType === 3){ soltos.push(f); return; }
+      if (f.nodeType !== 1) return;
+      var nome = f.tagName, NOME = nome.toUpperCase();
+      if (getComputedStyle(f).display === "none" || temClasse(f, "nao-imprimir") || temClasse(f, "nao-word")) return;
+      if (!BLOCOS[nome] && !BLOCOS[NOME]){ soltos.push(f); return; }
+      descarregar();
+      if (NOME === "IMG" || NOME === "SVG"){ saida += self.figura(f, ctx.emTabela); return; }
+      if (NOME === "TABLE"){ saida += self.tabela(f); return; }
+      if (NOME === "UL" || NOME === "OL"){
+        var n = 0;
+        Array.prototype.forEach.call(f.children, function(li){
+          if (li.tagName !== "LI") return;
+          n++;
+          var marca = NOME === "OL" ? n + "." : "•";
+          saida += self.paragrafo(ctx.estiloTexto ? ctx.estiloTexto : "ItemLista",
+            '<w:r><w:t xml:space="preserve">' + marca + '</w:t></w:r><w:r><w:tab/></w:r>' + self.runs(self.trechos(li)));
+        });
+        return;
+      }
+      var estilo = self.estiloDe(f);
+      var temBloco = Array.prototype.some.call(f.children, function(c){ return BLOCOS[c.tagName] || BLOCOS[c.tagName.toUpperCase()]; });
+      if (temBloco){
+        saida += self.blocos(f, ctx);
+      } else {
+        var lista = self.trechos(f), tem = false;
+        lista.forEach(function(x){ if (x.br || /\S/.test(x.t)) tem = true; });
+        if (tem || estilo){
+          var base = estilo === "Termo" || /^Heading|Title|TituloSumario/.test(estilo || "") ? {b:true} : estilo === "Explicacao" ? {i:true} : null;
+          var extra = dentroDe(f, "capa") && !estilo ? '<w:spacing w:after="0"/><w:jc w:val="center"/>' : self.alinhamento(f);
+          if (ctx.emTabela && !estilo) estilo = ctx.estiloTexto;
+          saida += self.paragrafo(estilo || ctx.estiloTexto || null, self.runs(lista, base), extra);
+        }
+      }
+      if (temClasse(f, "quebra")) saida += '<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
+    });
+    descarregar();
+    return saida;
+  };
+
+  /* ---------- partes fixas do .docx ---------- */
+  var NS = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+  var FONTE = '<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>';
+  function estilo(tipo, id, nome, ppr, rpr, extra){
+    return '<w:style w:type="' + tipo + '" w:styleId="' + id + '"' + (id === "Normal" ? ' w:default="1"' : "") + '><w:name w:val="' + nome + '"/>' +
+      (id !== "Normal" && tipo === "paragraph" ? '<w:basedOn w:val="Normal"/>' : "") + (extra || "") + '<w:qFormat/>' +
+      (ppr ? "<w:pPr>" + ppr + "</w:pPr>" : "") + (rpr ? "<w:rPr>" + rpr + "</w:rPr>" : "") + "</w:style>";
+  }
+  function estilos(){
+    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles ' + NS + '>' +
+      '<w:docDefaults><w:rPrDefault><w:rPr>' + FONTE + '<w:sz w:val="24"/><w:szCs w:val="24"/><w:lang w:val="pt-BR" w:eastAsia="pt-BR" w:bidi="ar-SA"/></w:rPr></w:rPrDefault>' +
+      '<w:pPrDefault><w:pPr><w:spacing w:after="120" w:line="360" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>' +
+      estilo("paragraph","Normal","Normal","<w:jc w:val=\"both\"/>","") +
+      estilo("paragraph","Title","Title",'<w:keepNext/><w:spacing w:before="3600" w:after="240" w:line="240" w:lineRule="auto"/><w:jc w:val="center"/>','<w:b/><w:sz w:val="40"/><w:szCs w:val="40"/>',"<w:next w:val=\"Normal\"/>") +
+      estilo("paragraph","Subtitle","Subtitle",'<w:spacing w:after="1200"/><w:jc w:val="center"/>','<w:sz w:val="26"/><w:szCs w:val="26"/>',"<w:next w:val=\"Normal\"/>") +
+      estilo("paragraph","Heading1","heading 1",'<w:keepNext/><w:keepLines/><w:pBdr><w:bottom w:val="single" w:sz="4" w:space="1" w:color="999999"/></w:pBdr><w:spacing w:before="480" w:after="160" w:line="240" w:lineRule="auto"/><w:jc w:val="left"/><w:outlineLvl w:val="0"/>','<w:b/><w:sz w:val="28"/><w:szCs w:val="28"/>',"<w:next w:val=\"Normal\"/>") +
+      estilo("paragraph","Heading2","heading 2",'<w:keepNext/><w:keepLines/><w:spacing w:before="280" w:after="80" w:line="240" w:lineRule="auto"/><w:jc w:val="left"/><w:outlineLvl w:val="1"/>','<w:b/><w:sz w:val="24"/><w:szCs w:val="24"/>',"<w:next w:val=\"Normal\"/>") +
+      estilo("paragraph","Heading3","heading 3",'<w:keepNext/><w:keepLines/><w:spacing w:before="200" w:after="60" w:line="240" w:lineRule="auto"/><w:jc w:val="left"/><w:outlineLvl w:val="2"/>','<w:b/><w:i/>',"<w:next w:val=\"Normal\"/>") +
+      estilo("paragraph","TituloSumario","Título do sumário",'<w:keepNext/><w:spacing w:after="240"/><w:jc w:val="center"/>','<w:b/><w:sz w:val="28"/><w:szCs w:val="28"/>') +
+      estilo("paragraph","Caption","caption",'<w:keepNext/><w:spacing w:before="200" w:after="80" w:line="240" w:lineRule="auto"/><w:jc w:val="left"/>','<w:b/><w:sz w:val="20"/><w:szCs w:val="20"/>') +
+      estilo("paragraph","Figura","Figura",'<w:keepNext/><w:spacing w:before="160" w:after="0" w:line="240" w:lineRule="auto"/><w:jc w:val="center"/>',"") +
+      estilo("paragraph","Explicacao","Explicação do método",'',"<w:i/><w:color w:val=\"333333\"/>") +
+      estilo("paragraph","TextoTabela","Texto de tabela",'<w:spacing w:before="20" w:after="20" w:line="240" w:lineRule="auto"/><w:jc w:val="left"/>','<w:sz w:val="20"/><w:szCs w:val="20"/>') +
+      estilo("paragraph","TextoTabelaPequeno","Texto de tabela pequena",'<w:spacing w:before="20" w:after="20" w:line="240" w:lineRule="auto"/><w:jc w:val="left"/>','<w:sz w:val="18"/><w:szCs w:val="18"/>') +
+      estilo("paragraph","ItemLista","Item de lista",'<w:tabs><w:tab w:val="left" w:pos="426"/></w:tabs><w:spacing w:after="60"/><w:ind w:left="426" w:hanging="426"/><w:jc w:val="left"/>',"") +
+      estilo("paragraph","Termo","Termo do glossário",'<w:keepNext/><w:spacing w:before="120" w:after="0"/><w:jc w:val="left"/>',"<w:b/>") +
+      estilo("paragraph","Definicao","Definição do glossário",'<w:ind w:left="426"/>',"") +
+      estilo("paragraph","Referencia","Referência",'<w:spacing w:after="160" w:line="240" w:lineRule="auto"/><w:jc w:val="left"/>',"") +
+      estilo("paragraph","Rodape","Nota final",'<w:pBdr><w:top w:val="single" w:sz="4" w:space="4" w:color="CCCCCC"/></w:pBdr><w:spacing w:before="480" w:line="240" w:lineRule="auto"/><w:jc w:val="left"/>','<w:color w:val="555555"/><w:sz w:val="18"/><w:szCs w:val="18"/>') +
+      estilo("paragraph","Espaco","Espaço depois de tabela",'<w:spacing w:after="120" w:line="240" w:lineRule="auto"/>','<w:sz w:val="12"/><w:szCs w:val="12"/>') +
+      estilo("paragraph","Footer","footer",'<w:jc w:val="right"/><w:spacing w:after="0" w:line="240" w:lineRule="auto"/>','<w:sz w:val="20"/>') +
+      '<w:style w:type="character" w:styleId="Hyperlink"><w:name w:val="Hyperlink"/><w:rPr><w:color w:val="1F4E79"/><w:u w:val="single"/></w:rPr></w:style>' +
+      '<w:style w:type="table" w:styleId="TabelaRelatorio"><w:name w:val="Tabela do relatório"/><w:tblPr><w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr></w:style>' +
+      "</w:styles>";
+  }
+  function documento(corpo){
+    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ' + NS +
+      ' xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><w:body>' + corpo +
+      '<w:sectPr><w:footerReference w:type="default" r:id="rIdRodape"/><w:pgSz w:w="' + PAG_L + '" w:h="' + PAG_A + '"/>' +
+      '<w:pgMar w:top="' + M_SUP + '" w:right="' + M_DIR + '" w:bottom="' + M_INF + '" w:left="' + M_ESQ + '" w:header="709" w:footer="567" w:gutter="0"/><w:titlePg/></w:sectPr></w:body></w:document>';
+  }
+  var RODAPE = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:ftr ' + NS + '><w:p><w:pPr><w:pStyle w:val="Footer"/></w:pPr>' +
+    '<w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>1</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r></w:p></w:ftr>';
+
+  function gerar(raiz, titulo){
+    var lista = Array.prototype.slice.call(raiz.querySelectorAll("img, svg")).filter(function(e){
+      return !(e.parentNode && e.parentNode.closest && e.parentNode.closest("svg"));   // só o desenho de fora
+    });
+    return Promise.all(lista.map(prepararFigura)).then(function(prontas){
+      var figuras = new Map(); lista.forEach(function(e, i){ figuras.set(e, prontas[i]); });
+      var m = new Montador(figuras);
+      var corpo = m.blocos(raiz);
+      var rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+        '<Relationship Id="rIdEstilos" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
+        '<Relationship Id="rIdAjustes" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings" Target="settings.xml"/>' +
+        '<Relationship Id="rIdRodape" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/>';
+      m.links.forEach(function(u, i){ rels += '<Relationship Id="rIdL' + (i+1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="' + xml(u) + '" TargetMode="External"/>'; });
+      m.imagens.forEach(function(b, i){ rels += '<Relationship Id="rIdI' + (i+1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/imagem' + (i+1) + '.png"/>'; });
+      rels += "</Relationships>";
+      var agora = new Date().toISOString().replace(/\.\d+Z$/, "Z");
+      var arquivos = [
+        {nome: "[Content_Types].xml", dados: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+          '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/>' +
+          '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
+          '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>' +
+          '<Override PartName="/word/settings.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml"/>' +
+          '<Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/>' +
+          '<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>'},
+        {nome: "_rels/.rels", dados: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+          '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
+          '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>'},
+        {nome: "docProps/core.xml", dados: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">' +
+          '<dc:title>' + xml(titulo || "Relatório") + '</dc:title><dc:language>pt-BR</dc:language><dcterms:created xsi:type="dcterms:W3CDTF">' + agora + '</dcterms:created></cp:coreProperties>'},
+        {nome: "word/document.xml", dados: documento(corpo)},
+        {nome: "word/styles.xml", dados: estilos()},
+        {nome: "word/settings.xml", dados: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:settings ' + NS + '><w:defaultTabStop w:val="709"/><w:characterSpacingControl w:val="doNotCompress"/><w:compat><w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="15"/></w:compat></w:settings>'},
+        {nome: "word/footer1.xml", dados: RODAPE},
+        {nome: "word/_rels/document.xml.rels", dados: rels}
+      ];
+      m.imagens.forEach(function(b, i){ arquivos.push({nome: "word/media/imagem" + (i+1) + ".png", dados: b}); });
+      return zip(arquivos);
+    });
+  }
+  function baixar(raiz, nomeArquivo, titulo){
+    return gerar(raiz, titulo).then(function(blob){
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = (nomeArquivo || "relatorio") + ".docx";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+      return blob;
+    });
+  }
+  return {gerar: gerar, baixar: baixar};
+})();
+</script>
+<script>
+"use strict";
+var VERSAO_APP = "1.0";
+var CHAVE_LOCAL = "guia-vsm-estudo";
+var MAX_AREAS = 20, MAX_PRINC = 10, SUGERE_PRINC = 7, MAX_ATRITOS = 12, MAX_AMB = 8, MAX_MUD = 10, MAX_VAL = 5, MAX_QUEM = 8, MAX_PRIOR = 5;
+
+/* =====================================================================
+   O MÉTODO: as 7 etapas e as funções do VSM (Stafford Beer)
+   Os textos do método ficam aqui, separados do que o usuário escreve.
+   ===================================================================== */
+var ETAPAS = [
+  {id:"e1", n:1, curto:"Que organização é esta?", tec:"Sistema em foco e propósito", guia:"O que vamos examinar, e o que ela faz de verdade?"},
+  {id:"e2", n:2, curto:"Quem faz o trabalho principal?", tec:"Sistema 1 e recursão", guia:"Que partes entregam aquilo para que a organização existe?"},
+  {id:"e3", n:3, curto:"Como as partes não se atrapalham?", tec:"Sistema 2: coordenação", guia:"Onde as partes se chocam, e que combinados evitam isso?"},
+  {id:"e4", n:4, curto:"Quem cuida do todo hoje?", tec:"Sistemas 3 e 3*: gestão e auditoria", guia:"Quem reparte os recursos, e como se sabe o que acontece de verdade?"},
+  {id:"e5", n:5, curto:"Quem olha para fora e para a frente?", tec:"Sistema 4: inteligência", guia:"Quem percebe o que está mudando, e alguém escuta?"},
+  {id:"e6", n:6, curto:"Quem somos e quem dá a palavra final?", tec:"Sistema 5 e canal algedônico", guia:"De que não abrimos mão, e como um alarme chega a quem decide?"},
+  {id:"e7", n:7, curto:"O diagnóstico e o que mudar", tec:"Diagnóstico e desenho", guia:"O que está faltando ou fraco, e por onde começar?"}
+];
+function etapaPorId(id){ for (var i = 0; i < ETAPAS.length; i++) if (ETAPAS[i].id === id) return ETAPAS[i]; return null; }
+/* As funções de gestão. A redação das perguntas é da ferramenta, a partir da literatura */
+var FUNCOES = [
+  {id:"s2", num:"2", nome:"Combinar", tec:"Sistema 2", etapa:"e3", falta:"Ninguém faz", perguntas:[
+    ["info","As partes trocam informação e agenda umas com as outras?"],
+    ["ajuda","Elas veem os combinados como ajuda, e não como burocracia?"]]},
+  {id:"s3", num:"3", nome:"Cuidar do todo hoje", tec:"Sistema 3", etapa:"e4", falta:"Ninguém faz", perguntas:[
+    ["recursos","Os recursos são combinados com as partes, em troca de resultados também combinados?"],
+    ["conjunto","Alguém vê o conjunto e procura ganhos no trabalho em comum?"],
+    ["dia","A gestão deixa o dia a dia com as partes, e só entra quando o todo corre risco?"]]},
+  {id:"s3a", num:"3*", nome:"Conferir de perto", tec:"Sistema 3*", etapa:"e4", falta:"Ninguém faz", perguntas:[
+    ["direto","Alguém olha o trabalho direto de vez em quando, sem depender de relatório?"],
+    ["sabem","As partes sabem que isso acontece e por quê?"],
+    ["melhoria","O que se descobre vira melhoria?"]]},
+  {id:"s4", num:"4", nome:"Olhar para fora e para a frente", tec:"Sistema 4", etapa:"e5", falta:"Ninguém faz", perguntas:[
+    ["acompanha","Alguém acompanha as mudanças com frequência?"],
+    ["tempo","Há tempo e recursos reservados para o futuro?"],
+    ["teste","As ideias chegam a virar teste ou mudança?"]]},
+  {id:"s5", num:"5", nome:"Saber quem somos", tec:"Sistema 5", etapa:"e6", falta:"Ninguém faz", perguntas:[
+    ["mesma","Pessoas de partes diferentes diriam a mesma coisa sobre para que a organização existe?"],
+    ["miudezas","Quem define o rumo consegue ficar fora das miudezas do dia a dia?"],
+    ["participam","As partes participam das regras de fundo e se reconhecem nelas?"]]},
+  {id:"al", num:"!", nome:"Alarme", tec:"Canal algedônico", etapa:"e6", falta:"Não existe", perguntas:[
+    ["chega","Um aviso grave chega logo a quem decide, sem passar por todos os degraus?"],
+    ["ouvido","Quem avisa é ouvido, sem medo de punição?"],
+    ["usar","Todos sabem como usar?"]]}
+];
+function func(id){ for (var i = 0; i < FUNCOES.length; i++) if (FUNCOES[i].id === id) return FUNCOES[i]; return null; }
+var PERG_S1 = [["sozinha","Resolve sozinha as questões do seu dia a dia?"],["recursos","Tem os recursos de que precisa?"],["espera","Sabe o que o conjunto espera dela?"]];
+var RESP = [["sim","Sim","bsim"],["parte","Em parte","bparte"],["nao","Não","bnao"],["ns","Não sei","bneu"]];
+var RESP_NOME = {sim:"sim", parte:"em parte", nao:"não", ns:"não sei"};
+var SIT = {falta:"Falta", fraca:"Fraca", esclarecer:"A esclarecer", funciona:"Funciona"};
+var COR_SIT = {falta:{f:"#fde2e2", b:"#b91c1c", t:"#7f1d1d"}, fraca:{f:"#fff0cc", b:"#b7791f", t:"#6b4200"}, esclarecer:{f:"#eef0f3", b:"#6b7280", t:"#374151"}, funciona:{f:"#e3f5e8", b:"#15803d", t:"#14532d"}};
+var MOTIVOS = [{id:"gente", nome:"gente"},{id:"equipamento", nome:"equipamento"},{id:"dinheiro", nome:"dinheiro"},{id:"espaco", nome:"espaço"},{id:"clientes", nome:"clientes"},{id:"prazo", nome:"prazo"},{id:"outro", nome:"outro"}];
+var TIPO_MUD = {ameaca:"ameaça", oport:"oportunidade", duas:"ameaça e oportunidade"};
+var DISPUTA = [["hoje","O hoje ganha quase sempre"],["amanha","O amanhã ganha quase sempre"],["equilibrio","Conversam e equilibram"],["ns","Não sei"]];
+function disputaNome(v){ var d = DISPUTA.filter(function(x){ return x[0] === v; })[0]; return d ? d[1] : ""; }
+var CONFERE = [["autonomia","Mais autonomia"],["duas","Um pouco de cada"],["controle","Só mais controle"],["ns","Não sei"]];
+
+/* Os 15 sinais de alerta. Os problemas vêm da literatura (o A15 é da ferramenta).
+   regra: o texto que sai na tela e no relatório. ideia: só uma ajuda. */
+var SINAIS = [
+  {cod:"A1", nome:"O discurso e a prática não batem", func:"5", regra:"Na etapa 1, “São a mesma coisa?” recebeu “em parte” ou “não”.",
+    diz:"A organização diz que existe para uma coisa e, no dia a dia, faz outra.", ideia:"Conversar sobre o que ela faz de verdade e decidir o que muda: o discurso ou a prática."},
+  {cod:"A2", nome:"Parte de mãos atadas", func:"1", regra:"Uma parte principal não resolve sozinha as questões do seu dia a dia.",
+    diz:"Quem está perto do problema precisa pedir licença para resolver.", ideia:"Escrever o combinado de autonomia da parte (etapa 4): o que ela decide sozinha e em que caso a gestão entra."},
+  {cod:"A3", nome:"Atrito sem combinado", func:"2", regra:"Um atrito entre partes principais não tem combinado que o resolva.",
+    diz:"As partes se atrapalham, e cada uma reage à outra sem parar.", ideia:"Criar um combinado simples entre as partes envolvidas: uma escala, uma agenda, uma regra de uso."},
+  {cod:"A4", nome:"O combinado virou burocracia", func:"2", regra:"As partes não veem os combinados como ajuda.",
+    diz:"A coordenação passou a mandar ou a pedir papel, em vez de facilitar.", ideia:"Rever os combinados com quem usa e tirar o que não evita nenhum atrito."},
+  {cod:"A5", nome:"A gestão faz o trabalho das partes", func:"3", regra:"A gestão não deixa o dia a dia com as partes.",
+    diz:"A gestão do conjunto entra em assuntos que as partes poderiam resolver.", ideia:"Combinar antes em que casos a gestão intervém e deixar o resto com as partes."},
+  {cod:"A6", nome:"Cada um por si", func:"3", regra:"Foi marcado que ninguém cuida do conjunto.",
+    diz:"As partes podem ir bem, mas ninguém reparte recursos nem vê o todo.", ideia:"Definir quem cuida do conjunto e começar por uma conversa regular sobre recursos e resultados."},
+  {cod:"A7", nome:"Só se sabe pelo relatório", func:"3*", regra:"Ninguém confere de perto, ou ninguém olha o trabalho direto.",
+    diz:"A gestão conhece o trabalho só pelo que lhe contam.", ideia:"Visitas curtas, de vez em quando, para ver o trabalho e ouvir as pessoas, com o motivo explicado a todos."},
+  {cod:"A8", nome:"Ninguém olha para a frente", func:"4", regra:"Ninguém cuida do futuro, ou ninguém acompanha as mudanças.",
+    diz:"A organização só descobre a mudança quando ela já chegou.", ideia:"Dar a alguém a tarefa de acompanhar o que muda lá fora e contar aos outros com frequência."},
+  {cod:"A9", nome:"O hoje engole o amanhã", func:"4", regra:"Na disputa por tempo ou dinheiro, o hoje ganha quase sempre.",
+    diz:"O futuro nunca tem vez, porque sempre há algo urgente.", ideia:"Reservar um encontro só para o futuro, sem assunto do dia, e um pouco de tempo e dinheiro para testes."},
+  {cod:"A10", nome:"O amanhã sem pé no chão", func:"3", regra:"Na disputa por tempo ou dinheiro, o amanhã ganha quase sempre.",
+    diz:"Os planos se multiplicam sem perguntar se o dia a dia aguenta.", ideia:"Pôr quem cuida do hoje na mesma mesa e testar em pequeno antes de mudar tudo."},
+  {cod:"A11", nome:"Quem define o rumo vive apagando incêndio", func:"5", regra:"Quem define o rumo não consegue ficar fora das miudezas do dia a dia.",
+    diz:"A função 5 caiu dentro da função 3. Sobra gestão e falta rumo.", ideia:"Passar decisões do dia a dia para as partes e guardar um tempo fixo para as questões de fundo."},
+  {cod:"A12", nome:"Cada um diz uma coisa", func:"5", regra:"Pessoas de partes diferentes não diriam o mesmo sobre para que a organização existe.",
+    diz:"Falta uma identidade em que todos se reconheçam.", ideia:"Construir, com gente de todas as partes, uma frase curta sobre para que a organização existe."},
+  {cod:"A13", nome:"O alarme não toca", func:"!", regra:"Não existe um canal de alarme, ou o aviso grave não chega logo a quem decide.",
+    diz:"Um problema sério pode ficar preso no caminho.", ideia:"Combinar um canal direto para avisos graves, dizer o que conta como grave e proteger quem avisa."},
+  {cod:"A14", nome:"O apoio virou fim", func:"1", regra:"Uma área de apoio virou um fim em si mesma.",
+    diz:"Uma área que deveria ajudar passou a trabalhar para si.", ideia:"Perguntar às partes principais de que apoio elas precisam e combinar isso com a área."},
+  {cod:"A15", nome:"Tudo na mesma pessoa", func:"3", regra:"O mesmo papel aparece em três ou mais das funções 2, 3, 3*, 4 e 5.",
+    diz:"A organização depende demais de alguém. Se essa pessoa faltar, várias funções param juntas.", ideia:"Escolher uma das funções e passá-la, aos poucos, para outra pessoa ou para um grupo."}
+];
+function sinalInfo(c){ for (var i = 0; i < SINAIS.length; i++) if (SINAIS[i].cod === c) return SINAIS[i]; return null; }
+var DECISAO = [["sim","É isto mesmo","bneu"],["nao","Não é o caso","bneu"],["ver","Preciso ver melhor","bneu"]];
+var DEC_NOME = {sim:"confirmado", nao:"não é o caso", ver:"a ver melhor"};
+var REGRA_SIT = [["Falta","Foi marcado “Ninguém faz” ou “Não existe”."],["Fraca","Alguma resposta é “não” ou “em parte”."],["A esclarecer","Não há “não” nem “em parte”, mas alguma resposta é “não sei” ou está em branco."],["Funciona","Todas as respostas são “sim”."]];
+
+/* =====================================================================
+   ESTADO (os dados do estudo)
+   Tudo tem uma identidade fixa (id). As ligações usam a identidade, e não
+   o nome nem a ordem.
+   ===================================================================== */
+var contador = 1;
+function novoId(p){ return p + Date.now().toString(36) + (contador++); }
+function novoEstudo(){
+  var b = {formato:"guia-vsm", versao:1, estudo:{titulo:"", instituicao:"", versaoRelatorio:"1.0"},
+    foco:{nome:"", desc:"", incomoda:"", diz:"", faz:"", bate:"", acima:""}, modo:"", ambiente:[],
+    areas:[], atritos:[], funcoes:{}, mudancas:[], disputa:"", valores:[], sinais:{}, prior:[], plano:{}};
+  FUNCOES.forEach(function(f){ b.funcoes[f.id] = {quem:[], falta:"", r:respVazias(f.perguntas)}; });
+  return b;
+}
+function respVazias(l){ var r = {}; l.forEach(function(x){ r[x[0]] = ""; }); return r; }
+function novaArea(nome){ return {id:novoId("a"), nome:nome, tipo:"", entrega:"", para:"", conduz:"", serve:"", r:respVazias(PERG_S1), decide:"", leva:"", entra:""}; }
+var estado = novoEstudo();
+var autor = "";            // NUNCA vai para a guarda automática
+var pagina = "inicio";
+
+function preenchido(t){ return !!(t && String(t).trim()); }
+function esc(t){ return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function acha(lista, id){ for (var i = 0; i < lista.length; i++) if (lista[i].id === id) return lista[i]; return null; }
+function validos(lista){ return lista.filter(function(x){ return preenchido(x.nome); }); }
+function plural(n, um, varios){ return n + " " + (n === 1 ? um : varios); }
+function juntar(l){ return l.length < 2 ? l.join("") : l.slice(0, -1).join(", ") + " e " + l[l.length - 1]; }
+function sem(t){ return String(t).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\s+/g," ").trim(); }
+function mudarOrdem(lista, x, d, mesmo){   // troca com o vizinho do mesmo conjunto
+  var viz = lista.filter(mesmo || function(){ return true; }), y = viz[viz.indexOf(x) + d]; if (!y) return;
+  var i = lista.indexOf(x), j = lista.indexOf(y); lista[i] = y; lista[j] = x;
+}
+function curto(t, n){ t = String(t); return t.length > n ? t.slice(0, n - 1).replace(/\s+$/,"") + "…" : t; }
+
+/* =====================================================================
+   O DIAGNÓSTICO: a situação de cada função e os sinais de alerta
+   ===================================================================== */
+function principais(){ return validos(estado.areas).filter(function(a){ return a.tipo === "principal"; }); }
+function apoios(){ return validos(estado.areas).filter(function(a){ return a.tipo === "apoio"; }); }
+function F(id){ return estado.funcoes[id]; }
+function quemFaz(id){ return F(id).falta ? [] : validos(F(id).quem); }
+function atritos(){ return validos(estado.atritos); }
+function partesAtrito(t){ return principais().filter(function(a){ return t.partes.indexOf(a.id) >= 0; }); }
+function motivoNome(m){ var x = MOTIVOS.filter(function(y){ return y.id === m; })[0]; return x ? x.nome : ""; }
+function respostas(id){
+  var r = func(id).perguntas.map(function(q){ return F(id).r[q[0]]; });
+  return id === "s2" ? atritos().map(function(t){ return t.resolve; }).concat(r) : r;
+}
+function julgar(rs, falta){
+  if (falta) return "falta";
+  if (rs.some(function(x){ return x === "nao" || x === "parte"; })) return "fraca";
+  return rs.length && rs.every(function(x){ return x === "sim"; }) ? "funciona" : "esclarecer";
+}
+function sitFuncao(id){ return julgar(respostas(id), F(id).falta === "sim"); }
+function sitArea(a){ return julgar(PERG_S1.map(function(q){ return a.r[q[0]]; }), false); }
+/* Quem aparece em três ou mais funções de gestão */
+function acumulam(){
+  var m = {}, ordem = [];
+  ["s2","s3","s3a","s4","s5"].forEach(function(id){ quemFaz(id).forEach(function(q){ var k = sem(q.nome); if (!m[k]){ m[k] = {nome:q.nome.trim(), chave:k, f:[]}; ordem.push(k); } if (m[k].f.indexOf(id) < 0) m[k].f.push(id); }); });
+  return ordem.map(function(k){ return m[k]; }).filter(function(x){ return x.f.length >= 3; });
+}
+/* Provas de um sinal: [{t: a resposta que o causou, e: etapa, k: chave}]. Lista vazia: o sinal não aparece */
+function provas(c){
+  var r = [];
+  function p(t, e, k){ r.push({t:t, e:e, k:k}); }
+  function f(id, q){ var x = func(id);
+    if (F(id).falta) return "falta";
+    return F(id).r[q] === "nao" ? "nao" : ""; }
+  function perg(id, q){ return "“" + func(id).perguntas.filter(function(x){ return x[0] === q; })[0][1] + "” recebeu “não”"; }
+  function falta(id){ return "Em “" + func(id).nome + "” (" + func(id).tec + "), foi marcado “" + func(id).falta + "”"; }
+  function sn(id, q, comFalta){ var v = f(id, q); if (v === "falta" ? comFalta : v) p(v === "falta" ? falta(id) : perg(id, q), func(id).etapa, id + ":" + v); }
+  if (c === "A1" && (estado.foco.bate === "parte" || estado.foco.bate === "nao")) p("“São a mesma coisa?” recebeu “" + RESP_NOME[estado.foco.bate] + "”", "e1", estado.foco.bate);
+  if (c === "A2") principais().forEach(function(a){ if (a.r.sozinha === "nao") p(a.nome.trim() + ": “" + PERG_S1[0][1] + "” recebeu “não”", "e2", a.id); });
+  if (c === "A3") atritos().forEach(function(t){ if (t.resolve === "nao") p("Sem combinado: " + t.nome.trim(), "e3", t.id); });
+  if (c === "A4") sn("s2", "ajuda");
+  if (c === "A5") sn("s3", "dia");
+  if (c === "A6" && F("s3").falta) p(falta("s3"), "e4", "falta");
+  if (c === "A7") sn("s3a", "direto", true);
+  if (c === "A8") sn("s4", "acompanha", true);
+  if (c === "A9" && estado.disputa === "hoje") p("Na disputa entre o hoje e o amanhã, “" + disputaNome("hoje") + "”", "e5", "hoje");
+  if (c === "A10" && estado.disputa === "amanha") p("Na disputa entre o hoje e o amanhã, “" + disputaNome("amanha") + "”", "e5", "amanha");
+  if (c === "A11") sn("s5", "miudezas");
+  if (c === "A12") sn("s5", "mesma");
+  if (c === "A13") sn("al", "chega", true);
+  if (c === "A14") apoios().forEach(function(a){ if (a.serve === "nao") p(a.nome.trim() + ": virou um fim em si mesma", "e2", a.id); });
+  if (c === "A15") acumulam().forEach(function(x){ p(x.nome + " aparece nas funções " + juntar(x.f.map(function(i){ return func(i).num; })), func(x.f[0]).etapa, x.chave + ":" + x.f.join("")); });
+  return r;
+}
+function base(c){ return provas(c).map(function(x){ return x.k; }).sort().join("|"); }
+function acesos(){ return SINAIS.filter(function(s){ return provas(s.cod).length; }); }
+function dec(c){ return estado.sinais[c] || {dec:"", motivo:"", base:""}; }
+function mudou(c){ var d = estado.sinais[c]; return !!(d && d.dec && d.base !== base(c)); }
+/* Sinais que o usuário já tratou e que não aparecem mais, porque a resposta mudou */
+function apagados(){ return SINAIS.filter(function(s){ return !provas(s.cod).length && (dec(s.cod).dec || estado.prior.indexOf(s.cod) >= 0 || temPlano(s.cod)); }); }
+function confirmados(){ return acesos().filter(function(s){ return dec(s.cod).dec === "sim"; }); }
+function escolhidos(){ return estado.prior.filter(function(c){ return confirmados().some(function(s){ return s.cod === c; }); }); }
+var CAMPOS_PLANO = ["mudanca","quem","quando","sinal"];
+function temPlano(c){ var o = estado.plano[c]; return !!o && (CAMPOS_PLANO.some(function(k){ return preenchido(o[k]); }) || !!o.confere); }
+function plano(c){ return estado.plano[c] || {mudanca:"", funcao:"", quem:"", quando:"", sinal:"", confere:""}; }
+function planoCria(c){ if (!estado.plano[c]) estado.plano[c] = {mudanca:"", funcao:sinalInfo(c).func, quem:"", quando:"", sinal:"", confere:""}; return estado.plano[c]; }
+function funcaoNome(n){ return n === "1" ? "1: Fazer" : n === "!" ? "Alarme" : FUNCOES.filter(function(f){ return f.num === n; }).map(function(f){ return f.num + ": " + f.nome; })[0] || ""; }
+
+/* =====================================================================
+   GUARDA AUTOMÁTICA (armazenamento local do navegador)
+   ===================================================================== */
+var timerGuarda = null;
+function alterou(){
+  clearTimeout(timerGuarda);
+  timerGuarda = setTimeout(guardarLocal, 300);
+  desenharMenu();
+}
+function guardarLocal(){
+  clearTimeout(timerGuarda); timerGuarda = null;
+  try { localStorage.setItem(CHAVE_LOCAL, JSON.stringify(estado)); mostrarAvisoLocal(true); }   // "estado" não contém o autor
+  catch(e){ mostrarAvisoLocal(false); }
+}
+window.addEventListener("pagehide", function(){ if (timerGuarda) guardarLocal(); });   // fechou a página logo depois de escrever
+var timerNotif = null;
+function notificar(msg){
+  var a = $("avisoLocal");
+  a.className = "aviso-local"; a.textContent = "✔ " + msg; a.style.fontWeight = "600";
+  clearTimeout(timerNotif);
+  timerNotif = setTimeout(function(){ a.style.fontWeight = ""; mostrarAvisoLocal(true); }, 4000);
+}
+function mostrarAvisoLocal(ok){
+  var a = $("avisoLocal");
+  if (ok){ a.className = "aviso-local"; a.innerHTML = "Seu trabalho é guardado automaticamente <strong>apenas neste navegador, neste computador</strong>. Nada é enviado pela internet. Para levar a outro computador ou ter uma cópia de segurança, use “Salvar arquivo”."; }
+  else { a.className = "aviso-local erro"; a.innerHTML = "<strong>Atenção:</strong> não foi possível guardar automaticamente (o navegador bloqueou). Use “Salvar arquivo” para não perder o trabalho."; }
+}
+function lerLocal(){
+  try { var t = localStorage.getItem(CHAVE_LOCAL); return t ? validar(JSON.parse(t)) : null; }
+  catch(e){ return null; }
+}
+/* =====================================================================
+   SITUAÇÃO DE CADA ETAPA (vazio / em andamento / completo)
+   ===================================================================== */
+function itensEtapa(id){
+  var it = [], ps = principais(), n;
+  function falta(l, f){ return l.filter(f).length; }
+  function funcao(fid, rotulo){
+    var f = func(fid), x = F(fid);
+    it.push([rotulo + ": quem ou o que faz", x.falta === "sim" || validos(x.quem).length > 0]);
+    if (x.falta) return;
+    n = f.perguntas.filter(function(q){ return !x.r[q[0]]; }).length;
+    it.push([n ? rotulo + ": perguntas sem resposta (" + n + ")" : rotulo + ": as perguntas", !n]);
+    if (n && n < f.perguntas.length) it.push([rotulo + ": começo das respostas", true]);
+  }
+  if (id === "e1"){
+    it.push(["O nome da organização", preenchido(estado.foco.nome)]);
+    it.push(["O que está incomodando", preenchido(estado.foco.incomoda)]);
+    it.push(["O que ela diz que faz", preenchido(estado.foco.diz)]);
+    it.push(["O que ela faz de verdade", preenchido(estado.foco.faz)]);
+    it.push(["Se o que ela diz e o que ela faz são a mesma coisa", !!estado.foco.bate]);
+    it.push(["De que ela faz parte", preenchido(estado.foco.acima)]);
+    it.push(["O que existe em volta dela", validos(estado.ambiente).length >= 1]);
+    it.push(["Como o estudo está sendo feito", !!estado.modo]);
+  }
+  if (id === "e2"){
+    it.push(["Pelo menos 2 partes principais", ps.length >= 2]);
+    if (validos(estado.areas).length){ n = falta(validos(estado.areas), function(a){ return !a.tipo; }); it.push([n ? "Áreas sem dizer se são principais ou de apoio: " + n : "Se cada área é principal ou de apoio", !n]); }
+    ps.forEach(function(a){
+      it.push(["O que entrega, para quem e quem conduz (" + a.nome.trim() + ")", preenchido(a.entrega) && preenchido(a.para) && preenchido(a.conduz)]);
+      it.push(["As três perguntas sobre " + a.nome.trim(), PERG_S1.every(function(q){ return !!a.r[q[0]]; })]);
+    });
+    n = falta(apoios(), function(a){ return !a.serve; }); if (apoios().length) it.push([n ? "Áreas de apoio sem resposta: " + n : "A pergunta sobre as áreas de apoio", !n]);
+  }
+  if (id === "e3"){
+    it.push(["Pelo menos 1 atrito entre as partes", atritos().length >= 1]);
+    if (atritos().length){
+      n = falta(atritos(), function(t){ return partesAtrito(t).length < 2; }); it.push([n ? "Atritos sem pelo menos duas partes marcadas: " + n : "As partes de cada atrito", !n]);
+      n = falta(atritos(), function(t){ return !t.motivo; }); it.push([n ? "Atritos sem motivo: " + n : "O motivo de cada atrito", !n]);
+      n = falta(atritos(), function(t){ return !t.resolve; }); it.push([n ? "Atritos sem dizer se há um combinado: " + n : "Se há um combinado em cada atrito", !n]);
+    }
+    funcao("s2", "Coordenação");
+  }
+  if (id === "e4"){ funcao("s3", "Gestão do conjunto"); funcao("s3a", "Conferência de perto"); }
+  if (id === "e5"){ it.push(["Pelo menos 1 mudança lá fora", validos(estado.mudancas).length >= 1]); n = falta(validos(estado.mudancas), function(m){ return !m.tipo; }); if (n) it.push(["Mudanças sem dizer se são ameaça ou oportunidade: " + n, false]); funcao("s4", "Olhar para fora e para a frente"); it.push(["Quem ganha na disputa entre o hoje e o amanhã", !!estado.disputa]); }
+  if (id === "e6"){ it.push(["Pelo menos 1 valor ou regra de fundo", validos(estado.valores).length >= 1]); funcao("s5", "Palavra final"); funcao("al", "Alarme"); }
+  if (id === "e7"){
+    var ac = acesos(), es = escolhidos();
+    if (!ac.length){ if (ETAPAS.slice(0, 6).every(function(e){ return situacao(e.id) === "completo"; })) it.push(["Nenhum sinal de alerta apareceu", true]); else it.push(["Os sinais de alerta (dependem das etapas 1 a 6)", false]); return it; }
+    n = falta(ac, function(s){ return !dec(s.cod).dec; }); it.push([n ? "Sinais de alerta sem a sua decisão: " + n : "A decisão sobre cada sinal de alerta", !n]);
+    if (n && n < ac.length) it.push(["Começo das decisões", true]);
+    n = falta(ac, function(s){ return mudou(s.cod); }); if (n) it.push(["Sinais em que a resposta mudou depois da decisão: " + n, false]);
+    if (confirmados().length) it.push(["Por onde começar", es.length >= 1]);
+    es.forEach(function(c){ var o = plano(c);
+      it.push(["A mudança para o sinal " + c + " (o quê, quem, quando e como saber que deu certo)", CAMPOS_PLANO.every(function(k){ return preenchido(o[k]); })]);
+      it.push(["A conferência final do sinal " + c, !!o.confere]); });
+  }
+  return it;
+}
+function situacao(id){
+  var it = itensEtapa(id); if (!it.length) return "vazio";
+  var n = it.filter(function(x){ return x[1]; }).length;
+  return n === 0 ? "vazio" : (n === it.length ? "completo" : "andamento");
+}
+
+/* =====================================================================
+   FERRAMENTAS DE DESENHO DA TELA
+   ===================================================================== */
+function $(id){ return document.getElementById(id); }
+function el(tag, attrs){
+  var e = document.createElement(tag);
+  if (attrs) Object.keys(attrs).forEach(function(k){
+    var v = attrs[k];
+    if (v === null || v === undefined || v === false) return;
+    if (k === "class") e.className = v; else if (k === "style") e.setAttribute("style", v);
+    else if (k.indexOf("on") === 0) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? "" : v);
+  });
+  var filhosEl = Array.prototype.slice.call(arguments, 2);
+  (function anexar(lista){
+    lista.forEach(function(f){
+      if (f === null || f === undefined || f === false) return;
+      if (Array.isArray(f)) anexar(f);
+      else e.appendChild(f.nodeType ? f : document.createTextNode(String(f)));
+    });
+  })(filhosEl);
+  return e;
+}
+function trocarFilhos(alvo, origem){ alvo.innerHTML = ""; Array.prototype.slice.call(origem.childNodes).forEach(function(n){ alvo.appendChild(n); }); }
+function saiba(titulo){ return el("details",{class:"saiba"}, el("summary",null,titulo || "Saiba mais"), el.apply(null, ["div", null].concat(Array.prototype.slice.call(arguments,1)))); }
+function pratica(){ return el.apply(null, ["details",{class:"saiba pratica"}, el("summary",null,"Como fazer, na prática"), el.apply(null, ["div", null].concat(Array.prototype.slice.call(arguments)))]); }
+function selo(texto){ return el("span",{class:"selo", style:"color:var(--primaria)", title:"Termo técnico do método"}, texto); }
+function bloco(n, titulo, pergunta, termo){
+  return el("div",{class:"bloco"}, el("span",{class:"num"}, String(n)), el("h3",null,titulo), termo ? selo(termo) : null,
+    pergunta ? el("p",{class:"guia", style:"margin-top:6px"}, pergunta) : null);
+}
+function caixaTexto(id, valor, placeholder, aoMudar, linhas){
+  var ta = el("textarea",{id:id, rows: linhas || 2, placeholder: placeholder || ""});
+  ta.value = valor || "";
+  function ajustar(){ if (!ta.scrollHeight) return; ta.style.height = "auto"; ta.style.height = (ta.scrollHeight + 2) + "px"; }
+  ta.addEventListener("input", function(){ aoMudar(ta.value); alterou(); ajustar(); });
+  setTimeout(ajustar, 0);
+  return ta;
+}
+function campo(id, valor, placeholder, aoMudar, attrs){
+  var a = {type:"text", id:id, placeholder: placeholder || ""};
+  if (attrs) Object.keys(attrs).forEach(function(k){ a[k] = attrs[k]; });
+  var i = el("input", a); i.value = valor || "";
+  i.addEventListener("input", function(){ aoMudar(i.value); alterou(); });
+  return i;
+}
+/* Campo de "acrescentar": um texto e um botão (Enter também acrescenta) */
+function campoAdd(id, placeholder, rotuloBotao, attrsBotao, aoAdd){
+  var i = el("input",{type:"text", id:id, placeholder:placeholder || ""});
+  function add(){ var t = i.value.trim(); if (!t) { i.focus(); return; } aoAdd(t); }
+  i.addEventListener("keydown", function(ev){ if (ev.key === "Enter"){ ev.preventDefault(); add(); } });
+  var ab = {class:"primario", onclick:add}; Object.keys(attrsBotao || {}).forEach(function(k){ ab[k] = attrsBotao[k]; });
+  return el("div",{class:"linha-add"}, i, el("button", ab, rotuloBotao));
+}
+function redesenharMantendo(){ var y = window.pageYOffset; desenharPagina(); window.scrollTo(0, y); }
+function focar(id){ var e = $(id); if (e) e.focus(); }
+
+/* =====================================================================
+   CAIXAS DE DIÁLOGO (substituem as janelinhas do navegador)
+   ===================================================================== */
+function perguntar(msg, op){
+  op = op || {};
+  return new Promise(function(resolver){
+    var m = $("modal"), bOk = $("modalOk"), bCan = $("modalCancelar");
+    $("modalMsg").textContent = msg;
+    bOk.textContent = op.ok || "OK";
+    bCan.hidden = !!op.soAviso; bCan.textContent = op.cancelar || "Cancelar";
+    bOk.style.background = op.perigo ? "var(--perigo)" : "";
+    bOk.style.borderColor = op.perigo ? "var(--perigo)" : "";
+    m.hidden = false;
+    try { bOk.focus(); } catch(e){}
+    function fechar(v){ m.hidden = true; bOk.onclick = bCan.onclick = null; document.removeEventListener("keydown", teclas, true); resolver(v); }
+    function teclas(ev){ if (ev.key === "Escape"){ ev.preventDefault(); fechar(false); } else if (ev.key === "Enter"){ ev.preventDefault(); fechar(true); } }
+    bOk.onclick = function(){ fechar(true); };
+    bCan.onclick = function(){ fechar(false); };
+    document.addEventListener("keydown", teclas, true);
+  });
+}
+function avisar(msg){ return perguntar(msg, {soAviso:true}); }
+
+/* =====================================================================
+   MENU E NAVEGAÇÃO (abas livres: nenhuma etapa fica bloqueada)
+   ===================================================================== */
+function desenharMenu(){
+  var m = $("menu"); m.innerHTML = "";
+  m.appendChild(el("button",{class: pagina === "inicio" ? "ativo" : "", "data-pagina":"inicio", onclick:function(){ irPara("inicio"); }}, "Início: como usar"));
+  m.appendChild(el("div",{class:"grupo-nav"},"Etapas do método"));
+  ETAPAS.forEach(function(et){
+    var b = situacao(et.id);
+    m.appendChild(el("button",{class: pagina === et.id ? "ativo" : "", "data-pagina":et.id, onclick:function(){ irPara(et.id); }},
+      el("span",{class:"bola " + b, title:{vazio:"vazio",andamento:"em andamento",completo:"preenchido"}[b]}), et.n + ". " + et.curto));
+  });
+  m.appendChild(el("div",{class:"grupo-nav"},"Resultado"));
+  m.appendChild(el("button",{class: pagina === "relatorio" ? "ativo" : "", "data-pagina":"relatorio", onclick:function(){ irPara("relatorio"); }}, "Relatório (PDF e Word)"));
+  m.appendChild(el("button",{class: pagina === "glossario" ? "ativo" : "", "data-pagina":"glossario", onclick:function(){ irPara("glossario"); }}, "Glossário"));
+}
+function irPara(p){ pagina = p; desenharMenu(); desenharPagina(); window.scrollTo(0,0); }
+var ORDEM = ["inicio","e1","e2","e3","e4","e5","e6","e7","relatorio"];
+function nomePagina(id){
+  if (id === "inicio") return "Início";
+  if (id === "relatorio") return "Relatório";
+  return "Etapa " + etapaPorId(id).n;
+}
+function navegacaoEtapas(atual){
+  var i = ORDEM.indexOf(atual); if (i < 0) return el("span");
+  var ant = ORDEM[i-1], prox = ORDEM[i+1];
+  return el("div",{class:"passos nao-imprimir"},
+    ant ? el("button",{onclick:function(){ irPara(ant); }}, "← " + nomePagina(ant)) : el("span"),
+    prox ? el("button",{class:"primario", onclick:function(){ irPara(prox); }}, "Próximo: " + nomePagina(prox) + " →") : el("span"));
+}
+var PAGINAS = {};
+function desenharPagina(){
+  var c = $("conteudo"); c.innerHTML = "";
+  if (pagina === "inicio") paginaInicio(c);
+  else if (PAGINAS[pagina]) PAGINAS[pagina](c);
+  else if (pagina === "relatorio") paginaRelatorio(c);
+  else if (pagina === "glossario") c.appendChild(cartaoGlossario());
+  if (pagina === "relatorio") c.insertBefore(navegacaoEtapas(pagina), $("relatorio"));
+  else if (pagina !== "inicio" && pagina !== "glossario") c.appendChild(navegacaoEtapas(pagina));
+  document.title = (estado.estudo.titulo ? estado.estudo.titulo + " | " : "") + "Guia VSM";
+}
+function cabecalhoEtapa(id){
+  var et = etapaPorId(id);
+  return [el("h2",null,"Etapa " + et.n + ": " + et.curto, el("span",{class:"nomeTec"}, et.tec)),
+          el("p",{class:"guia"},"“" + et.guia + "”"),
+          blocoExplica(id)];
+}
+function cartaoEtapa(id){ return el.apply(null, ["section",{class:"cartao", id:"cartao_" + id}].concat(cabecalhoEtapa(id))); }
+function semDados(c, msg, destino, rotuloBotao){
+  c.appendChild(el("div",{class:"avisos", id:"semDados"}, msg,
+    destino ? el("div",{class:"acoes"}, el("button",{class:"primario", onclick:function(){ irPara(destino); }}, rotuloBotao)) : null));
+}
+
+/* =====================================================================
+   AUTORIA E REFERÊNCIAS
+   ===================================================================== */
+function busca(t){ return "https://scholar.google.com/scholar?q=" + encodeURIComponent(t); }
+var REFS = {
+  b1972:{abnt:["BEER, S. ", el, "Brain of the firm", ". London: Allen Lane, 1972."], busca:"Beer 1972 Brain of the firm"},
+  b1979:{abnt:["BEER, S. ", el, "The heart of enterprise", ". Chichester: Wiley, 1979."], busca:"Beer 1979 The heart of enterprise"},
+  b1984:{abnt:["BEER, S. The viable system model: its provenance, development, methodology and pathology. ", el, "Journal of the Operational Research Society", ", v. 35, n. 1, p. 7-25, 1984."], doi:"10.1057/jors.1984.2"},
+  b1985:{abnt:["BEER, S. ", el, "Diagnosing the system for organizations", ". Chichester: Wiley, 1985."], busca:"Beer 1985 Diagnosing the system for organizations"},
+  bec1993:{abnt:["BECKFORD, J. L. W. ", el, "The viable system model: a more adequate tool for practising management?", " 1993. Tese (Doutorado). University of Hull, Hull, 1993."], url:"https://hull-repository.worktribe.com/OutputFile/4211208"},
+  ce2019:{abnt:["CARDOSO CASTRO, P.; ESPINOSA, A. Identification of organisational pathologies: exploration of social network analysis to support the viable system model diagnostic. ", el, "Kybernetes", ", 2019."], doi:"10.1108/K-10-2018-0557"},
+  er2011:{abnt:["ESPEJO, R.; REYES, A. ", el, "Organizational systems: managing complexity with the viable system model", ". Berlin: Springer, 2011."], doi:"10.1007/978-3-642-19109-1"},
+  hov2020:{abnt:["HOVERSTADT, P. The viable system model. In: REYNOLDS, M.; HOLWELL, S. (ed.). ", el, "Systems approaches to making change: a practical guide", ". 2. ed. London: Springer, 2020. cap. 3."], doi:"10.1007/978-1-4471-7472-1_3"},
+  jab2022:{abnt:["JABBARZADEH, E.; TEIMOURY, E.; SHAVVALPOUR, S. Application of viable system model in diagnosing defects and problems of the credit supply chain network in the Iranian banking industry. ", el, "Systems Research and Behavioral Science", ", v. 40, n. 1, p. 101-145, 2022."], doi:"10.1002/sres.2841"},
+  pr2010:{abnt:["PÉREZ RÍOS, J. Models of organizational cybernetics for diagnosis and design. ", el, "Kybernetes", ", v. 39, n. 9/10, p. 1529-1550, 2010."], doi:"10.1108/03684921011081150"},
+  pr2012:{abnt:["PÉREZ RÍOS, J. ", el, "Design and diagnosis for sustainable organizations: the viable system method", ". Berlin: Springer, 2012."], doi:"10.1007/978-3-642-22318-1"},
+  ram2020:{abnt:["RAMÍREZ-GUTIÉRREZ, A. G.; CARDOSO-CASTRO, P. P.; TEJEIDA-PADILLA, R. A methodological proposal for the complementarity of the SSM and the VSM for the analysis of viability in organizations. ", el, "Systemic Practice and Action Research", ", 2020."], doi:"10.1007/s11213-020-09536-7"},
+  riz2012:{abnt:["RIZZOLI, A. L.; SCHLINDWEIN, S. L. Modelo do sistema viável no Brasil: um levantamento sobre sua aplicação. ", el, "Revista Gestão & Conhecimento", ", edição especial, nov. 2012."], url:"https://www.pucpcaldas.br/graduacao/administracao/revista/artigos/esp1_8cbs/06.pdf"},
+  sch2021:{abnt:["SCHWANINGER, M.; SCHOENENBERGER, L. Cybernetic crisis management in a federal system: insights from the Covid pandemic. ", el, "Systems Research and Behavioral Science", ", v. 39, n. 1, p. 3-20, 2021."], doi:"10.1002/sres.2826"},
+  wal2020:{abnt:["WALKER, J. ", el, "The VSM guide: an introduction to the viable system model as a diagnostic and design tool for co-operatives and federations", ". 3. ed. 2020."], url:"https://cms.lowimpact.org/wp-content/uploads/Walker-The-VSM-Guide-3rd-Edition-2020.pdf"}
+};
+var ORDEM_REFS = ["bec1993","b1972","b1979","b1984","b1985","ce2019","er2011","hov2020","jab2022","pr2010","pr2012","ram2020","riz2012","sch2021","wal2020"];
+function refABNT(id){
+  var r = REFS[id], partes = [];
+  r.abnt.forEach(function(x, i){ if (x === el) return; partes.push(r.abnt[i-1] === el ? el("em",null,x) : x); });
+  var alvo = {target:"_blank", rel:"noopener noreferrer"}, txt;
+  if (r.doi){ alvo.href = "https://doi.org/" + r.doi; txt = "DOI: " + r.doi; }
+  else if (r.url){ alvo.href = r.url; txt = "Disponível em: " + r.url; }
+  else { alvo.href = busca(r.busca); txt = "buscar no Google Acadêmico"; }
+  return el("span",{class:"ref"}, partes, " ", el("a", alvo, txt), ".");
+}
+function faixaAutoria(){
+  return el("div",{class:"faixa", id:"faixaAutoria"}, "Modelo proposto por ", el("strong",null,"Stafford Beer"), " (1972, 1979, 1985), a partir da cibernética de ", el("strong",null,"Norbert Wiener"), " e ", el("strong",null,"W. Ross Ashby"), ".");
+}
+var BASE_LIDA = "Este guia foi escrito a partir de textos abertos: Beer (1984), numa cópia em que falta a página que explica os Sistemas 2, 3 e 4; partes do guia de Walker (2020); Cardoso Castro e Espinosa (2019); Ramírez-Gutiérrez, Cardoso-Castro e Tejeida-Padilla (2020); Schwaninger e Schoenenberger (2021); Rizzoli e Schlindwein (2012); a tese de Beckford (1993); e um trecho de Jabbarzadeh, Teimoury e Shavvalpour (2022). Os livros de Beer, os de Pérez Ríos e de Espejo e Reyes, o capítulo de Hoverstadt e o artigo de Pérez Ríos (2010) são pagos e não foram consultados.";
+var CRITICAS = ["Pode ser usado para controlar mais, em vez de dar autonomia a quem faz o trabalho.", "Fala pouco de poder, de cultura e do que cada pessoa quer. Para questões de poder, vale usar também o Guia CSH.", "É difícil de aplicar, e o resultado depende de quem faz o diagnóstico e de como as partes principais são escolhidas."];
+function conteudoAutores(){
+  function item(rotulo, id, nota){ return el("li",null, el("strong",null,rotulo + ": "), refABNT(id), el("div",{class:"dica"}, nota)); }
+  return el("div",null,
+    el("p",{class:"dica"},"Os links só abrem quando você clica. A ferramenta não faz nenhuma conexão sozinha."),
+    el("div",{class:"artigo", id:"livroBase"}, el("span",{class:"tag"},"TEXTO DE REFERÊNCIA (BASE)"), el("p",{style:"margin:4px 0"}, refABNT("b1985")),
+      el("p",{class:"dica", style:"margin:4px 0 0"},"O livro em que Beer mostra como usar o modelo para examinar uma organização.")),
+    el("div",{class:"avisos", id:"baseLida"}, BASE_LIDA + " Se você for citar os autores num trabalho, confira nas obras deles."),
+    el("ul",{class:"refs"},
+      item("Onde nasceu", "b1972", "O modelo comparado ao sistema nervoso humano. Há uma segunda edição, de 1981."),
+      item("A teoria completa", "b1979", "O modelo construído desde o começo, sem a comparação com o corpo."),
+      item("O resumo do próprio autor", "b1984", "De onde veio o modelo, como foi desenvolvido e os problemas mais comuns."),
+      item("Os problemas mais comuns", "pr2010", "Uma lista organizada do que costuma dar errado em cada função."),
+      item("Os problemas, em livro", "pr2012", "O método de diagnóstico e desenho em detalhe."),
+      item("Outro caminho de aplicação", "er2011", "O modelo usado para lidar com a complexidade nas organizações."),
+      item("Apresentação didática", "hov2020", "O modelo explicado por quem o usa na prática."),
+      item("Guia prático, de graça", "wal2020", "Escrito para cooperativas e federações, com casos."),
+      item("Lista de problemas, de graça", "ce2019", "Problemas por função, reunidos de vários autores."),
+      item("Perguntas de diagnóstico, de graça", "ram2020", "Um questionário por função e a combinação com o SSM."),
+      item("Definição de cada sistema, de graça", "sch2021", "Um resumo claro dos cinco sistemas, aplicado a uma crise de saúde."),
+      item("Perguntas por sistema", "jab2022", "O modelo aplicado a bancos."),
+      item("Em português, de graça", "riz2012", "Levantamento das aplicações do modelo no Brasil."),
+      item("Críticas ao modelo, de graça", "bec1993", "Tese que discute os limites do modelo e as respostas a eles."))); }
+
+/* =====================================================================
+   DESENHOS: os níveis (recursão), a miniatura e o modelo completo
+   ===================================================================== */
+/* Largura aproximada de um texto, em letras comuns. Maiúsculas ocupam mais */
+function largura(t){ var s = 0; for (var i = 0; i < t.length; i++) s += /[MWmw@]/.test(t[i]) ? 1.65 : /[A-ZÀ-Ý]/.test(t[i]) ? 1.35 : 1; return s; }
+/* Quebra um texto em linhas de até n letras. Se passar de max linhas, corta com reticências */
+function linhasDe(t, n, max){
+  var r = [], a = "";
+  function cabe(p, m){ var k = p.length; while (k > 1 && largura(p.slice(0, k)) > m) k--; return k; }
+  String(t || "").trim().split(/\s+/).forEach(function(p){
+    while (largura(p) > n){ if (a){ r.push(a); a = ""; } var k = cabe(p, n - 1); r.push(p.slice(0, k) + "-"); p = p.slice(k); }
+    if (!a) a = p; else if (largura(a + " " + p) <= n) a += " " + p; else { r.push(a); a = p; }
+  });
+  if (a) r.push(a);
+  if (r.length > max){ r = r.slice(0, max); r[max - 1] = r[max - 1].slice(0, cabe(r[max - 1], n - 1)).replace(/[\s-]+$/, "") + "…"; }
+  return r;
+}
+function txtSVG(x, y, ls, o){ o = o || {}; var h = o.h || 16; y = y - (ls.length - 1) * h / 2;
+  return ls.map(function(l, i){ return '<text x="' + x + '" y="' + (y + i * h) + '" text-anchor="' + (o.a || "middle") + '" font-size="' + (o.s || 13) + '"' + (o.b ? ' font-weight="bold"' : "") + ' fill="' + (o.c || "#1f2937") + '">' + esc(l) + '</text>'; }).join(""); }
+function abreSVG(W, H, rotulo, cm){ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '"' + (cm ? ' data-altura-cm="' + cm + '"' : "") + ' role="img" aria-label="' + esc(rotulo) + '" font-family="Arial, sans-serif"><rect width="' + W + '" height="' + H + '" fill="#fff"/>'; }
+function desenho(svg, id, classe){ var d = el("div",{class:"mapa " + (classe || ""), id:id || null}); d.innerHTML = svg; return d; }
+
+function niveisSVG(){
+  var ps = principais(), POR = 5, W = 720, lin = Math.max(1, Math.ceil(ps.length / POR)), H = 124 + lin * 62, s = abreSVG(W, H, "Os três níveis: o que está acima, a organização em exame e as partes principais dentro dela");
+  s += '<rect x="6" y="6" width="' + (W - 12) + '" height="' + (H - 12) + '" rx="16" fill="#f6f7f9" stroke="#9ca3af" stroke-width="1.5"/>' + txtSVG(24, 28, linhasDe("Nível de cima: " + (preenchido(estado.foco.acima) ? estado.foco.acima : "(não informado)"), 88, 1), {a:"start", c:"#4b5563"});
+  s += '<rect x="24" y="42" width="' + (W - 48) + '" height="' + (H - 62) + '" rx="14" fill="#f7ede6" stroke="#74401f" stroke-width="2.4"/>' + txtSVG(42, 65, linhasDe("Em exame: " + (preenchido(estado.foco.nome) ? estado.foco.nome : "(sem nome)"), 74, 1), {a:"start", b:true, c:"#512b13"});
+  if (!ps.length) s += txtSVG(W / 2, 110, ["As partes principais aparecem aqui."], {c:"#6b7280"});
+  ps.forEach(function(a, i){ var l = Math.floor(i / POR), n = Math.min(POR, ps.length - l * POR), w = 124, x = (W - n * w - (n - 1) * 8) / 2 + (i % POR) * (w + 8), y = 80 + l * 62;
+    s += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="52" rx="10" fill="#fff" stroke="#74401f"/>' + txtSVG(x + w / 2, y + 30, linhasDe(a.nome, 17, 2)); });
+  return s + "</svg>";
+}
+/* Miniatura: destaca só as funções da etapa */
+function miniSVG(dest){
+  var s = abreSVG(300, 118, "Miniatura do modelo, com a função desta etapa em destaque");
+  function cx(k, x, y, w, t){ var on = dest.indexOf(k) >= 0; s += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="22" rx="5" fill="' + (on ? "#74401f" : "#fff") + '" stroke="' + (on ? "#74401f" : "#b8bfc9") + '" stroke-width="1.4"/>' + txtSVG(x + w / 2, y + 15.5, [t], {s:11.5, b:on, c:on ? "#fff" : "#6b7280"}); }
+  s += '<ellipse cx="36" cy="59" rx="31" ry="50" fill="#eef4f8" stroke="#b8bfc9"/>' + txtSVG(36, 63, ["em volta"], {s:11, c:"#6b7280"}) + '<path d="M148,26 V96" stroke="#b8bfc9"/>';
+  cx("5", 88, 5, 120, "5 quem somos"); cx("4", 88, 32, 120, "4 frente e fora"); cx("3", 88, 59, 120, "3 todo hoje"); cx("1", 76, 92, 144, "1 fazer"); cx("3a", 214, 32, 80, "3* conferir"); cx("2", 214, 59, 80, "2 combinar"); cx("al", 214, 5, 80, "alarme");
+  return s + "</svg>";
+}
+var DESTAQUE = {e2:["1"], e3:["2"], e4:["3","3a"], e5:["4"], e6:["5","al"]};
+/* O modelo completo. d: {titulo, amb, partes:[{n, s}], f:{s2:situação...}}. Sem situação (""), desenha só a figura que explica */
+function modeloSVG(d){
+  var W = 790, n = Math.max(1, d.partes.length), AL = 50, Y1 = 366, H = Y1 + 34 + n * (AL + 8) + 14, fimP = Y1 + 30 + n * (AL + 8);
+  var s = abreSVG(W, H, "Modelo do Sistema Viável: ambiente à esquerda, partes principais embaixo, funções de gestão em cima", 21), EIXO = 420, LIN = "#5b6472";
+  function linha(p, o){ s += '<path d="' + p + '" fill="none" stroke="' + LIN + '" stroke-width="1.7"' + (o || "") + '/>'; }
+  function caixa(x, y, w, h, tit, sub, sit, rx, k){
+    var c = COR_SIT[sit] || {f:"#f7ede6", b:"#74401f", t:"#512b13"};
+    s += '<g data-func="' + k + '" data-sit="' + (sit || "") + '"><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (rx || 8) + '" fill="' + c.f + '" stroke="' + c.b + '" stroke-width="2"' + (sit === "falta" ? ' stroke-dasharray="6 4"' : "") + '/>';
+    if (sit){ s += txtSVG(x + w / 2, y + h / 2 - 6, tit, {b:true, h:15}) + txtSVG(x + w / 2, y + h - 10, [SIT[sit].toUpperCase()], {s:11.5, b:true, c:c.t}); }
+    else s += txtSVG(x + w / 2, y + h / 2 + (sub ? -4 : 5), tit, {b:true, h:15}) + (sub ? txtSVG(x + w / 2, y + h - 11, [sub], {s:11.5, c:"#4b5563"}) : "");
+    s += "</g>"; }
+  /* linhas, por baixo das caixas */
+  linha("M" + EIXO + ",70 V" + fimP);
+  linha("M160,125 H275", ' stroke-dasharray="2 4"');
+  linha("M660,322 V" + (fimP - 29)); linha("M555,218 H640 V268");
+  linha("M285,218 H222 V268"); linha("M222,322 V" + (fimP - 38));
+  linha("M772," + (fimP - 20) + ' V44 H565', ' stroke-dasharray="7 5"');
+  d.partes.forEach(function(p, i){ var y = Y1 + 34 + i * (AL + 8) + AL / 2; linha("M160," + y + " H262", ' stroke-dasharray="2 4"'); linha("M222," + (y - 9) + " H262"); linha("M660," + y + " H620"); linha("M772," + (y + 9) + " H620", ' stroke-dasharray="7 5"'); });
+  /* ambiente */
+  s += '<rect x="10" y="40" width="150" height="' + (H - 56) + '" rx="70" fill="#eef4f8" stroke="#7a9bb0" stroke-width="1.6"/>' + txtSVG(85, 92, ["EM VOLTA","(ambiente)"], {b:true, c:"#2b4a5c", h:16, s:12.5});
+  var yA = 134; d.amb.forEach(function(t){ var l = linhasDe(t, 19, 2); if (yA + l.length * 14 > H - 60) return; s += txtSVG(85, yA + (l.length - 1) * 7, l, {s:11.5, h:14}); yA += l.length * 14 + 9; });
+  caixa(275, 18, 290, 54, ["5 · Saber quem somos"], "identidade e palavra final", d.f.s5, 8, "s5");
+  caixa(275, 98, 290, 54, ["4 · Olhar para fora e para a frente"], "o que muda e como se preparar", d.f.s4, 8, "s4");
+  caixa(275, 178, 290, 54, ["3 · Cuidar do todo hoje"], "recursos e resultados", d.f.s3, 8, "s3");
+  caixa(180, 268, 200, 54, ["3* · Conferir de perto"], "de vez em quando", d.f.s3a, 8, "s3a");
+  caixa(555, 268, 200, 54, ["2 · Combinar"], "evita que se atrapalhem", d.f.s2, 8, "s2");
+  caixa(662, 98, 122, 54, ["Alarme"], "aviso grave", d.f.al, 8, "al");
+  s += '<rect x="250" y="' + Y1 + '" width="382" height="' + (fimP - Y1) + '" rx="12" fill="#fff" stroke="#b8bfc9"/>' + txtSVG(441, Y1 + 21, ["1 · Fazer: as partes principais"], {b:true, c:"#512b13"});
+  if (!d.partes.length) s += txtSVG(441, Y1 + 62, ["Nenhuma parte principal ainda (etapa 2)."], {c:"#6b7280"});
+  d.partes.forEach(function(p, i){ var y = Y1 + 34 + i * (AL + 8), c = COR_SIT[p.s] || {f:"#f7ede6", b:"#74401f", t:"#512b13"};
+    s += '<g data-parte="' + (i + 1) + '" data-sit="' + (p.s || "") + '"><rect x="262" y="' + y + '" width="358" height="' + AL + '" rx="25" fill="' + c.f + '" stroke="' + c.b + '" stroke-width="2"/>' + txtSVG(p.s ? 392 : 441, y + AL / 2 + 4.5, linhasDe(p.n, p.s ? 32 : 46, 2), {h:15}) + (p.s ? txtSVG(560, y + AL / 2 + 4.5, [SIT[p.s].toUpperCase()], {s:11.5, b:true, c:c.t}) : "") + '</g>'; });
+  return s + "</svg>";
+}
+function modeloDoEstudo(){ var f = {}; FUNCOES.forEach(function(x){ f[x.id] = sitFuncao(x.id); });
+  return modeloSVG({amb:validos(estado.ambiente).map(function(x){ return x.nome; }), partes:principais().map(function(a){ return {n:a.nome, s:sitArea(a)}; }), f:f}); }
+function modeloGeral(){ return modeloSVG({amb:["clientes","fornecedores","leis","concorrentes"], partes:[{n:"Uma parte principal"},{n:"Outra parte principal"},{n:"E assim por diante"}], f:{}}); }
+/* =====================================================================
+   PÁGINA: INÍCIO (enxuta: o resto fica fechado)
+   ===================================================================== */
+function estudoVazio(){ return !preenchido(autor) && JSON.stringify(estado) === JSON.stringify(novoEstudo()); }
+function carregarExemplo(){
+  confirmaTroca("Carregar o exemplo fictício das Padarias Pão da Praça?").then(function(ok){
+    if (!ok) return; estado = novoEstudo(); exemplo(); autor = ""; guardarLocal(); irPara("e1");
+    notificar("Exemplo fictício carregado. Percorra as etapas 1 a 7 pelo menu à esquerda.");
+  });
+}
+var RESUMO_FUNCOES = [["1","Fazer","as partes que realizam o trabalho principal","os jogadores em campo"],["2","Combinar","o que evita que as partes se atrapalhem","as jogadas ensaiadas"],["3","Cuidar do todo hoje","recursos, resultados e ajuda entre as partes","o técnico durante a partida"],
+  ["3*","Conferir de perto","olhar o trabalho direto, de vez em quando","quem assiste ao vídeo do jogo"],["4","Olhar para fora e para a frente","o que muda e como se preparar","quem estuda os próximos adversários"],["5","Saber quem somos","a identidade e a palavra final","o clube, que diz que tipo de time quer ser"]];
+function paginaInicio(c){
+  var tit = el("input",{type:"text", id:"f_titulo", placeholder:"Ex.: Por que tudo depende da direção?"});
+  tit.value = estado.estudo.titulo;
+  tit.addEventListener("input", function(){ estado.estudo.titulo = tit.value; alterou(); });
+  var vazio = estudoVazio();
+  function recolhido(titulo, id){
+    var filhosR = Array.prototype.slice.call(arguments, 2);
+    return el("section",{class:"cartao inicio-extra", id:id},
+      el("details",{class:"recolhe"}, el("summary",null,titulo), el.apply(null, ["div",{class:"recolhe-corpo"}].concat(filhosR))));
+  }
+  c.appendChild(el("section",{class:"cartao", id:"cartaoComecar"},
+    el("h2",null,"Bem-vindo ao Guia VSM"),
+    el("p",null,"Um passo a passo para descobrir o que falta para uma organização funcionar bem e se adaptar, método de ", el("strong",null,"Stafford Beer"), "."),
+    el("label",{class:"rotulo",for:"f_titulo"},"Título do estudo", el("span",{class:"pergunta"},"Um nome curto para o estudo. Aparece no relatório.")),
+    tit,
+    el("div",{style:"margin-top:14px"}, el("button",{class:"primario grande", id:"btnEmBranco", onclick:function(){ irPara("e1"); }}, vazio ? "Começar pela etapa 1 →" : "Continuar pela etapa 1 →")),
+    el("p",{class:"dica", id:"avisoCiclo", style:"margin:12px 0 0"},"A etapa 2 decide muita coisa. Se o diagnóstico parecer estranho no fim, volte a ela e confira quais são as partes principais.")));
+  c.appendChild(recolhido("O que é o VSM?", "sobreVSM",
+    faixaAutoria(),
+    el("p",null,"O ", el("strong",null,"VSM"), " (em inglês, ", el("em",null,"Viable System Model"), ", ou Modelo do Sistema Viável) diz que toda organização que consegue se manter viva e se adaptar precisa de ", el("strong",null,"cinco funções"), " funcionando e conversando entre si. Quando uma falta, é fraca ou engole outra, a organização adoece de um modo conhecido."),
+    el("div",{class:"tabela-wrap"}, el("table",{id:"tabFuncoes"}, el("thead",null, el("tr",null, ["Função","O que é","Num time de futebol, seria..."].map(function(t){ return el("th",null,t); }))),
+      el("tbody",null, RESUMO_FUNCOES.map(function(x){ return el("tr",null, el("td",null, el("strong",null, x[0] + " · " + x[1])), el("td",null,x[2]), el("td",null,x[3])); })))),
+    el("p",{class:"dica"},"O time de futebol é só uma comparação para lembrar. Ela é da ferramenta e não faz parte do método."),
+    el("p",null, el("strong",null,"As funções não são cargos nem departamentos. "), "Numa organização pequena, a mesma pessoa pode cumprir várias. Numa grande, uma função pode estar espalhada em muitas áreas. Também não são uma escada de chefia: as funções 2 a 5 existem para servir a quem faz o trabalho."),
+    desenho(modeloGeral(), "figVsm", "mapa-vsm"),
+    el("h3",null,"As 7 etapas"),
+    el("ol",null, ETAPAS.map(function(et){ return el("li",null, el("strong",null, et.curto + " "), "(" + et.tec + "). “" + et.guia + "”"); })),
+    el("h3",null,"Limites do modelo"), el("ul",{id:"limites"}, CRITICAS.map(function(t){ return el("li",null,t); })),
+    el("div",{class:"explica"}, el("p",null, el("strong",null,"A ideia central, em uma frase: "), "dê a cada parte a maior liberdade possível, sem deixar o conjunto se desfazer."))));
+  c.appendChild(recolhido("Como usar", "comoUsar",
+    el("ol",null,
+      el("li",null,"As 7 etapas ficam no menu à esquerda e ", el("strong",null,"podem ser abertas a qualquer momento"), ". A bolinha mostra a situação: ", el("strong",null,"cinza"), " = vazio, ", el("strong",null,"amarela"), " = em andamento, ", el("strong",null,"verde"), " = preenchido. É só informação: nada fica bloqueado."),
+      el("li",null,"Para aprender antes, clique em ", el("strong",null,"Carregar exemplo"), " no alto da página: abre um estudo fictício já preenchido (uma rede de padarias). A ferramenta serve para qualquer organização."),
+      el("li",null, el("strong",null,"Em grupo: "), "reúna gente de várias partes, e não só da direção. Quem faz o trabalho e quem dirige costumam responder de modo diferente, e essa diferença já ensina muito."),
+      el("li",null, el("strong",null,"Sozinho: "), "responda a partir de documentos e entrevistas. Use “Não sei” sem medo: ele mostra o que falta perguntar. O relatório diz que foi feito assim."),
+      el("li",null,"Em cada etapa, a caixa “O que é esta etapa?” resume a etapa. Abra “Explicação mais detalhada” para saber mais."),
+      el("li",null,"Em cada passo, abra “Como fazer, na prática” para ver um exemplo e “Saiba mais” para ver a explicação técnica e o erro mais comum."),
+      el("li",null,"Os termos técnicos aparecem num selo ao lado de cada passo. O significado de todos está no ", el("strong",null,"Glossário"), " (botão “?” no alto)."),
+      el("li",null,"Seu trabalho é guardado sozinho neste navegador. Use ", el("strong",null,"Salvar arquivo"), " para ter uma cópia de segurança ou levar a outro computador."),
+      el("li",null,"Ao final, vá em ", el("strong",null,"Relatório"), " e clique em ", el("strong",null,"Imprimir / Salvar em PDF"), " ou em ", el("strong",null,"Baixar em Word (.docx)"), ".")),
+    el("p",{class:"dica"},"Privacidade: um diagnóstico pode expor pessoas. Indique responsáveis sempre por papel (“Gerente da loja”), nunca pelo nome.")));
+  c.appendChild(recolhido("Autores e textos originais do método", "cartaoAutores", conteudoAutores()));
+  c.appendChild(recolhido("Glossário", "glossarioInicio",
+    el("dl",{class:"glossario"}, GLOSSARIO.map(function(x){ return [el("dt",null,x[0]), el("dd",null,x[1])]; }))));
+}
+
+/* =====================================================================
+   "O QUE É ESTA ETAPA?" E EXPLICAÇÃO MAIS DETALHADA DE CADA ETAPA
+   ===================================================================== */
+var BREVE = {
+  e1:"Você diz que organização vai examinar, o que está incomodando e o que ela faz de verdade.",
+  e2:"Você separa as partes que fazem o trabalho principal das que dão apoio e vê se cada parte principal consegue trabalhar bem.",
+  e3:"Você lista onde as partes principais se atrapalham e vê se há combinados que evitam isso.",
+  e4:"Você diz quem cuida do conjunto no dia a dia e como se fica sabendo o que acontece de verdade.",
+  e5:"Você vê quem acompanha as mudanças lá fora e se o futuro tem vez na organização.",
+  e6:"Você diz do que a organização não abre mão, quem dá a palavra final e por onde chega um aviso grave.",
+  e7:"A ferramenta desenha o modelo da sua organização e mostra os sinais de alerta. Você decide o que é verdade e o que mudar."
+};
+var DETALHE = {
+  e1:[
+    ["Para que serve", "Deixar claro o que está em exame, para não misturar assuntos de níveis diferentes."],
+    ["Como fazer", "Dê um nome à organização, ou à parte dela que vai examinar. Escreva o que ela diz que faz e, ao lado, o que se vê no dia a dia. Depois compare."],
+    ["O propósito é o que o sistema faz", "Para Beer, o propósito de um sistema é o que ele faz, e não o que ele diz que faz. Por isso a pergunta é sobre o que se vê acontecer."],
+    ["Cuidado", "O erro mais comum é copiar a missão do site e seguir em frente. Outro é misturar níveis, como a escola e a rede de escolas no mesmo estudo."]
+  ],
+  e2:[
+    ["Para que serve", "Achar as partes que são a razão de a organização existir. O resto do modelo existe para ajudar essas partes."],
+    ["Como fazer", "Liste as áreas e equipes. Para cada uma, pergunte: isto é aquilo para que a organização existe, ou ajuda os outros a fazerem? Depois responda às três perguntas sobre cada parte principal."],
+    ["Recursão", "Cada parte principal é, ela mesma, um sistema viável, com as cinco funções dentro dela. Se uma parte preocupar, dá para abrir um estudo só dela."],
+    ["Cuidado", "O erro mais comum é pôr áreas de apoio (contabilidade, informática, RH) como partes principais. Essa escolha define quase todo o resto do diagnóstico."]
+  ],
+  e3:[
+    ["Para que serve", "Evitar que o trabalho de uma parte atrapalhe o da outra."],
+    ["Como fazer", "Pense no que as partes dividem: gente, equipamento, dinheiro, espaço, clientes. Onde há disputa? Para cada atrito, diga se existe um combinado e se ele funciona."],
+    ["Amortecer, e não mandar", "O Sistema 2 evita o vai e vem em que uma parte reage à outra sem parar (oscilação). Uma escala, uma agenda ou uma tabela comum fazem isso sem dar ordem a ninguém."],
+    ["Cuidado", "O erro mais comum é transformar a coordenação em mais uma camada de chefia e papelada."]
+  ],
+  e4:[
+    ["Para que serve", "Fazer o conjunto valer mais do que a soma das partes, sem tirar a liberdade delas."],
+    ["Como fazer", "Diga quem reparte recursos e acompanha resultados. Depois diga quem vê o trabalho de perto, de vez em quando. Se quiser, escreva o combinado de autonomia de cada parte."],
+    ["Autonomia tem regra", "A parte decide tudo, menos o que põe o conjunto em risco. O que conta como risco, e quando a gestão entra, é combinado antes."],
+    ["Cuidado", "O erro mais comum é resolver falta de informação com mais controle e mais relatório. Para isso existe a conferência de perto, de vez em quando."]
+  ],
+  e5:[
+    ["Para que serve", "Ajudar a organização a mudar antes que a mudança a pegue de surpresa."],
+    ["Como fazer", "Liste o que está mudando lá fora. Diga quem acompanha isso e se há tempo e recursos para testar ideias. Depois veja quem costuma ganhar quando o hoje e o amanhã disputam."],
+    ["O hoje e o amanhã precisam discordar e conversar", "O Sistema 3 defende o hoje, e o Sistema 4 defende o amanhã. A discordância é saudável, desde que os dois se sentem à mesma mesa."],
+    ["Cuidado", "O erro mais comum é achar que ter um plano estratégico na gaveta é ter Sistema 4."]
+  ],
+  e6:[
+    ["Para que serve", "Dar um rumo comum e garantir que um aviso grave chegue a tempo."],
+    ["Como fazer", "Escreva do que a organização não abre mão. Diga quem dá a palavra final e responda pensando no que se vê, e não no que deveria ser. Depois descreva o caminho de um aviso grave."],
+    ["Canal algedônico", "O nome vem do grego e junta dor e prazer. É o canal que leva um aviso grave direto a quem decide, sem passar por todos os degraus."],
+    ["Cuidado", "O erro mais comum é escrever aqui só o nome do chefe. A pergunta é se as pessoas se reconhecem no rumo, e se quem decide representa o todo."]
+  ],
+  e7:[
+    ["Para que serve", "Juntar tudo num desenho, achar os pontos fracos e escolher por onde começar."],
+    ["Como fazer", "Olhe o desenho com calma. Leia cada sinal de alerta e diga se ele é verdade no seu caso. Escolha poucos, ponha em ordem e escreva uma mudança para cada um."],
+    ["Faltar, ser fraca ou engolir outra", "Uma função pode não existir, funcionar mal ou tomar o lugar de outra. O pior caso clássico é quem deveria pensar no rumo viver apagando incêndio."],
+    ["Cuidado", "O erro mais comum é redesenhar o organograma. O modelo fala de funções, e muitas mudanças são um combinado novo, e não um cargo novo."]
+  ]
+};
+function blocoExplica(id){
+  return el("div",{class:"explica"}, el("p",null, el("strong",null,"O que é esta etapa? "), BREVE[id]),
+    el("details",{class:"saiba explica-mais", id:"mais_" + id}, el("summary",null,"Explicação mais detalhada"),
+      el("div",null, DETALHE[id].map(function(x){ return el("p",null, el("strong",null, x[0] + ": "), x[1]); }))));
+}
+var GLOSSARIO = [
+  ["Ambiente","Tudo o que está em volta da organização e com que ela lida: clientes, fornecedores, leis, concorrentes. Em inglês, environment."],
+  ["Auditoria (Sistema 3*)","Conferência direta do trabalho, de vez em quando, para completar o que os relatórios contam. Neste guia, “conferir de perto”."],
+  ["Autonomia","Liberdade de uma parte para decidir, dentro do que foi combinado para o conjunto não correr risco."],
+  ["Canal algedônico","Caminho direto para um aviso grave (de dor ou de prazer, em grego) chegar a quem decide. Neste guia, “alarme”."],
+  ["Metassistema","As funções 2 a 5, juntas. Existem para servir às partes principais e manter o conjunto unido."],
+  ["Oscilação","Vai e vem em que uma parte reage à outra sem parar. O Sistema 2 existe para amortecer isso."],
+  ["Patologia","Problema típico de uma organização em que uma função falta, é fraca ou engole outra. Neste guia, “sinal de alerta”."],
+  ["Propósito","Para Beer, o que o sistema faz de verdade, e não o que ele diz que faz."],
+  ["Recursão","Ideia de que cada parte de um sistema viável é também um sistema viável, e de que todo sistema viável faz parte de outro maior."],
+  ["Sinergia","Ganho que aparece quando as partes trabalham juntas e que nenhuma teria sozinha."],
+  ["Sistema 1","As partes que fazem o trabalho principal. Em inglês, operations."],
+  ["Sistema 2","A coordenação: o que evita que as partes se atrapalhem. Em inglês, coordination."],
+  ["Sistema 3","A gestão do conjunto hoje: recursos, resultados e sinergia. Em inglês, control."],
+  ["Sistema 4","O olhar para fora e para o futuro. Em inglês, intelligence."],
+  ["Sistema 5","A identidade da organização e a palavra final. Em inglês, policy."],
+  ["Sistema em foco","A organização, ou a parte dela, que o estudo examina. Em inglês, system in focus."],
+  ["Sistema viável","Sistema capaz de manter uma existência própria e de se adaptar ao que muda em volta."],
+  ["Variedade","Quantidade de situações diferentes com que alguém precisa lidar. Quem cuida de algo precisa ter respostas à altura dessa quantidade (Lei da Variedade Requerida, de Ashby). Neste guia, não é preciso calcular nada."],
+  ["VSM","Viable System Model: Modelo do Sistema Viável, de Stafford Beer."]
+];
+
+/* =====================================================================
+   LISTAS DE ITENS E COMO APAGAR
+   Apagar algo usado em outra etapa sempre avisa e pede confirmação.
+   ===================================================================== */
+function confirmarApagar(nome, efeitos, temConteudo){
+  if (!efeitos.length && !temConteudo) return Promise.resolve(true);
+  return perguntar("Apagar " + nome + "?" + (efeitos.length ? "\n\nIsso também afeta:\n• " + efeitos.join(";\n• ") + "." : ""), {ok:"Apagar", perigo:true});
+}
+function fim(){ alterou(); redesenharMantendo(); }
+/* O que se perde quando uma área deixa de ser parte principal (ou é apagada) */
+function efeitosArea(a){
+  var ef = [], n = PERG_S1.filter(function(q){ return a.r[q[0]]; }).length + ["entrega","para","conduz"].filter(function(k){ return preenchido(a[k]); }).length;
+  if (n) ef.push("o cartão da parte, com " + plural(n, "resposta", "respostas") + " (etapa 2)");
+  n = estado.atritos.filter(function(t){ return t.partes.indexOf(a.id) >= 0; }).length; if (n) ef.push(plural(n, "atrito, que perde", "atritos, que perdem") + " a marca desta parte (etapa 3)");
+  if (["decide","leva","entra"].some(function(k){ return preenchido(a[k]); })) ef.push("o combinado de autonomia (etapa 4)");
+  if (a.serve) ef.push("a resposta sobre o apoio (etapa 2)");
+  return ef;
+}
+function limparArea(a){
+  ["entrega","para","conduz","serve","decide","leva","entra"].forEach(function(k){ a[k] = ""; }); a.r = respVazias(PERG_S1);
+  estado.atritos.forEach(function(t){ t.partes = t.partes.filter(function(x){ return x !== a.id; }); });
+}
+function mudarTipo(a, t){
+  if (t === a.tipo) t = "";
+  if (t === "principal" && principais().length >= MAX_PRINC){ avisar("O limite é de " + MAX_PRINC + " partes principais. Junte as parecidas, ou marque alguma como apoio."); return; }
+  var ef = efeitosArea(a);
+  (ef.length ? perguntar("Mudar “" + a.nome.trim() + "”" + (t ? " para " + (t === "apoio" ? "área de apoio" : "parte principal") : "") + "?\n\nIsso apaga:\n• " + ef.join(";\n• ") + ".", {ok:"Mudar", perigo:true}) : Promise.resolve(true)).then(function(ok){
+    if (!ok) return; limparArea(a); a.tipo = t; fim(); });
+}
+function removerArea(a){
+  confirmarApagar("“" + a.nome.trim() + "”", efeitosArea(a), preenchido(a.nome)).then(function(ok){ if (!ok) return; limparArea(a); estado.areas.splice(estado.areas.indexOf(a), 1); fim(); });
+}
+function removerDe(lista, nome, conteudo){ return function(x){ confirmarApagar(nome + " “" + x.nome.trim() + "”", [], preenchido(x.nome) || (conteudo && conteudo(x))).then(function(ok){ if (!ok) return; lista.splice(lista.indexOf(x), 1); fim(); }); }; }
+/* Botões de subir, descer e apagar. n: nome curto usado nos rótulos */
+function setas(lista, x, n, apagar, mesmo){
+  var v = lista.filter(mesmo || function(){ return true; }), i = v.indexOf(x);
+  return [el("button",{"data-sobe":n, title:"Mudar para cima", "aria-label":"Mudar " + n + " para cima", disabled:i === 0, onclick:function(){ mudarOrdem(lista, x, -1, mesmo); fim(); }},"↑"),
+    el("button",{"data-desce":n, title:"Mudar para baixo", "aria-label":"Mudar " + n + " para baixo", disabled:i === v.length - 1, onclick:function(){ mudarOrdem(lista, x, 1, mesmo); fim(); }},"↓"),
+    el("button",{class:"perigo", "data-apagar":n, onclick:function(){ apagar(x); }},"Apagar")];
+}
+/* Lista simples, com ordem e com sugestões de nomes já usados */
+function listaSimples(b, lista, pre, ex, max, letraId, papeis){
+  lista.forEach(function(x, i){
+    b.appendChild(el("div",{class:"linha-add"}, campo(pre + "_" + (i + 1), x.nome, "", function(v){ x.nome = v; }, {"aria-label":"Item " + (i + 1), list:papeis ? "papeis" : null}), setas(lista, x, pre + "-" + (i + 1), removerDe(lista, "o item"))));
+  });
+  if (lista.length < max){ var l = campoAdd(pre + "_novo", ex, "+ Acrescentar", {id:"btnAdd_" + pre}, function(t){ lista.push({id:novoId(letraId), nome:t}); fim(); focar(pre + "_novo"); }); if (papeis) l.firstChild.setAttribute("list", "papeis"); b.appendChild(l); }
+  else b.appendChild(el("p",{class:"dica"},"Limite de " + max + "."));
+}
+function listaPapeis(){
+  var v = {}, l = [];
+  function mais(t){ t = String(t || "").trim(); if (t && !v[sem(t)]){ v[sem(t)] = true; l.push(t); } }
+  principais().forEach(function(a){ mais(a.conduz); }); apoios().forEach(function(a){ mais(a.nome); });
+  FUNCOES.forEach(function(f){ F(f.id).quem.forEach(function(q){ mais(q.nome); }); }); Object.keys(estado.plano).forEach(function(k){ mais(estado.plano[k].quem); });
+  return el("datalist",{id:"papeis"}, l.map(function(t){ return el("option",{value:t}); }));
+}
+/* Grupo de botões de escolha: clicar de novo desmarca */
+function escolhas(pre, atual, ops, aoMudar, classe){
+  return el("div",{class:"acoes"}, ops.map(function(x){ var on = atual === x[0];
+    return el("button",{class:"escolha " + (x[2] || classe || "bneu"), "data-op":pre + "-" + x[0], "aria-pressed":on ? "true" : "false", onclick:function(){ aoMudar(on ? (typeof x[0] === "number" ? 0 : "") : x[0]); fim(); }}, x[1]); }));
+}
+function rotulo(para, t, dica){ return el("label",{class:"rotulo", for:para}, t, dica ? el("span",{class:"pergunta"}, dica) : null); }
+function erro(t){ return el("p",null, el("strong",null,"Erro comum: "), t); }
+function par(t){ return el("p",null,t); }
+function por(cart, bs){ bs.forEach(function(b){ if (b) cart.appendChild(b); }); }
+function chipSit(s){ return el("span",{class:"reg sit-" + s, "data-chip":s}, SIT[s]); }
+function pergunta(pre, r, k, t){ return el("div",{class:"q"}, el("strong",null,t), escolhas(pre + "_" + k, r[k], RESP, function(v){ r[k] = v; })); }
+function mini(id){ return desenho(miniSVG(DESTAQUE[id]), "mini", "mini nao-imprimir"); }
+/* Bloco "quem faz" + perguntas de uma função */
+function blocoQuem(b, id, ex){
+  var x = F(id), f = func(id);
+  b.appendChild(el("button",{class:"marca", id:"falta_" + id, "aria-pressed":x.falta ? "true" : "false", onclick:function(){ x.falta = x.falta ? "" : "sim"; fim(); }}, el("span",{class:"caixa"}, x.falta ? "✓" : ""), el("span",null, f.falta, el("span",{class:"sub-th"}, "Marque se hoje isso não acontece. Também é um resultado."))));
+  if (x.falta){ b.appendChild(el("p",{class:"dica", id:"faltaNota_" + id},"A situação desta função fica como “Falta”." + (validos(x.quem).length || f.perguntas.some(function(q){ return x.r[q[0]]; }) ? " O que você já tinha escrito está guardado e volta se você desmarcar." : ""))); return; }
+  listaSimples(b, x.quem, "quem_" + id, ex, MAX_QUEM, "w", true);
+  if (!validos(x.quem).length && f.perguntas.some(function(q){ return x.r[q[0]]; })) b.appendChild(el("div",{class:"avisos"},"Você ainda não disse quem ou o que faz isto. Se ninguém faz, marque “" + f.falta + "”. Isso também é um resultado."));
+}
+function blocoPerg(b, id){ if (F(id).falta){ b.appendChild(el("p",{class:"dica"},"Não há perguntas aqui, porque foi marcado “" + func(id).falta + "”.")); return; } func(id).perguntas.forEach(function(q){ b.appendChild(pergunta(id, F(id).r, q[0], q[1])); }); }
+var EXPLICA_NS = "“Não sei” é uma resposta válida: mostra o que falta perguntar a alguém.";
+function semPartes(cart){ if (principais().length < 2) semDados(cart, "Ainda não há pelo menos 2 partes principais. Você pode ver esta etapa, mas ela fica mais fácil depois da etapa 2.", "e2", "Ir para a etapa 2"); }
+
+/* =====================================================================
+   ETAPA 1: Que organização é esta?
+   ===================================================================== */
+PAGINAS.e1 = function(c){
+  var cart = cartaoEtapa("e1"), o = estado.foco; c.appendChild(cart);
+  var b1 = bloco(1, "O que vamos examinar?", "A organização inteira, ou só uma parte dela.", "sistema em foco");
+  por(b1, [rotulo("c_nome", "Nome"), campo("c_nome", o.nome, "Ex.: Padarias Pão da Praça", function(v){ o.nome = v; }), rotulo("c_desc", "Em uma frase, o que é"), caixaTexto("c_desc", o.desc, "Ex.: Uma rede de três padarias de bairro, de uma família.", function(v){ o.desc = v; }),
+    pratica(par("No exemplo, o estudo é da rede inteira, e não de uma loja. Se o problema fosse só de uma loja, ela seria a organização em exame.")), saiba(null, par("Beer chama isso de sistema em foco: é o nível em que você põe a lupa. Os outros níveis continuam existindo, mas ficam para outro estudo."), erro("mudar de nível no meio do caminho, falando ora da rede, ora de uma loja."))]);
+  var b2 = bloco(2, "O que está incomodando?", "Por que fazer o diagnóstico agora?", "situação");
+  por(b2, [caixaTexto("c_incomoda", o.incomoda, "Ex.: Depois da terceira loja, tudo passou a depender da fundadora.", function(v){ o.incomoda = v; }), pratica(par("Escreva o que as pessoas reclamam, com as palavras delas. No exemplo, dizem que “falta gente boa nas lojas”.")), saiba(null, par("O incômodo é o ponto de partida. No fim, vale voltar a ele e ver se o diagnóstico o explica."), erro("escrever a solução no lugar do problema, como “precisamos de um gerente novo”."))]);
+  var b3 = bloco(3, "O que ela diz que faz, e o que ela faz de verdade?", "Compare o discurso com o que se vê no dia a dia.", "propósito");
+  por(b3, [el("div",{class:"grade2 iguais"}, el("div",null, rotulo("c_diz", "O que ela diz que faz"), caixaTexto("c_diz", o.diz, "Ex.: Pão fresco e atendimento de vizinho.", function(v){ o.diz = v; }, 3)), el("div",null, rotulo("c_faz", "O que ela faz de verdade"), caixaTexto("c_faz", o.faz, "Ex.: Vende o máximo que consegue no horário de pico.", function(v){ o.faz = v; }, 3))),
+    pergunta("foco", o, "bate", "São a mesma coisa?"), pratica(par("Para achar “o que faz de verdade”, olhe para onde vão o tempo, o dinheiro e os elogios. É ali que está o propósito que vale.")), saiba(null, par("Beer dizia que o propósito de um sistema é o que ele faz. O texto da missão mostra só o que se gostaria que ele fizesse."), erro("copiar a missão nos dois campos."))]);
+  var b4 = bloco(4, "De que ela faz parte?", "O nível de cima: a rede, a prefeitura, o grupo, o setor.", "recursão");
+  por(b4, [campo("c_acima", o.acima, "Ex.: O comércio de bairro da cidade", function(v){ o.acima = v; }, {"aria-label":"De que ela faz parte"}), pratica(par("Uma escola faz parte de uma rede de ensino. Uma empresa sozinha faz parte de um setor ou da economia da cidade.")), saiba(null, par("Todo sistema viável está dentro de outro maior. O nível de baixo aparece na etapa 2: são as partes principais."), erro("examinar os três níveis de uma vez."))]);
+  var b5 = bloco(5, "Quem depende dela e o que existe em volta?", "Até " + MAX_AMB + " itens: clientes, fornecedores, leis, concorrentes.", "ambiente");
+  listaSimples(b5, estado.ambiente, "amb", "Ex.: Moradores dos bairros", MAX_AMB, "v");
+  por(b5, [pratica(par("Pense em quem sentiria falta se ela fechasse e em quem pode mudar a vida dela.")), saiba(null, par("A organização precisa ter respostas para o que vem do ambiente. Quando o ambiente fica mais complicado do que ela, começam os problemas."), erro("listar só os clientes."))]);
+  var b6 = bloco(6, "Como o estudo está sendo feito?", "O relatório vai dizer.", "modo de uso");
+  por(b6, [escolhas("modo", estado.modo, [["grupo","Com um grupo reunido"],["individual","Por uma pessoa, com documentos e entrevistas"]], function(v){ estado.modo = v; }), pratica(par("Em grupo, convide gente de várias partes e níveis. Sozinho, converse com pelo menos uma pessoa de cada parte principal.")), saiba(null, par("O modelo depende de quem olha. Dizer quem respondeu ajuda o leitor a julgar o diagnóstico."), erro("responder só com a visão da direção."))]);
+  por(cart, [b1, b2, b3, b4, b5, b6]);
+};
+
+/* =====================================================================
+   ETAPA 2: Quem faz o trabalho principal?
+   ===================================================================== */
+PAGINAS.e2 = function(c){
+  var cart = cartaoEtapa("e2"), ps = principais(), ap = apoios(); c.appendChild(cart); cart.appendChild(mini("e2")); cart.appendChild(listaPapeis());
+  var b1 = bloco(1, "Liste as áreas e equipes. Principal ou apoio?", "Isto é aquilo para que a organização existe, ou ajuda os outros a fazerem?", "Sistema 1");
+  estado.areas.forEach(function(a, i){ var n = i + 1;
+    b1.appendChild(el("div",{class:"item-card", id:"area_" + n}, el("div",{class:"item-linha"}, campo("area_nome_" + n, a.nome, "Nome curto", function(v){ a.nome = v; }, {"aria-label":"Nome da área " + n}), setas(estado.areas, a, "área " + n, removerArea)),
+      escolhas("tipo_" + n, a.tipo, [["principal","Parte principal"],["apoio","Apoio"]], function(v){ setTimeout(function(){ mudarTipo(a, v || a.tipo); }, 0); }))); });
+  if (estado.areas.length < MAX_AREAS) b1.appendChild(campoAdd("area_novo", "Ex.: Loja Centro", "+ Acrescentar", {id:"btnAdd_area"}, function(t){ estado.areas.push(novaArea(t)); fim(); focar("area_novo"); })); else b1.appendChild(el("p",{class:"dica", id:"area_limite"},"Limite de " + MAX_AREAS + " áreas."));
+  if (ps.length === 1) b1.appendChild(el("div",{class:"avisos", id:"avisoUma"},"Só há uma parte principal. Se a organização faz uma coisa só, tente dividir por lugar, por tipo de cliente ou por turno."));
+  if (ps.length > SUGERE_PRINC) b1.appendChild(el("div",{class:"avisos", id:"avisoMuitas"},"Há " + ps.length + " partes principais. Com mais de " + SUGERE_PRINC + ", o diagnóstico fica difícil de ler. Veja se dá para juntar as parecidas ou se alguma é apoio."));
+  por(b1, [pratica(par("Na rede de padarias, as lojas são principais: sem elas não há padaria. “Compras e contas” é apoio: sozinha, não teria por que existir.")),
+    saiba(null, par("O teste é simples: esta área poderia, um dia, ser uma organização por conta própria, atendendo quem está lá fora? Se sim, ela tende a ser principal. De 2 a " + SUGERE_PRINC + " partes principais costuma ser um bom número."), erro("tratar uma área importante como principal só porque é importante. O financeiro pode ser vital e ser apoio."))]);
+  var b2 = bloco(2, "Um cartão por parte principal", "O que entrega, para quem e se consegue trabalhar bem.", "autonomia");
+  if (!ps.length) b2.appendChild(el("p",{class:"dica"},"Marque no passo 1 quais são as partes principais."));
+  ps.forEach(function(a, i){ var n = i + 1;
+    b2.appendChild(el("div",{class:"item-card", id:"cartao_parte_" + n}, el("div",{class:"item-linha"}, el("strong",{style:"flex:1"}, a.nome.trim()), chipSit(sitArea(a))),
+      el("div",{class:"grade3"}, el("div",null, rotulo("p_entrega_" + n, "O que entrega"), campo("p_entrega_" + n, a.entrega, "Ex.: Pão, café e lanches", function(v){ a.entrega = v; })), el("div",null, rotulo("p_para_" + n, "Para quem"), campo("p_para_" + n, a.para, "Ex.: Quem trabalha no centro", function(v){ a.para = v; })), el("div",null, rotulo("p_conduz_" + n, "Quem conduz (por papel)"), campo("p_conduz_" + n, a.conduz, "Ex.: Gerente da loja", function(v){ a.conduz = v; }, {list:"papeis"}))),
+      PERG_S1.map(function(q){ return pergunta("p" + n, a.r, q[0], q[1]); }),
+      el("div",{class:"acoes"}, el("button",{"data-dentro":String(n), onclick:function(){ estudoDaParte(a); }},"Criar um estudo desta parte")))); });
+  por(b2, [ps.length ? el("p",{class:"dica"}, EXPLICA_NS) : null, pratica(par("Pergunte a quem está na parte, e não só a quem a dirige. Na Loja Centro do exemplo, até a troca de um turno espera a fundadora.")),
+    saiba(null, par("Cada parte principal precisa de liberdade para lidar com o seu público, de recursos para isso e de saber o que se espera dela. “Criar um estudo desta parte” salva o estudo atual em arquivo e abre outro, em branco, para olhar dentro dela."), erro("responder como deveria ser, e não como é."))]);
+  var b3 = bloco(3, "As áreas de apoio", "Ela serve às partes principais, ou virou um fim em si mesma?", "apoio");
+  if (!ap.length) b3.appendChild(el("p",{class:"dica"},"Nenhuma área marcada como apoio."));
+  ap.forEach(function(a, i){ b3.appendChild(el("div",{class:"q"}, el("strong",null, a.nome.trim()), escolhas("serve_" + (i + 1), a.serve, [["sim","Serve às partes","bsim"],["parte","Em parte","bparte"],["nao","Virou um fim em si","bnao"],["ns","Não sei","bneu"]], function(v){ a.serve = v; }))); });
+  por(b3, [pratica(par("Pergunte às partes principais: este setor facilita ou complica a sua vida?")), saiba(null, par("As áreas de apoio costumam participar das funções 2 a 5. Elas aparecem como sugestão quando você preenche “quem faz” nas próximas etapas."), erro("achar que apoio é menos importante. Ele só não é a razão de a organização existir."))]);
+  var b4 = bloco(4, "Os três níveis", "O que está acima, o que está em exame e as partes de dentro.", "recursão"); b4.appendChild(desenho(niveisSVG(), "figNiveis", "mapa-vsm"));
+  por(cart, [b1, b2, b3, b4]);
+};
+function estudoDaParte(a){
+  perguntar("Criar um estudo só de “" + a.nome.trim() + "”?\n\nO estudo atual será salvo num arquivo, e um estudo novo, em branco, tomará o lugar dele nesta tela. Para voltar, use “Abrir arquivo”.", {ok:"Salvar e criar"}).then(function(ok){
+    if (!ok) return; salvarArquivo();
+    var acima = preenchido(estado.foco.nome) ? estado.foco.nome.trim() : estado.estudo.titulo.trim(), nome = a.nome.trim();
+    estado = novoEstudo(); estado.foco.nome = nome; estado.foco.acima = acima; guardarLocal(); irPara("e1");
+    notificar("Estudo de “" + nome + "” criado. O anterior foi salvo em arquivo, na pasta de downloads.");
+  });
+}
+
+/* =====================================================================
+   ETAPA 3: Como as partes não se atrapalham?
+   ===================================================================== */
+PAGINAS.e3 = function(c){
+  var cart = cartaoEtapa("e3"), ps = principais(); c.appendChild(cart); cart.appendChild(mini("e3")); cart.appendChild(listaPapeis()); semPartes(cart);
+  var b1 = bloco(1, "Onde elas se chocam?", "O que as partes disputam ou fazem sem combinar.", "oscilação");
+  estado.atritos.forEach(function(t, i){ var n = i + 1;
+    b1.appendChild(el("div",{class:"item-card", id:"atrito_" + n}, el("div",{class:"item-linha"}, el("span",{class:"rot"}, String(n)), campo("atr_nome_" + n, t.nome, "O que acontece", function(v){ t.nome = v; }, {"aria-label":"Atrito " + n}), setas(estado.atritos, t, "atrito " + n, removerDe(estado.atritos, "o atrito", function(x){ return x.partes.length || x.resolve || preenchido(x.qual); }))),
+      el("span",{class:"rotulo", style:"display:block;font-weight:600;margin-top:8px"},"Entre quais partes?"), ps.length ? el("div",{class:"chips"}, ps.map(function(a, j){ var on = t.partes.indexOf(a.id) >= 0; return el("button",{class:"chip", "data-op":"atr" + n + "-p" + (j + 1), "aria-pressed":on ? "true" : "false", onclick:function(){ if (on) t.partes.splice(t.partes.indexOf(a.id), 1); else t.partes.push(a.id); fim(); }}, a.nome.trim()); })) : el("p",{class:"dica"},"As partes principais vêm da etapa 2."),
+      partesAtrito(t).length === 1 ? el("div",{class:"avisos"},"Marque pelo menos mais uma parte. Um atrito é sempre entre duas ou mais.") : null,
+      el("span",{style:"display:block;font-weight:600;margin-top:8px"},"Elas disputam:"), escolhas("motivo" + n, t.motivo, MOTIVOS.map(function(m){ return [m.id, m.nome]; }), function(v){ t.motivo = v; }),
+      pergunta("atr" + n, t, "resolve", "Há um combinado que resolve?"), rotulo("atr_qual_" + n, "Qual é o combinado?", "Se houver, mesmo que funcione mal."), campo("atr_qual_" + n, t.qual, "Ex.: Tabela única de preços", function(v){ t.qual = v; }))); });
+  if (estado.atritos.length < MAX_ATRITOS) b1.appendChild(campoAdd("atrito_novo", "Ex.: As lojas disputam o padeiro folguista", "+ Acrescentar", {id:"btnAdd_atrito"}, function(t){ estado.atritos.push({id:novoId("t"), nome:t, partes:[], motivo:"", resolve:"", qual:""}); fim(); focar("atrito_novo"); })); else b1.appendChild(el("p",{class:"dica"},"Limite de " + MAX_ATRITOS + " atritos."));
+  por(b1, [pratica(par("Pergunte a cada parte: o que as outras fazem que atrapalha o seu dia? No exemplo, as encomendas ocupam o forno da Loja Centro na hora de pico.")), saiba(null, par("Partes livres para decidir acabam se esbarrando. Isso é normal. O problema é quando cada uma reage à outra sem parar, num vai e vem que Beer chama de oscilação."), erro("tratar o atrito como briga entre pessoas. Quase sempre falta um combinado."))]);
+  var b2 = bloco(2, "Quem ou o que faz a coordenação?", "Pessoas (por papel), agendas, sistemas, regras, reuniões.", "Sistema 2"); blocoQuem(b2, "s2", "Ex.: Escala mensal, Grupo de mensagens");
+  por(b2, [pratica(par("Vale tudo o que evita atrito: uma escala na parede, uma planilha comum, uma regra de uso do carro.")), saiba(null, par("O Sistema 2 costuma ser feito de coisas simples e quase invisíveis. Muitas organizações só percebem que ele existe quando ele falha."), erro("procurar um chefe da coordenação. Muitas vezes é uma agenda, e não uma pessoa."))]);
+  var b3 = bloco(3, "Duas perguntas sobre a coordenação", null, "Sistema 2"); blocoPerg(b3, "s2");
+  por(b3, [el("p",{class:"dica"}, EXPLICA_NS), pratica(par("Se as partes dizem “preencho isso só porque pedem”, o combinado virou burocracia.")), saiba(null, par("A situação desta função conta também as respostas sobre os atritos, no passo 1."), erro("responder pela intenção do combinado, e não pelo que ele faz na prática."))]);
+  por(cart, [b1, b2, b3]);
+};
+
+/* =====================================================================
+   ETAPA 4: Quem cuida do todo hoje?
+   ===================================================================== */
+PAGINAS.e4 = function(c){
+  var cart = cartaoEtapa("e4"), ps = principais(); c.appendChild(cart); cart.appendChild(mini("e4")); cart.appendChild(listaPapeis());
+  var b1 = bloco(1, "Quem ou o que faz a gestão do conjunto?", "Quem reparte recursos e acompanha resultados.", "Sistema 3"); blocoQuem(b1, "s3", "Ex.: Gerente geral");
+  por(b1, [pratica(par("Pergunte: se duas partes pedem o mesmo dinheiro, quem decide?")), saiba(null, par("O Sistema 3 cuida do que acontece dentro e agora. Ele vê o conjunto, coisa que nenhuma parte consegue ver sozinha."), erro("listar todos os chefes. Interessa quem cuida do conjunto."))]);
+  var b2 = bloco(2, "Três perguntas sobre a gestão do conjunto", null, "sinergia"); blocoPerg(b2, "s3");
+  por(b2, [el("p",{class:"dica"}, EXPLICA_NS), pratica(par("Para a terceira pergunta, lembre as últimas cinco decisões da gestão. Quantas uma parte poderia ter tomado sozinha?")), saiba(null, par("Sinergia é o ganho que aparece quando as partes trabalham juntas, como comprar farinha para as três lojas de uma vez."), erro("achar que gestão presente é gestão que decide tudo."))]);
+  var b3 = bloco(3, "O combinado de autonomia (opcional)", "O que cada parte decide sozinha, e quando a gestão entra.", "autonomia");
+  if (!ps.length) b3.appendChild(el("p",{class:"dica"},"As partes principais vêm da etapa 2."));
+  ps.forEach(function(a, i){ var n = i + 1, ch = ["decide","leva","entra"].some(function(k){ return preenchido(a[k]); });
+    b3.appendChild(el("details",{class:"item-card", id:"auton_" + n, open:ch}, el("summary",null, el("strong",null, a.nome.trim())),
+      rotulo("au_decide_" + n, "O que decide sozinha"), caixaTexto("au_decide_" + n, a.decide, "Ex.: Escala, trocas e compras pequenas", function(v){ a.decide = v; }), rotulo("au_leva_" + n, "O que leva ao conjunto"), caixaTexto("au_leva_" + n, a.leva, "Ex.: O que afeta outra loja", function(v){ a.leva = v; }), rotulo("au_entra_" + n, "Em que caso a gestão intervém"), caixaTexto("au_entra_" + n, a.entra, "Ex.: Risco à saúde ou dois meses no vermelho", function(v){ a.entra = v; }))); });
+  por(b3, [pratica(par("Comece pela última pergunta. Quando está claro em que caso a gestão intervém, o resto fica com a parte.")), saiba(null, par("Walker (2020) lembra que as regras de intervenção precisam ser combinadas antes. Assim a parte sabe até onde vai a sua liberdade."), erro("dizer que há autonomia e intervir de surpresa."))]);
+  var b4 = bloco(4, "Quem confere de perto?", "Quem vai ver o trabalho, de vez em quando.", "Sistema 3*"); blocoQuem(b4, "s3a", "Ex.: Visita mensal às lojas"); blocoPerg(b4, "s3a");
+  por(b4, [pratica(par("Uma conversa no balcão, uma visita sem hora marcada ou uma auditoria servem. O importante é ver direto e contar por que se faz.")), saiba(null, par("O Sistema 3* (três estrela) completa o que os relatórios contam. É de vez em quando, e não vigilância."), erro("transformar a conferência em fiscalização do dia a dia. As partes passam a esconder problemas."))]);
+  por(cart, [b1, b2, b3, b4]);
+};
+
+/* =====================================================================
+   ETAPA 5: Quem olha para fora e para a frente?
+   ===================================================================== */
+PAGINAS.e5 = function(c){
+  var cart = cartaoEtapa("e5"), amb = validos(estado.ambiente); c.appendChild(cart); cart.appendChild(mini("e5")); cart.appendChild(listaPapeis());
+  var b1 = bloco(1, "O que está mudando lá fora?", "Até " + MAX_MUD + " mudanças que podem ajudar ou atrapalhar.", "ambiente");
+  if (amb.length) b1.appendChild(el("div",{class:"ja-sabe", id:"ambLembra"},"Em volta da organização (etapa 1): " + juntar(amb.map(function(x){ return x.nome.trim(); })) + "."));
+  estado.mudancas.forEach(function(m, i){ var n = i + 1; b1.appendChild(el("div",{class:"item-card", id:"mud_" + n}, el("div",{class:"item-linha"}, campo("mud_nome_" + n, m.nome, "", function(v){ m.nome = v; }, {"aria-label":"Mudança " + n}), setas(estado.mudancas, m, "mudança " + n, removerDe(estado.mudancas, "a mudança"))), escolhas("mud" + n, m.tipo, [["ameaca","Ameaça"],["oport","Oportunidade"],["duas","As duas coisas"]], function(v){ m.tipo = v; }))); });
+  if (estado.mudancas.length < MAX_MUD) b1.appendChild(campoAdd("mud_novo", "Ex.: Um supermercado com padaria vai abrir perto", "+ Acrescentar", {id:"btnAdd_mud"}, function(t){ estado.mudancas.push({id:novoId("m"), nome:t, tipo:""}); fim(); focar("mud_novo"); })); else b1.appendChild(el("p",{class:"dica"},"Limite de " + MAX_MUD + "."));
+  por(b1, [pratica(par("Passe por cada item da etapa 1 e pergunte: o que mudou nele no último ano? O que deve mudar?")), saiba(null, par("Vale mudança de público, de preço, de lei, de tecnologia, de clima. A mesma mudança pode ser ameaça e oportunidade."), erro("listar problemas de dentro. Aqui é só o que vem de fora."))]);
+  var b2 = bloco(2, "Quem ou o que cuida disso?", "Quem acompanha o que muda e pensa no futuro.", "Sistema 4"); blocoQuem(b2, "s4", "Ex.: Reunião trimestral sobre o futuro");
+  por(b2, [pratica(par("Pode ser uma pessoa, um grupo, uma pesquisa com clientes ou um encontro regular.")), saiba(null, par("O Sistema 4 cuida do que está fora e do que vem depois. Ele também precisa conhecer bem a própria organização, para saber o que ela aguenta mudar."), erro("escrever “todo mundo”. Quando é de todo mundo, costuma não ser de ninguém."))]);
+  var b3 = bloco(3, "Três perguntas sobre o futuro", null, "Sistema 4"); blocoPerg(b3, "s4");
+  por(b3, [el("p",{class:"dica"}, EXPLICA_NS), pratica(par("Lembre a última ideia nova. Ela virou teste? Quanto tempo levou?")), saiba(null, par("Informação sobre o futuro que não vira conversa nem teste não ajuda a organização a se adaptar."), erro("contar como teste o que ficou no papel."))]);
+  var b4 = bloco(4, "O hoje e o amanhã conversam?", "Quando os dois disputam tempo ou dinheiro, o que costuma acontecer?", "equilíbrio entre os Sistemas 3 e 4");
+  por(b4, [escolhas("disputa", estado.disputa, DISPUTA, function(v){ estado.disputa = v; }), pratica(par("No exemplo, o sócio mais novo avisou do supermercado, mas toda reunião era tomada pelos problemas do dia.")), saiba(null, par("Quando o hoje domina, a organização enxerga por um túnel estreito. Quando o amanhã domina, ela vive de voos da imaginação. As duas imagens são de Beer (1984)."), erro("achar que o equilíbrio é meio a meio. É os dois serem ouvidos antes da decisão."))]);
+  por(cart, [b1, b2, b3, b4]);
+};
+
+/* =====================================================================
+   ETAPA 6: Quem somos e quem dá a palavra final?
+   ===================================================================== */
+PAGINAS.e6 = function(c){
+  var cart = cartaoEtapa("e6"); c.appendChild(cart); cart.appendChild(mini("e6")); cart.appendChild(listaPapeis());
+  var b1 = bloco(1, "De que não abrimos mão?", "Até " + MAX_VAL + " valores ou regras de fundo.", "identidade"); listaSimples(b1, estado.valores, "val", "Ex.: Pão feito no dia, em cada loja", MAX_VAL, "z");
+  por(b1, [pratica(par("Pergunte: o que, se mudasse, faria as pessoas dizerem “isto não é mais a mesma organização”?")), saiba(null, par("A identidade mostra quando uma mudança é adaptação e quando é virar outra coisa."), erro("escrever palavras que servem para qualquer um, como “qualidade” e “respeito”."))]);
+  var b2 = bloco(2, "Quem ou o que dá a palavra final?", "Quem decide o rumo quando não há acordo.", "Sistema 5"); blocoQuem(b2, "s5", "Ex.: Assembleia dos sócios");
+  por(b2, [pratica(par("Pode ser uma pessoa, um conselho, uma assembleia ou um estatuto.")), saiba(null, par("O Sistema 5 também equilibra a conversa entre o hoje e o amanhã. Ele deve representar o conjunto, e não uma das partes."), erro("escrever só o nome do cargo mais alto, sem pensar se é ali que o rumo é decidido."))]);
+  var b3 = bloco(3, "Três perguntas sobre o rumo", null, "Sistema 5"); blocoPerg(b3, "s5");
+  por(b3, [el("p",{class:"dica"}, EXPLICA_NS), pratica(par("Para a primeira, faça o teste: pergunte a três pessoas de partes diferentes para que a organização existe.")), saiba(null, par("Quando quem define o rumo cai no dia a dia, ninguém mais cuida do rumo. É um dos problemas que Beer mais apontou."), erro("responder pela direção. A pergunta é se as partes se reconhecem no rumo."))]);
+  var b4 = bloco(4, "O alarme", "Por onde um aviso grave chega a quem decide?", "canal algedônico"); blocoQuem(b4, "al", "Ex.: Telefone direto da direção"); blocoPerg(b4, "al");
+  por(b4, [pratica(par("Imagine um problema sério num sábado à noite. Quem percebe? Para quem liga? Em quanto tempo chega a quem pode agir?")), saiba(null, par("O alarme é só para o que ameaça a organização. Se for usado para tudo, ninguém mais escuta."), erro("confiar que “qualquer um pode falar comigo”. Se quem avisa tem medo, o canal não existe."))]);
+  por(cart, [b1, b2, b3, b4]);
+};
+
+/* =====================================================================
+   ETAPA 7: O diagnóstico e o que mudar
+   ===================================================================== */
+function tabelaRegra(){ return el("div",{class:"tabela-wrap"}, el("table",{id:"tabRegra"}, el("thead",null, el("tr",null, el("th",null,"Situação"), el("th",null,"Quando"))), el("tbody",null, REGRA_SIT.map(function(x, i){ return el("tr",null, el("td",null, chipSit(Object.keys(SIT)[i])), el("td",null,x[1])); })))); }
+PAGINAS.e7 = function(c){
+  var cart = cartaoEtapa("e7"), ac = acesos(), ap = apagados(), cf = confirmados(), es = escolhidos(); c.appendChild(cart); cart.appendChild(listaPapeis());
+  var b1 = bloco(1, "O modelo da sua organização", "Montado com as respostas das etapas 1 a 6.", "modelo do sistema viável");
+  por(b1, [desenho(modeloDoEstudo(), "modelo", "mapa-vsm"), el("details",{class:"saiba", id:"regraSit"}, el("summary",null,"Como a situação é definida"), el("div",null, par("A regra é a mesma para todas as funções. Na parte de fazer, ela vale para cada parte principal. Em “Combinar”, contam também as respostas sobre os atritos. Não há nota nem porcentagem."), tabelaRegra())),
+    pratica(par("Olhe primeiro o que falta e depois o que está fraco. Pergunte ao grupo: este desenho se parece com o que vivemos?")), saiba(null, par("Contorno tracejado mostra uma função que falta. A linha tracejada da direita é o alarme, que vai das partes direto à função 5. As linhas pontilhadas ligam a organização ao que está em volta."), erro("ler o desenho como organograma. As funções de cima servem às de baixo."))]);
+  var b2 = bloco(2, "Sinais de alerta", "A ferramenta mostra o que as respostas indicam. Você diz se é verdade.", "patologias");
+  if (!ac.length) b2.appendChild(el("p",{class:"dica", id:"semSinais"},"Nenhum sinal por enquanto. Eles aparecem conforme você responde às etapas 1 a 6."));
+  ac.forEach(function(s){ var d = dec(s.cod), pr = provas(s.cod);
+    b2.appendChild(el("div",{class:"item-card sinal", id:"sinal_" + s.cod}, el("div",{class:"item-linha"}, el("span",{class:"rot"}, s.cod), el("strong",{style:"flex:1"}, s.nome)), el("p",{style:"margin:4px 0"}, s.diz),
+      el("div",{class:"ja-sabe"}, el("strong",null,"De onde veio:"), el("ul",null, pr.map(function(x){ return el("li",null, x.t + ". ", el("a",{href:"#", "data-ir":x.e, onclick:function(ev){ ev.preventDefault(); irPara(x.e); }},"Ver na etapa " + etapaPorId(x.e).n)); }))),
+      mudou(s.cod) ? el("div",{class:"avisos", id:"mudou_" + s.cod},"A resposta que causou este sinal mudou depois da sua decisão. Confira se ela ainda vale.", el("div",{class:"acoes"}, el("button",{"data-conferi":s.cod, onclick:function(){ estado.sinais[s.cod].base = base(s.cod); fim(); }},"Ainda vale"))) : null,
+      escolhas("sinal_" + s.cod, d.dec, DECISAO, function(v){ estado.sinais[s.cod] = {dec:v, motivo:d.motivo, base:v ? base(s.cod) : ""}; }),
+      d.dec === "nao" ? [rotulo("motivo_" + s.cod, "Por que não é o caso?"), campo("motivo_" + s.cod, d.motivo, "Ex.: Foi só durante a reforma", function(v){ estado.sinais[s.cod].motivo = v; })] : null)); });
+  if (ap.length) b2.appendChild(el("div",{class:"avisos", id:"apagados"}, el("strong",null,"Não aparecem mais, porque as respostas mudaram:"), el("ul",null, ap.map(function(s){ return el("li",null, s.cod + ". " + s.nome + (temPlano(s.cod) ? ". A mudança que você escreveu está guardada. " : ". "), el("button",{"data-descartar":s.cod, onclick:function(){ perguntar("Descartar o que você escreveu sobre o sinal " + s.cod + "?", {ok:"Descartar", perigo:true}).then(function(ok){ if (!ok) return; delete estado.sinais[s.cod]; delete estado.plano[s.cod]; estado.prior = estado.prior.filter(function(x){ return x !== s.cod; }); fim(); }); }},"Descartar")); }))));
+  por(b2, [pratica(par("Leia cada sinal em voz alta para o grupo. Se alguém rir e disser “é igualzinho”, provavelmente é isto mesmo.")), saiba(null, par("Na literatura, estes problemas típicos se chamam patologias. Os nomes em português e as regras são da ferramenta. O sinal A15 é uma leitura própria dela."), erro("negar um sinal porque ele incomoda. Se houver dúvida, escolha “Preciso ver melhor”."))]);
+  var b3 = bloco(3, "Por onde começar?", "Escolha até " + MAX_PRIOR + " sinais confirmados e ponha em ordem.", "prioridades");
+  if (!cf.length) b3.appendChild(el("p",{class:"dica"},"Os sinais marcados com “É isto mesmo” aparecem aqui."));
+  else { b3.appendChild(el("div",{class:"chips"}, cf.map(function(s){ var on = es.indexOf(s.cod) >= 0; return el("button",{class:"chip", "data-prior":s.cod, "aria-pressed":on ? "true" : "false", onclick:function(){
+      if (on) estado.prior = estado.prior.filter(function(x){ return x !== s.cod; }); else if (es.length >= MAX_PRIOR){ avisar("Escolha no máximo " + MAX_PRIOR + ". Mudar tudo de uma vez costuma não mudar nada."); return; } else estado.prior = es.concat(s.cod, estado.prior.filter(function(x){ return es.indexOf(x) < 0 && x !== s.cod; })); fim(); }}, s.cod + ". " + s.nome); })));
+    es.forEach(function(x, i){ function troca(d){ return function(){ var l = es.slice(), y = l[i + d]; l[i + d] = x; l[i] = y; estado.prior = l.concat(estado.prior.filter(function(z){ return es.indexOf(z) < 0; })); fim(); }; }
+      b3.appendChild(el("div",{class:"linha-add"}, el("strong",{style:"flex:1"}, (i + 1) + "º: " + x + ". " + sinalInfo(x).nome), el("button",{"data-sobe":x, "aria-label":"Mudar " + x + " para cima", disabled:i === 0, onclick:troca(-1)},"↑"), el("button",{"data-desce":x, "aria-label":"Mudar " + x + " para baixo", disabled:i === es.length - 1, onclick:troca(1)},"↓"))); }); }
+  por(b3, [pratica(par("Procure o sinal que alimenta os outros. No exemplo, enquanto a gestão fizer o trabalho das lojas, ninguém terá tempo para o futuro.")), saiba(null, par("A ferramenta não escolhe por você. Um sinal pode ser grave e, mesmo assim, depender de outro para ser resolvido."), erro("começar pelo mais fácil só para ter o que mostrar."))]);
+  var b4 = bloco(4, "O que mudar", "Uma mudança para cada sinal escolhido.", "desenho");
+  if (!es.length) b4.appendChild(el("p",{class:"dica"},"Escolha no passo 3 por onde começar."));
+  es.forEach(function(x){ var s = sinalInfo(x), o = plano(x); function m(k){ return function(v){ planoCria(x)[k] = v; }; }
+    var sel = el("select",{id:"pl_funcao_" + x}, ["1","2","3","3*","4","5","!"].map(function(n){ return el("option",{value:n, selected:(o.funcao || s.func) === n}, funcaoNome(n)); })); sel.addEventListener("change", function(){ planoCria(x).funcao = sel.value; alterou(); });
+    b4.appendChild(el("div",{class:"item-card", id:"plano_" + x}, el("div",null, el("span",{class:"rot"}, x), el("strong",null, s.nome)), el("p",{class:"dica", style:"margin:6px 0 0"}, el("strong",null,"Uma ideia típica: "), s.ideia),
+      rotulo("pl_mudanca_" + x, "A mudança"), caixaTexto("pl_mudanca_" + x, o.mudanca, "O que vai passar a ser diferente", m("mudanca")),
+      el("div",{class:"grade3"}, el("div",null, rotulo("pl_funcao_" + x, "Que função fortalece"), sel), el("div",null, rotulo("pl_quem_" + x, "Quem cuida (por papel)"), campo("pl_quem_" + x, o.quem, "", m("quem"), {list:"papeis"})), el("div",null, rotulo("pl_quando_" + x, "Até quando"), campo("pl_quando_" + x, o.quando, "", m("quando")))),
+      rotulo("pl_sinal_" + x, "Como saberemos que deu certo"), campo("pl_sinal_" + x, o.sinal, "Algo que dê para ver ou contar", m("sinal")))); });
+  por(b4, [pratica(par("Prefira um combinado a um cargo. No exemplo, uma escala mensal resolve a disputa pelo padeiro folguista.")), saiba(null, par("As ideias típicas são só uma ajuda, escritas para a ferramenta. O que vale é o que faz sentido no seu caso."), erro("escrever uma intenção (“melhorar a comunicação”) no lugar de uma mudança (“reunião de 15 minutos às segundas”)."))]);
+  var b5 = bloco(5, "Conferência final", "Esta mudança dá mais autonomia a quem faz o trabalho, ou só mais controle?", "autonomia");
+  if (!es.length) b5.appendChild(el("p",{class:"dica"},"Aparece uma linha para cada mudança do passo 4."));
+  es.forEach(function(x){ var o = plano(x); b5.appendChild(el("div",{class:"q"}, el("strong",null, x + ". " + (preenchido(o.mudanca) ? curto(o.mudanca.trim(), 110) : sinalInfo(x).nome)), escolhas("confere_" + x, o.confere, CONFERE, function(v){ planoCria(x).confere = v; }), o.confere === "controle" ? el("div",{class:"avisos"},"Pense se há um jeito de resolver o mesmo problema deixando mais decisões com as partes. Às vezes, mais controle é necessário, mas só quando o conjunto corre risco.") : null)); });
+  por(b5, [pratica(par("Mostre as mudanças a quem faz o trabalho e faça a pergunta a essas pessoas.")), saiba(null, par("Uma crítica comum ao modelo é que ele pode servir para controlar mais. Esta pergunta existe para evitar isso."), erro("chamar de autonomia uma liberdade que depende de aprovação."))]);
+  por(cart, [b1, b2, b3, b4, b5]);
+};
+function cartaoGlossario(){
+  return el("section",{class:"cartao", id:"glossario"}, el("h2",null,"Glossário"),
+    el("p",{class:"dica"},"O significado dos termos técnicos usados neste guia."),
+    el("dl",{class:"glossario"}, GLOSSARIO.map(function(x){ return [el("dt",null,x[0]), el("dd",null,x[1])]; })));
+}
+
+/* =====================================================================
+   PÁGINA: RELATÓRIO
+   ===================================================================== */
+function nomeArquivo(){
+  var nome = (estado.estudo.titulo || "estudo-vsm").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-zA-Z0-9]+/g,"-").replace(/^-|-$/g,"").toLowerCase().slice(0,50) || "estudo-vsm";
+  return nome.replace(/-+$/, "");
+}
+function baixarWord(botao, rel){
+  var nome = nomeArquivo();
+  var textoBotao = botao.textContent;
+  botao.disabled = true; botao.textContent = "Gerando o arquivo do Word...";
+  GeradorWord.baixar(rel, nome + "-relatorio", estado.estudo.titulo.trim() || "Relatório").then(function(){
+    notificar("Arquivo “" + nome + "-relatorio.docx” baixado. Ele abre no Word, no LibreOffice e no Google Docs.");
+  }, function(e){
+    avisar("Não foi possível gerar o arquivo do Word neste navegador. O relatório em PDF continua disponível. Detalhe: " + (e && e.message ? e.message : e));
+  }).then(function(){ botao.disabled = false; botao.textContent = textoBotao; });
+}
+function paginaRelatorio(c){
+  var inAutor = el("input",{type:"text", id:"f_autor", placeholder:"Opcional"}); inAutor.value = autor;
+  inAutor.addEventListener("input", function(){ autor = inAutor.value; montar(); });   // não chama alterou(): não vai para a guarda automática
+  var inInst = el("input",{type:"text", id:"f_inst", placeholder:"Opcional"}); inInst.value = estado.estudo.instituicao;
+  inInst.addEventListener("input", function(){ estado.estudo.instituicao = inInst.value; alterou(); montar(); });
+  var inVer = el("input",{type:"text", id:"f_versao"}); inVer.value = estado.estudo.versaoRelatorio;
+  inVer.addEventListener("input", function(){ estado.estudo.versaoRelatorio = inVer.value; alterou(); montar(); });
+  var rel = el("div",{id:"relatorio"});
+  function montar(){ trocarFilhos(rel, montarRelatorio()); }
+  c.appendChild(el("section",{class:"cartao nao-imprimir"},
+    el("h2",null,"Relatório da aplicação do VSM"),
+    el("p",{class:"dica"},"Confira os dados da capa e revise a prévia abaixo. Depois escolha: “Imprimir / Salvar em PDF” (na janela de impressão, escolha “Salvar como PDF”) ou “Baixar em Word (.docx)”, um arquivo editável, com títulos, tabelas e figuras prontos para copiar para o seu artigo, dissertação ou tese. O relatório sai mesmo com o estudo incompleto: o que faltar aparece como pendência."),
+    el("label",{class:"rotulo", for:"f_autor"},"Autor(es)", el("span",{class:"pergunta"},"Opcional. Por privacidade, o nome não é guardado automaticamente: só vai para o relatório e para o arquivo que você salvar.")), inAutor,
+    el("label",{class:"rotulo", for:"f_inst"},"Instituição", el("span",{class:"pergunta"},"Opcional.")), inInst,
+    el("label",{class:"rotulo", for:"f_versao"},"Versão do relatório", el("span",{class:"pergunta"},"Ex.: 1.0, 1.1. Ajuda a controlar revisões.")), inVer,
+    el("div",{class:"acoes", style:"margin-top:12px"}, el("button",{class:"primario", id:"btnImprimir", onclick:function(){ window.print(); }},"Imprimir / Salvar em PDF"),
+      el("button",{class:"primario", id:"btnWord", onclick:function(ev){ baixarWord(ev.currentTarget, rel); }},"Baixar em Word (.docx)"))));
+  c.appendChild(rel);
+  montar();
+}
+/* =====================================================================
+   MONTAGEM DO RELATÓRIO
+   ===================================================================== */
+function montarRelatorio(){
+  var r = el("div"), hoje = new Date().toLocaleDateString("pt-BR",{day:"2-digit",month:"long",year:"numeric"}), nTab = 0, nFig = 0;
+  function p(t){ return el("p",null,t); }
+  function tituloTab(t){ return el("p",{class:"titulo-tab"}, "Tabela " + (++nTab) + ": " + t); }
+  function vazioP(t){ return el("p",{style:"color:#777;font-style:italic"}, t); }
+  function texto(t, v){ return preenchido(t) ? el("p",{class:"pre"}, String(t).trim()) : vazioP(v || "Não preenchido."); }
+  function cel(t){ return el("td",{class:"pre"}, preenchido(t) ? String(t).trim() : "-"); }
+  function tr(l){ return el("tr",null, l.map(cel)); }
+  function tabela(cabs, linhas, larguras){
+    return el("div",{class:"tab-rel"}, el("table",null, el("thead",null, el("tr",null, cabs.map(function(t, i){ return el("th", larguras && larguras[i] ? {style:"width:" + larguras[i]} : null, t); }))), el("tbody",null, linhas))); }
+  function figura(e, leg){ return el("div",{class:"bloco-fig"}, e, el("p",{class:"legenda-fig", style:"font-size:10pt;text-align:center;margin:4px 0 12px"}, "Figura " + (++nFig) + ": " + leg)); }
+  var SB = "Stafford Beer (1972, 1979, 1985)";
+  var PROPOSTO = {e2:SB + "; escolha das partes principais conforme Walker (2020).", e4:SB + "; regras de intervenção conforme Walker (2020).", e7:SB + "; problemas típicos conforme Beer (1984) e Cardoso Castro e Espinosa (2019)."};
+  function proposto(id){ return el("p",{class:"proposto"}, el("strong",null,"Proposto por: "), PROPOSTO[id] || SB + "."); }
+  var caps = ["Introdução", "Sistema em foco e propósito", "Sistema 1: as partes principais", "Sistema 2: coordenação", "Sistemas 3 e 3*: gestão e auditoria", "Sistema 4: inteligência", "Sistema 5 e canal algedônico", "Diagnóstico e desenho", "Quadro de pendências", "Limites do método", "Glossário", "Referências"];
+  function h2(i){ return el("h2",{class: i >= 1 && i <= 7 ? "novo-cap" : null}, (i + 1) + ". " + caps[i]); }
+  function add(){ Array.prototype.forEach.call(arguments, function(x){ if (x) r.appendChild(x); }); }
+  function lista(l){ return el("ul",null, l.map(function(t){ return el("li",null,t); })); }
+  function h3(t){ return el("h3",null,t); }
+  function rn(v){ return RESP_NOME[v] || "sem resposta"; }
+  var o = estado.foco, ps = principais(), ap = apoios(), at = atritos(), tituloE = estado.estudo.titulo.trim() || "estudo sem título";
+  /* Quem faz, respostas e situação de uma função */
+  function funcaoRel(id){ var f = func(id), x = F(id);
+    add(p(x.falta ? "Quem ou o que faz: " + (id === "al" ? "o canal não existe." : "ninguém faz.") : "Quem ou o que faz: " + (quemFaz(id).length ? juntar(quemFaz(id).map(function(q){ return q.nome.trim(); })) + "." : "não informado.")));
+    if (!x.falta) add(tituloTab("Respostas sobre o " + (id === "al" ? "canal algedônico" : f.tec)), tabela(["Pergunta","Resposta"], f.perguntas.map(function(q){ return tr([q[1], rn(x.r[q[0]])]); }), [null, "22%"]));
+    add(el("p",null, "Situação: ", el("strong",null, SIT[sitFuncao(id)].toLowerCase()), ".")); }
+
+  add(el("div",{class:"capa quebra"}, el("h1",null, estado.estudo.titulo.trim() || "Estudo sem título"), el("div",{class:"sub"},"Relatório de aplicação do VSM (Viable System Model)"),
+    el("div",{class:"meta"}, preenchido(autor) ? el("div",null, el("strong",null,"Autor(es): "), autor.trim()) : null, preenchido(estado.estudo.instituicao) ? el("div",null, el("strong",null,"Instituição: "), estado.estudo.instituicao.trim()) : null,
+      el("div",null, el("strong",null,"Data: "), hoje), el("div",null, el("strong",null,"Versão do relatório: "), estado.estudo.versaoRelatorio.trim() || "1.0"))));
+  add(el("div",{class:"sumario quebra"}, el("h2",null,"Sumário"), el("ol",null, caps.map(function(t){ return el("li",null,t); }))));
+  // 1
+  add(h2(0), proposto(), p("Este relatório registra a aplicação do VSM (Viable System Model, em português Modelo do Sistema Viável) ao estudo “" + tituloE + "”. O modelo, proposto por Stafford Beer, afirma que toda organização capaz de se manter e de se adaptar cumpre cinco funções, chamadas de Sistemas 1 a 5, ligadas entre si e ao ambiente. O diagnóstico procura funções que faltam, que são fracas ou que tomam o lugar de outras."),
+    p("Os sistemas são funções, e não cargos nem departamentos. As funções 2 a 5 (o metassistema) existem para servir às partes que fazem o trabalho principal (Sistema 1)."),
+    estado.modo ? p(estado.modo === "grupo" ? "O estudo foi feito com um grupo reunido." : "O estudo foi feito por uma pessoa, a partir de documentos e entrevistas.") : null,
+    h3("O que é próprio da ferramenta"), p("Alguns recursos foram criados para a ferramenta e não fazem parte do modelo original: as quatro respostas (sim, em parte, não e não sei), a regra que define a situação de cada função, a escolha e a redação das perguntas, os nomes e as regras dos 15 sinais de alerta e o próprio sinal A15. As perguntas e os demais sinais foram escritos a partir da literatura citada nas referências."),
+    p(BASE_LIDA.replace("Este guia foi escrito", "A ferramenta foi escrita")));
+  // 2
+  add(h2(1), proposto("e1"), h3("Sistema em foco"), el("p",null, el("strong",null, preenchido(o.nome) ? o.nome.trim() : "Sem nome registrado")), texto(o.desc, "Descrição não registrada."), h3("Situação que motivou o estudo"), texto(o.incomoda),
+    h3("Propósito"), el("p",{class:"explicacao"},"Para Beer, o propósito de um sistema é o que ele faz, e não o que ele diz que faz."), tituloTab("Propósito declarado e propósito observado"), tabela(["O que diz que faz","O que faz de verdade","São a mesma coisa?"], [tr([o.diz, o.faz, o.bate ? rn(o.bate) : ""])], ["38%", null, "20%"]),
+    h3("Ambiente"), validos(estado.ambiente).length ? lista(validos(estado.ambiente).map(function(x){ return x.nome.trim(); })) : vazioP("Nenhum item registrado."),
+    h3("Níveis de recursão"), figura(desenho(niveisSVG()), "Níveis de recursão considerados no estudo."));
+  // 3
+  add(h2(2), proposto("e2"), el("p",{class:"explicacao"},"O Sistema 1 reúne as partes que realizam aquilo para que a organização existe. Cada uma é, ela mesma, um sistema viável."));
+  if (ps.length) add(tituloTab("Partes principais"), tabela(["Parte","O que entrega","Para quem","Quem conduz"], ps.map(function(a){ return tr([a.nome, a.entrega, a.para, a.conduz]); }), ["24%", "28%", null, "22%"]),
+    tituloTab("Diagnóstico de cada parte principal"), tabela(["Parte","Resolve sozinha o dia a dia","Tem os recursos","Sabe o que se espera","Situação"], ps.map(function(a){ return tr([a.nome].concat(PERG_S1.map(function(q){ return rn(a.r[q[0]]); }), SIT[sitArea(a)].toLowerCase())); }), ["26%"])); else add(vazioP("Nenhuma parte principal registrada."));
+  if (ap.length) add(tituloTab("Áreas de apoio"), tabela(["Área","Serve às partes principais?"], ap.map(function(a){ return tr([a.nome, a.serve === "nao" ? "não: virou um fim em si mesma" : rn(a.serve)]); }), ["46%"]));
+  // 4
+  add(h2(3), proposto("e3"), el("p",{class:"explicacao"},"O Sistema 2 evita que as partes se atrapalhem. Ele amortece as oscilações sem dar ordens."), h3("Atritos entre as partes"));
+  if (at.length) add(tituloTab("Atritos e combinados"), tabela(["Atrito","Entre quais partes","Disputam","Há combinado?","Combinado"], at.map(function(t){ return tr([t.nome, partesAtrito(t).map(function(a){ return a.nome.trim(); }).join("; "), motivoNome(t.motivo), rn(t.resolve), t.qual]); }), ["28%", "24%", "14%", "14%", null])); else add(vazioP("Nenhum atrito registrado."));
+  add(h3("Coordenação")); funcaoRel("s2"); if (!F("s2").falta && at.length) add(p("A situação do Sistema 2 considera também as respostas sobre os atritos."));
+  // 5
+  add(h2(4), proposto("e4"), h3("Sistema 3: gestão do conjunto"), el("p",{class:"explicacao"},"O Sistema 3 cuida do conjunto no presente: combina recursos e resultados com as partes e procura sinergia.")); funcaoRel("s3");
+  var au = ps.filter(function(a){ return ["decide","leva","entra"].some(function(k){ return preenchido(a[k]); }); });
+  if (au.length) add(h3("Combinado de autonomia"), tituloTab("Combinado de autonomia por parte principal"), tabela(["Parte","Decide sozinha","Leva ao conjunto","A gestão intervém quando"], au.map(function(a){ return tr([a.nome, a.decide, a.leva, a.entra]); }), ["20%", "28%", "26%"]));
+  add(h3("Sistema 3*: conferência de perto"), el("p",{class:"explicacao"},"O Sistema 3* completa a informação dos relatórios com o contato direto e ocasional com o trabalho.")); funcaoRel("s3a");
+  // 6
+  add(h2(5), proposto("e5"), el("p",{class:"explicacao"},"O Sistema 4 acompanha o ambiente e prepara a organização para o futuro."), h3("Mudanças no ambiente"));
+  if (validos(estado.mudancas).length) add(tituloTab("Mudanças percebidas no ambiente"), tabela(["Mudança","Tipo"], validos(estado.mudancas).map(function(m){ return tr([m.nome, TIPO_MUD[m.tipo]]); }), [null, "28%"])); else add(vazioP("Nenhuma mudança registrada."));
+  add(h3("Quem acompanha")); funcaoRel("s4"); add(h3("Equilíbrio entre o presente e o futuro (Sistemas 3 e 4)"), estado.disputa ? p("Quando o hoje e o amanhã disputam tempo ou dinheiro: " + (estado.disputa === "ns" ? "não se sabe o que costuma acontecer." : disputaNome(estado.disputa).charAt(0).toLowerCase() + disputaNome(estado.disputa).slice(1) + ".")) : vazioP("Não respondido."));
+  // 7
+  add(h2(6), proposto("e6"), h3("Identidade"), validos(estado.valores).length ? lista(validos(estado.valores).map(function(x){ return x.nome.trim(); })) : vazioP("Nenhum valor ou regra de fundo registrado."), h3("Sistema 5: palavra final"), el("p",{class:"explicacao"},"O Sistema 5 guarda a identidade da organização e equilibra a conversa entre o presente e o futuro.")); funcaoRel("s5");
+  add(h3("Canal algedônico"), el("p",{class:"explicacao"},"O canal algedônico leva um aviso grave direto a quem decide.")); funcaoRel("al");
+  // 8
+  var ac = acesos(), es = escolhidos();
+  add(h2(7), proposto("e7"), h3("O modelo da organização"), figura(desenho(modeloDoEstudo()), "Modelo do sistema viável com a situação de cada função (elaborada com base em Beer, 1985). Contorno tracejado: função que falta."),
+    h3("Regra da situação"), p("Todas as perguntas aceitam sim, em parte, não ou não sei. A regra é a mesma para todas as funções. No Sistema 1, vale para cada parte principal. Não se calcula nota, soma nem grau de viabilidade."), tituloTab("Como a situação de cada função é definida"), tabela(["Situação","Quando"], REGRA_SIT.map(tr), ["22%"]),
+    tituloTab("Situação de cada função"), tabela(["Função","Quem ou o que faz","Situação"], ps.map(function(a){ return tr(["Sistema 1: " + a.nome.trim(), a.conduz, SIT[sitArea(a)].toLowerCase()]); }).concat(FUNCOES.map(function(f){ return tr([f.tec + (f.id === "al" ? "" : ": " + f.nome.toLowerCase()), F(f.id).falta ? (f.id === "al" ? "não existe" : "ninguém") : quemFaz(f.id).map(function(q){ return q.nome.trim(); }).join("; "), SIT[sitFuncao(f.id)].toLowerCase()]); })), ["42%", null, "20%"]),
+    h3("Sinais de alerta"), p("Cada sinal aparece quando as respostas cumprem a sua regra. Quem fez o estudo decidiu se ele corresponde à realidade."));
+  if (ac.length) add(tituloTab("Sinais de alerta e decisão"), tabela(["Sinal","Resposta que o causou","Decisão"], ac.map(function(s){ var d = dec(s.cod); return tr([s.cod + ". " + s.nome, provas(s.cod).map(function(x){ return x.t; }).join(";\n") + ".", (DEC_NOME[d.dec] || "") + (d.dec === "nao" && preenchido(d.motivo) ? ": " + d.motivo.trim() : "") + (mudou(s.cod) ? " (a resposta mudou depois da decisão)" : "")]); }), ["30%", null, "22%"])); else add(vazioP("Nenhum sinal de alerta apareceu com as respostas dadas."));
+  add(tituloTab("Regra de cada sinal de alerta"), tabela(["Sinal","Aparece quando"], SINAIS.map(function(s){ return tr([s.cod + ". " + s.nome, s.regra]); }), ["40%"]), h3("Plano de mudança"));
+  if (es.length) add(tituloTab("Mudanças propostas, em ordem de prioridade"), tabela(["Sinal","Mudança","Função que fortalece","Quem cuida","Até quando","Como saber que deu certo"], es.map(function(c){ var x = plano(c); return tr([c, x.mudanca, funcaoNome(x.funcao || sinalInfo(c).func), x.quem, x.quando, x.sinal]); }), ["8%", "29%", "16%", "14%", "12%"]),
+    tituloTab("A mudança dá mais autonomia ou só mais controle?"), tabela(["Sinal","Resposta"], es.map(function(c){ var v = CONFERE.filter(function(x){ return x[0] === plano(c).confere; })[0]; return tr([c + ". " + sinalInfo(c).nome, v ? v[1].toLowerCase() : ""]); }), ["60%"])); else add(vazioP("Nenhuma mudança registrada."));
+  // 9
+  var pend = []; ETAPAS.forEach(function(et){ itensEtapa(et.id).filter(function(x){ return !x[1]; }).forEach(function(x){ pend.push([String(et.n), x[0]]); }); });
+  add(h2(8), p("Itens ainda não preenchidos, listados para orientar a continuação do estudo."));
+  if (pend.length) add(tituloTab("Pendências por etapa"), tabela(["Etapa","Item"], pend.map(tr), ["12%"])); else add(p("Não há pendências."));
+  add(h2(9), p("As críticas mais comuns ao modelo (Beckford, 1993) ajudam a ler este diagnóstico com cuidado:"), lista(CRITICAS));
+  add(h2(10), el("dl",{class:"glossario"}, GLOSSARIO.map(function(x){ return [el("dt",null,x[0]), el("dd",null,x[1])]; })), h2(11));
+  ORDEM_REFS.forEach(function(id){ add(el("p",{class:"ref"}, refABNT(id))); });
+  add(el("div",{class:"rodape-rel"}, "Relatório gerado em " + hoje + " pelo Guia VSM, versão " + VERSAO_APP + ". Processamento realizado inteiramente no navegador do usuário."));
+  return r;
+}
+
+/* =====================================================================
+   ARQUIVO: SALVAR / ABRIR / VALIDAR
+   ===================================================================== */
+function validar(d){
+  if (!d || d.formato !== "guia-vsm") throw new Error("este arquivo não foi criado pelo Guia VSM.");
+  function txt(v){ return typeof v === "string" ? v : ""; }
+  function idOk(v){ return typeof v === "string" && /^[a-z0-9_]{1,40}$/i.test(v) && !(v in {}); }
+  function lista(v){ return Array.isArray(v) ? v : []; }
+  function obj(v){ return v && typeof v === "object" && !Array.isArray(v) ? v : {}; }
+  function um(v, ops){ return ops.indexOf(v) >= 0 ? v : ""; }
+  var R4 = ["sim","parte","nao","ns"], b = novoEstudo(), es = obj(d.estudo), vistos = {}, orig = {};
+  function itens(v, max, campos){ return lista(v).filter(function(x){ if (!x || !idOk(x.id) || vistos[x.id]) return false; vistos[x.id] = true; orig[x.id] = x; return true; }).slice(0, max).map(function(x){ var o = {id:x.id}; campos.forEach(function(k){ o[k] = txt(x[k]); }); return o; }); }
+  function resp(v, ps){ var r = {}; ps.forEach(function(q){ r[q[0]] = um(obj(v)[q[0]], R4); }); return r; }
+  b.estudo = {titulo:txt(es.titulo), instituicao:txt(es.instituicao), versaoRelatorio:txt(es.versaoRelatorio) || "1.0"};
+  Object.keys(b.foco).forEach(function(k){ b.foco[k] = txt(obj(d.foco)[k]); }); b.foco.bate = um(b.foco.bate, R4);
+  b.modo = um(d.modo, ["grupo","individual"]); b.ambiente = itens(d.ambiente, MAX_AMB, ["nome"]);
+  var np = 0;
+  b.areas = itens(d.areas, MAX_AREAS, ["nome","entrega","para","conduz","decide","leva","entra"]).map(function(a){ var o = orig[a.id], x = novaArea(a.nome); Object.keys(a).forEach(function(k){ x[k] = a[k]; });
+    x.tipo = um(o.tipo, ["principal","apoio"]); if (x.tipo === "principal" && ++np > MAX_PRINC) x.tipo = ""; x.serve = um(o.serve, R4); x.r = resp(o.r, PERG_S1); return x; });
+  b.atritos = itens(d.atritos, MAX_ATRITOS, ["nome","qual"]).map(function(t){ var o = orig[t.id], v = {}; return {id:t.id, nome:t.nome, partes:lista(o.partes).filter(function(p){ var a = acha(b.areas, p); if (!a || a.tipo !== "principal" || v[p]) return false; v[p] = true; return true; }), motivo:um(o.motivo, MOTIVOS.map(function(m){ return m.id; })), resolve:um(o.resolve, R4), qual:t.qual}; });
+  FUNCOES.forEach(function(f){ var x = obj(obj(d.funcoes)[f.id]); b.funcoes[f.id] = {quem:itens(x.quem, MAX_QUEM, ["nome"]), falta:um(x.falta, ["sim"]), r:resp(x.r, f.perguntas)}; });
+  b.mudancas = itens(d.mudancas, MAX_MUD, ["nome"]).map(function(m){ m.tipo = um(orig[m.id].tipo, Object.keys(TIPO_MUD)); return m; });
+  b.disputa = um(d.disputa, DISPUTA.map(function(x){ return x[0]; })); b.valores = itens(d.valores, MAX_VAL, ["nome"]);
+  SINAIS.forEach(function(s){ var x = obj(obj(d.sinais)[s.cod]), p = obj(obj(d.plano)[s.cod]), v = um(x.dec, ["sim","nao","ver"]);
+    if (v || txt(x.motivo)) b.sinais[s.cod] = {dec:v, motivo:txt(x.motivo), base:txt(x.base)};
+    if (Object.keys(p).length){ b.plano[s.cod] = {mudanca:txt(p.mudanca), funcao:um(p.funcao, ["1","2","3","3*","4","5","!"]) || s.func, quem:txt(p.quem), quando:txt(p.quando), sinal:txt(p.sinal), confere:um(p.confere, CONFERE.map(function(x){ return x[0]; }))}; } });
+  lista(d.prior).forEach(function(c){ if (sinalInfo(c) && b.prior.indexOf(c) < 0) b.prior.push(c); });
+  return b;
+}
+function confirmaTroca(msg){
+  if (estudoVazio()) return Promise.resolve(true);
+  return perguntar(msg + "\n\nO estudo atual será substituído. Se quiser mantê-lo, cancele e use “Salvar arquivo” antes.", {ok:"Continuar"});
+}
+function salvarArquivo(){
+  var dados = JSON.parse(JSON.stringify(estado));
+  if (preenchido(autor)) dados.autor = autor;
+  var blob = new Blob([JSON.stringify(dados, null, 2)], {type:"application/json"});
+  var nome = nomeArquivo();
+  var a = el("a",{href:URL.createObjectURL(blob), download: nome + ".vsm.json"});
+  document.body.appendChild(a); a.click(); a.parentNode.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  notificar("Arquivo “" + nome + ".vsm.json” baixado. Guarde-o em local seguro.");
+}
+$("btnSalvar").addEventListener("click", salvarArquivo);
+$("btnAbrir").addEventListener("click", function(){ $("arquivo").value = ""; $("arquivo").click(); });
+$("arquivo").addEventListener("change", function(ev){
+  var f = ev.target.files[0]; if (!f) return;
+  confirmaTroca("Abrir o arquivo “" + f.name + "”?").then(function(ok){
+    if (!ok) return;
+    var r = new FileReader();
+    r.onload = function(){
+      try { var d = JSON.parse(r.result); estado = validar(d); autor = typeof d.autor === "string" ? d.autor : ""; guardarLocal(); irPara("inicio"); notificar("Arquivo “" + f.name + "” aberto."); }
+      catch(err){ avisar("Não foi possível abrir o arquivo: " + err.message); }
+    };
+    r.readAsText(f, "utf-8");
+  });
+});
+$("btnNovo").addEventListener("click", function(){
+  if (estudoVazio()){ irPara("e1"); notificar("O estudo já está em branco, pronto para preencher. Comece pela etapa 1, abaixo."); return; }
+  perguntar("Resetar o estudo? Todos os campos serão apagados e você voltará à etapa 1.\n\nSe quiser manter o estudo atual, cancele e use “Salvar arquivo” antes.", {ok:"Resetar", perigo:true}).then(function(ok){
+    if (!ok) return; estado = novoEstudo(); autor = ""; guardarLocal(); irPara("e1");
+    notificar("Estudo resetado. Comece pela etapa 1, abaixo.");
+  });
+});
+/* Voltar à tela inicial da suíte: guarda antes de sair e avisa se não der para guardar */
+$("btnTodosGuias").addEventListener("click", function(ev){
+  guardarLocal();
+  if ($("avisoLocal").classList.contains("erro") && !confirm("Não foi possível guardar o estudo neste navegador. Se sair agora, você perde o que escreveu. Use antes o botão “Salvar arquivo”. Sair mesmo assim?")) ev.preventDefault();
+});
+$("btnExemplo").addEventListener("click", carregarExemplo);
+$("btnGlossario").addEventListener("click", function(){ irPara("glossario"); });
+$("btnApagar").addEventListener("click", function(){
+  perguntar("Apagar o estudo guardado neste navegador?\n\nIsso remove a cópia automática deste computador. Arquivos que você salvou não são afetados.", {ok:"Apagar", perigo:true}).then(function(ok){
+    if (!ok) return;
+    try { localStorage.removeItem(CHAVE_LOCAL); } catch(e){}
+    clearTimeout(timerGuarda); timerGuarda = null;
+    estado = novoEstudo(); autor = ""; irPara("inicio");
+    var a = $("avisoLocal"); a.className = "aviso-local"; a.textContent = "Dados apagados deste navegador. O que você digitar a partir de agora volta a ser guardado automaticamente (só neste computador).";
+  });
+});
+
+/* =====================================================================
+   EXEMPLO FICTÍCIO: a rede Padarias Pão da Praça
+   (nomes e situações inventados)
+   ===================================================================== */
+function exemplo(){
+  var e = estado;
+  function l(pre, v){ return v.map(function(t, i){ return {id:pre + (i + 1), nome:t}; }); }
+  e.estudo.titulo = "Padarias Pão da Praça: por que tudo depende da fundadora? (caso fictício)";
+  e.estudo.instituicao = "Padarias Pão da Praça (fictícia)";
+  e.foco = {nome:"Padarias Pão da Praça", desc:"Uma rede de três padarias de bairro, de uma família, que também faz encomendas para festas.", incomoda:"Depois que a terceira loja abriu, tudo passou a depender da fundadora. Na família, dizem que falta gente boa nas lojas.",
+    diz:"Pão fresco e atendimento de vizinho em cada bairro.", faz:"Vende o máximo que consegue no horário de pico.", bate:"parte", acima:"O comércio de bairro da cidade"};
+  e.modo = "grupo"; e.ambiente = l("v", ["Moradores dos bairros","Passageiros da rodoviária","Quem encomenda festas","Fornecedor de farinha","Vigilância sanitária","Supermercados da região"]);
+  [["Loja Centro","Pão, café e lanches rápidos","Quem trabalha no centro","Gerente da Loja Centro",["nao","sim","parte"]],
+   ["Loja Bairro Novo","Pão, bolos e café da manhã","Famílias do bairro","Gerente da Loja Bairro Novo",["sim","sim","sim"]],
+   ["Loja Rodoviária","Lanches e café, de madrugada à noite","Passageiros e motoristas","Gerente da Loja Rodoviária",["nao","parte","parte"]],
+   ["Encomendas e festas","Bolos e salgados por encomenda","Famílias e pequenas empresas","Confeiteira responsável",["sim","sim","nao"]]
+  ].forEach(function(x, i){ var a = novaArea(x[0]); a.id = "a" + (i + 1); a.tipo = "principal"; a.entrega = x[1]; a.para = x[2]; a.conduz = x[3]; PERG_S1.forEach(function(q, j){ a.r[q[0]] = x[4][j]; }); e.areas.push(a); });
+  e.areas[0].decide = "Escala, trocas de produto e compras pequenas."; e.areas[0].leva = "O que afeta outra loja ou as encomendas."; e.areas[0].entra = "Risco à saúde dos clientes ou dois meses seguidos no vermelho.";
+  ["Compras e contas","Manutenção"].forEach(function(t, i){ var a = novaArea(t); a.id = "a" + (i + 5); a.tipo = "apoio"; a.serve = "sim"; e.areas.push(a); });
+  e.atritos = [
+    {id:"t1", nome:"As lojas disputam o padeiro folguista no fim de semana", partes:["a1","a2","a3"], motivo:"gente", resolve:"nao", qual:""},
+    {id:"t2", nome:"As encomendas ocupam o forno da Loja Centro na hora de pico", partes:["a1","a4"], motivo:"equipamento", resolve:"nao", qual:""},
+    {id:"t3", nome:"Preços diferentes entre as lojas", partes:["a1","a2","a3"], motivo:"clientes", resolve:"sim", qual:"Tabela única de preços"}];
+  function f(id, quem, rs, falta){ var x = e.funcoes[id]; x.quem = l("w" + id, quem); x.falta = falta || ""; func(id).perguntas.forEach(function(q, i){ x.r[q[0]] = rs[i] || ""; }); }
+  f("s2", ["Fundadora","Tabela única de preços"], ["nao","sim"]); f("s3", ["Fundadora","Gerente geral"], ["parte","parte","nao"]); f("s3a", [], [], "sim");
+  f("s4", ["Sócio mais novo"], ["sim","nao","nao"]); f("s5", ["Fundadora"], ["parte","nao","ns"]); f("al", [], [], "sim");
+  e.mudancas = [{id:"m1", nome:"Um supermercado com padaria vai abrir na região", tipo:"ameaca"},{id:"m2", nome:"Mais gente pede entrega em casa", tipo:"duas"},{id:"m3", nome:"Cresce a procura por pão de fermentação natural", tipo:"oport"}];
+  e.disputa = "hoje"; e.valores = l("z", ["Pão feito no dia, em cada loja","Conhecer o freguês pelo nome","Pagar a equipe e os fornecedores em dia"]);
+  e.prior = ["A5","A3","A9"];
+  e.plano = {
+    A5:{mudanca:"Cada loja passa a decidir escala, trocas e compras pequenas. Só leva ao conjunto o que afeta outra loja.", funcao:"1", quem:"Gerente geral", quando:"Em 1 mês", sinal:"A fundadora recebe menos de 5 ligações por dia das lojas", confere:"autonomia"},
+    A3:{mudanca:"Escala mensal do padeiro folguista e horário do forno reservado para as encomendas, depois das 10h.", funcao:"2", quem:"Gerentes das lojas e confeiteira responsável", quando:"Em 2 semanas", sinal:"Um mês sem disputa pelo folguista ou pelo forno", confere:"autonomia"},
+    A9:{mudanca:"Uma reunião por mês só sobre o futuro, sem assunto do dia. A primeira é sobre o supermercado.", funcao:"4", quem:"Sócio mais novo", quando:"A partir do próximo mês", sinal:"Pelo menos um teste novo a cada três meses", confere:"duas"}};
+  acesos().forEach(function(s){ e.sinais[s.cod] = {dec:s.cod === "A1" ? "ver" : "sim", motivo:"", base:base(s.cod)}; });
+}
+
+/* Usado só pelos testes automáticos */
+var VSM_TESTE = {estado:function(){ return estado; },
+  resumo:function(){ var r = {partes:principais().map(sitArea), funcoes:{}, sinais:acesos().map(function(s){ return s.cod; }), provas:{}, mudou:SINAIS.filter(function(s){ return mudou(s.cod); }).map(function(s){ return s.cod; }), apagados:apagados().map(function(s){ return s.cod; }), escolhidos:escolhidos()};
+    FUNCOES.forEach(function(f){ r.funcoes[f.id] = sitFuncao(f.id); }); acesos().forEach(function(s){ r.provas[s.cod] = provas(s.cod).length; }); return r; },
+  por:function(d){ estado = validar(d); irPara(pagina); }};
+
+/* =====================================================================
+   INÍCIO
+   ===================================================================== */
+var guardado = lerLocal();
+if (guardado) estado = guardado;
+irPara("inicio");
+</script>
+</body>
+</html>
