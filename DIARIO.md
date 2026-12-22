@@ -553,3 +553,30 @@
 - Professor aprovar a spec (o exemplo já foi escolhido por ele: renovação
   da frota da Distribuidora Rota Clara).
 - Plano e tarefas só depois da aprovação.
+
+## Sessão 16: 21/12/2026, Guia Robustness Analysis versão 1.0
+
+**Decisão do professor**
+- Spec aprovada: "Gostei. Pode criar."
+
+**Feito**
+- `07-guia-robustness/`: plano, tarefas, `index.html` (7 etapas, desenho dos
+  caminhos, robustez e debilidade, compromisso, relatório em PDF e Word),
+  README, relatório de exemplo e testes.
+- Exemplo da Distribuidora Rota Clara: 5 passos, 3 futuros e 8 chegadas. As
+  contas do app são iguais às da tabela da spec.
+- Testes: `teste_robustness.py` (107/107) e `teste_ponta_a_ponta.py` (15/15),
+  com um caso novo: a água de uma cooperativa de frutas.
+
+**Escolhas de implementação, para o professor rever**
+- No quadro da etapa 4, as chegadas ficam nas linhas e os passos nas
+  colunas, porque pode haver até 20 chegadas.
+- O resultado aparece mesmo com respostas faltando, com um aviso de
+  "resultado parcial".
+- Na etapa 7, a ferramenta pede um cuidado para cada chegada ruim que o
+  passo escolhido ainda permite.
+
+**Em aberto**
+- Conferir a etapa 6 com Wong e Rosenhead (2000), se o professor conseguir o
+  PDF (é pago e não entra no repositório).
+- `registro/` para o INPI, só no final do projeto.

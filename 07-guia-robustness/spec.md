@@ -1,6 +1,6 @@
 # Spec: 07 · Guia Robustness Analysis (Análise de Robustez)
 
-**Status:** aguardando aprovação do professor · spec de 21/12/2026
+**Status:** implementada na versão 1.0 (21/12/2026) · spec aprovada pelo professor
 **Pasta:** `/07-guia-robustness/`
 
 ---
@@ -271,4 +271,4 @@ O exemplo só serve para mostrar a ferramenta preenchida. Ele entra com **Carreg
 
 - **21/12/2026:** pedido do professor: começar a spec da Análise de Robustez, sétimo guia da suíte. Pasta `07-guia-robustness/`. Padrões do `PADROES.md` aplicados desde o início.
 - **21/12/2026:** exemplo fictício escolhido pelo professor: **renovação da frota** (Distribuidora Rota Clara) ✔ (em vez da água para uma cooperativa ou do lixo de uma cidade).
-- **A confirmar:** aprovação da spec. O plano, as tarefas e o app só começam depois.
+- **21/12/2026:** spec aprovada pelo professor: "Gostei. Pode criar." ✔
