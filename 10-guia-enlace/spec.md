@@ -1,6 +1,6 @@
 # Spec: 10 · Guia Enlace Causal (diagramas de enlace causal)
 
-**Status:** aguardando aprovação do professor (22/12/2026)
+**Status:** aprovada pelo professor em 22/12/2026. Versão 1.0 construída no mesmo dia.
 **Pasta:** `/10-guia-enlace/`
 
 ---
@@ -336,4 +336,4 @@ Fica escrito na tela ("Saiba mais") e no relatório:
 ## 13. Decisões do professor
 
 - **21/12/2026:** pedido do professor: implementar seis guias novos para fechar a versão 1 da suíte. O de enlace causal é o terceiro. Pasta `10-guia-enlace/`. Padrões do `PADROES.md` aplicados desde o início.
-- **Pendente:** aprovar a spec e escolher o exemplo fictício.
+- **22/12/2026:** spec aprovada, com o exemplo da fábrica de telhas (Telhas Serra do Sol).

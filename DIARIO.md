@@ -755,3 +755,31 @@ Com isso, ficam resolvidos os dois pontos em aberto da tela inicial.
   digitalizada que não pôde ser lida daqui, e com Conklin (2006), caps. 6 e
   9, que é pago e não entra no repositório.
 - Plano e tarefas só depois da aprovação.
+
+## Sessão 25: 22/12/2026, Guia Enlace Causal versão 1.0
+
+**Decisão do professor**
+- Aprovou a spec, com o exemplo da fábrica de telhas.
+
+**Feito**
+- `10-guia-enlace/index.html` com as 7 etapas, diagrama com setas curvas que
+  se desenha sozinho, ciclos com história e nome, três padrões, efeitos das
+  ações, relatório em PDF e Word e exemplo da Telhas Serra do Sol.
+- Testes: 124 dos critérios de aceite e 17 de ponta a ponta, com um caso novo
+  (uma horta comunitária, fictícia). Todos passaram.
+- Cartão e imagem na tela inicial.
+
+**Escolhas feitas na construção, para o professor rever**
+- O fator central nunca pode ser deixado "de fora por enquanto".
+- Quando um ciclo com nome deixa de existir, a ferramenta avisa e guarda o que
+  foi escrito. Se a seta voltar, o nome volta. Só se perde com "Descartar".
+- Dá para virar o desenho da linha de cabeça para baixo, para o que está
+  caindo.
+- Um ciclo escolhido como alvo de uma ação não gera a lista de efeitos. A
+  ferramenta pede a seta ou o fator em que a ação mexe.
+- O relatório tem um capítulo só para os limites do método.
+
+**Em aberto**
+- Professor usar o guia e dizer o que mudar.
+- Conferir com Sterman (2000), caps. 4 e 5, e Vennix (1996), cap. 6, se o
+  professor tiver os livros. Não entram no repositório.

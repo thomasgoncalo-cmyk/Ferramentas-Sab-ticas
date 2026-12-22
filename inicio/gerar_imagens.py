@@ -22,6 +22,7 @@ RECEITAS = {
     "07-guia-robustness": ("6. ", "#quadro_rob", 700),
     "08-guia-sast": ("6. ", "#mapaTodos svg", 700),
     "09-guia-vsm": ("7. ", "#modelo svg", 700),
+    "10-guia-enlace": ("5. ", "#mapa svg", 760),
 }
 ACHAR = """n => {
   const leg = [...document.querySelectorAll('.titulo-tab,.legenda-fig')].find(e => e.innerText.startsWith(n + ':'));
