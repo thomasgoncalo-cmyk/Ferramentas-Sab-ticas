@@ -732,3 +732,26 @@ Com isso, ficam resolvidos os dois pontos em aberto da tela inicial.
 - Professor usar o guia e dizer o que mudar.
 - Conferir com Beer (1984) completo e Pérez Ríos (2010), se o professor
   conseguir os PDFs.
+
+## Sessão 24: 22/12/2026, spec do Guia IBIS
+
+**Decisão do professor**
+- O IBIS / mapeamento de diálogo (Kunz e Rittel, Conklin) é o quarto dos seis
+  guias novos da versão 1.
+
+**Feito**
+- `11-guia-ibis/spec.md`, nos moldes dos outros guias: 7 etapas em abas
+  livres, da pergunta de partida até o que fica em aberto.
+- O mapa se desenha sozinho, e há um modo reunião para anotar enquanto as
+  pessoas falam. A ferramenta não dá nota nem conta argumentos.
+- Oito sinais (C1 a C8) mostram os buracos da conversa. As ligações e os
+  sinais do exemplo proposto foram conferidos por programa.
+- Base: textos abertos de Conklin e outros, listados na seção 6 da spec.
+
+**Em aberto**
+- Professor aprovar a spec e escolher o exemplo (proposta: uso de IA nos
+  trabalhos dos alunos).
+- Conferir com Kunz e Rittel (1970), que é gratuito, mas é uma imagem
+  digitalizada que não pôde ser lida daqui, e com Conklin (2006), caps. 6 e
+  9, que é pago e não entra no repositório.
+- Plano e tarefas só depois da aprovação.
