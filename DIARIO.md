@@ -684,3 +684,25 @@ Com isso, ficam resolvidos os dois pontos em aberto da tela inicial.
   DOI 10.1108/03684921011081150, se o professor conseguir os PDFs. São pagos
   e não entram no repositório.
 - Plano e tarefas só depois da aprovação.
+
+## Sessão 22: 22/12/2026, spec do Guia Enlace Causal
+
+**Decisão do professor**
+- Os diagramas de enlace causal (Sterman, Vennix) são o terceiro dos seis
+  guias novos da versão 1.
+
+**Feito**
+- `10-guia-enlace/spec.md`, nos moldes dos outros guias: 7 etapas em abas
+  livres, do problema até as ações.
+- A ferramenta encontra os ciclos, diz se são de reforço ou de equilíbrio e
+  aponta três padrões conhecidos. Não faz simulação nem previsão.
+- Os 7 ciclos e os padrões do exemplo proposto foram conferidos por programa.
+- Base: textos abertos, listados na seção 6 da spec. Os livros são pagos e
+  não foram lidos.
+
+**Em aberto**
+- Professor aprovar a spec e escolher o exemplo (proposta: paradas de máquina
+  numa fábrica de telhas).
+- Conferir com Sterman (2000), caps. 4 e 5, e Vennix (1996), cap. 6, se o
+  professor tiver os livros. Não entram no repositório.
+- Plano e tarefas só depois da aprovação.
