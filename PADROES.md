@@ -58,3 +58,28 @@ ferramentas. Definidos pelo professor Thomas em 10/12/2026.
 ## 5. Sempre
 - Textos em português, em linguagem simples, pensando no usuário mais leigo.
 - Toda versão nova vai para o GitHub.
+
+## 6. Tela inicial da suíte: como incluir um guia novo
+A página `index.html` da raiz lista todos os guias prontos. Todo guia novo
+entra nela no mesmo envio em que fica pronto (antes disso, não aparece).
+1. Na pasta do guia (`NN-guia-nome/`), ter o `index.html` e o
+   `relatorio-exemplo.pdf`.
+2. No `index.html` da raiz, copiar um bloco da lista `GUIAS`, colar no fim e
+   trocar os textos:
+   - `pasta`, `nome` (igual ao começo do título da página do guia) e `cor`
+     (a cor `--primaria` do guia);
+   - `metodo`: nome do método em português e autores;
+   - `serve`: uma frase que completa "Para que serve:";
+   - `quando`: a situação de quem deve escolher este guia e não outro,
+     completando "Use quando:" (começa com minúscula);
+   - `exemplo`: o que a imagem mostra, completando "Exemplo de resultado:"
+     (começa com minúscula);
+   - `topo: true`, só se a imagem for alta (mostra a parte de cima).
+3. Gerar a imagem: acrescentar uma linha em `RECEITAS`, no arquivo
+   `inicio/gerar_imagens.py`, e rodar
+   `python inicio/gerar_imagens.py NN-guia-nome`. Escolher o **resultado mais
+   típico** do método no "Carregar exemplo" (mapa, quadro ou tabela), e não a
+   figura que explica o método. A imagem vai para `inicio/imagens/`.
+4. Rodar `python inicio/testes/teste_inicio.py`. Ele falha se algum guia do
+   repositório estiver fora da lista, sem imagem ou sem relatório.
+5. Incluir a linha do guia na tabela do `README.md`.

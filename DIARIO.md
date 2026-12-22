@@ -580,3 +580,21 @@
 - Conferir a etapa 6 com Wong e Rosenhead (2000), se o professor conseguir o
   PDF (é pago e não entra no repositório).
 - `registro/` para o INPI, só no final do projeto.
+
+## Sessão 17: 21/12/2026, tela inicial da suíte
+
+**Decisão do professor**
+- A versão 1 da suíte terá uma tela inicial com todos os guias, para que
+  serve cada um e uma imagem de exemplo do resultado.
+
+**Feito**
+- `index.html` na raiz: um cartão por guia (sete hoje), com "Para que serve",
+  "Use quando", a imagem (clique amplia), o botão "Abrir o guia" e o
+  relatório de exemplo em PDF. "Como usar" e "Privacidade" ficam fechados.
+- `inicio/`: imagens, programa que as gera e teste (`teste_inicio.py`, 51/51).
+- `PADROES.md`, item 6: como incluir um guia novo.
+
+**Em aberto**
+- Guia SCA: no mapa das decisões com 5 perguntas, o círculo de cima sai um
+  pouco cortado (aparece no exemplo, na tela e no relatório). Falta corrigir.
+- Os guias ainda não têm um botão para voltar à tela inicial.

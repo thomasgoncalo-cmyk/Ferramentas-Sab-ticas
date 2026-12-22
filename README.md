@@ -6,7 +6,12 @@ Spec Driven Development (spec → plano → tarefas → código → entrega).
 
 Cada ferramenta é um único arquivo `index.html`: roda no navegador, sem
 servidor, sem login, sem banco de dados e sem enviar dados para fora.
-Para usar, baixe o `index.html` da ferramenta e abra com dois cliques.
+
+**Para usar:** abra
+https://thomasgoncalo-cmyk.github.io/Ferramentas-Sab-ticas/ e escolha o guia.
+A tela inicial diz para que serve cada um e mostra um exemplo do resultado.
+Para usar sem internet, baixe o repositório inteiro (botão "Code", opção
+"Download ZIP"), descompacte e abra o `index.html` da raiz com dois cliques.
 
 ## Ferramentas
 | Pasta | Ferramenta | Situação |
@@ -18,6 +23,9 @@ Para usar, baixe o `index.html` da ferramenta e abra com dois cliques.
 | `05-guia-drama/` | Guia Drama Theory: Teoria do Drama e Análise de Confrontos (Howard e Bryant; 7 etapas + relatório em PDF e Word) | Versão 1.0 pronta (84 + 13 testes) |
 | `06-guia-soda/` | Guia SODA: mapas cognitivos (Eden e Ackermann; 7 etapas + relatório em PDF e Word) | Versão 1.0 pronta (129 + 17 testes) |
 | `07-guia-robustness/` | Guia Robustness Analysis: Análise de Robustez (Rosenhead; 7 etapas + relatório em PDF e Word) | Versão 1.0 pronta (107 + 15 testes) |
+
+A tela inicial é o `index.html` da raiz, com as imagens e o teste em `inicio/`.
+Para incluir um guia novo nela, siga o item 6 do `PADROES.md`.
 
 ## Ideias na fila
 - `_ideias/matriz-de-riscos/`: Matriz de riscos (spec pronta)
