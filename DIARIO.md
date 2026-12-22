@@ -635,3 +635,31 @@
 - `PADROES.md`, item 1: os próximos guias já nascem com o link.
 
 Com isso, ficam resolvidos os dois pontos em aberto da tela inicial.
+
+## Sessão 20: 21/12/2026, Guia SAST versão 1.0
+
+**Decisão do professor**
+- Aprovou a spec: "Pode começar a construir o sast".
+
+**Feito**
+- `08-guia-sast/index.html` com as 7 etapas, relatório em PDF e Word, exemplo
+  da Sucos Boa Sombra e link "Todos os guias".
+- Testes: 119 dos critérios de aceite e 16 de ponta a ponta, com um caso novo
+  de três grupos (o lugar de uma feira livre, fictício). Todos passaram.
+- Cartão e imagem na tela inicial (73 testes passaram).
+
+**Escolhas feitas na construção, para o professor rever**
+- Ao trocar de grupo nas etapas 3 a 5, aparece uma capa antes do trabalho do
+  outro grupo, para ninguém ler sem querer.
+- Os pressupostos críticos já vêm marcados para o debate. O grupo pode
+  desmarcar ou incluir outros.
+- Os pares sobre a mesma parte interessada são mostrados um a um. A resposta
+  "nenhum dos dois" tira o par da lista.
+- Pressuposto crítico sem acordo vai para "o que falta descobrir", mesmo que
+  não tenha sido levado ao debate.
+
+**Em aberto**
+- Professor usar o guia e dizer o que mudar.
+- Os textos originais são pagos e não foram lidos. O mais útil para conferir
+  as etapas 4 a 6 é Mitroff, Emshoff e Kilmann (1979), DOI
+  10.1287/mnsc.25.6.583.

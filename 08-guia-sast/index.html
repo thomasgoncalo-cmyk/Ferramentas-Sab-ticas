@@ -1,0 +1,1955 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia SAST: Levantamento e Teste de Pressupostos</title>
+<style>
+  :root{
+    --fundo:#f6f7f9; --papel:#fff; --texto:#1f2937; --suave:#6b7280; --borda:#d8dce3;
+    --primaria:#37406b; --primaria-clara:#ebedf6; --aviso:#8a5a00; --aviso-fundo:#fff6e0; --perigo:#a12626;
+    --m1:#1f6feb; --m2:#c2410c; --m3:#7c3aed; --m4:#15803d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.5}
+  header{background:var(--primaria);color:#fff;padding:12px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  header > div{margin:4px 0}
+  header h1{font-size:1.2rem;margin:0}
+  header .voltar{color:#fff;font-size:.88rem;display:inline-block;padding:2px 0}
+  header .voltar:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  .barra{display:flex;flex-wrap:wrap;margin:-3px}
+  .barra > *{margin:3px}
+  button{font:inherit;cursor:pointer;border:1px solid var(--borda);background:#fff;color:var(--texto);padding:6px 12px;border-radius:6px}
+  button:hover{background:#f0f2f5}
+  button:disabled{opacity:.5;cursor:default}
+  header button{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.35)}
+  header button:hover{background:rgba(255,255,255,.25)}
+  button.primario{background:var(--primaria);color:#fff;border-color:var(--primaria)}
+  button.perigo{color:var(--perigo);border-color:#e6b8b8}
+  header button.perigo{color:#ffd6d6;border-color:rgba(255,180,180,.5)}
+  button.grande{font-size:1.05rem;padding:10px 18px}
+  a{color:var(--primaria)}
+  .aviso-local{background:#eef5ec;border-bottom:1px solid #cfe3c9;color:#245b1d;font-size:.85rem;padding:6px 20px}
+  .aviso-local.erro{background:var(--aviso-fundo);color:var(--aviso);border-color:#f0d58c}
+  .layout{display:grid;grid-template-columns:240px minmax(0,1fr);max-width:1280px;margin:0 auto;padding:18px}
+  .layout > nav{margin-right:18px}
+  @media (max-width:820px){.layout{grid-template-columns:150px minmax(0,1fr);padding:10px} .layout > nav{margin-right:10px} nav button{padding:7px 6px;font-size:.88rem} .breve-txt{display:none}}
+  nav{background:var(--papel);border:1px solid var(--borda);border-radius:10px;padding:8px;align-self:start;position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto}
+  nav button{display:flex;align-items:center;width:100%;text-align:left;border:none;background:none;padding:8px 10px;border-radius:6px}
+  nav button.ativo{background:var(--primaria-clara);color:var(--primaria);font-weight:600}
+  nav .grupo-nav{font-size:.75rem;color:var(--suave);text-transform:uppercase;letter-spacing:.04em;margin:10px 10px 2px}
+  .bola{flex:0 0 10px;width:10px;margin-right:8px;height:10px;border-radius:50%;background:#cbd2db}
+  .bola.andamento{background:#e0a800} .bola.completo{background:#1f9d55} .bola.breve{background:none;border:1px dashed #b8bfc9}
+  .breve-txt{font-size:.72rem;color:var(--suave);margin-left:auto;padding-left:6px}
+  .modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+  .modal[hidden]{display:none}
+  .caixa-modal{background:#fff;border-radius:12px;padding:18px 20px;max-width:480px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .caixa-modal p{margin:0 0 12px}
+  .caixa-modal .acoes{justify-content:flex-end;margin-top:12px}
+  section.cartao{background:var(--papel);border:1px solid var(--borda);border-radius:10px;padding:16px 18px;margin-bottom:18px}
+  h2{font-size:1.15rem;margin:0 0 6px;color:var(--primaria)}
+  h3{font-size:1rem;margin:16px 0 6px}
+  .nomeTec{font-size:.8rem;font-weight:400;color:var(--suave);margin-left:6px}
+  .guia{font-style:italic;color:var(--suave);margin:0 0 10px}
+  .dica{color:var(--suave);font-size:.92rem;margin:0 0 10px}
+  .explica{background:var(--primaria-clara);border-radius:8px;padding:10px 14px;margin:6px 0 12px;font-size:.95rem}
+  .explica p{margin:4px 0}
+  .faixa{background:#262d4f;color:#fff;border-radius:8px;padding:10px 14px;margin:10px 0;font-size:.95rem}
+  .faixa a{color:#cdd6ff}
+  .bloco{border:1px solid var(--borda);border-radius:8px;padding:12px 14px;margin:14px 0;background:#fcfcfd}
+  .bloco > .num{display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:var(--primaria);color:#fff;font-weight:700;margin-right:8px;font-size:.9rem}
+  .bloco > h3{display:inline;margin:0}
+  label.rotulo{display:block;font-weight:600;margin-top:10px}
+  .pergunta{display:block;color:var(--suave);font-size:.9rem;font-weight:400}
+  input[type=text],textarea{width:100%;font:inherit;padding:7px 9px;border:1px solid var(--borda);border-radius:6px;background:#fff}
+  textarea{min-height:52px;resize:vertical}
+  details.saiba{margin:6px 0 2px;font-size:.88rem}
+  details.saiba summary{cursor:pointer;color:var(--primaria)}
+  details.saiba > div{background:var(--primaria-clara);border-radius:6px;padding:8px 10px;margin-top:4px}
+  details.saiba p{margin:4px 0}
+  details.pratica summary{color:#1d6b38}
+  details.pratica > div{background:#eef7f0}
+  .selo{display:inline-block;font-size:.75rem;font-weight:600;border:1px solid currentColor;border-radius:10px;padding:0 8px;margin-left:6px;vertical-align:middle;white-space:nowrap}
+  .acoes{display:flex;flex-wrap:wrap;margin:3px -3px}
+  .acoes > *{margin:3px}
+  .passos{display:flex;justify-content:space-between;align-items:center;margin:0 0 18px;flex-wrap:wrap}
+  .passos > *{margin:3px 0}
+  .avisos{background:var(--aviso-fundo);border:1px solid #f0d58c;color:var(--aviso);border-radius:8px;padding:8px 12px;margin-top:14px;font-size:.92rem}
+  .avisos ul{margin:4px 0 0 18px;padding:0}
+  .avisos.ok{background:#eaf7ee;border-color:#b6e0c2;color:#1d6b38}
+  .tab-rel{overflow-x:auto}
+  @media print{.tab-rel{overflow:visible}}
+  .q{border-top:1px dashed var(--borda);padding:10px 0 6px}
+  .refs li{margin:6px 0}
+  .artigo{border:2px solid var(--primaria);border-radius:10px;padding:10px 14px;margin:10px 0;background:#fff}
+  .artigo .tag{display:inline-block;background:var(--primaria);color:#fff;font-size:.75rem;font-weight:700;border-radius:4px;padding:1px 8px;margin-bottom:4px}
+  details.recolhe > summary{cursor:pointer;font-weight:700;color:var(--primaria);font-size:1.02rem}
+  .inicio-extra{padding-top:12px;padding-bottom:12px}
+  .recolhe-corpo{margin-top:10px}
+  details.explica-mais{font-size:.93rem;margin-top:6px}
+  details.explica-mais > div{background:#fff;padding:8px 12px}
+  details.explica-mais > div p{margin:6px 0}
+  .tabela-wrap{overflow-x:auto}
+  button.escolha{border-width:2px}
+  button.escolha[aria-pressed="true"].bsim{background:#15803d;color:#fff;border-color:#15803d}
+  button.escolha[aria-pressed="true"].bnao{background:#b91c1c;color:#fff;border-color:#b91c1c}
+  button.escolha[aria-pressed="true"].bneu{background:var(--primaria);color:#fff;border-color:var(--primaria)}
+  .mapa{overflow-x:auto;margin:6px 0}
+  .mapa svg{max-width:100%;height:auto;display:block}
+  table{border-collapse:collapse;width:100%;font-size:.92rem}
+  th,td{border:1px solid var(--borda);padding:7px 9px;vertical-align:top;text-align:left}
+  thead th{background:var(--primaria-clara)}
+  td.vazio{color:#b0b6bf;font-style:italic}
+  dl.glossario dt{font-weight:700;margin-top:8px}
+  dl.glossario dd{margin:0}
+  .pre{white-space:pre-wrap}
+  footer{max-width:1280px;margin:0 auto 30px;padding:0 18px;color:var(--suave);font-size:.85rem}
+  @media (max-width:620px){#relatorio{padding:14px 12px} #relatorio table{font-size:9pt} #relatorio td, #relatorio th{padding:4px 5px;word-break:break-word}}
+  /* ---------- peças comuns ---------- */
+  .linha-add{display:flex;align-items:center;margin:4px -3px}
+  .linha-add > *{margin:3px}
+  .linha-add input[type=text]{flex:1;min-width:0}
+  .linha-add button{white-space:nowrap}
+  @media (max-width:620px){.linha-add{flex-wrap:wrap} .linha-add input[type=text]{flex:1 1 100%}}
+  .etiqueta{font-size:.75rem;color:var(--suave);background:#f0f2f5;border-radius:10px;padding:1px 8px;white-space:nowrap}
+  @media (max-width:620px){.etiqueta{white-space:normal}}
+  .carrossel{border:2px solid var(--primaria);border-radius:10px;padding:10px 14px;background:#fff;margin:8px 0}
+  .perg-grande{font-size:1.08rem;font-weight:600;margin:6px 0}
+  .chips{display:flex;flex-wrap:wrap;margin:4px -3px}
+  .chips > *{margin:3px}
+  button.chip{border-radius:16px;padding:4px 12px;border-width:2px;font-size:.88rem;text-align:left}
+  button.chip[aria-pressed="true"]{background:var(--primaria);color:#fff;border-color:var(--primaria)}
+  .chip-txt{display:inline-block;border-radius:14px;background:#fce7f3;color:#831843;padding:2px 10px;font-size:.86rem}
+  h4{margin:14px 0 4px;font-size:.95rem}
+  .rot{display:inline-block;font-weight:700;font-size:.8rem;letter-spacing:.03em;border-radius:4px;padding:0 6px;background:#9ca3af;color:#fff;margin-right:6px}
+  .tipos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:6px -4px}
+  .tipos.tipos2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tipos > button{margin:4px;text-align:left;border-width:2px;border-radius:8px;padding:8px 10px}
+  .tipos > button[aria-pressed="true"]{border-color:var(--primaria);background:var(--primaria-clara)}
+  .tipos b{display:block;color:var(--primaria)}
+  .tipos small{display:block;color:var(--suave)}
+  @media (max-width:720px){.tipos, .tipos.tipos2{grid-template-columns:minmax(0,1fr)}}
+  .grade2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);margin:0 -4px}
+  .grade3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 -4px}
+  .grade2 > div, .grade3 > div{margin:0 4px}
+  .grade3 select{width:100%}
+  @media (max-width:620px){.grade2, .grade3{grid-template-columns:minmax(0,1fr)}}
+  .contagem{font-size:1.05rem;font-weight:600;margin:8px 0}
+  select{font:inherit;padding:6px 8px;border:1px solid var(--borda);border-radius:6px;background:#fff;max-width:100%}
+  @media (max-width:620px){.selo{white-space:normal}}
+  /* ---------- Guia SAST ---------- */
+  .item-card{border:1px solid var(--borda);border-radius:8px;padding:8px 12px 10px;margin:8px 0;background:#fff}
+  .item-linha{display:flex;align-items:center;margin:0 -3px}
+  .item-linha > *{margin:3px}
+  .item-linha input{flex:1;min-width:0}
+  @media (max-width:720px){.item-linha{flex-wrap:wrap} .item-linha input{flex:1 1 60%}}
+  .rot{flex:none;background:#4b5563}
+  .foco{border:2px solid var(--primaria);border-radius:10px;padding:10px 14px;background:var(--primaria-clara);margin:8px 0}
+  .sub-th{display:block;font-weight:400;font-size:.8rem;color:var(--suave);line-height:1.25;margin-top:3px}
+  button.escolha{font-size:.92rem;padding:4px 11px}
+  .vez{border:1px solid var(--borda);border-radius:8px;padding:8px 12px;background:#fafbfc;margin:10px 0}
+  .vez button.chip[aria-pressed="true"]{font-weight:600}
+  .liga{display:block;font-size:.9rem;color:var(--suave);cursor:pointer}
+  .capa-vez{border:3px solid var(--primaria);border-radius:12px;padding:28px 20px;margin:16px 0;text-align:center}
+  .parte-bloco{border-top:1px solid var(--borda);margin-top:14px;padding-top:2px}
+  .reg{display:inline-block;border-radius:10px;padding:0 8px;font-size:.78rem;font-weight:600;border:1px solid transparent;white-space:nowrap}
+  .reg-critico{background:#fdeaea;color:#8f1d1d;border-color:#eea6a6} .reg-firme{background:#e8f6ec;color:#14532d;border-color:#8ccfa3}
+  .reg-duvidoso, .reg-certo{background:#f4f5f7;color:#4b5563;border-color:#cbd2db} .reg-nada{color:#8a5a00;background:var(--aviso-fundo);border-color:#f0d58c}
+  .par-notas > div{margin-top:6px}
+  .marca{display:flex;align-items:center;width:100%;text-align:left;margin:4px 0;flex-wrap:wrap}
+  .marca > *{margin:2px 6px 2px 0}
+  .marca .caixa{flex:none;width:20px;height:20px;line-height:18px;text-align:center;border:2px solid var(--suave);border-radius:4px;font-weight:700;font-size:.85rem}
+  .marca[aria-pressed="true"]{border-color:var(--primaria);background:var(--primaria-clara)}
+  .marca[aria-pressed="true"] .caixa{background:var(--primaria);color:#fff;border-color:var(--primaria)}
+  .choque-contra{border-left:6px solid #b91c1c} .choque-mesmo{border-left:6px dashed #6b7280}
+  .ja-sabe{font-size:.92rem;color:#374151;background:#f4f5f7;border-radius:6px;padding:6px 10px;margin:4px 0 6px}
+  .ja-sabe ul{margin:0;padding-left:18px}
+  ul.limpa{list-style:none;padding-left:0;margin:4px 0} ul.limpa li{margin:4px 0}
+  .linha-add select{flex:1;min-width:0}
+  .grade2.iguais{grid-template-columns:repeat(2,minmax(0,1fr))}
+  @media (max-width:620px){.grade2.iguais{grid-template-columns:minmax(0,1fr)}}
+  .mapa-sast{max-width:760px}
+  @media print{#relatorio .mapa svg{max-height:20cm;margin:0 auto}}
+  .bloco-fig{break-inside:avoid;page-break-inside:avoid}
+  .ref{overflow-wrap:break-word;word-wrap:break-word}
+  @media (max-width:620px){.ref a{word-break:break-all}}
+  @media screen and (max-width:820px){.mapa-sast svg{max-width:none;width:620px}}
+  /* ---------- Relatório ---------- */
+  #relatorio{background:#fff;border:1px solid var(--borda);border-radius:10px;padding:30px 40px;font-family:Georgia,"Times New Roman",serif;font-size:11.5pt;line-height:1.55;color:#111}
+  #relatorio h1{font-size:20pt;margin:0 0 8px;color:#111}
+  #relatorio h2{font-size:14pt;color:#111;border-bottom:1px solid #999;padding-bottom:3px;margin:26px 0 8px}
+  #relatorio h3{font-size:12pt;margin:14px 0 4px}
+  #relatorio table{font-size:10pt;margin:6px 0 4px}
+  #relatorio th, #relatorio td{border-color:#999}
+  #relatorio thead th{background:#eee}
+  #relatorio .grupo-linha td{background:#f3f3f3;font-weight:bold}
+  #relatorio .titulo-tab{font-size:10pt;margin:12px 0 2px;font-weight:bold}
+  #relatorio .explicacao{font-style:italic;color:#333}
+  #relatorio .proposto{font-size:10pt;color:#333;margin:-2px 0 8px}
+  .capa{min-height:24cm;display:flex;flex-direction:column;justify-content:center;text-align:center}
+  .capa .sub{font-size:13pt;margin-bottom:40px}
+  .capa .meta{font-size:11.5pt;line-height:1.9}
+  .sumario ol{padding-left:22px} .sumario li{margin:2px 0}
+  .quebra{break-after:page;page-break-after:always}
+  .rodape-rel{font-size:9pt;color:#555;margin-top:30px;border-top:1px solid #ccc;padding-top:6px}
+  @page{size:A4;margin:2cm}
+  @media print{
+    body{background:#fff}
+    header, nav, footer, .aviso-local, .nao-imprimir{display:none !important}
+    .layout{display:block;padding:0;max-width:none}
+    #conteudo > :not(#relatorio){display:none !important}
+    #relatorio{border:none;padding:0;border-radius:0}
+    #relatorio h2, #relatorio h3, #relatorio .titulo-tab{break-after:avoid;page-break-after:avoid}
+    #relatorio tr{break-inside:avoid;page-break-inside:avoid}
+    #relatorio thead{display:table-header-group}
+    #relatorio h2.novo-cap{break-before:page;page-break-before:always;margin-top:0}
+    #relatorio .proposto{break-after:avoid;page-break-after:avoid}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <a class="voltar" id="btnTodosGuias" href="../index.html" title="Voltar à tela inicial, com a lista de todos os guias">← Todos os guias</a>
+    <h1>Guia SAST: Levantamento e Teste de Pressupostos</h1>
+  </div>
+  <div class="barra">
+    <button id="btnNovo" title="Apagar todos os campos e recomeçar pela etapa 1">Resetar</button>
+    <button id="btnAbrir" title="Abrir um arquivo salvo antes">Abrir arquivo</button>
+    <button id="btnSalvar" title="Baixar um arquivo com todo o estudo (cópia de segurança)">Salvar arquivo</button>
+    <button id="btnExemplo" title="Carregar um estudo fictício para aprender">Carregar exemplo</button>
+    <button id="btnApagar" class="perigo" title="Apagar o estudo guardado neste navegador">Apagar dados deste navegador</button>
+    <button id="btnGlossario" title="Abrir o glossário: o significado de cada termo">? Glossário</button>
+    <input type="file" id="arquivo" accept=".json,application/json" hidden>
+  </div>
+</header>
+<div class="aviso-local" id="avisoLocal">Seu trabalho é guardado automaticamente <strong>apenas neste navegador, neste computador</strong>. Nada é enviado pela internet. Para levar a outro computador ou ter uma cópia de segurança, use “Salvar arquivo”.</div>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalMsg">
+  <div class="caixa-modal">
+    <p id="modalMsg" class="pre"></p>
+    <div class="acoes"><button id="modalCancelar">Cancelar</button><button id="modalOk" class="primario">OK</button></div>
+  </div>
+</div>
+
+<div class="layout">
+  <nav id="menu" aria-label="Etapas"></nav>
+  <main id="conteudo"></main>
+</div>
+
+<footer>
+  <strong>Privacidade:</strong> nada é coletado nem enviado. O estudo fica guardado só neste navegador (botão “Apagar dados deste navegador” para remover)
+  e no arquivo que você decidir salvar. O nome do autor nunca é guardado automaticamente. Indique participantes e responsáveis sempre por papel (“Gerência de produção”), nunca pelo nome de pessoas.
+</footer>
+
+<script>
+/* Se algo der errado, mostra uma mensagem na própria página (JavaScript antigo, roda em qualquer navegador) */
+window.onerror = function(msg, arq, linha){
+  var c = document.getElementById("conteudo");
+  if (c && !document.getElementById("caixaErro")){
+    var d = document.createElement("section");
+    d.id = "caixaErro"; d.className = "cartao"; d.style.borderColor = "#e6b8b8";
+    d.innerHTML = "<h2 style='color:#a12626'>Ocorreu um erro na ferramenta</h2>" +
+      "<p>Tente atualizar o navegador (no Chrome: menu ⋮ → Ajuda → Sobre o Google Chrome) ou abrir em outro navegador (Firefox, Edge).</p>" +
+      "<p>Se o problema continuar, envie a mensagem abaixo para quem desenvolveu a ferramenta:</p>";
+    var pre = document.createElement("pre");
+    pre.style.whiteSpace = "pre-wrap"; pre.style.background = "#f6f7f9"; pre.style.padding = "8px";
+    pre.textContent = String(msg) + " (linha " + linha + ")\nNavegador: " + navigator.userAgent;
+    d.appendChild(pre); c.insertBefore(d, c.firstChild); window.scrollTo(0,0);
+  }
+};
+window.onunhandledrejection = function(ev){
+  var r = ev && ev.reason; window.onerror((r && r.message) || String(r), "", "?");
+};
+</script>
+<script>
+/* =====================================================================
+   GERADOR DE WORD (.docx), versão 1.1
+   Transforma o relatório que está na tela (a mesma prévia usada para o
+   PDF) em um documento do Word editável: títulos com os estilos
+   "Título 1" e "Título 2", tabelas de verdade, figuras como imagens e
+   legendas com o estilo "Legenda". Tudo acontece no navegador, sem
+   internet e sem enviar nada a servidor.
+   Este bloco é igual em todas as ferramentas. A cópia de referência fica
+   em _comum/gerador-word.js no repositório.
+   Uso: GeradorWord.baixar(elementoDoRelatorio, "nome-do-arquivo", "Título")
+        devolve uma Promise.
+   1.1 (Guia SODA): uma figura pode pedir altura máxima maior que 14 cm com o
+   atributo data-altura-cm. Sem ele, o resultado é igual ao da versão 1.0,
+   que continua dentro dos Guias SSM, SCA, CSH, VFT e Drama Theory.
+   ===================================================================== */
+var GeradorWord = (function(){
+  "use strict";
+  // Página A4 com margens da ABNT (3 cm em cima e à esquerda, 2 cm embaixo e à direita)
+  var PAG_L = 11906, PAG_A = 16838, M_SUP = 1701, M_ESQ = 1701, M_DIR = 1134, M_INF = 1134;
+  var LARG_TEXTO = PAG_L - M_ESQ - M_DIR;            // 9071 (16 cm), em vigésimos de ponto
+  var CM_EMU = 360000, LARG_FIG_CM = 16, ALT_FIG_CM = 14;
+  var BLOCOS = {P:1,DIV:1,SECTION:1,ARTICLE:1,H1:1,H2:1,H3:1,H4:1,H5:1,H6:1,TABLE:1,UL:1,OL:1,DL:1,DT:1,DD:1,LI:1,FIGURE:1,FIGCAPTION:1,IMG:1,svg:1,SVG:1,PRE:1,BLOCKQUOTE:1};
+
+  /* ---------- pequenas ferramentas ---------- */
+  function xml(t){
+    return String(t).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]/g, "")
+      .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+  function utf8(t){ return new TextEncoder().encode(t); }
+  function temClasse(e, c){ return e.classList && e.classList.contains(c); }
+  function dentroDe(e, c){ while (e){ if (temClasse(e, c)) return true; e = e.parentNode; } return false; }
+  function corHex(css){
+    var m = /rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/.exec(css || "");
+    if (!m || (m[4] !== undefined && parseFloat(m[4]) < 0.1)) return null;
+    return [m[1],m[2],m[3]].map(function(n){ return ("0" + (+n).toString(16)).slice(-2); }).join("").toUpperCase();
+  }
+  function quaseCor(hex, minimo){        // true se a cor é clara (fundo) ou escura (texto) demais para valer a pena
+    var r = parseInt(hex.substr(0,2),16), g = parseInt(hex.substr(2,2),16), b = parseInt(hex.substr(4,2),16);
+    return minimo ? (r > 250 && g > 250 && b > 250) : (r < 70 && g < 70 && b < 70);
+  }
+
+  /* ---------- ZIP (o .docx é um arquivo zip), sem compressão ---------- */
+  var TAB_CRC = (function(){ var t = [], c, n, k; for (n = 0; n < 256; n++){ c = n; for (k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  function crc32(b){ var c = 0xFFFFFFFF; for (var i = 0; i < b.length; i++) c = TAB_CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+  function zip(arquivos){
+    var partes = [], central = [], pos = 0;
+    function cab(n){ return new DataView(new ArrayBuffer(n)); }
+    arquivos.forEach(function(a){
+      var nome = utf8(a.nome), dados = typeof a.dados === "string" ? utf8(a.dados) : a.dados, crc = crc32(dados);
+      var h = cab(30);
+      h.setUint32(0,0x04034b50,true); h.setUint16(4,20,true); h.setUint16(6,0x0800,true); h.setUint16(8,0,true);
+      h.setUint16(10,0,true); h.setUint16(12,0x5921,true); h.setUint32(14,crc,true);
+      h.setUint32(18,dados.length,true); h.setUint32(22,dados.length,true); h.setUint16(26,nome.length,true); h.setUint16(28,0,true);
+      partes.push(new Uint8Array(h.buffer), nome, dados);
+      var c = cab(46);
+      c.setUint32(0,0x02014b50,true); c.setUint16(4,20,true); c.setUint16(6,20,true); c.setUint16(8,0x0800,true); c.setUint16(10,0,true);
+      c.setUint16(12,0,true); c.setUint16(14,0x5921,true); c.setUint32(16,crc,true); c.setUint32(20,dados.length,true); c.setUint32(24,dados.length,true);
+      c.setUint16(28,nome.length,true); c.setUint32(42,pos,true);
+      central.push(new Uint8Array(c.buffer), nome);
+      pos += 30 + nome.length + dados.length;
+    });
+    var tam = 0; central.forEach(function(p){ tam += p.length; });
+    var fim = cab(22);
+    fim.setUint32(0,0x06054b50,true); fim.setUint16(8,arquivos.length,true); fim.setUint16(10,arquivos.length,true);
+    fim.setUint32(12,tam,true); fim.setUint32(16,pos,true);
+    return new Blob(partes.concat(central, [new Uint8Array(fim.buffer)]), {type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"});
+  }
+
+  /* ---------- figuras: cada imagem ou desenho vira um PNG ---------- */
+  function dataUrlParaBytes(url){
+    var b = atob(url.split(",")[1]), u = new Uint8Array(b.length);
+    for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+    return u;
+  }
+  function prepararFigura(e){
+    return new Promise(function(ok){
+      var caixa = e.getBoundingClientRect(), src;
+      if (e.tagName.toLowerCase() === "svg"){
+        var copia = e.cloneNode(true);
+        if (!copia.getAttribute("xmlns")) copia.setAttribute("xmlns","http://www.w3.org/2000/svg");
+        src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(copia));
+      } else src = e.currentSrc || e.src;
+      var vb = e.viewBox && e.viewBox.baseVal;
+      var img = new Image();
+      img.onload = function(){
+        var w = img.naturalWidth || (vb && vb.width) || caixa.width || 600;
+        var h = img.naturalHeight || (vb && vb.height) || caixa.height || 400;
+        if (caixa.width > 0 && caixa.height > 0) h = w * caixa.height / caixa.width;   // mantém a proporção vista na tela
+        var escala = Math.min(4, 1800 / w);                                            // boa resolução para impressão
+        var cv = document.createElement("canvas");
+        cv.width = Math.round(w * escala); cv.height = Math.round(h * escala);
+        var ctx = cv.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, cv.width, cv.height);
+        try {
+          ctx.drawImage(img, 0, 0, cv.width, cv.height);
+          ok({bytes: dataUrlParaBytes(cv.toDataURL("image/png")), w: cv.width, h: cv.height, alt: e.getAttribute("alt") || e.getAttribute("aria-label") || "Figura"});
+        } catch(err){ ok(null); }
+      };
+      img.onerror = function(){ ok(null); };
+      img.src = src;
+    });
+  }
+
+  /* ---------- montagem do documento ---------- */
+  function Montador(figuras){
+    this.figuras = figuras; this.corpo = []; this.links = []; this.imagens = []; this.idFig = 0;
+  }
+  Montador.prototype.estiloDe = function(e){
+    var t = e.tagName.toUpperCase();
+    if (t === "H1") return "Title";
+    if (t === "H2") return dentroDe(e, "sumario") ? "TituloSumario" : "Heading1";
+    if (t === "H3") return "Heading2";
+    if (t === "H4" || t === "H5" || t === "H6") return "Heading3";
+    if (temClasse(e,"titulo-tab") || temClasse(e,"legenda-fig") || t === "FIGCAPTION") return "Caption";
+    if (temClasse(e,"sub") && dentroDe(e,"capa")) return "Subtitle";
+    if (temClasse(e,"explicacao")) return "Explicacao";
+    if (temClasse(e,"rodape-rel")) return "Rodape";
+    if (temClasse(e,"ref")) return "Referencia";
+    if (t === "P" && /^(Figura|Tabela|Quadro) \d+:/.test((e.textContent || "").trim())) return "Caption";
+    if (t === "DT") return "Termo";
+    if (t === "DD") return "Definicao";
+    return null;
+  };
+  // Pedaços de texto (com negrito, itálico, cor e links) de um elemento
+  Montador.prototype.trechos = function(no, lista){
+    var self = this;
+    lista = lista || [];
+    Array.prototype.forEach.call(no.childNodes, function(f){
+      if (f.nodeType === 3){
+        var pai = f.parentNode, cs = getComputedStyle(pai), txt = f.nodeValue;
+        var pre = /pre/.test(cs.whiteSpace);
+        if (!pre) txt = txt.replace(/\s+/g, " ");
+        if (!txt) return;
+        var cor = corHex(cs.color);
+        var link = null, p = pai;
+        while (p && p !== no.ownerDocument.body){ if (p.tagName === "A" && /^https?:/.test(p.getAttribute("href") || "")){ link = p.href; break; } p = p.parentNode; }
+        lista.push({t: txt, b: parseInt(cs.fontWeight,10) >= 600, i: cs.fontStyle === "italic",
+          cor: cor && !quaseCor(cor) ? cor : null, link: link, pre: pre});
+      } else if (f.nodeType === 1){
+        if (getComputedStyle(f).display === "none") return;
+        if (f.tagName === "BR") lista.push({br: true});
+        else self.trechos(f, lista);
+      }
+    });
+    return lista;
+  };
+  Montador.prototype.runs = function(lista, base){
+    var self = this, saida = "", linkAtual = null, buf = "";
+    // tira espaços do começo e do fim do parágrafo
+    while (lista.length && !lista[0].br && !lista[0].pre && !(lista[0].t = lista[0].t.replace(/^\s+/,""))) lista.shift();
+    while (lista.length && !lista[lista.length-1].br && !lista[lista.length-1].pre && !(lista[lista.length-1].t = lista[lista.length-1].t.replace(/\s+$/,""))) lista.pop();
+    function fechaLink(){ if (linkAtual !== null){ saida += buf + "</w:hyperlink>"; buf = ""; linkAtual = null; } }
+    lista.forEach(function(x){
+      if (x.br){ fechaLink(); saida += "<w:r><w:br/></w:r>"; return; }
+      var rpr = "";
+      if (x.link) rpr += '<w:rStyle w:val="Hyperlink"/>';
+      if (x.b && !(base && base.b)) rpr += "<w:b/>";
+      if (x.i && !(base && base.i)) rpr += "<w:i/>";
+      if (x.cor && !x.link) rpr += '<w:color w:val="' + x.cor + '"/>';
+      var partes = x.t.split("\n"), r = "";
+      partes.forEach(function(p, k){
+        if (k) r += "<w:br/>";
+        if (p) r += '<w:t xml:space="preserve">' + xml(p) + "</w:t>";
+      });
+      r = "<w:r>" + (rpr ? "<w:rPr>" + rpr + "</w:rPr>" : "") + r + "</w:r>";
+      if (x.link){
+        if (linkAtual !== x.link){ fechaLink(); self.links.push(x.link); linkAtual = x.link; buf = '<w:hyperlink r:id="rIdL' + self.links.length + '" w:history="1">'; }
+        buf += r;
+      } else { fechaLink(); saida += r; }
+    });
+    fechaLink();
+    return saida;
+  };
+  Montador.prototype.paragrafo = function(estilo, conteudo, extra){
+    // texto com quebras de linha não fica justificado (evita linhas esticadas)
+    if (conteudo.indexOf("<w:br/>") >= 0 && !/<w:jc /.test(extra || "")) extra = (extra || "") + '<w:jc w:val="left"/>';
+    var ppr = (estilo ? '<w:pStyle w:val="' + estilo + '"/>' : "") + (extra || "");
+    return "<w:p>" + (ppr ? "<w:pPr>" + ppr + "</w:pPr>" : "") + conteudo + "</w:p>";
+  };
+  Montador.prototype.alinhamento = function(e){
+    var a = getComputedStyle(e).textAlign;
+    return a === "center" ? '<w:jc w:val="center"/>' : a === "right" || a === "end" ? '<w:jc w:val="right"/>' : "";
+  };
+  Montador.prototype.figura = function(e, emTabela){
+    var f = this.figuras.get(e);
+    if (!f) return this.paragrafo(null, '<w:r><w:t>[figura não disponível]</w:t></w:r>');
+    var maxL = emTabela ? 7 : LARG_FIG_CM, cmL = maxL, cmA = cmL * f.h / f.w;
+    var maxA = Math.min(22, parseFloat(e.getAttribute("data-altura-cm")) || ALT_FIG_CM);
+    if (cmA > maxA){ cmA = maxA; cmL = cmA * f.w / f.h; }
+    var cx = Math.round(cmL * CM_EMU), cy = Math.round(cmA * CM_EMU), id = ++this.idFig;
+    this.imagens.push(f.bytes);
+    var rid = "rIdI" + this.imagens.length;
+    var d = '<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="' + cx + '" cy="' + cy + '"/>' +
+      '<wp:docPr id="' + id + '" name="Figura ' + id + '" descr="' + xml(f.alt) + '"/>' +
+      '<wp:cNvGraphicFramePr><a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/></wp:cNvGraphicFramePr>' +
+      '<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
+      '<pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="' + id + '" name="imagem' + id + '.png"/><pic:cNvPicPr/></pic:nvPicPr>' +
+      '<pic:blipFill><a:blip r:embed="' + rid + '"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>' +
+      '<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="' + cx + '" cy="' + cy + '"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic>' +
+      '</a:graphicData></a:graphic></wp:inline></w:drawing></w:r>';
+    return this.paragrafo("Figura", d);
+  };
+  Montador.prototype.tabela = function(t){
+    var self = this, linhas = Array.prototype.slice.call(t.rows);
+    if (!linhas.length) return "";
+    // largura das colunas: a linha com mais células, medida na tela
+    var nCols = 0, ref = null;
+    linhas.forEach(function(l){
+      var n = 0; Array.prototype.forEach.call(l.cells, function(c){ n += c.colSpan || 1; });
+      if (n > nCols) nCols = n;
+      if (!ref && l.cells.length === n && n === nCols) ref = l;
+    });
+    linhas.forEach(function(l){ if (l.cells.length === nCols && !ref) ref = l; });
+    var largs = [], total = 0;
+    for (var k = 0; k < nCols; k++){ var w = ref && ref.cells[k] ? ref.cells[k].getBoundingClientRect().width : 1; largs.push(w || 1); total += w || 1; }
+    var pequena = parseFloat(getComputedStyle(t).fontSize) < 12.5;   // 9 pt na tela
+    // largura mínima: a maior palavra da coluna precisa caber sem ser quebrada no meio
+    var minimos = [];
+    for (k = 0; k < nCols; k++) minimos.push(420);
+    linhas.forEach(function(l){
+      var c0 = 0;
+      Array.prototype.forEach.call(l.cells, function(c){
+        if ((c.colSpan || 1) === 1){
+          var maior = 0; (c.textContent || "").split(/\s+/).forEach(function(p){ if (p.length > maior) maior = p.length; });
+          var bold = c.tagName === "TH" || parseInt(getComputedStyle(c).fontWeight, 10) >= 600;
+          minimos[c0] = Math.max(minimos[c0], Math.min(1700, Math.round(maior * (pequena ? 92 : 102) * (bold ? 1.08 : 1)) + 200));
+        }
+        c0 += c.colSpan || 1;
+      });
+    });
+    largs = largs.map(function(w){ return w / total * LARG_TEXTO; });
+    for (var volta = 0; volta < 4; volta++){
+      var falta = 0, folga = 0;
+      largs.forEach(function(w, j){ if (w < minimos[j]) falta += minimos[j] - w; else folga += w - minimos[j]; });
+      if (falta <= 0 || folga <= 0) break;
+      var fator = Math.min(1, falta / folga);
+      largs = largs.map(function(w, j){ return w < minimos[j] ? minimos[j] : w - (w - minimos[j]) * fator; });
+    }
+    largs = largs.map(function(w){ return Math.round(w); });
+    var soma = largs.reduce(function(a,b){ return a+b; }, 0);
+    largs[largs.length-1] += LARG_TEXTO - soma;
+    var borda = 'w:val="single" w:sz="4" w:space="0" w:color="999999"';
+    var s = '<w:tbl><w:tblPr><w:tblStyle w:val="TabelaRelatorio"/><w:tblW w:w="' + LARG_TEXTO + '" w:type="dxa"/>' +
+      '<w:tblBorders><w:top ' + borda + '/><w:left ' + borda + '/><w:bottom ' + borda + '/><w:right ' + borda + '/><w:insideH ' + borda + '/><w:insideV ' + borda + '/></w:tblBorders>' +
+      '<w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar><w:tblLook w:val="04A0" w:firstRow="1" w:lastRow="0" w:firstColumn="0" w:lastColumn="0" w:noHBand="0" w:noVBand="1"/></w:tblPr><w:tblGrid>';
+    largs.forEach(function(w){ s += '<w:gridCol w:w="' + w + '"/>'; });
+    s += "</w:tblGrid>";
+    linhas.forEach(function(l){
+      var cabecalho = l.parentNode && l.parentNode.tagName === "THEAD";
+      s += "<w:tr><w:trPr><w:cantSplit/>" + (cabecalho ? "<w:tblHeader/>" : "") + "</w:trPr>";
+      var col = 0;
+      Array.prototype.forEach.call(l.cells, function(c){
+        var span = c.colSpan || 1, w = 0;
+        for (var j = col; j < col + span && j < largs.length; j++) w += largs[j];
+        col += span;
+        var fundo = corHex(getComputedStyle(c).backgroundColor);
+        if (!fundo || quaseCor(fundo, true)) fundo = corHex(getComputedStyle(l).backgroundColor);
+        var tcpr = '<w:tcW w:w="' + w + '" w:type="dxa"/>' + (span > 1 ? '<w:gridSpan w:val="' + span + '"/>' : "") +
+          (fundo && !quaseCor(fundo, true) ? '<w:shd w:val="clear" w:color="auto" w:fill="' + fundo + '"/>' : "");
+        var dentro = self.blocos(c, {estiloTexto: pequena ? "TextoTabelaPequeno" : "TextoTabela", emTabela: true});
+        if (!/<\/w:p>$/.test(dentro)) dentro += self.paragrafo(pequena ? "TextoTabelaPequeno" : "TextoTabela", "");
+        s += "<w:tc><w:tcPr>" + tcpr + "</w:tcPr>" + dentro + "</w:tc>";
+      });
+      s += "</w:tr>";
+    });
+    return s + "</w:tbl>" + this.paragrafo("Espaco", "");
+  };
+  // Percorre um elemento e devolve o XML dos parágrafos, tabelas e figuras que ele contém
+  Montador.prototype.blocos = function(raiz, ctx){
+    var self = this, saida = "", soltos = [];
+    ctx = ctx || {};
+    function descarregar(){
+      if (!soltos.length) return;
+      var lista = [], tem = false, falso = {childNodes: soltos, ownerDocument: raiz.ownerDocument};
+      self.trechos(falso, lista);
+      lista.forEach(function(x){ if (x.br || /\S/.test(x.t)) tem = true; });
+      if (tem) saida += self.paragrafo(ctx.estiloTexto || null, self.runs(lista), dentroDe(raiz,"capa") ? '<w:spacing w:after="0"/><w:jc w:val="center"/>' : self.alinhamento(raiz));
+      soltos = [];
+    }
+    Array.prototype.forEach.call(raiz.childNodes, function(f){
+      if (f.nodeType === 3){ soltos.push(f); return; }
+      if (f.nodeType !== 1) return;
+      var nome = f.tagName, NOME = nome.toUpperCase();
+      if (getComputedStyle(f).display === "none" || temClasse(f, "nao-imprimir") || temClasse(f, "nao-word")) return;
+      if (!BLOCOS[nome] && !BLOCOS[NOME]){ soltos.push(f); return; }
+      descarregar();
+      if (NOME === "IMG" || NOME === "SVG"){ saida += self.figura(f, ctx.emTabela); return; }
+      if (NOME === "TABLE"){ saida += self.tabela(f); return; }
+      if (NOME === "UL" || NOME === "OL"){
+        var n = 0;
+        Array.prototype.forEach.call(f.children, function(li){
+          if (li.tagName !== "LI") return;
+          n++;
+          var marca = NOME === "OL" ? n + "." : "•";
+          saida += self.paragrafo(ctx.estiloTexto ? ctx.estiloTexto : "ItemLista",
+            '<w:r><w:t xml:space="preserve">' + marca + '</w:t></w:r><w:r><w:tab/></w:r>' + self.runs(self.trechos(li)));
+        });
+        return;
+      }
+      var estilo = self.estiloDe(f);
+      var temBloco = Array.prototype.some.call(f.children, function(c){ return BLOCOS[c.tagName] || BLOCOS[c.tagName.toUpperCase()]; });
+      if (temBloco){
+        saida += self.blocos(f, ctx);
+      } else {
+        var lista = self.trechos(f), tem = false;
+        lista.forEach(function(x){ if (x.br || /\S/.test(x.t)) tem = true; });
+        if (tem || estilo){
+          var base = estilo === "Termo" || /^Heading|Title|TituloSumario/.test(estilo || "") ? {b:true} : estilo === "Explicacao" ? {i:true} : null;
+          var extra = dentroDe(f, "capa") && !estilo ? '<w:spacing w:after="0"/><w:jc w:val="center"/>' : self.alinhamento(f);
+          if (ctx.emTabela && !estilo) estilo = ctx.estiloTexto;
+          saida += self.paragrafo(estilo || ctx.estiloTexto || null, self.runs(lista, base), extra);
+        }
+      }
+      if (temClasse(f, "quebra")) saida += '<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
+    });
+    descarregar();
+    return saida;
+  };
+
+  /* ---------- partes fixas do .docx ---------- */
+  var NS = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+  var FONTE = '<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>';
+  function estilo(tipo, id, nome, ppr, rpr, extra){
+    return '<w:style w:type="' + tipo + '" w:styleId="' + id + '"' + (id === "Normal" ? ' w:default="1"' : "") + '><w:name w:val="' + nome + '"/>' +
+      (id !== "Normal" && tipo === "paragraph" ? '<w:basedOn w:val="Normal"/>' : "") + (extra || "") + '<w:qFormat/>' +
+      (ppr ? "<w:pPr>" + ppr + "</w:pPr>" : "") + (rpr ? "<w:rPr>" + rpr + "</w:rPr>" : "") + "</w:style>";
+  }
+  function estilos(){
+    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles ' + NS + '>' +
+      '<w:docDefaults><w:rPrDefault><w:rPr>' + FONTE + '<w:sz w:val="24"/><w:szCs w:val="24"/><w:lang w:val="pt-BR" w:eastAsia="pt-BR" w:bidi="ar-SA"/></w:rPr></w:rPrDefault>' +
+      '<w:pPrDefault><w:pPr><w:spacing w:after="120" w:line="360" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>' +
+      estilo("paragraph","Normal","Normal","<w:jc w:val=\"both\"/>","") +
+      estilo("paragraph","Title","Title",'<w:keepNext/><w:spacing w:before="3600" w:after="240" w:line="240" w:lineRule="auto"/><w:jc w:val="center"/>','<w:b/><w:sz w:val="40"/><w:szCs w:val="40"/>',"<w:next w:val=\"Normal\"/>") +
+      estilo("paragraph","Subtitle","Subtitle",'<w:spacing w:after="1200"/><w:jc w:val="center"/>','<w:sz w:val="26"/><w:szCs w:val="26"/>',"<w:next w:val=\"Normal\"/>") +
+      estilo("paragraph","Heading1","heading 1",'<w:keepNext/><w:keepLines/><w:pBdr><w:bottom w:val="single" w:sz="4" w:space="1" w:color="999999"/></w:pBdr><w:spacing w:before="480" w:after="160" w:line="240" w:lineRule="auto"/><w:jc w:val="left"/><w:outlineLvl w:val="0"/>','<w:b/><w:sz w:val="28"/><w:szCs w:val="28"/>',"<w:next w:val=\"Normal\"/>") +
+      estilo("paragraph","Heading2","heading 2",'<w:keepNext/><w:keepLines/><w:spacing w:before="280" w:after="80" w:line="240" w:lineRule="auto"/><w:jc w:val="left"/><w:outlineLvl w:val="1"/>','<w:b/><w:sz w:val="24"/><w:szCs w:val="24"/>',"<w:next w:val=\"Normal\"/>") +
+      estilo("paragraph","Heading3","heading 3",'<w:keepNext/><w:keepLines/><w:spacing w:before="200" w:after="60" w:line="240" w:lineRule="auto"/><w:jc w:val="left"/><w:outlineLvl w:val="2"/>','<w:b/><w:i/>',"<w:next w:val=\"Normal\"/>") +
+      estilo("paragraph","TituloSumario","Título do sumário",'<w:keepNext/><w:spacing w:after="240"/><w:jc w:val="center"/>','<w:b/><w:sz w:val="28"/><w:szCs w:val="28"/>') +
+      estilo("paragraph","Caption","caption",'<w:keepNext/><w:spacing w:before="200" w:after="80" w:line="240" w:lineRule="auto"/><w:jc w:val="left"/>','<w:b/><w:sz w:val="20"/><w:szCs w:val="20"/>') +
+      estilo("paragraph","Figura","Figura",'<w:keepNext/><w:spacing w:before="160" w:after="0" w:line="240" w:lineRule="auto"/><w:jc w:val="center"/>',"") +
+      estilo("paragraph","Explicacao","Explicação do método",'',"<w:i/><w:color w:val=\"333333\"/>") +
+      estilo("paragraph","TextoTabela","Texto de tabela",'<w:spacing w:before="20" w:after="20" w:line="240" w:lineRule="auto"/><w:jc w:val="left"/>','<w:sz w:val="20"/><w:szCs w:val="20"/>') +
+      estilo("paragraph","TextoTabelaPequeno","Texto de tabela pequena",'<w:spacing w:before="20" w:after="20" w:line="240" w:lineRule="auto"/><w:jc w:val="left"/>','<w:sz w:val="18"/><w:szCs w:val="18"/>') +
+      estilo("paragraph","ItemLista","Item de lista",'<w:tabs><w:tab w:val="left" w:pos="426"/></w:tabs><w:spacing w:after="60"/><w:ind w:left="426" w:hanging="426"/><w:jc w:val="left"/>',"") +
+      estilo("paragraph","Termo","Termo do glossário",'<w:keepNext/><w:spacing w:before="120" w:after="0"/><w:jc w:val="left"/>',"<w:b/>") +
+      estilo("paragraph","Definicao","Definição do glossário",'<w:ind w:left="426"/>',"") +
+      estilo("paragraph","Referencia","Referência",'<w:spacing w:after="160" w:line="240" w:lineRule="auto"/><w:jc w:val="left"/>',"") +
+      estilo("paragraph","Rodape","Nota final",'<w:pBdr><w:top w:val="single" w:sz="4" w:space="4" w:color="CCCCCC"/></w:pBdr><w:spacing w:before="480" w:line="240" w:lineRule="auto"/><w:jc w:val="left"/>','<w:color w:val="555555"/><w:sz w:val="18"/><w:szCs w:val="18"/>') +
+      estilo("paragraph","Espaco","Espaço depois de tabela",'<w:spacing w:after="120" w:line="240" w:lineRule="auto"/>','<w:sz w:val="12"/><w:szCs w:val="12"/>') +
+      estilo("paragraph","Footer","footer",'<w:jc w:val="right"/><w:spacing w:after="0" w:line="240" w:lineRule="auto"/>','<w:sz w:val="20"/>') +
+      '<w:style w:type="character" w:styleId="Hyperlink"><w:name w:val="Hyperlink"/><w:rPr><w:color w:val="1F4E79"/><w:u w:val="single"/></w:rPr></w:style>' +
+      '<w:style w:type="table" w:styleId="TabelaRelatorio"><w:name w:val="Tabela do relatório"/><w:tblPr><w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr></w:style>' +
+      "</w:styles>";
+  }
+  function documento(corpo){
+    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ' + NS +
+      ' xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><w:body>' + corpo +
+      '<w:sectPr><w:footerReference w:type="default" r:id="rIdRodape"/><w:pgSz w:w="' + PAG_L + '" w:h="' + PAG_A + '"/>' +
+      '<w:pgMar w:top="' + M_SUP + '" w:right="' + M_DIR + '" w:bottom="' + M_INF + '" w:left="' + M_ESQ + '" w:header="709" w:footer="567" w:gutter="0"/><w:titlePg/></w:sectPr></w:body></w:document>';
+  }
+  var RODAPE = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:ftr ' + NS + '><w:p><w:pPr><w:pStyle w:val="Footer"/></w:pPr>' +
+    '<w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>1</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r></w:p></w:ftr>';
+
+  function gerar(raiz, titulo){
+    var lista = Array.prototype.slice.call(raiz.querySelectorAll("img, svg")).filter(function(e){
+      return !(e.parentNode && e.parentNode.closest && e.parentNode.closest("svg"));   // só o desenho de fora
+    });
+    return Promise.all(lista.map(prepararFigura)).then(function(prontas){
+      var figuras = new Map(); lista.forEach(function(e, i){ figuras.set(e, prontas[i]); });
+      var m = new Montador(figuras);
+      var corpo = m.blocos(raiz);
+      var rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+        '<Relationship Id="rIdEstilos" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
+        '<Relationship Id="rIdAjustes" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings" Target="settings.xml"/>' +
+        '<Relationship Id="rIdRodape" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/>';
+      m.links.forEach(function(u, i){ rels += '<Relationship Id="rIdL' + (i+1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="' + xml(u) + '" TargetMode="External"/>'; });
+      m.imagens.forEach(function(b, i){ rels += '<Relationship Id="rIdI' + (i+1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/imagem' + (i+1) + '.png"/>'; });
+      rels += "</Relationships>";
+      var agora = new Date().toISOString().replace(/\.\d+Z$/, "Z");
+      var arquivos = [
+        {nome: "[Content_Types].xml", dados: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+          '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/>' +
+          '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
+          '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>' +
+          '<Override PartName="/word/settings.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml"/>' +
+          '<Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/>' +
+          '<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>'},
+        {nome: "_rels/.rels", dados: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+          '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
+          '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>'},
+        {nome: "docProps/core.xml", dados: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">' +
+          '<dc:title>' + xml(titulo || "Relatório") + '</dc:title><dc:language>pt-BR</dc:language><dcterms:created xsi:type="dcterms:W3CDTF">' + agora + '</dcterms:created></cp:coreProperties>'},
+        {nome: "word/document.xml", dados: documento(corpo)},
+        {nome: "word/styles.xml", dados: estilos()},
+        {nome: "word/settings.xml", dados: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:settings ' + NS + '><w:defaultTabStop w:val="709"/><w:characterSpacingControl w:val="doNotCompress"/><w:compat><w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="15"/></w:compat></w:settings>'},
+        {nome: "word/footer1.xml", dados: RODAPE},
+        {nome: "word/_rels/document.xml.rels", dados: rels}
+      ];
+      m.imagens.forEach(function(b, i){ arquivos.push({nome: "word/media/imagem" + (i+1) + ".png", dados: b}); });
+      return zip(arquivos);
+    });
+  }
+  function baixar(raiz, nomeArquivo, titulo){
+    return gerar(raiz, titulo).then(function(blob){
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = (nomeArquivo || "relatorio") + ".docx";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+      return blob;
+    });
+  }
+  return {gerar: gerar, baixar: baixar};
+})();
+</script>
+<script>
+"use strict";
+var VERSAO_APP = "1.0";
+var CHAVE_LOCAL = "guia-sast-estudo";
+var MAX_CAMINHOS = 4, MAX_GRUPOS = 4, MAX_PARTES = 12, MAX_PRES = 30, AVISO_PRES = 15, MAX_MEMBROS = 10, MAX_INCOMODA = 3, MAX_CHOQUES = 60, MAX_EXTRAS = 20;
+
+/* =====================================================================
+   O MÉTODO: as 7 etapas do SAST (Mason e Mitroff)
+   Os textos do método ficam aqui, separados do que o usuário escreve.
+   ===================================================================== */
+var ETAPAS = [
+  {id:"e1", n:1, curto:"Qual é a questão?", tec:"Situação-problema e estratégias", guia:"Sobre o que as pessoas discordam, e que caminhos elas defendem?"},
+  {id:"e2", n:2, curto:"Quem defende o quê?", tec:"Formação dos grupos", guia:"Como dividir as pessoas para que cada visão tenha o seu grupo?"},
+  {id:"e3", n:3, curto:"De quem depende o plano?", tec:"Análise das partes interessadas", guia:"Quem pode fazer este plano dar certo ou dar errado?"},
+  {id:"e4", n:4, curto:"O que estamos supondo?", tec:"Especificação dos pressupostos", guia:"O que precisa ser verdade sobre cada um deles para o plano funcionar?"},
+  {id:"e5", n:5, curto:"O que pesa e o que é duvidoso?", tec:"Avaliação dos pressupostos", guia:"Quanto isto importa, e quanta certeza temos?"},
+  {id:"e6", n:6, curto:"O debate", tec:"Debate dialético", guia:"Em que os pressupostos dos grupos batem de frente, e o que muda depois de ouvir o outro lado?"},
+  {id:"e7", n:7, curto:"O que sai daqui?", tec:"Síntese", guia:"O que todos aceitam, que plano novo nasce disso, e o que falta descobrir?"}
+];
+function etapaPorId(id){ for (var i = 0; i < ETAPAS.length; i++) if (ETAPAS[i].id === id) return ETAPAS[i]; return null; }
+/* As quatro respostas em palavras são da ferramenta, e não do método */
+var IMPORTA = ["", "pouco", "um pouco", "muito", "é decisivo"];
+var CERTEZA = ["", "quase nenhuma", "pouca", "boa", "quase total"];
+var REGIOES = [
+  {id:"critico", nome:"Crítico", plural:"Críticos", onde:"importa e é pouco certo", fazer:"Levar ao debate. É onde o plano pode quebrar."},
+  {id:"firme", nome:"Firme", plural:"Firmes", onde:"importa e é bem certo", fazer:"São a base do plano. Vale perguntar se os outros grupos concordam."},
+  {id:"duvidoso", nome:"Secundário duvidoso", plural:"Secundários duvidosos", onde:"importa pouco e é pouco certo", fazer:"Podem esperar."},
+  {id:"certo", nome:"Secundário certo", plural:"Secundários certos", onde:"importa pouco e é bem certo", fazer:"Só registrar."}
+];
+function regInfo(id){ for (var i = 0; i < REGIOES.length; i++) if (REGIOES[i].id === id) return REGIOES[i]; return null; }
+var UNIOES = [
+  {id:"caminho", nome:"Defendem o mesmo caminho"}, {id:"interesse", nome:"Têm o mesmo interesse"}, {id:"area", nome:"São da mesma área"},
+  {id:"nivel", nome:"São do mesmo nível"}, {id:"tempo", nome:"Pensam no mesmo prazo (curto ou longo)"}, {id:"jeito", nome:"Têm um jeito parecido de ver as coisas"}, {id:"outro", nome:"Outro motivo"}
+];
+function uniaoNome(g){ var u = UNIOES.filter(function(x){ return x.id === g.uniao; })[0]; return !u ? "" : u.id === "outro" ? (preenchido(g.uniaoOutro) ? g.uniaoOutro.trim() : u.nome) : u.nome; }
+var CORES = [{f:"#1d4ed8", c:"#e8eefc"}, {f:"#b45309", c:"#fdf0dd"}, {f:"#6d28d9", c:"#f0e9fd"}, {f:"#0f766e", c:"#dff3f0"}];
+var LETRAS = "ABCD";
+
+/* =====================================================================
+   ESTADO (os dados do estudo)
+   Tudo tem uma identidade fixa (id). As ligações usam a identidade, e não
+   o nome nem a ordem. Os rótulos A1, B2 seguem a ordem das listas.
+   ===================================================================== */
+var contador = 1;
+function novoId(p){ return p + Date.now().toString(36) + (contador++); }
+function novoEstudo(){
+  return {formato:"guia-sast", versao:1,
+    estudo:{titulo:"", instituicao:"", versaoRelatorio:"1.0"},
+    questao:"", porqueNao:"", modo:"", serve:{opostas:"", livres:""}, esconder:"sim",
+    caminhos:[], grupos:[], partes:[], pres:[], juntas:[], choques:[],
+    conversa:{q1:"", q2:"", q3:""}, incomoda:[],
+    nasce:"", novo:{nome:"", desc:"", alem:""}, aproveita:{}, extras:[], descobrir:{}, perguntas:[], sinais:{}};
+}
+function novoGrupo(nome){ return {id:novoId("g"), nome:nome, caminho:"", uniao:"", uniaoOutro:"", membros:[], caso:"", esclarecer:""}; }
+function novoPres(g, parte, texto){ return {id:novoId("a"), g:g, parte:parte, texto:texto, contrario:"", razao:"", imp:0, cer:0, levar:"", acao:"", novo:"", aceito:""}; }
+var estado = novoEstudo();
+var autor = "";            // NUNCA vai para a guarda automática
+var pagina = "inicio";
+var visao = {grupo:"", capa:""};   // o que está aberto na tela (não é guardado)
+
+function preenchido(t){ return !!(t && String(t).trim()); }
+function esc(t){ return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function acha(lista, id){ for (var i = 0; i < lista.length; i++) if (lista[i].id === id) return lista[i]; return null; }
+function validos(lista){ return lista.filter(function(x){ return preenchido(x.nome); }); }
+function plural(n, um, varios){ return n + " " + (n === 1 ? um : varios); }
+function juntar(l){ return l.length < 2 ? l.join("") : l.slice(0, -1).join(", ") + " e " + l[l.length - 1]; }
+function sem(t){ return String(t).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\s+/g," ").trim(); }
+function mudarOrdem(lista, x, d, mesmo){   // troca com o vizinho do mesmo conjunto
+  var viz = lista.filter(mesmo || function(){ return true; }), y = viz[viz.indexOf(x) + d]; if (!y) return;
+  var i = lista.indexOf(x), j = lista.indexOf(y); lista[i] = y; lista[j] = x;
+}
+function caminhos(){ return validos(estado.caminhos); }
+function grupos(){ return validos(estado.grupos); }
+function letra(g){ return LETRAS.charAt(estado.grupos.indexOf(g)); }
+function corG(g){ return CORES[Math.max(0, estado.grupos.indexOf(g))]; }
+function rotG(g){ return "Grupo " + letra(g) + (preenchido(g.nome) ? ": " + g.nome.trim() : ""); }
+function partesDe(g){ return estado.partes.filter(function(p){ return p.g === g.id && preenchido(p.nome); }); }
+/* Todos os pressupostos do grupo, na ordem das partes interessadas */
+function todosPres(g){ var r = []; estado.partes.forEach(function(q){ if (q.g === g.id) estado.pres.forEach(function(p){ if (p.parte === q.id) r.push(p); }); }); return r; }
+function escritos(g){ return todosPres(g).filter(function(p){ return preenchido(p.texto); }); }
+function presDe(g){ return escritos(g).filter(function(p){ return p.contrario !== "nao"; }); }     // passaram no teste do contrário
+function porGrupo(f){ return grupos().reduce(function(r, g){ return r.concat(f(g)); }, []); }
+function cod(p){ var g = acha(estado.grupos, p.g); return g ? letra(g) + (todosPres(g).indexOf(p) + 1) : ""; }
+function nomeParte(p){ var q = acha(estado.partes, p.parte); return q ? q.nome.trim() : ""; }
+function frase(p){ return nomeParte(p) + ": " + p.texto.trim(); }
+function rot(p){ return cod(p) + ". " + frase(p); }
+function textoFinal(p){ return p.acao === "muda" && preenchido(p.novo) ? p.novo.trim() : p.texto.trim(); }
+function rotFinal(p){ return cod(p) + ". " + nomeParte(p) + ": " + textoFinal(p); }
+function curto(t, n){ t = String(t); return t.length > n ? t.slice(0, n - 1).replace(/\s+$/,"") + "…" : t; }
+
+/* =====================================================================
+   O MAPA E O DEBATE: em que região cai cada pressuposto e o que vai ao debate
+   ===================================================================== */
+function regiao(p){
+  if (!p.imp || !p.cer) return "";
+  return p.imp >= 3 ? (p.cer <= 2 ? "critico" : "firme") : (p.cer <= 2 ? "duvidoso" : "certo");
+}
+/* Os críticos já vêm marcados. A escolha do grupo ("sim" ou "nao") vale sempre mais. */
+function vaiDebate(p){ return preenchido(p.texto) && p.contrario !== "nao" && (p.levar === "sim" || (p.levar !== "nao" && regiao(p) === "critico")); }
+function debate(g){ return g ? presDe(g).filter(vaiDebate) : porGrupo(function(x){ return presDe(x).filter(vaiDebate); }); }
+/* Famílias de partes interessadas: mesmo nome (sem ligar para acento e maiúscula) ou juntadas pelo usuário */
+function familias(){
+  var ps = porGrupo(partesDe), pai = {}, porNome = {};
+  function raiz(i){ while (pai[i] !== i) i = pai[i]; return i; }
+  function une(a, b){ if (pai[a] === undefined || pai[b] === undefined) return; a = raiz(a); b = raiz(b); if (a !== b) pai[b] = a; }
+  ps.forEach(function(q){ pai[q.id] = q.id; });
+  ps.forEach(function(q){ var k = sem(q.nome); if (porNome[k]) une(porNome[k], q.id); else porNome[k] = q.id; });
+  estado.juntas.forEach(function(j){ une(j.a, j.b); });
+  var r = [], ind = {};
+  ps.forEach(function(q){ var k = raiz(q.id); if (!ind[k]) r.push(ind[k] = {id:k, partes:[], nomes:[]}); ind[k].partes.push(q); if (!ind[k].nomes.some(function(n){ return sem(n) === sem(q.nome); })) ind[k].nomes.push(q.nome.trim()); });
+  r.forEach(function(f){ f.nome = f.nomes.join(" / "); });
+  return r;
+}
+function familiaDe(fs, parte){ return fs.filter(function(f){ return f.partes.some(function(q){ return q.id === parte; }); })[0]; }
+/* Quantos pressupostos críticos cada parte interessada concentra */
+function criticosPorParte(){
+  var fs = familias(), cr = porGrupo(presDe).filter(function(p){ return regiao(p) === "critico"; });
+  return fs.map(function(f){ return {f:f, l:cr.filter(function(p){ return familiaDe(fs, p.parte) === f; })}; }).filter(function(x){ return x.l.length; }).sort(function(a, b){ return b.l.length - a.l.length; });
+}
+/* Pontos de choque entre dois pressupostos que estão no debate */
+function choques(tipo){
+  var d = debate();
+  return estado.choques.map(function(c){ return {c:c, a:acha(d, c.a), b:acha(d, c.b)}; }).filter(function(x){ return x.a && x.b && (tipo ? x.c.tipo === tipo : x.c.tipo !== "nada"); });
+}
+function ligados(a, b){ return estado.choques.some(function(c){ return (c.a === a.id && c.b === b.id) || (c.a === b.id && c.b === a.id); }); }
+function ligar(a, b, tipo){ if (a.g === b.g || ligados(a, b) || estado.choques.length >= MAX_CHOQUES * 4) return false; estado.choques.push({id:novoId("c"), a:a.id, b:b.id, tipo:tipo, obs:""}); return true; }
+function sugestoes(){   // mesma parte interessada, grupos diferentes, ainda sem resposta
+  var d = debate(), fs = familias(), r = [];
+  d.forEach(function(a, i){ d.slice(i + 1).forEach(function(b){ if (a.g !== b.g && familiaDe(fs, a.parte) === familiaDe(fs, b.parte) && !ligados(a, b)) r.push([a, b]); }); });
+  return r;
+}
+function respDiferentes(){ return choques("mesmo").filter(function(x){ return x.a.imp !== x.b.imp || x.a.cer !== x.b.cer; }); }
+function notas(p){ return "importa: " + (IMPORTA[p.imp] || "sem resposta") + "; certeza: " + (CERTEZA[p.cer] || "sem resposta"); }
+function aceitos(){ return debate().filter(function(p){ return p.acao !== "sai" && p.aceito === "sim"; }); }
+/* O que falta descobrir: críticos e pressupostos do debate que ainda não têm acordo */
+function semAcordo(p){ return p.acao !== "sai" && p.aceito !== "sim" && (regiao(p) === "critico" || (vaiDebate(p) && p.aceito === "nao")); }
+function anotado(o){ return !!o && ["pergunta","como","quem","quando"].some(function(k){ return preenchido(o[k]); }); }
+function aDescobrir(){ return porGrupo(presDe).filter(function(p){ return semAcordo(p) || anotado(estado.descobrir[p.id]); }); }
+function incomodaDe(g){ return estado.incomoda.filter(function(x){ return x.g === g.id && acha(debate(), x.p); }); }
+/* Lembrete: o texto parece uma tarefa, e não uma suposição */
+function pareceTarefa(t){ return /^\s*(nós\s+)?(vamos|precisamos|devemos|temos\s+(que|de)|\S*remos)(\s|$)/i.test(t || ""); }
+
+/* =====================================================================
+   GUARDA AUTOMÁTICA (armazenamento local do navegador)
+   ===================================================================== */
+var timerGuarda = null;
+function alterou(){
+  clearTimeout(timerGuarda);
+  timerGuarda = setTimeout(guardarLocal, 300);
+  desenharMenu();
+}
+function guardarLocal(){
+  clearTimeout(timerGuarda); timerGuarda = null;
+  try { localStorage.setItem(CHAVE_LOCAL, JSON.stringify(estado)); mostrarAvisoLocal(true); }   // "estado" não contém o autor
+  catch(e){ mostrarAvisoLocal(false); }
+}
+window.addEventListener("pagehide", function(){ if (timerGuarda) guardarLocal(); });   // fechou a página logo depois de escrever
+var timerNotif = null;
+function notificar(msg){
+  var a = $("avisoLocal");
+  a.className = "aviso-local"; a.textContent = "✔ " + msg; a.style.fontWeight = "600";
+  clearTimeout(timerNotif);
+  timerNotif = setTimeout(function(){ a.style.fontWeight = ""; mostrarAvisoLocal(true); }, 4000);
+}
+function mostrarAvisoLocal(ok){
+  var a = $("avisoLocal");
+  if (ok){ a.className = "aviso-local"; a.innerHTML = "Seu trabalho é guardado automaticamente <strong>apenas neste navegador, neste computador</strong>. Nada é enviado pela internet. Para levar a outro computador ou ter uma cópia de segurança, use “Salvar arquivo”."; }
+  else { a.className = "aviso-local erro"; a.innerHTML = "<strong>Atenção:</strong> não foi possível guardar automaticamente (o navegador bloqueou). Use “Salvar arquivo” para não perder o trabalho."; }
+}
+function lerLocal(){
+  try { var t = localStorage.getItem(CHAVE_LOCAL); return t ? validar(JSON.parse(t)) : null; }
+  catch(e){ return null; }
+}
+
+/* =====================================================================
+   SITUAÇÃO DE CADA ETAPA (vazio / em andamento / completo)
+   ===================================================================== */
+function itensEtapa(id){
+  var it = [], gs = grupos(), n;
+  function cada(rotulo, f){ if (!gs.length) it.push([rotulo, false]); else gs.forEach(function(g){ it.push([rotulo + " (grupo " + letra(g) + ")", f(g)]); }); }
+  if (id === "e1"){
+    it.push(["Sobre o que as pessoas discordam", preenchido(estado.questao)]);
+    it.push(["Pelo menos 2 caminhos", caminhos().length >= 2]);
+    it.push(["Como o estudo está sendo feito", !!estado.modo]);
+    it.push(["As duas perguntas sobre o método servir para o caso", !!(estado.serve.opostas && estado.serve.livres)]);
+  }
+  if (id === "e2"){
+    it.push(["Pelo menos 2 grupos", gs.length >= 2]);
+    cada("O caminho que o grupo defende", function(g){ return !!acha(caminhos(), g.caminho); });
+    cada("Quem está no grupo", function(g){ return validos(g.membros).length >= 1; });
+    cada("O que une o grupo", function(g){ return !!g.uniao; });
+  }
+  if (id === "e3") cada("Pelo menos 2 partes interessadas", function(g){ return partesDe(g).length >= 2; });
+  if (id === "e4"){
+    cada("Pelo menos 1 pressuposto", function(g){ return escritos(g).length >= 1; });
+    gs.forEach(function(g){
+      if (!escritos(g).length) return;
+      n = partesDe(g).filter(function(q){ return !escritos(g).some(function(p){ return p.parte === q.id; }); }).length;
+      it.push([n ? "Partes interessadas sem pressuposto no grupo " + letra(g) + ": " + n : "Pressupostos sobre todas as partes (grupo " + letra(g) + ")", !n]);
+      n = escritos(g).filter(function(p){ return !p.contrario; }).length;
+      it.push([n ? "Respostas que faltam no teste do contrário do grupo " + letra(g) + ": " + n : "Teste do contrário (grupo " + letra(g) + ")", !n]);
+    });
+  }
+  if (id === "e5") gs.length ? gs.forEach(function(g){
+    var l = presDe(g); n = l.filter(function(p){ return !regiao(p); }).length;
+    it.push([l.length && n ? "Pressupostos sem importância ou certeza no grupo " + letra(g) + ": " + n : "Importância e certeza dos pressupostos (grupo " + letra(g) + ")", !!l.length && !n]);
+    if (l.length && n && n < l.length) it.push(["Começo da avaliação do grupo " + letra(g), true]);
+  }) : it.push(["Importância e certeza dos pressupostos", false]);
+  if (id === "e6"){
+    cada("O melhor caso do plano", function(g){ return preenchido(g.caso); });
+    it.push(["Pelo menos 1 ponto de choque entre os grupos", choques().length >= 1]);
+    ["Em que os pressupostos são diferentes","Que partes concentram os pressupostos críticos","As respostas diferentes de importância e certeza"].forEach(function(t, i){ it.push(["Conversa do debate: " + t, preenchido(estado.conversa["q" + (i + 1)])]); });
+    cada("O pressuposto dos outros que mais incomoda", function(g){ return incomodaDe(g).length >= 1; });
+    var d = debate(); n = d.filter(function(p){ return !p.acao || (p.acao !== "sai" && !p.aceito); }).length;
+    it.push([d.length && n ? "Pressupostos do debate sem resultado: " + n : "O resultado de cada pressuposto do debate", !!d.length && !n]);
+  }
+  if (id === "e7"){
+    it.push(["Se nasce um plano novo", !!estado.nasce]);
+    if (estado.nasce === "sim" || estado.nasce === "parte"){ it.push(["O nome do plano novo", preenchido(estado.novo.nome)]); it.push(["A descrição do plano novo", preenchido(estado.novo.desc)]); it.push(["Em que o plano novo vai além dos anteriores", preenchido(estado.novo.alem)]); }
+    var x = aDescobrir(); n = x.filter(function(p){ return !anotado(estado.descobrir[p.id]); }).length;
+    if (x.length) it.push([n ? "Pressupostos sem acordo e sem plano para descobrir: " + n : "Como descobrir o que falta", !n]);
+  }
+  return it;
+}
+function situacao(id){
+  var it = itensEtapa(id); if (!it.length) return "vazio";
+  var n = it.filter(function(x){ return x[1]; }).length;
+  return n === 0 ? "vazio" : (n === it.length ? "completo" : "andamento");
+}
+
+/* =====================================================================
+   FERRAMENTAS DE DESENHO DA TELA
+   ===================================================================== */
+function $(id){ return document.getElementById(id); }
+function el(tag, attrs){
+  var e = document.createElement(tag);
+  if (attrs) Object.keys(attrs).forEach(function(k){
+    var v = attrs[k];
+    if (v === null || v === undefined || v === false) return;
+    if (k === "class") e.className = v; else if (k === "style") e.setAttribute("style", v);
+    else if (k.indexOf("on") === 0) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? "" : v);
+  });
+  var filhosEl = Array.prototype.slice.call(arguments, 2);
+  (function anexar(lista){
+    lista.forEach(function(f){
+      if (f === null || f === undefined || f === false) return;
+      if (Array.isArray(f)) anexar(f);
+      else e.appendChild(f.nodeType ? f : document.createTextNode(String(f)));
+    });
+  })(filhosEl);
+  return e;
+}
+function trocarFilhos(alvo, origem){ alvo.innerHTML = ""; Array.prototype.slice.call(origem.childNodes).forEach(function(n){ alvo.appendChild(n); }); }
+function saiba(titulo){ return el("details",{class:"saiba"}, el("summary",null,titulo || "Saiba mais"), el.apply(null, ["div", null].concat(Array.prototype.slice.call(arguments,1)))); }
+function pratica(){ return el.apply(null, ["details",{class:"saiba pratica"}, el("summary",null,"Como fazer, na prática"), el.apply(null, ["div", null].concat(Array.prototype.slice.call(arguments)))]); }
+function selo(texto){ return el("span",{class:"selo", style:"color:var(--primaria)", title:"Termo técnico do método"}, texto); }
+function bloco(n, titulo, pergunta, termo){
+  return el("div",{class:"bloco"}, el("span",{class:"num"}, String(n)), el("h3",null,titulo), termo ? selo(termo) : null,
+    pergunta ? el("p",{class:"guia", style:"margin-top:6px"}, pergunta) : null);
+}
+function caixaTexto(id, valor, placeholder, aoMudar, linhas){
+  var ta = el("textarea",{id:id, rows: linhas || 2, placeholder: placeholder || ""});
+  ta.value = valor || "";
+  function ajustar(){ if (!ta.scrollHeight) return; ta.style.height = "auto"; ta.style.height = (ta.scrollHeight + 2) + "px"; }
+  ta.addEventListener("input", function(){ aoMudar(ta.value); alterou(); ajustar(); });
+  setTimeout(ajustar, 0);
+  return ta;
+}
+function campo(id, valor, placeholder, aoMudar, attrs){
+  var a = {type:"text", id:id, placeholder: placeholder || ""};
+  if (attrs) Object.keys(attrs).forEach(function(k){ a[k] = attrs[k]; });
+  var i = el("input", a); i.value = valor || "";
+  i.addEventListener("input", function(){ aoMudar(i.value); alterou(); });
+  return i;
+}
+/* Campo de "acrescentar": um texto e um botão (Enter também acrescenta) */
+function campoAdd(id, placeholder, rotuloBotao, attrsBotao, aoAdd){
+  var i = el("input",{type:"text", id:id, placeholder:placeholder || ""});
+  function add(){ var t = i.value.trim(); if (!t) { i.focus(); return; } aoAdd(t); }
+  i.addEventListener("keydown", function(ev){ if (ev.key === "Enter"){ ev.preventDefault(); add(); } });
+  var ab = {class:"primario", onclick:add}; Object.keys(attrsBotao || {}).forEach(function(k){ ab[k] = attrsBotao[k]; });
+  return el("div",{class:"linha-add"}, i, el("button", ab, rotuloBotao));
+}
+function redesenharMantendo(){ var y = window.pageYOffset; desenharPagina(); window.scrollTo(0, y); }
+function focar(id){ var e = $(id); if (e) e.focus(); }
+
+/* =====================================================================
+   CAIXAS DE DIÁLOGO (substituem as janelinhas do navegador)
+   ===================================================================== */
+function perguntar(msg, op){
+  op = op || {};
+  return new Promise(function(resolver){
+    var m = $("modal"), bOk = $("modalOk"), bCan = $("modalCancelar");
+    $("modalMsg").textContent = msg;
+    bOk.textContent = op.ok || "OK";
+    bCan.hidden = !!op.soAviso; bCan.textContent = op.cancelar || "Cancelar";
+    bOk.style.background = op.perigo ? "var(--perigo)" : "";
+    bOk.style.borderColor = op.perigo ? "var(--perigo)" : "";
+    m.hidden = false;
+    try { bOk.focus(); } catch(e){}
+    function fechar(v){ m.hidden = true; bOk.onclick = bCan.onclick = null; document.removeEventListener("keydown", teclas, true); resolver(v); }
+    function teclas(ev){ if (ev.key === "Escape"){ ev.preventDefault(); fechar(false); } else if (ev.key === "Enter"){ ev.preventDefault(); fechar(true); } }
+    bOk.onclick = function(){ fechar(true); };
+    bCan.onclick = function(){ fechar(false); };
+    document.addEventListener("keydown", teclas, true);
+  });
+}
+function avisar(msg){ return perguntar(msg, {soAviso:true}); }
+
+/* =====================================================================
+   MENU E NAVEGAÇÃO (abas livres: nenhuma etapa fica bloqueada)
+   ===================================================================== */
+function desenharMenu(){
+  var m = $("menu"); m.innerHTML = "";
+  m.appendChild(el("button",{class: pagina === "inicio" ? "ativo" : "", "data-pagina":"inicio", onclick:function(){ irPara("inicio"); }}, "Início: como usar"));
+  m.appendChild(el("div",{class:"grupo-nav"},"Etapas do método"));
+  ETAPAS.forEach(function(et){
+    var b = situacao(et.id);
+    m.appendChild(el("button",{class: pagina === et.id ? "ativo" : "", "data-pagina":et.id, onclick:function(){ irPara(et.id); }},
+      el("span",{class:"bola " + b, title:{vazio:"vazio",andamento:"em andamento",completo:"preenchido"}[b]}), et.n + ". " + et.curto));
+  });
+  m.appendChild(el("div",{class:"grupo-nav"},"Resultado"));
+  m.appendChild(el("button",{class: pagina === "relatorio" ? "ativo" : "", "data-pagina":"relatorio", onclick:function(){ irPara("relatorio"); }}, "Relatório (PDF e Word)"));
+  m.appendChild(el("button",{class: pagina === "glossario" ? "ativo" : "", "data-pagina":"glossario", onclick:function(){ irPara("glossario"); }}, "Glossário"));
+}
+function irPara(p){ pagina = p; visao = {grupo:visao.grupo, capa:visao.capa}; desenharMenu(); desenharPagina(); window.scrollTo(0,0); }
+var ORDEM = ["inicio","e1","e2","e3","e4","e5","e6","e7","relatorio"];
+function nomePagina(id){
+  if (id === "inicio") return "Início";
+  if (id === "relatorio") return "Relatório";
+  return "Etapa " + etapaPorId(id).n;
+}
+function navegacaoEtapas(atual){
+  var i = ORDEM.indexOf(atual); if (i < 0) return el("span");
+  var ant = ORDEM[i-1], prox = ORDEM[i+1];
+  return el("div",{class:"passos nao-imprimir"},
+    ant ? el("button",{onclick:function(){ irPara(ant); }}, "← " + nomePagina(ant)) : el("span"),
+    prox ? el("button",{class:"primario", onclick:function(){ irPara(prox); }}, "Próximo: " + nomePagina(prox) + " →") : el("span"));
+}
+var PAGINAS = {};
+function desenharPagina(){
+  var c = $("conteudo"); c.innerHTML = "";
+  if (pagina === "inicio") paginaInicio(c);
+  else if (PAGINAS[pagina]) PAGINAS[pagina](c);
+  else if (pagina === "relatorio") paginaRelatorio(c);
+  else if (pagina === "glossario") c.appendChild(cartaoGlossario());
+  if (pagina === "relatorio") c.insertBefore(navegacaoEtapas(pagina), $("relatorio"));
+  else if (pagina !== "inicio" && pagina !== "glossario") c.appendChild(navegacaoEtapas(pagina));
+  document.title = (estado.estudo.titulo ? estado.estudo.titulo + " | " : "") + "Guia SAST";
+}
+function cabecalhoEtapa(id){
+  var et = etapaPorId(id);
+  return [el("h2",null,"Etapa " + et.n + ": " + et.curto, el("span",{class:"nomeTec"}, et.tec)),
+          el("p",{class:"guia"},"“" + et.guia + "”"),
+          blocoExplica(id)];
+}
+function cartaoEtapa(id){ return el.apply(null, ["section",{class:"cartao", id:"cartao_" + id}].concat(cabecalhoEtapa(id))); }
+function semDados(c, msg, destino, rotuloBotao){
+  c.appendChild(el("div",{class:"avisos", id:"semDados"}, msg,
+    destino ? el("div",{class:"acoes"}, el("button",{class:"primario", onclick:function(){ irPara(destino); }}, rotuloBotao)) : null));
+}
+
+/* =====================================================================
+   AUTORIA E REFERÊNCIAS
+   ===================================================================== */
+function busca(t){ return "https://scholar.google.com/scholar?q=" + encodeURIComponent(t); }
+var REFS = {
+  mm1981:{abnt:["MASON, R. O.; MITROFF, I. I. ", el, "Challenging strategic planning assumptions: theory, cases, and techniques", ". New York: Wiley, 1981."], busca:"Mason Mitroff 1981 Challenging strategic planning assumptions"},
+  mas1969:{abnt:["MASON, R. O. A dialectical approach to strategic planning. ", el, "Management Science", ", v. 15, n. 8, p. B403-B414, 1969."], doi:"10.1287/mnsc.15.8.B403"},
+  me1979:{abnt:["MITROFF, I. I.; EMSHOFF, J. R. On strategic assumption-making: a dialectical approach to policy and planning. ", el, "Academy of Management Review", ", v. 4, n. 1, p. 1-12, 1979."], doi:"10.2307/257398"},
+  mek1979:{abnt:["MITROFF, I. I.; EMSHOFF, J. R.; KILMANN, R. H. Assumptional analysis: a methodology for strategic problem solving. ", el, "Management Science", ", v. 25, n. 6, p. 583-593, 1979."], doi:"10.1287/mnsc.25.6.583"},
+  mmm1979:{abnt:["MASON, R. O.; MITROFF, I. I. Assumptions of Majestic Metals: strategy through dialectics. ", el, "California Management Review", ", v. 22, n. 2, p. 80-88, 1979."], doi:"10.2307/41165323"},
+  jac1989:{abnt:["JACKSON, M. C. Assumptional analysis: an elucidation and appraisal for systems practitioners. ", el, "Systems Practice", ", v. 2, n. 1, p. 11-28, 1989."], doi:"10.1007/BF01061615"},
+  fj1991:{abnt:["FLOOD, R. L.; JACKSON, M. C. ", el, "Creative problem solving: total systems intervention", ". Chichester: Wiley, 1991. cap. 6."], busca:"Flood Jackson 1991 Creative problem solving total systems intervention"},
+  bm2014:{abnt:["BARABBA, V. P.; MITROFF, I. I. Assumptions: strategic assumption surfacing and testing (SAST). In: ", el, "Business strategies for a messy world: tools for systemic problem-solving", ". New York: Palgrave Macmillan, 2014. p. 22-34."], doi:"10.1057/9781137386403_3"},
+  ssr1986:{abnt:["SCHWEIGER, D. M.; SANDBERG, W. R.; RAGAN, J. W. Group approaches for improving strategic decision making: a comparative analysis of dialectical inquiry, devil’s advocacy, and consensus. ", el, "Academy of Management Journal", ", v. 29, n. 1, p. 51-71, 1986."], doi:"10.2307/255859"},
+  cho2021:{abnt:["CHOWDHURY, R. Applying VSM, SSM, and SAST for problem-structuring and problem-solving in health systems. ", el, "Systemist", ", v. 42, n. 2, p. 92-131, 2021."], url:"https://pure.port.ac.uk/ws/portalfiles/portal/70826301/Systemist_422_electronic.pdf"},
+  lee2003:{abnt:["LEEUW, F. L. Reconstructing program theories: methods available and problems to be solved. ", el, "American Journal of Evaluation", ", v. 24, n. 1, p. 5-20, 2003."], doi:"10.1177/109821400302400102"},
+  ifm:{abnt:["INSTITUTE FOR MANUFACTURING. ", el, "Strategic assumptions surfacing and testing", ". Cambridge: University of Cambridge, [20--]."], url:"https://www.ifm.eng.cam.ac.uk/research/dstools/strategic-assumptions-surfacing-and-testing/"}
+};
+var ORDEM_REFS = ["bm2014","cho2021","fj1991","ifm","jac1989","lee2003","mas1969","mm1981","mmm1979","me1979","mek1979","ssr1986"];
+function refABNT(id){
+  var r = REFS[id], partes = [];
+  r.abnt.forEach(function(x, i){ if (x === el) return; partes.push(r.abnt[i-1] === el ? el("em",null,x) : x); });
+  var alvo = {target:"_blank", rel:"noopener noreferrer"}, txt;
+  if (r.doi){ alvo.href = "https://doi.org/" + r.doi; txt = "DOI: " + r.doi; }
+  else if (r.url){ alvo.href = r.url; txt = "Disponível em: " + r.url; }
+  else { alvo.href = busca(r.busca); txt = "buscar no Google Acadêmico"; }
+  return el("span",{class:"ref"}, partes, " ", el("a", alvo, txt), ".");
+}
+function faixaAutoria(){
+  return el("div",{class:"faixa", id:"faixaAutoria"}, "Método proposto por ", el("strong",null,"Richard O. Mason"), " e ", el("strong",null,"Ian I. Mitroff"), " (1981), a partir de trabalhos com ", el("strong",null,"James R. Emshoff"), " e ", el("strong",null,"Ralph H. Kilmann"), " (1979) e das ideias de ", el("strong",null,"C. West Churchman"), ".");
+}
+var BASE_LIDA = "Este guia foi escrito a partir de descrições do método feitas por outros autores, em textos abertos: Leeuw (2003), Chowdhury (2021), a página da Universidade de Cambridge e um resumo de aula do capítulo de Flood e Jackson (1991). O livro de 1981 e os artigos originais são pagos e não foram consultados.";
+function conteudoAutores(){
+  function item(rotulo, id, nota){ return el("li",null, el("strong",null,rotulo + ": "), refABNT(id), el("div",{class:"dica"}, nota)); }
+  return el("div",null,
+    el("p",{class:"dica"},"Os links só abrem quando você clica. A ferramenta não faz nenhuma conexão sozinha."),
+    el("div",{class:"artigo", id:"livroBase"}, el("span",{class:"tag"},"TEXTO DE REFERÊNCIA (BASE)"), el("p",{style:"margin:4px 0"}, refABNT("mm1981")),
+      el("p",{class:"dica", style:"margin:4px 0 0"},"O livro em que os autores apresentam o método, com casos.")),
+    el("div",{class:"avisos", id:"baseLida"}, BASE_LIDA + " Se você for citar os autores num trabalho, confira nas obras deles."),
+    el("ul",{class:"refs"},
+      item("Origem", "mas1969", "A ideia de planejar pelo confronto entre planos opostos."),
+      item("O papel dos pressupostos", "me1979", "Por que os pressupostos pesam tanto na estratégia."),
+      item("O método passo a passo", "mek1979", "Como levantar, analisar e desafiar os pressupostos."),
+      item("Caso numa empresa", "mmm1979", "O método contado por meio de um caso."),
+      item("Avaliação do método", "jac1989", "Os princípios, os procedimentos e três aplicações."),
+      item("Apresentação didática", "fj1991", "Os quatro estágios, com as perguntas de cada um."),
+      item("Versão recente", "bm2014", "O método apresentado de novo, com Mitroff entre os autores."),
+      item("O debate funciona?", "ssr1986", "Experimento que comparou o debate entre planos opostos, o advogado do diabo e o consenso."),
+      item("Aplicação, de graça", "cho2021", "O método usado num serviço de saúde, com as dificuldades encontradas."),
+      item("Uso em avaliação de políticas", "lee2003", "Descreve os quatro estágios e aponta limites do método."),
+      item("Resumo na internet, de graça", "ifm", "Página da Universidade de Cambridge. De onde vem o teste do contrário."))); }
+
+/* Figura: os quatro estágios do método */
+function figSastSVG(){
+  var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 190" width="720" role="img" aria-label="Os quatro estágios do método: formação dos grupos, levantamento dos pressupostos, debate dialético e síntese. Sem acordo, o grupo volta aos pressupostos." font-family="Arial, sans-serif"><defs><marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6472"/></marker></defs><rect width="720" height="190" fill="#fff"/>';
+  [["1. Grupos","parecidos por dentro,","diferentes entre si"],["2. Pressupostos","o que cada um dá","como certo"],["3. Debate","o que muda ao ouvir","o outro lado"],["4. Síntese","o que todos aceitam e","o que falta descobrir"]].forEach(function(t, i){
+    var x = 10 + i * 180;
+    s += '<rect x="' + x + '" y="24" width="154" height="84" rx="8" fill="#ebedf6" stroke="#37406b" stroke-width="1.6"/><text x="' + (x + 77) + '" y="50" text-anchor="middle" font-size="14" font-weight="bold" fill="#262d4f">' + t[0] + '</text><text x="' + (x + 77) + '" y="73" text-anchor="middle" font-size="12" fill="#1f2937">' + t[1] + '</text><text x="' + (x + 77) + '" y="90" text-anchor="middle" font-size="12" fill="#1f2937">' + t[2] + '</text>';
+    if (i < 3) s += '<path d="M' + (x + 156) + ',66 L' + (x + 178) + ',66" stroke="#5b6472" stroke-width="2" marker-end="url(#seta)"/>';
+  });
+  return s + '<path d="M627,110 C627,160 267,160 267,112" fill="none" stroke="#5b6472" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#seta)"/><text x="447" y="172" text-anchor="middle" font-size="12" fill="#5b6472">sem acordo, volta-se aos pressupostos</text></svg>';
+}
+function figSastEl(){ var d = el("div",{class:"mapa fig-sast", id:"figSast"}); d.innerHTML = figSastSVG(); return d; }
+
+/* =====================================================================
+   PÁGINA: INÍCIO (enxuta: o resto fica fechado)
+   ===================================================================== */
+function estudoVazio(){ var a = JSON.parse(JSON.stringify(estado)), b = novoEstudo(); a.esconder = b.esconder; return !preenchido(autor) && JSON.stringify(a) === JSON.stringify(b); }
+function limparTela(){ visao = {grupo:"", capa:""}; }
+function carregarExemplo(){
+  confirmaTroca("Carregar o exemplo fictício da fábrica Sucos Boa Sombra?").then(function(ok){
+    if (!ok) return; estado = novoEstudo(); limparTela(); exemplo(); autor = ""; guardarLocal(); irPara("e1");
+    notificar("Exemplo fictício carregado. Percorra as etapas 1 a 7 pelo menu à esquerda.");
+  });
+}
+function paginaInicio(c){
+  var tit = el("input",{type:"text", id:"f_titulo", placeholder:"Ex.: Garrafa retornável ou plástico reciclado"});
+  tit.value = estado.estudo.titulo;
+  tit.addEventListener("input", function(){ estado.estudo.titulo = tit.value; alterou(); });
+  var vazio = estudoVazio();
+  function recolhido(titulo, id){
+    var filhosR = Array.prototype.slice.call(arguments, 2);
+    return el("section",{class:"cartao inicio-extra", id:id},
+      el("details",{class:"recolhe"}, el("summary",null,titulo), el.apply(null, ["div",{class:"recolhe-corpo"}].concat(filhosR))));
+  }
+  c.appendChild(el("section",{class:"cartao", id:"cartaoComecar"},
+    el("h2",null,"Bem-vindo ao Guia SAST"),
+    el("p",null,"Um passo a passo para testar o que cada lado dá como certo antes de decidir, método de ", el("strong",null,"Richard Mason"), " e ", el("strong",null,"Ian Mitroff"), "."),
+    el("label",{class:"rotulo",for:"f_titulo"},"Título do estudo", el("span",{class:"pergunta"},"Um nome curto para o estudo. Aparece no relatório.")),
+    tit,
+    el("div",{style:"margin-top:14px"}, el("button",{class:"primario grande", id:"btnEmBranco", onclick:function(){ irPara("e1"); }}, vazio ? "Começar pela etapa 1 →" : "Continuar pela etapa 1 →")),
+    el("p",{class:"dica", id:"avisoCiclo", style:"margin:12px 0 0"},"Volte a qualquer etapa quando surgir uma ideia nova. Se o debate não chegar a um acordo, voltar aos pressupostos faz parte do método.")));
+  c.appendChild(recolhido("O que é o SAST?", "sobreSAST",
+    faixaAutoria(),
+    el("p",null,"O ", el("strong",null,"SAST"), " (em inglês, ", el("em",null,"Strategic Assumption Surfacing and Testing"), ", ou Levantamento e Teste de Pressupostos Estratégicos) ajuda quando as pessoas ", el("strong",null,"defendem planos opostos"), "."),
+    el("p",null,"Muitas vezes a briga não está no plano, e sim no que cada lado supõe sem dizer: que o cliente vai aceitar, que o fornecedor vai entregar, que a lei não vai mudar. São os ", el("strong",null,"pressupostos"), ". O método põe os pressupostos de cada grupo na mesa, mostra quais são importantes e duvidosos e faz o debate ser sobre eles."),
+    figSastEl(),
+    el("h3",null,"As 7 etapas"),
+    el("ol",null, ETAPAS.map(function(et){ return el("li",null, el("strong",null, et.curto + " "), "(" + et.tec + "). “" + et.guia + "”"); })),
+    el("div",{class:"explica"}, el("p",null, el("strong",null,"A ideia central, em uma frase: "), "antes de discutir quem tem razão, descubram o que cada um está dando como certo."))));
+  c.appendChild(recolhido("Como usar", "comoUsar",
+    el("ol",null,
+      el("li",null,"As 7 etapas ficam no menu à esquerda e ", el("strong",null,"podem ser abertas a qualquer momento"), ". A bolinha mostra a situação: ", el("strong",null,"cinza"), " = vazio, ", el("strong",null,"amarela"), " = em andamento, ", el("strong",null,"verde"), " = preenchido. É só informação: nada fica bloqueado."),
+      el("li",null,"Para aprender antes, clique em ", el("strong",null,"Carregar exemplo"), " no alto da página: abre um estudo fictício já preenchido (a garrafa de uma fábrica de sucos). A ferramenta serve para qualquer caso."),
+      el("li",null, el("strong",null,"Em grupo: "), "façam juntos as etapas 1 e 2. Nas etapas 3, 4 e 5, cada grupo trabalha na sua vez, sem ver o que os outros escreveram. Depois, todos se juntam nas etapas 6 e 7."),
+      el("li",null, el("strong",null,"Sozinho: "), "levante os pressupostos de cada lado a partir de documentos e entrevistas. O relatório diz que foi feito assim."),
+      el("li",null,"Em cada etapa, a caixa “O que é esta etapa?” resume a etapa. Abra “Explicação mais detalhada” para saber mais."),
+      el("li",null,"Em cada passo, abra “Como fazer, na prática” para ver um exemplo e “Saiba mais” para ver a explicação técnica e o erro mais comum."),
+      el("li",null,"Os termos técnicos aparecem num selo ao lado de cada passo. O significado de todos está no ", el("strong",null,"Glossário"), " (botão “?” no alto)."),
+      el("li",null,"Seu trabalho é guardado sozinho neste navegador. Use ", el("strong",null,"Salvar arquivo"), " para ter uma cópia de segurança ou levar a outro computador."),
+      el("li",null,"Ao final, vá em ", el("strong",null,"Relatório"), " e clique em ", el("strong",null,"Imprimir / Salvar em PDF"), " ou em ", el("strong",null,"Baixar em Word (.docx)"), ".")),
+    el("p",{class:"dica"},"Privacidade: indique participantes e responsáveis sempre por papel (“Gerência de produção”), nunca pelo nome de pessoas.")));
+  c.appendChild(recolhido("Autores e textos originais do método", "cartaoAutores", conteudoAutores()));
+  c.appendChild(recolhido("Glossário", "glossarioInicio",
+    el("dl",{class:"glossario"}, GLOSSARIO.map(function(x){ return [el("dt",null,x[0]), el("dd",null,x[1])]; }))));
+}
+
+/* =====================================================================
+   "O QUE É ESTA ETAPA?" E EXPLICAÇÃO MAIS DETALHADA DE CADA ETAPA
+   ===================================================================== */
+var BREVE = {
+  e1:"Todos juntos dizem qual é o desacordo e que caminhos estão na mesa.",
+  e2:"As pessoas se dividem em grupos. Cada grupo defende um caminho.",
+  e3:"Cada grupo, na sua vez, lista as pessoas e organizações de quem o seu plano depende.",
+  e4:"Cada grupo escreve o que está dando como certo sobre cada parte interessada.",
+  e5:"Cada grupo diz quanto cada pressuposto importa e quanta certeza tem dele. A ferramenta desenha o mapa.",
+  e6:"Os grupos se juntam, apresentam o seu caso, comparam os pressupostos e dizem o que mudou.",
+  e7:"O grupo vê o que todos aceitam, tenta um plano novo e combina como descobrir o que falta."
+};
+var DETALHE = {
+  e1:[
+    ["Para que serve", "Dar um ponto de partida comum e conferir se o método serve para o caso."],
+    ["Como fazer", "Escreva o desacordo em uma ou duas frases, sem dar razão a ninguém. Depois liste de 2 a 4 caminhos bem diferentes e responda às perguntas do passo 5."],
+    ["Problemas mal estruturados", "O método foi pensado para situações em que não há uma resposta certa e as pessoas veem o problema de modos diferentes."],
+    ["Cuidado", "O erro mais comum é usar o método quando ninguém discorda, ou quando a decisão já foi tomada. O debate vira teatro."]
+  ],
+  e2:[
+    ["Para que serve", "Fazer a discordância aparecer inteira, com alguém para defender cada visão."],
+    ["Como fazer", "Junte quem pensa parecido. Dê um nome a cada grupo, diga que caminho ele defende e o que une as pessoas. Convide gente variada: quem decide, quem executa e quem é afetado."],
+    ["Parecidos por dentro, diferentes entre si", "Dentro do grupo, a concordância deixa as pessoas à vontade. Entre os grupos, a diferença garante que cada visão seja desafiada por pelo menos um outro grupo."],
+    ["Cuidado", "O erro mais comum é misturar as visões em todos os grupos “para equilibrar”. Assim a discordância some antes de aparecer."]
+  ],
+  e3:[
+    ["Para que serve", "Descobrir de quem o plano depende. É sobre essas pessoas e organizações que se fazem suposições."],
+    ["Como fazer", "Com o plano do grupo em mente, use as quatro perguntas de ajuda e escreva um nome por vez. Não discuta ainda se a parte é a favor ou contra."],
+    ["Quem pode atrapalhar também conta", "Entram quem ganha, quem perde, quem executa e quem pode impedir o plano, dentro ou fora da organização."],
+    ["Cuidado", "O erro mais comum é listar só quem apoia o plano, ou só quem está dentro da organização."]
+  ],
+  e4:[
+    ["Para que serve", "Pôr no papel o que o grupo dá como certo sem perceber."],
+    ["Como fazer", "Para cada parte interessada, complete a frase: “para o nosso plano dar certo, estamos supondo que...”. Depois faça o teste do contrário em cada resposta."],
+    ["Suposição, e não tarefa", "Um pressuposto é algo que se dá como certo sobre alguém. Não é o que o grupo vai fazer, nem o que ele deseja."],
+    ["Cuidado", "O erro mais comum é escrever uma tarefa (“faremos uma campanha”) no lugar da suposição (“os clientes vão mudar de hábito”)."]
+  ],
+  e5:[
+    ["Para que serve", "Separar o que pode derrubar o plano do que é detalhe."],
+    ["Como fazer", "Responda às duas perguntas em cada pressuposto. Olhe o mapa, veja se ele faz sentido e escolha poucos pressupostos para levar ao debate."],
+    ["O lugar mais perigoso", "É o de cima, à esquerda: muito importante e pouco certo. É ali que o plano pode quebrar, e é por ali que o debate começa."],
+    ["Cuidado", "O erro mais comum é dar certeza alta por torcida. A pergunta é que razões existem para acreditar, e não quanto se quer que seja verdade."]
+  ],
+  e6:[
+    ["Para que serve", "Testar os pressupostos de um grupo com o olhar dos outros."],
+    ["Como fazer", "Primeiro, cada grupo apresenta o seu melhor caso e os outros só fazem perguntas de esclarecimento. Depois vem a discussão aberta, com as quatro perguntas. No fim, digam o que mudou."],
+    ["Debate dialético", "Dialético quer dizer que o confronto entre ideias opostas serve para chegar a uma ideia melhor, e não para um lado vencer."],
+    ["Cuidado", "O erro mais comum é discutir qual plano é melhor. O debate é sobre os pressupostos. Outro risco é quem tem mais poder calar os demais: Leeuw (2003) e Chowdhury (2021) lembram que o método cuida pouco disso."]
+  ],
+  e7:[
+    ["Para que serve", "Transformar o debate num plano que aproveite o que se aprendeu, ou num roteiro do que descobrir."],
+    ["Como fazer", "Leia a lista do que todos aceitam e pergunte: que plano nasce daqui? Depois diga como descobrir cada ponto sem acordo, quem cuida e até quando."],
+    ["Ir além", "A síntese procura um plano que faça a ponte entre os anteriores e vá além deles. Se ela não vier, registrar o desacordo e o que pesquisar também é resultado."],
+    ["Cuidado", "O erro mais comum é forçar um acordo, ou fazer um “meio a meio” que ninguém defende."]
+  ]
+};
+function blocoExplica(id){
+  return el("div",{class:"explica"}, el("p",null, el("strong",null,"O que é esta etapa? "), BREVE[id]),
+    el("details",{class:"saiba explica-mais", id:"mais_" + id}, el("summary",null,"Explicação mais detalhada"),
+      el("div",null, DETALHE[id].map(function(x){ return el("p",null, el("strong",null, x[0] + ": "), x[1]); }))));
+}
+var GLOSSARIO = [
+  ["Avaliação dos pressupostos","Dizer quanto cada pressuposto importa para o plano e quanta certeza se tem dele. Em inglês, assumption rating."],
+  ["Debate dialético","Conversa em que ideias opostas são postas frente a frente para chegar a uma ideia melhor. Em inglês, dialectical debate."],
+  ["Estratégia","Caminho defendido por um grupo. Neste guia, “caminho” ou “plano”."],
+  ["Formação dos grupos","Divisão das pessoas em grupos parecidos por dentro e diferentes entre si. Em inglês, group formation."],
+  ["Livro de planejamento","Registro do que ainda precisa ser descoberto, com quem cuida e até quando. Em inglês, planning book."],
+  ["Mapa de importância e certeza","Desenho em que a altura mostra quanto o pressuposto importa, e a posição da esquerda para a direita mostra quanta certeza se tem dele."],
+  ["Modificação dos pressupostos","Mudança feita num pressuposto depois do debate. O texto antigo fica guardado."],
+  ["Parte interessada","Pessoa, grupo ou organização de quem depende o sucesso ou o fracasso do plano. Em inglês, stakeholder."],
+  ["Ponto de choque","Dois pressupostos de grupos diferentes que dizem o contrário, ou o mesmo. Nome criado para esta ferramenta."],
+  ["Pressuposto","Algo que se dá como certo sobre alguém, muitas vezes sem perceber. Em inglês, assumption."],
+  ["Pressuposto crítico","Pressuposto que importa muito e do qual se tem pouca certeza."],
+  ["Pressuposto firme","Pressuposto que importa muito e do qual se tem boa certeza. Serve de base para o plano."],
+  ["SAST","Strategic Assumption Surfacing and Testing: Levantamento e Teste de Pressupostos Estratégicos, método de Mason e Mitroff."],
+  ["Síntese","Estágio final, em que se procura um plano novo a partir dos pressupostos que todos aceitam. Em inglês, synthesis."],
+  ["Teste do contrário","Pergunta feita a cada pressuposto: se o contrário fosse verdade, o plano mudaria? Se não, ele pesa pouco."]
+];
+
+/* =====================================================================
+   LISTAS DE ITENS E COMO APAGAR
+   Apagar algo usado em outra etapa sempre avisa e pede confirmação.
+   ===================================================================== */
+function confirmarApagar(nome, efeitos, temConteudo){
+  if (!efeitos.length && !temConteudo) return Promise.resolve(true);
+  return perguntar("Apagar " + nome + "?" + (efeitos.length ? "\n\nIsso também afeta:\n• " + efeitos.join(";\n• ") + "." : ""), {ok:"Apagar", perigo:true});
+}
+function efeitosPres(ids){
+  var ef = [], n = estado.choques.filter(function(c){ return c.tipo !== "nada" && (ids[c.a] || ids[c.b]); }).length;
+  if (n) ef.push(plural(n, "ponto de choque", "pontos de choque") + " (etapa 6)");
+  n = estado.incomoda.filter(function(x){ return ids[x.p]; }).length; if (n) ef.push(plural(n, "marca", "marcas") + " de “o que mais nos incomoda” (etapa 6)");
+  n = estado.pres.filter(function(p){ return ids[p.id] && (p.acao || p.aceito); }).length; if (n) ef.push(plural(n, "resultado", "resultados") + " do debate (etapa 6)");
+  n = Object.keys(estado.descobrir).filter(function(k){ return ids[k] && anotado(estado.descobrir[k]); }).length + Object.keys(estado.sinais).filter(function(k){ return ids[k] && preenchido(estado.sinais[k]); }).length;
+  if (n) ef.push(plural(n, "anotação", "anotações") + " da etapa 7");
+  return ef;
+}
+function tirarPres(ids){
+  estado.pres = estado.pres.filter(function(p){ return !ids[p.id]; });
+  estado.choques = estado.choques.filter(function(c){ return !ids[c.a] && !ids[c.b]; });
+  estado.incomoda = estado.incomoda.filter(function(x){ return !ids[x.p]; });
+  Object.keys(ids).forEach(function(k){ delete estado.descobrir[k]; delete estado.sinais[k]; });
+}
+function conjunto(l){ var r = {}; l.forEach(function(x){ r[x.id] = true; }); return r; }
+function tirarPartes(ids){
+  estado.partes = estado.partes.filter(function(q){ return !ids[q.id]; });
+  estado.juntas = estado.juntas.filter(function(j){ return !ids[j.a] && !ids[j.b]; });
+}
+function fim(){ alterou(); redesenharMantendo(); }
+function removerPres(p){
+  var ids = conjunto([p]);
+  confirmarApagar("o pressuposto " + cod(p), efeitosPres(ids), preenchido(p.texto)).then(function(ok){ if (ok){ tirarPres(ids); fim(); } });
+}
+function removerParte(q){
+  var l = estado.pres.filter(function(p){ return p.parte === q.id; }), ids = conjunto(l), ef = efeitosPres(ids);
+  if (l.length) ef.unshift(plural(l.length, "pressuposto", "pressupostos") + " sobre ela (etapa 4)");
+  confirmarApagar("a parte interessada “" + q.nome.trim() + "”", ef, preenchido(q.nome)).then(function(ok){ if (ok){ tirarPres(ids); tirarPartes(conjunto([q])); fim(); } });
+}
+function removerGrupo(g){
+  var qs = estado.partes.filter(function(q){ return q.g === g.id; }), l = estado.pres.filter(function(p){ return p.g === g.id; }), ids = conjunto(l), ef = efeitosPres(ids);
+  if (l.length) ef.unshift(plural(l.length, "pressuposto", "pressupostos") + " (etapa 4)");
+  if (qs.length) ef.unshift(plural(qs.length, "parte interessada", "partes interessadas") + " (etapa 3)");
+  confirmarApagar("o " + rotG(g), ef, true).then(function(ok){
+    if (!ok) return; tirarPres(ids); tirarPartes(conjunto(qs));
+    estado.incomoda = estado.incomoda.filter(function(x){ return x.g !== g.id; }); delete estado.aproveita[g.id];
+    estado.grupos.splice(estado.grupos.indexOf(g), 1); limparTela(); fim();
+  });
+}
+function removerCaminho(x){
+  var gs = estado.grupos.filter(function(g){ return g.caminho === x.id; });
+  confirmarApagar("o caminho “" + x.nome.trim() + "”", gs.length ? [plural(gs.length, "grupo, que fica", "grupos, que ficam") + " sem caminho marcado (etapa 2)"] : [], preenchido(x.nome) || preenchido(x.desc)).then(function(ok){
+    if (!ok) return; gs.forEach(function(g){ g.caminho = ""; }); estado.caminhos.splice(estado.caminhos.indexOf(x), 1); fim();
+  });
+}
+/* Botões de subir, descer e apagar. n: nome curto usado nos rótulos */
+function setas(lista, x, n, apagar, mesmo){
+  var v = lista.filter(mesmo || function(){ return true; }), i = v.indexOf(x);
+  return [el("button",{"data-sobe":n, title:"Mudar para cima", "aria-label":"Mudar " + n + " para cima", disabled:i === 0, onclick:function(){ mudarOrdem(lista, x, -1, mesmo); fim(); }},"↑"),
+    el("button",{"data-desce":n, title:"Mudar para baixo", "aria-label":"Mudar " + n + " para baixo", disabled:i === v.length - 1, onclick:function(){ mudarOrdem(lista, x, 1, mesmo); fim(); }},"↓"),
+    el("button",{class:"perigo", "data-apagar":n, onclick:function(){ apagar(x); }},"Apagar")];
+}
+/* Lista simples (quem está no grupo) */
+function listaSimples(b, lista, pre, ex, max, letraId){
+  lista.forEach(function(x, i){
+    b.appendChild(el("div",{class:"linha-add"}, campo(pre + "_" + (i + 1), x.nome, "", function(v){ x.nome = v; }, {"aria-label":"Item " + (i + 1)}),
+      el("button",{class:"perigo", "data-remover":pre + "-" + (i + 1), onclick:function(){ confirmarApagar("“" + x.nome.trim() + "”", [], preenchido(x.nome)).then(function(ok){ if (!ok) return; lista.splice(lista.indexOf(x), 1); fim(); }); }},"Apagar")));
+  });
+  if (lista.length < max) b.appendChild(campoAdd(pre + "_novo", ex, "+ Acrescentar", {id:"btnAdd_" + pre}, function(t){ lista.push({id:novoId(letraId), nome:t}); fim(); focar(pre + "_novo"); }));
+  else b.appendChild(el("p",{class:"dica"},"Limite de " + max + "."));
+}
+/* Grupo de botões de escolha: clicar de novo desmarca */
+function escolhas(pre, atual, ops, aoMudar, classe){
+  return el("div",{class:"acoes"}, ops.map(function(x){ var on = atual === x[0];
+    return el("button",{class:"escolha " + (x[2] || classe || "bneu"), "data-op":pre + "-" + x[0], "aria-pressed":on ? "true" : "false", onclick:function(){ aoMudar(on ? (typeof x[0] === "number" ? 0 : "") : x[0]); fim(); }}, x[1]); }));
+}
+function rotulo(para, t, dica){ return el("label",{class:"rotulo", for:para}, t, dica ? el("span",{class:"pergunta"}, dica) : null); }
+function etqG(g){ var c = corG(g); return el("span",{class:"rot", style:"background:" + c.f}, letra(g)); }
+function etqP(p){ var g = acha(estado.grupos, p.g); return el("span",{class:"rot", style:"background:" + corG(g).f}, cod(p)); }
+function chipReg(r){ var i = regInfo(r); return i ? el("span",{class:"reg reg-" + i.id}, i.nome) : el("span",{class:"reg reg-nada"},"Sem lugar no mapa"); }
+function erro(t){ return el("p",null, el("strong",null,"Erro comum: "), t); }
+function par(t){ return el("p",null,t); }
+function por(cart, bs){ bs.forEach(function(b){ if (b) cart.appendChild(b); }); }
+
+/* =====================================================================
+   ETAPA 1: Qual é a questão?
+   ===================================================================== */
+PAGINAS.e1 = function(c){
+  var cart = cartaoEtapa("e1"); c.appendChild(cart);
+  var b1 = bloco(1, "Sobre o que as pessoas discordam?", "Uma ou duas frases, sem dar razão a ninguém.", "situação-problema");
+  b1.appendChild(caixaTexto("c_questao", estado.questao, "Ex.: A fábrica precisa trocar a garrafa, e a equipe se dividiu sobre qual usar.", function(v){ estado.questao = v; }, 3));
+  b1.appendChild(pratica(par("Na fábrica do exemplo, a pergunta não é “devemos usar vidro?”, que já traz a resposta de um lado. É “que garrafa vamos usar nos próximos anos?”.")));
+  b1.appendChild(saiba(null, par("O método parte de um problema sem resposta certa, em que pessoas sensatas defendem caminhos diferentes."), erro("escrever a questão com as palavras de um dos lados. O outro já começa perdendo.")));
+  var b2 = bloco(2, "Que caminhos estão na mesa?", "De 2 a " + MAX_CAMINHOS + ", bem diferentes entre si.", "estratégias");
+  estado.caminhos.forEach(function(x, i){ var n = i + 1;
+    b2.appendChild(el("div",{class:"item-card", id:"cam_" + n}, el("div",{class:"item-linha"}, el("span",{class:"rot"}, String(n)), campo("cam_nome_" + n, x.nome, "Nome curto", function(v){ x.nome = v; }, {"aria-label":"Nome do caminho " + n}), setas(estado.caminhos, x, "caminho " + n, removerCaminho)),
+      rotulo("cam_desc_" + n, "Como seria", "Uma ou duas frases."), caixaTexto("cam_desc_" + n, x.desc, "Ex.: Vender em garrafa de vidro, recolher as vazias e lavar na fábrica.", function(v){ x.desc = v; }))); });
+  if (estado.caminhos.length < MAX_CAMINHOS) b2.appendChild(campoAdd("cam_novo", "Ex.: Voltar à garrafa de vidro retornável", "+ Acrescentar", {id:"btnAdd_cam"}, function(t){ estado.caminhos.push({id:novoId("k"), nome:t, desc:""}); fim(); focar("cam_novo"); }));
+  else b2.appendChild(el("p",{class:"dica", id:"cam_limite"},"Limite de " + MAX_CAMINHOS + ". Junte os caminhos parecidos."));
+  b2.appendChild(saiba(null, par("Cada caminho é uma estratégia que alguém defende de verdade. Quanto mais diferentes, mais o debate ensina."), erro("inventar um caminho fraco só para fazer o outro parecer bom.")));
+  var b3 = bloco(3, "Por que isso ainda não se resolveu?", "Opcional. O que já foi tentado, e onde a conversa trava.", null);
+  b3.appendChild(caixaTexto("c_porqueNao", estado.porqueNao, "Ex.: Cada área traz os seus números, e as reuniões terminam sem decisão.", function(v){ estado.porqueNao = v; }));
+  var b4 = bloco(4, "Como o estudo está sendo feito?", "Esta informação vai para o relatório.", null);
+  b4.appendChild(escolhas("modo", estado.modo, [["grupo","Com os grupos reunidos"],["individual","Por uma pessoa, com documentos e entrevistas"]], function(v){ estado.modo = v; }));
+  if (estado.modo === "individual") b4.appendChild(el("p",{class:"dica", id:"dicaIndividual"},"Faça o papel de cada grupo, um de cada vez, com as palavras deles. Se puder, mostre o resultado a alguém de cada lado antes de concluir."));
+  var b5 = bloco(5, "Este método serve para o caso?", "Duas perguntas rápidas. Nada fica bloqueado.", "condições de uso");
+  function sn(k, t, aviso){
+    b5.appendChild(el("div",{class:"q"}, el("strong",null,t), escolhas("serve_" + k, estado.serve[k], [["sim","Sim","bsim"],["nao","Não","bnao"]], function(v){ estado.serve[k] = v; }),
+      estado.serve[k] === "nao" ? el("div",{class:"avisos", id:"aviso_" + k}, aviso) : null));
+  }
+  sn("opostas", "Há visões opostas de verdade?", "Sem visões opostas, não há o que debater. Se cada pessoa vê um pedaço do problema, o Guia SODA ajuda a juntar as ideias num mapa só. Se quiser, continue aqui mesmo assim.");
+  sn("livres", "As pessoas podem falar sem medo?", "Quando o problema é de poder, o debate não é livre, e quem manda acaba vencendo. O Guia CSH ajuda a perguntar quem decide e quem fica de fora. Também vale ouvir cada grupo em separado.");
+  b5.appendChild(saiba(null, par("O método precisa da discordância para funcionar. E Leeuw (2003) e Chowdhury (2021) lembram que ele cuida pouco das diferenças de poder entre os participantes.")));
+  por(cart, [b1, b2, b3, b4, b5]);
+};
+
+/* =====================================================================
+   ETAPA 2: Quem defende o quê?
+   ===================================================================== */
+PAGINAS.e2 = function(c){
+  var cart = cartaoEtapa("e2"), cs = caminhos(); c.appendChild(cart);
+  var b1 = bloco(1, "Monte os grupos", "De 2 a " + MAX_GRUPOS + ". Parecidos por dentro, diferentes entre si.", "formação dos grupos");
+  if (!cs.length) b1.appendChild(el("div",{class:"avisos", id:"semDados"}, "Os caminhos da etapa 1 ainda estão vazios. Dá para criar os grupos, mas falta dizer o que cada um defende.", el("div",{class:"acoes"}, el("button",{class:"primario", onclick:function(){ irPara("e1"); }},"Ir para a etapa 1"))));
+  estado.grupos.forEach(function(g){ var L = letra(g), cor = corG(g);
+    var card = el("div",{class:"item-card", id:"grupo_" + L, style:"border-left:6px solid " + cor.f}, el("div",{class:"item-linha"}, etqG(g), campo("gr_nome_" + L, g.nome, "Nome do grupo", function(v){ g.nome = v; }, {"aria-label":"Nome do grupo " + L}), setas(estado.grupos, g, "grupo " + L, removerGrupo)));
+    if (cs.length) por(card, [el("strong",null,"Que caminho defende?"), escolhas("cam_" + L, g.caminho, cs.map(function(x){ return [x.id, x.nome.trim()]; }), function(v){ g.caminho = v; })]);
+    por(card, [el("strong",null,"O que une este grupo?"), escolhas("uniao_" + L, g.uniao, UNIOES.map(function(u){ return [u.id, u.nome]; }), function(v){ g.uniao = v; })]);
+    if (g.uniao === "outro") card.appendChild(campo("uniaoOutro_" + L, g.uniaoOutro, "Qual?", function(v){ g.uniaoOutro = v; }, {"aria-label":"Outro motivo"}));
+    card.appendChild(el("div",{style:"margin-top:8px"}, el("strong",null,"Quem está no grupo?"), el("span",{class:"pergunta"},"Por papel, nunca pelo nome de pessoas.")));
+    listaSimples(card, g.membros, "memb" + L, "Ex.: Gerência de produção", MAX_MEMBROS, "m"); b1.appendChild(card);
+  });
+  if (estado.grupos.length < MAX_GRUPOS) b1.appendChild(campoAdd("gr_novo", "Ex.: Retornável", "+ Acrescentar grupo", {id:"btnAdd_gr"}, function(t){ estado.grupos.push(novoGrupo(t)); fim(); focar("gr_novo"); }));
+  else b1.appendChild(el("p",{class:"dica", id:"gr_limite"},"Limite de " + MAX_GRUPOS + " grupos."));
+  var av = [], gs = grupos();
+  if (gs.length === 1) av.push("Há só um grupo. O método precisa de pelo menos dois, para que cada visão seja desafiada por outra.");
+  if (gs.length) cs.forEach(function(x){ var d = gs.filter(function(g){ return g.caminho === x.id; });
+    if (!d.length) av.push("Ninguém defende o caminho “" + x.nome.trim() + "”. Crie um grupo para ele ou tire o caminho da etapa 1.");
+    if (d.length > 1) av.push("Os grupos " + juntar(d.map(letra)) + " defendem o mesmo caminho. Eles veem a questão de modos diferentes? Se não, junte os dois."); });
+  if (av.length) b1.appendChild(el("div",{class:"avisos", id:"avisosE2"}, el("ul",null, av.map(function(t){ return el("li",null,t); }))));
+  b1.appendChild(pratica(par("No exemplo, produção e meio ambiente queriam o vidro, e vendas e finanças queriam o plástico. Em vez de misturar todos, cada lado virou um grupo.")));
+  b1.appendChild(saiba(null, par("Os critérios desta lista vêm da apresentação do método por Flood e Jackson (1991). A página da Universidade de Cambridge sugere grupos de 6 a 8 pessoas, mas grupos menores também funcionam."), erro("deixar uma visão sem grupo porque “só uma pessoa pensa assim”.")));
+  cart.appendChild(b1);
+};
+
+/* =====================================================================
+   A VEZ DE CADA GRUPO (etapas 3, 4 e 5)
+   Com "esconder" ligado, a troca de grupo passa por uma capa, para que
+   ninguém veja sem querer o que o outro grupo escreveu.
+   ===================================================================== */
+function vezDoGrupo(cart, id, resumo){
+  var gs = grupos();
+  if (!gs.length){ semDados(cart, "Esta etapa é feita por grupo, e ainda não há nenhum.", "e2", "Ir para a etapa 2"); return null; }
+  var g = acha(gs, visao.grupo) || gs[0]; visao.grupo = g.id;
+  function trocar(x){ return function(){ if (x === g && !visao.capa) return; if (estado.esconder === "sim" && x !== g){ visao.grupo = x.id; visao.capa = "sim"; } else { visao.grupo = x.id; visao.capa = ""; } redesenharMantendo(); }; }
+  var cx = el("div",{class:"vez nao-imprimir", id:"vezGrupo"}, el("strong",null,"De quem é a vez?"),
+    el("div",{class:"chips"}, gs.map(function(x){ return el("button",{class:"chip", "data-grupo":letra(x), "aria-pressed":x === g ? "true" : "false", style:x === g ? "background:" + corG(x).f + ";border-color:" + corG(x).f : "border-color:" + corG(x).f, onclick:trocar(x)}, rotG(x)); })),
+    el("label",{class:"liga"}, (function(){ var i = el("input",{type:"checkbox", id:"c_esconder"}); i.checked = estado.esconder === "sim"; i.addEventListener("change", function(){ estado.esconder = i.checked ? "sim" : "nao"; visao.capa = ""; fim(); }); return i; })(), " Esconder o trabalho dos outros grupos até o debate"));
+  cart.appendChild(cx);
+  if (visao.capa){
+    cart.appendChild(el("div",{class:"capa-vez", id:"capaVez", style:"border-color:" + corG(g).f}, el("p",{class:"perg-grande"}, "Agora é a vez do " + rotG(g) + "."), el("p",null,"Os outros grupos podem se afastar da tela. Quando estiverem prontos, continuem."),
+      el("button",{class:"primario grande", id:"btnVez", onclick:function(){ visao.capa = ""; redesenharMantendo(); }}, "Somos o grupo " + letra(g) + ". Continuar →")));
+    return null;
+  }
+  var cam = acha(caminhos(), g.caminho);
+  cart.appendChild(el("div",{class:"foco", style:"border-color:" + corG(g).f + ";background:" + corG(g).c}, etqG(g), el("strong",null, g.nome.trim()), cam ? ". Plano: " + cam.nome.trim() + (preenchido(cam.desc) ? ". " + cam.desc.trim() : "") : ". Ainda sem caminho marcado na etapa 2."));
+  if (estado.esconder !== "sim" && gs.length > 1){
+    var d = el("details",{class:"saiba", id:"outrosGrupos"}, el("summary",null,"Ver o que os outros grupos já escreveram"), el("div",null, gs.filter(function(x){ return x !== g; }).map(function(x){ var l = resumo(x); return el("div",null, el("strong",null, rotG(x)), l.length ? el("ul",null, l.map(function(t){ return el("li",null,t); })) : el("p",null,"Nada ainda.")); })));
+    cart.appendChild(d);
+  }
+  return g;
+}
+
+/* =====================================================================
+   ETAPA 3: De quem depende o plano?
+   ===================================================================== */
+PAGINAS.e3 = function(c){
+  var cart = cartaoEtapa("e3"); c.appendChild(cart);
+  var g = vezDoGrupo(cart, "e3", function(x){ return partesDe(x).map(function(q){ return q.nome.trim(); }); }); if (!g) return;
+  var L = letra(g), minhas = estado.partes.filter(function(q){ return q.g === g.id; });
+  var b1 = bloco(1, "Liste as partes interessadas", "Pessoas, grupos e organizações de quem este plano depende. Até " + MAX_PARTES + ".", "partes interessadas");
+  b1.appendChild(el("div",{class:"explica", id:"ajudaPartes"}, el("p",null, el("strong",null,"Para não esquecer ninguém, perguntem:")), el("ul",{style:"margin:4px 0"}, ["Quem é afetado por este plano?","Quem tem interesse nele?","Quem pode ajudar ou atrapalhar a adoção ou a execução?","Quem se importa com isso?"].map(function(t){ return el("li",null,t); }))));
+  minhas.forEach(function(q, i){ var n = i + 1;
+    b1.appendChild(el("div",{class:"item-linha", id:"parte_linha_" + n}, campo("parte_" + n, q.nome, "Nome da parte", function(v){ q.nome = v; }, {"aria-label":"Parte interessada " + n}), setas(estado.partes, q, "parte " + n, removerParte, function(x){ return x.g === g.id; }))); });
+  if (minhas.length < MAX_PARTES) b1.appendChild(campoAdd("parte_novo", "Ex.: Consumidores", "+ Acrescentar", {id:"btnAdd_parte"}, function(t){
+    if (minhas.some(function(q){ return sem(q.nome) === sem(t); })){ avisar("“" + t + "” já está na lista deste grupo."); return; }
+    estado.partes.push({id:novoId("q"), g:g.id, nome:t}); fim(); focar("parte_novo"); }));
+  else b1.appendChild(el("p",{class:"dica", id:"parte_limite"},"Limite de " + MAX_PARTES + ". Junte as partes parecidas."));
+  b1.appendChild(pratica(par("No exemplo, o grupo do vidro pensou logo nos consumidores e no fornecedor. A pergunta “quem pode atrapalhar?” trouxe os comerciantes, que teriam de guardar as garrafas vazias.")));
+  b1.appendChild(saiba(null, par("As quatro perguntas vêm da apresentação do método por Flood e Jackson (1991). Nesta etapa vale a quantidade: o que não importar cai sozinho mais adiante."), erro("escrever “todo mundo” ou “a sociedade”. Só dá para supor algo sobre alguém bem definido.")));
+  cart.appendChild(b1);
+};
+
+/* =====================================================================
+   ETAPA 4: O que estamos supondo?
+   ===================================================================== */
+PAGINAS.e4 = function(c){
+  var cart = cartaoEtapa("e4"); c.appendChild(cart);
+  var g = vezDoGrupo(cart, "e4", function(x){ return escritos(x).map(rot); }); if (!g) return;
+  var qs = partesDe(g), total = todosPres(g).length;
+  if (!qs.length){ semDados(cart, "Os pressupostos são sobre as partes interessadas, e este grupo ainda não listou nenhuma.", "e3", "Ir para a etapa 3"); return; }
+  var b1 = bloco(1, "Complete a frase para cada parte", "Para o nosso plano dar certo, estamos supondo que...", "especificação dos pressupostos");
+  b1.appendChild(el("p",{class:"contagem", id:"contaPres"}, plural(escritos(g).length, "pressuposto", "pressupostos")));
+  if (total > AVISO_PRES) b1.appendChild(el("div",{class:"avisos", id:"avisoMuitos"},"Já são " + total + " pressupostos, e cada um pede três respostas. Vejam se alguns dizem quase o mesmo e podem virar um só."));
+  qs.forEach(function(q, i){
+    var cx = el("div",{class:"parte-bloco", id:"sobre_" + (i + 1)}, el("h4",null, "Estamos supondo que ", el("u",null, q.nome.trim()), "..."));
+    var minhas = function(x){ return x.parte === q.id; };
+    estado.pres.filter(minhas).forEach(function(p){ var k = cod(p);
+      var av = el("div",{class:"avisos", id:"tarefa_" + k}, "Isto parece uma tarefa ou um desejo do grupo. O que vocês estão supondo sobre " + q.nome.trim() + " para que isso funcione?"); av.hidden = !pareceTarefa(p.texto);
+      cx.appendChild(el("div",{class:"item-card", "data-pres":k}, el("div",{class:"item-linha"}, etqP(p), campo("pres_" + k, p.texto, "Ex.: devolvem a garrafa se houver desconto", function(v){ p.texto = v; av.hidden = !pareceTarefa(v); }, {"aria-label":"Pressuposto " + k}), setas(estado.pres, p, k, removerPres, minhas)), av,
+        el("div",{class:"q"}, el("strong",null,"Se o contrário fosse verdade, o plano mudaria?"), escolhas("contrario_" + k, p.contrario, [["sim","Sim, mudaria"],["nao","Não mudaria"]], function(v){ p.contrario = v; })),
+        p.contrario === "nao" ? el("p",{class:"dica", id:"fora_" + k},"Este pressuposto pesa pouco. Ele fica guardado e aparece no relatório, mas sai do mapa e do debate. Para voltar atrás, clique de novo na resposta.") : null,
+        campo("razao_" + k, p.razao, "Por que acreditamos nisso? (opcional)", function(v){ p.razao = v; }, {"aria-label":"Por que acreditamos em " + k}))); });
+    if (total < MAX_PRES) cx.appendChild(campoAdd("novo_sobre_" + (i + 1), "Ex.: aceitam pagar um pouco mais", "+ Acrescentar", {id:"btnAdd_sobre_" + (i + 1)}, function(t){ estado.pres.push(novoPres(g.id, q.id, t)); fim(); focar("novo_sobre_" + (i + 1)); }));
+    b1.appendChild(cx);
+  });
+  if (total >= MAX_PRES) b1.appendChild(el("p",{class:"dica", id:"pres_limite"},"Limite de " + MAX_PRES + " pressupostos por grupo. Junte os parecidos."));
+  var sem1 = qs.filter(function(q){ return !escritos(g).some(function(p){ return p.parte === q.id; }); });
+  if (sem1.length && escritos(g).length) b1.appendChild(el("div",{class:"avisos", id:"avisoSemPres"}, "O grupo ainda não disse o que supõe sobre " + juntar(sem1.map(function(q){ return "“" + q.nome.trim() + "”"; })) + ". Se não há nada a supor, talvez o plano não dependa dessa parte."));
+  b1.appendChild(pratica(par("No exemplo, o grupo do vidro escreveu primeiro “vamos dar desconto”. Isso é uma tarefa. A suposição por trás dela é: “os consumidores devolvem a garrafa se houver desconto”.")));
+  b1.appendChild(saiba(null, par("O teste do contrário vem da página da Universidade de Cambridge sobre o método. Se o contrário não faz diferença, o pressuposto não importa para a questão."), par("O aviso de tarefa é um lembrete da ferramenta. Ele olha só as primeiras palavras e pode errar."), erro("escrever só o que já se sabe que é verdade. Os pressupostos que mais importam costumam ser os que dão vergonha de dizer.")));
+  cart.appendChild(b1);
+};
+
+/* =====================================================================
+   O MAPA DE IMPORTÂNCIA E CERTEZA (SVG)
+   Altura: importância. Da esquerda para a direita: certeza.
+   As linhas do desenho crescem conforme o número de etiquetas.
+   ===================================================================== */
+function mapaSVG(l, linhas){
+  var X0 = 118, LC = 150, POR = 3, PW = 42, PH = 24, W = X0 + LC * 4 + 12, y = 34, alt = {}, topo = {}, pos = {}, s = "", i, j;
+  l = l.filter(function(p){ return regiao(p); });
+  function cel(imp, cer){ return l.filter(function(p){ return p.imp === imp && p.cer === cer; }); }
+  for (i = 4; i >= 1; i--){ var mx = 1; for (j = 1; j <= 4; j++) mx = Math.max(mx, Math.ceil(cel(i, j).length / POR)); alt[i] = Math.max(78, mx * (PH + 12) + 34); topo[i] = y; y += alt[i]; }
+  var base = y, H = base + 58, xm = X0 + 2 * LC;
+  function q(x, y1, h, cor, t, tc){ s += '<rect x="' + x + '" y="' + y1 + '" width="' + (2 * LC) + '" height="' + h + '" fill="' + cor + '"/>'; s += '<text x="' + (x + 8) + '" y="' + (y1 + 17) + '" font-size="12" font-weight="bold" fill="' + tc + '">' + t + '</text>'; }
+  q(X0, topo[4], alt[4] + alt[3], "#fdeaea", "CRÍTICOS", "#8f1d1d"); q(xm, topo[4], alt[4] + alt[3], "#e8f6ec", "FIRMES", "#14532d");
+  q(X0, topo[2], alt[2] + alt[1], "#f4f5f7", "SECUNDÁRIOS DUVIDOSOS", "#4b5563"); q(xm, topo[2], alt[2] + alt[1], "#f4f5f7", "SECUNDÁRIOS CERTOS", "#4b5563");
+  for (i = 1; i <= 4; i++){
+    s += '<path d="M' + X0 + ',' + topo[i] + ' h' + (4 * LC) + '" stroke="' + (i === 2 ? "#5b6472" : "#d3d8df") + '" stroke-width="' + (i === 2 ? 1.6 : 1) + '"/><text x="' + (X0 - 8) + '" y="' + (topo[i] + alt[i] / 2 + 4) + '" text-anchor="end" font-size="12.5" fill="#1f2937">' + IMPORTA[i] + '</text>';
+    s += '<path d="M' + (X0 + (i - 1) * LC) + ',' + topo[4] + ' V' + base + '" stroke="' + (i === 3 ? "#5b6472" : "#d3d8df") + '" stroke-width="' + (i === 3 ? 1.6 : 1) + '"/><text x="' + (X0 + (i - .5) * LC) + '" y="' + (base + 18) + '" text-anchor="middle" font-size="12.5" fill="#1f2937">' + CERTEZA[i] + '</text>';
+  }
+  s += '<rect x="' + X0 + '" y="' + topo[4] + '" width="' + (4 * LC) + '" height="' + (base - topo[4]) + '" fill="none" stroke="#5b6472" stroke-width="1.4"/>';
+  s += '<text x="' + (X0 + 2 * LC) + '" y="' + (base + 42) + '" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#5b6472">QUANTA CERTEZA TEMOS →</text><text x="8" y="20" font-size="12.5" font-weight="bold" fill="#5b6472">↑ QUANTO IMPORTA</text>';
+  for (i = 1; i <= 4; i++) for (j = 1; j <= 4; j++) cel(i, j).forEach(function(p, k){
+    var n = cel(i, j).length, lin = Math.floor(k / POR), nl = Math.min(POR, n - lin * POR), tl = Math.ceil(n / POR), larg = nl * PW + (nl - 1) * 6, hh = tl * PH + (tl - 1) * 12;
+    pos[p.id] = {x:X0 + (j - .5) * LC - larg / 2 + (k % POR) * (PW + 6) + PW / 2, y:topo[i] + 24 + (alt[i] - 28 - hh) / 2 + lin * (PH + 12) + PH / 2};
+  });
+  (linhas || []).forEach(function(c){
+    var a = pos[c.a.id], b = pos[c.b.id]; if (!a || !b) return;
+    /* experimenta curvas para os dois lados e fica com a que passa por trás de menos etiquetas */
+    var dx = b.x - a.x, dy = b.y - a.y, d = Math.sqrt(dx * dx + dy * dy) || 1, mx = 0, my = 0, menor = Infinity;
+    [34, -34, 60, -60, 90, -90, 130, -130, 180, -180, 240, -240].forEach(function(k){
+      var cx = (a.x + b.x) / 2 + dy / d * k, cy = (a.y + b.y) / 2 - dx / d * k, custo = Math.abs(k) / 1000, tocou = {};
+      for (var t = 1; t < 30; t++){ var u = t / 30, x = (1 - u) * (1 - u) * a.x + 2 * u * (1 - u) * cx + u * u * b.x, y = (1 - u) * (1 - u) * a.y + 2 * u * (1 - u) * cy + u * u * b.y;
+        if (y < topo[4] - 6 || y > base + 2 || x < X0 || x > X0 + 4 * LC) custo += 5;
+        if ([topo[4], topo[2]].some(function(t0){ return Math.abs(y - t0 - 12) < 10; }) && ((x > X0 && x < X0 + 165) || (x > xm && x < xm + 145))) custo += .3;   // nem por cima dos títulos
+        l.forEach(function(p){ var o = pos[p.id]; if (p !== c.a && p !== c.b && !tocou[p.id] && Math.abs(o.x - x) < PW / 2 + 3 && Math.abs(o.y - y) < PH / 2 + 3){ tocou[p.id] = true; custo += 1; } }); }
+      if (custo < menor){ menor = custo; mx = cx; my = cy; }
+    });
+    s += '<path data-choque="' + cod(c.a) + "-" + cod(c.b) + '" d="M' + a.x.toFixed(1) + ',' + a.y.toFixed(1) + ' Q' + mx.toFixed(1) + ',' + my.toFixed(1) + ' ' + b.x.toFixed(1) + ',' + b.y.toFixed(1) + '" fill="none" stroke="' + (c.c.tipo === "contra" ? "#b91c1c" : "#4b5563") + '" stroke-width="2.4"' + (c.c.tipo === "contra" ? "" : ' stroke-dasharray="6 4"') + '/>';
+  });
+  l.forEach(function(p){ var o = pos[p.id], cor = corG(acha(estado.grupos, p.g)).f;
+    s += '<g data-ponto="' + cod(p) + '"><title>' + esc(rot(p)) + '</title><rect x="' + (o.x - PW / 2).toFixed(1) + '" y="' + (o.y - PH / 2).toFixed(1) + '" width="' + PW + '" height="' + PH + '" rx="12" fill="' + cor + '" stroke="#fff" stroke-width="1.5"/><text x="' + o.x.toFixed(1) + '" y="' + (o.y + 4.8).toFixed(1) + '" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#fff">' + cod(p) + '</text></g>'; });
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" data-altura-cm="18" role="img" aria-label="Mapa de importância e certeza dos pressupostos" font-family="Arial, sans-serif"><rect width="' + W + '" height="' + H + '" fill="#fff"/>' + s + "</svg>";
+}
+function mapaEl(l, linhas, id){ var d = el("div",{class:"mapa mapa-sast", id:id || null}); d.innerHTML = mapaSVG(l, linhas); return d; }
+
+/* =====================================================================
+   ETAPA 5: O que pesa e o que é duvidoso?
+   ===================================================================== */
+PAGINAS.e5 = function(c){
+  var cart = cartaoEtapa("e5"); c.appendChild(cart);
+  var g = vezDoGrupo(cart, "e5", function(x){ return presDe(x).map(function(p){ return rot(p) + " (" + notas(p) + ")"; }); }); if (!g) return;
+  var l = presDe(g), semLugar = l.filter(function(p){ return !regiao(p); });
+  if (!l.length){ semDados(cart, "Este grupo ainda não tem pressupostos para avaliar.", "e4", "Ir para a etapa 4"); return; }
+  var b1 = bloco(1, "Responda às duas perguntas", "Uma resposta em cada linha.", "avaliação dos pressupostos");
+  b1.appendChild(el("p",{class:"contagem", id:"contaAval"}, (l.length - semLugar.length) + " de " + l.length + " no mapa"));
+  l.forEach(function(p){ var k = cod(p);
+    b1.appendChild(el("div",{class:"item-card", "data-avalia":k}, el("div",null, etqP(p), el("strong",null, frase(p)), " ", regiao(p) ? chipReg(regiao(p)) : null), preenchido(p.razao) ? el("p",{class:"dica", style:"margin:2px 0"}, "Por que acreditamos: " + p.razao.trim()) : null,
+      el("div",{class:"par-notas"}, el("div",null, el("span",{class:"pergunta"},"Quanto isto importa para o plano dar certo?"), escolhas("imp_" + k, p.imp, [1,2,3,4].map(function(n){ return [n, IMPORTA[n]]; }), function(v){ p.imp = v; })),
+        el("div",null, el("span",{class:"pergunta"},"Quanta certeza temos de que é verdade?"), escolhas("cer_" + k, p.cer, [1,2,3,4].map(function(n){ return [n, CERTEZA[n]]; }), function(v){ p.cer = v; }))))); });
+  b1.appendChild(pratica(par("No exemplo, o grupo do vidro disse que a devolução é decisiva e que tem pouca certeza dela. Foi a primeira vez que alguém falou isso em voz alta.")));
+  b1.appendChild(saiba(null, par("As duas perguntas são do método. As quatro respostas em palavras são da ferramenta: as fontes lidas falam só em “mais” e “menos”."), erro("marcar tudo como “é decisivo”. Se tudo é decisivo, o mapa não ajuda a escolher por onde começar.")));
+  var b2 = bloco(2, "Veja o mapa", "Os pressupostos do grupo, por importância e certeza.", "mapa de importância e certeza");
+  b2.appendChild(mapaEl(l, null, "mapaGrupo"));
+  if (semLugar.length) b2.appendChild(el("div",{class:"avisos", id:"semLugar"}, "Ainda sem lugar no mapa, porque falta uma resposta: " + semLugar.map(cod).join(", ") + "."));
+  b2.appendChild(el("div",{class:"tabela-wrap"}, el("table",{id:"legendaRegioes"}, el("thead",null, el("tr",null, ["Região","Quais são","O que fazer"].map(function(t){ return el("th",null,t); }))), el("tbody",null, REGIOES.map(function(r){ var x = l.filter(function(p){ return regiao(p) === r.id; }); return el("tr",{"data-regiao":r.id}, el("td",null, chipReg(r.id), el("span",{class:"sub-th"}, r.onde)), el("td",null, x.length ? x.map(cod).join(", ") : "-"), el("td",null, r.fazer)); })))));
+  b2.appendChild(saiba(null, par("Leeuw (2003) e Flood e Jackson (1991) apontam como mais problemático o que é importante e pouco certo, e a ferramenta segue os dois. Chowdhury (2021) trata como mais urgente o que é importante e certo."), par("Não há soma nem média: o mapa serve para escolher o assunto do debate, e não para dar nota ao grupo.")));
+  var b3 = bloco(3, "O que levar ao debate?", "Os críticos já vêm marcados. Marque outros ou desmarque. De 3 a 6 costuma bastar.", "pressupostos para o debate"), nd = debate(g).length;
+  b3.appendChild(el("p",{class:"contagem", id:"contaDebate"}, plural(nd, "pressuposto vai", "pressupostos vão") + " ao debate"));
+  b3.appendChild(el("div",{class:"lista-marca"}, l.map(function(p){ var on = vaiDebate(p); return el("button",{class:"marca", "data-levar":cod(p), "aria-pressed":on ? "true" : "false", onclick:function(){ p.levar = on ? "nao" : "sim"; fim(); }}, el("span",{class:"caixa"}, on ? "✓" : ""), etqP(p), el("span",null, frase(p)), " ", chipReg(regiao(p))); })));
+  b3.appendChild(saiba(null, par("Vale levar também um pressuposto firme quando se desconfia de que o outro grupo pensa o contrário. A sugestão de 3 a 6 é da ferramenta."), erro("deixar de fora um crítico porque ele enfraquece o plano. É justamente dele que o debate precisa.")));
+  por(cart, [b1, b2, b3]);
+};
+
+/* =====================================================================
+   ETAPA 6: O debate
+   ===================================================================== */
+function seletor(id, l, rotuloSel, texto){ return el("select",{id:id, "aria-label":rotuloSel}, el("option",{value:""}, rotuloSel), l.map(function(x){ return el("option",{value:x.id}, curto(texto(x), 90)); })); }
+var TIPOS_CHOQUE = [["contra","Dizem o contrário","bnao"],["mesmo","Dizem o mesmo","bsim"]];
+function parChoque(a, b){ return [el("div",null, etqP(a), frase(a)), el("div",{style:"margin-top:4px"}, etqP(b), frase(b))]; }
+PAGINAS.e6 = function(c){
+  var cart = cartaoEtapa("e6"), gs = grupos(), d = debate(); c.appendChild(cart);
+  if (gs.length < 2){ semDados(cart, "O debate precisa de pelo menos dois grupos.", "e2", "Ir para a etapa 2"); return; }
+  var b1 = bloco(1, "Cada grupo apresenta o seu melhor caso", "Os outros só fazem perguntas para entender. Ainda não é hora de discordar.", "apresentação");
+  gs.forEach(function(g){ var L = letra(g), m = debate(g);
+    b1.appendChild(el("div",{class:"item-card", id:"caso_" + L, style:"border-left:6px solid " + corG(g).f}, el("div",null, etqG(g), el("strong",null, g.nome.trim())),
+      rotulo("c_caso_" + L, "Por que o nosso plano é bom?", "O melhor argumento do grupo, em poucas frases."), caixaTexto("c_caso_" + L, g.caso, "Ex.: O vidro volta muitas vezes, reduz o lixo e aproxima a marca do cliente.", function(v){ g.caso = v; }),
+      el("div",{class:"rotulo", style:"font-weight:600;margin-top:10px"},"O que estamos dando como certo"), m.length ? el("ul",{class:"limpa"}, m.map(function(p){ return el("li",null, etqP(p), frase(p)); })) : el("p",{class:"dica"},"Nenhum pressuposto marcado para o debate na etapa 5."),
+      rotulo("c_escl_" + L, "Perguntas de esclarecimento dos outros", "Opcional. O que perguntaram e o que o grupo respondeu."), caixaTexto("c_escl_" + L, g.esclarecer, "Ex.: “O desconto sai do preço de venda?” Sim, 10 centavos por garrafa.", function(v){ g.esclarecer = v; }))); });
+  b1.appendChild(saiba(null, par("Só esclarecer, nesta hora, faz cada grupo ser ouvido até o fim. A discussão aberta vem no passo 4."), erro("responder à apresentação com “isso nunca vai funcionar”. Guarde para o debate e diga qual pressuposto não convence.")));
+  cart.appendChild(b1);
+  if (!d.length){ cart.appendChild(el("div",{class:"avisos", id:"semDebate"}, "Ainda não há pressupostos marcados para o debate. Eles vêm da etapa 5.", el("div",{class:"acoes"}, el("button",{class:"primario", onclick:function(){ irPara("e5"); }},"Ir para a etapa 5")))); return; }
+
+  /* 2: pontos de choque (com as partes de nomes diferentes) */
+  var b2 = bloco(2, "Ache os pontos de choque", "Pressupostos de grupos diferentes que dizem o contrário, ou o mesmo.", "comparação dos pressupostos");
+  var fs = familias(), sg = sugestoes(), at = sg[0], lig = choques();
+  b2.appendChild(el("details",{class:"saiba", id:"juntarPartes", open:visao.juntar || null}, el("summary",null,"Os grupos usaram nomes diferentes para a mesma parte?"), (function(){
+    var dv = el("div",null, par("Nomes iguais já vêm juntos. Se um grupo escreveu “clientes” e o outro “consumidores”, junte os dois aqui."));
+    estado.juntas.forEach(function(j, i){ var a = acha(estado.partes, j.a), b = acha(estado.partes, j.b); if (a && b) dv.appendChild(el("div",{class:"linha-add"}, el("span",{style:"flex:1"}, a.nome.trim() + " = " + b.nome.trim()), el("button",{"data-separar":String(i + 1), onclick:function(){ estado.juntas.splice(i, 1); visao.juntar = true; fim(); }},"Separar"))); });
+    if (fs.length > 1){ var s1 = seletor("sel_f1", fs, "Escolha uma parte", function(f){ return f.nome; }), s2 = seletor("sel_f2", fs, "Escolha a outra", function(f){ return f.nome; });
+      dv.appendChild(el("div",{class:"linha-add"}, s1, s2, el("button",{class:"primario", id:"btnJuntar", onclick:function(){ if (!s1.value || !s2.value || s1.value === s2.value){ avisar("Escolha duas partes diferentes."); return; } estado.juntas.push({id:novoId("j"), a:s1.value, b:s2.value}); visao.juntar = true; fim(); }},"São a mesma"))); }
+    return dv; })()));
+  if (at){
+    var resp = function(t){ return function(){ ligar(at[0], at[1], t); fim(); }; };
+    b2.appendChild(el("div",{class:"carrossel", id:"sugestao"}, el("p",{class:"dica", style:"margin:0 0 6px"}, "Os dois falam da mesma parte interessada. " + (sg.length > 1 ? "Faltam " + sg.length + " pares para olhar." : "É o último par para olhar.")), parChoque(at[0], at[1]),
+      el("div",{class:"acoes", style:"margin-top:8px"}, el("button",{id:"sug_contra", onclick:resp("contra")},"Dizem o contrário"), el("button",{id:"sug_mesmo", onclick:resp("mesmo")},"Dizem o mesmo"), el("button",{id:"sug_nada", onclick:resp("nada")},"Nenhum dos dois"))));
+  } else b2.appendChild(el("p",{class:"dica", id:"semSugestao"},"Não há mais pares sobre a mesma parte interessada para olhar."));
+  if (lig.length) b2.appendChild(el("h4",null,"Pontos de choque (" + lig.length + ")"));
+  lig.forEach(function(x){ var k = cod(x.a) + "-" + cod(x.b);
+    b2.appendChild(el("div",{class:"item-card choque-" + x.c.tipo, "data-lig":k}, parChoque(x.a, x.b), el("div",{class:"acoes"}, TIPOS_CHOQUE.map(function(t){ return el("button",{class:"escolha " + t[2], "data-op":"tipo_" + k + "-" + t[0], "aria-pressed":x.c.tipo === t[0] ? "true" : "false", onclick:function(){ x.c.tipo = t[0]; fim(); }}, t[1]); }),
+        el("button",{class:"perigo", "data-apagar":k, onclick:function(){ confirmarApagar("este ponto de choque", [], preenchido(x.c.obs)).then(function(ok){ if (!ok) return; x.c.tipo = "nada"; x.c.obs = ""; fim(); }); }},"Tirar")),
+      campo("obs_" + k, x.c.obs, "Uma observação (opcional)", function(v){ x.c.obs = v; }, {"aria-label":"Observação sobre " + k}))); });
+  b2.appendChild(el("details",{class:"saiba", id:"ligarMao", open:visao.ligar || null}, el("summary",null,"Ligar outros dois pressupostos"), (function(){
+    var s1 = seletor("sel_a", d, "Escolha um pressuposto", rot), cx2 = el("span",{class:"sel2"}), s2 = null, dv = el("div",null, par("Para pressupostos sobre partes diferentes que também batem de frente."));
+    s1.addEventListener("change", function(){ cx2.innerHTML = ""; s2 = null; var a = acha(d, s1.value); if (a) cx2.appendChild(s2 = seletor("sel_b", d.filter(function(b){ return b.g !== a.g; }), "Escolha o do outro grupo", rot)); });
+    function lg(t){ return function(){ var a = acha(d, s1.value), b = s2 && acha(d, s2.value); if (!a || !b){ avisar("Escolha um pressuposto de cada grupo."); return; }
+      var ja = estado.choques.filter(function(c){ return (c.a === a.id && c.b === b.id) || (c.a === b.id && c.b === a.id); })[0]; if (ja) ja.tipo = t; else ligar(a, b, t); visao.ligar = true; fim(); }; }
+    por(dv, [s1, cx2, el("div",{class:"acoes"}, el("button",{id:"lig_contra", onclick:lg("contra")},"Dizem o contrário"), el("button",{id:"lig_mesmo", onclick:lg("mesmo")},"Dizem o mesmo"))]); return dv; })()));
+  b2.appendChild(pratica(par("No exemplo, um grupo supõe que os consumidores devolvem a garrafa, e o outro supõe que não. Os dois estavam falando de “consumidores”, mas pensando em pessoas diferentes.")));
+  b2.appendChild(saiba(null, par("Os pontos de choque são um recurso da ferramenta. Eles ajudam a responder às perguntas do debate, que são do método.")));
+  cart.appendChild(b2);
+
+  var b3 = bloco(3, "Veja o mapa de todos juntos", "Os pressupostos que vieram ao debate, com a letra de cada grupo.", "mapa conjunto");
+  b3.appendChild(mapaEl(d, lig, "mapaTodos"));
+  b3.appendChild(el("p",{class:"dica"}, gs.map(function(g){ return [etqG(g), g.nome.trim() + "  "]; }), el("br"), el("span",{style:"color:#b91c1c;font-weight:600"},"Linha vermelha cheia: "), "dizem o contrário. ", el("strong",null,"Linha cinza tracejada: "), "dizem o mesmo."));
+  var fora = d.filter(function(p){ return !regiao(p); }); if (fora.length) b3.appendChild(el("div",{class:"avisos"}, "Sem lugar no mapa, porque falta uma resposta na etapa 5: " + fora.map(cod).join(", ") + "."));
+  cart.appendChild(b3);
+
+  var b4 = bloco(4, "Debatam com quatro perguntas", "Agora sim, a discussão aberta. O que a ferramenta já sabe aparece embaixo de cada pergunta.", "debate dialético");
+  function perg(k, n, t, corpo, ex){ b4.appendChild(el("div",{class:"q", id:"perg_" + k}, el("strong",null, n + ") " + t), el("div",{class:"ja-sabe"}, corpo), k === "q4" ? null : caixaTexto("c_" + k, estado.conversa[k], ex, function(v){ estado.conversa[k] = v; }))); }
+  var ct = choques("contra"), cp = criticosPorParte(), rd = respDiferentes();
+  perg("q1", "a", "Em que os pressupostos dos grupos são diferentes?", ct.length ? el("ul",null, ct.map(function(x){ return el("li",null, cod(x.a) + " e " + cod(x.b) + " dizem o contrário sobre " + (familiaDe(fs, x.a.parte) === familiaDe(fs, x.b.parte) ? nomeParte(x.a) : nomeParte(x.a) + " e " + nomeParte(x.b)) + "."); })) : "Nenhum par marcado como “dizem o contrário”.", "Ex.: Um lado pensa em quem bebe no bar, e o outro em quem leva para casa.");
+  perg("q2", "b", "Que partes interessadas concentram os pressupostos críticos?", cp.length ? el("ul",null, cp.map(function(x){ return el("li",null, x.f.nome + ": " + x.l.length + " (" + x.l.map(cod).join(", ") + ")"); })) : "Nenhum pressuposto crítico no mapa.", "Ex.: Tudo depende do consumidor, e nenhum grupo conversou com ele.");
+  perg("q3", "c", "Os grupos deram respostas diferentes para importância e certeza?", rd.length ? el("ul",null, rd.map(function(x){ return el("li",null, cod(x.a) + " (" + notas(x.a) + ") e " + cod(x.b) + " (" + notas(x.b) + ")."); })) : "Nenhum par que diz o mesmo tem respostas diferentes.", "Ex.: Para um grupo, o caminhão vazio na volta é um detalhe. Para o outro, conta pouco menos.");
+  perg("q4", "d", "Que pressuposto dos outros mais nos incomoda, e por quê?", gs.map(function(g){ var L = letra(g), meus = incomodaDe(g), out = d.filter(function(p){ return p.g !== g.id; });
+    return el("div",{id:"incomoda_" + L, class:"item-card"}, el("div",null, etqG(g), el("strong",null, "O grupo " + L + " marca até " + MAX_INCOMODA)), el("div",{class:"chips"}, out.map(function(p){ var on = meus.filter(function(x){ return x.p === p.id; })[0];
+        return el("button",{class:"chip", "data-incomoda":L + "-" + cod(p), title:frase(p), "aria-pressed":on ? "true" : "false", disabled:!on && meus.length >= MAX_INCOMODA, onclick:function(){ function tira(){ estado.incomoda.splice(estado.incomoda.indexOf(on), 1); fim(); }
+          if (!on){ estado.incomoda.push({g:g.id, p:p.id, porque:""}); fim(); } else confirmarApagar("a marca em " + cod(p), [], preenchido(on.porque)).then(function(ok){ if (ok) tira(); }); }}, cod(p) + ". " + curto(frase(p), 60)); })),
+      meus.map(function(x){ var p = acha(d, x.p); return campo("inc_" + L + "_" + cod(p), x.porque, "Por que " + cod(p) + " nos incomoda?", function(v){ x.porque = v; }, {"aria-label":"Por que " + cod(p) + " incomoda o grupo " + L, style:"margin-top:4px"}); })); }), "");
+  b4.appendChild(saiba("O debate funciona?", par("Schweiger, Sandberg e Ragan (1986) compararam três jeitos de decidir em grupo. O debate entre planos opostos e o advogado do diabo levaram a recomendações e pressupostos melhores do que a busca direta do consenso. Em compensação, os grupos de consenso ficaram mais satisfeitos e aceitaram melhor a decisão."), par("Ou seja: o desconforto faz parte. Vale cuidar das pessoas durante e depois da conversa.")));
+  cart.appendChild(b4);
+
+  var b5 = bloco(5, "O que mudou depois de ouvir o outro lado?", "Para cada pressuposto do debate, digam se ele fica, muda ou sai. Depois, se todos aceitam.", "modificação dos pressupostos"), prontos = d.filter(function(p){ return p.acao === "sai" || (p.acao && p.aceito); }).length;
+  b5.appendChild(el("p",{class:"contagem", id:"contaMud"}, prontos + " de " + d.length + " com resultado"));
+  d.forEach(function(p){ var k = cod(p);
+    b5.appendChild(el("div",{class:"item-card", "data-muda":k}, el("div",null, etqP(p), frase(p), " ", chipReg(regiao(p))),
+      escolhas("acao_" + k, p.acao, [["fica","Fica como está"],["muda","Muda"],["sai","Sai"]], function(v){ p.acao = v; if (v === "muda" && !preenchido(p.novo)) p.novo = p.texto; }),
+      p.acao === "muda" ? el("div",null, rotulo("novo_" + k, "Como fica agora", "O texto antigo continua guardado e aparece no relatório."), caixaTexto("novo_" + k, p.novo, "", function(v){ p.novo = v; })) : null,
+      p.acao && p.acao !== "sai" ? el("div",{class:"q"}, el("strong",null,"Todos aceitam?"), escolhas("aceito_" + k, p.aceito, [["sim","Sim","bsim"],["nao","Ainda não"]], function(v){ p.aceito = v; })) : null)); });
+  b5.appendChild(pratica(par("No exemplo, “devolvem a garrafa se houver desconto” virou “devolvem quando consomem no local, como em bares e restaurantes”. Com essa mudança, os dois grupos aceitaram.")));
+  b5.appendChild(saiba(null, par("Vale continuar enquanto a conversa avança. Quando os pressupostos param de mudar, passem para a síntese."), erro("marcar “todos aceitam” porque ninguém reclamou. Pergunte a cada grupo.")));
+  cart.appendChild(b5);
+};
+
+/* =====================================================================
+   ETAPA 7: O que sai daqui?
+   ===================================================================== */
+PAGINAS.e7 = function(c){
+  var cart = cartaoEtapa("e7"), ac = aceitos(), gs = grupos(), nasce = estado.nasce === "sim" || estado.nasce === "parte"; c.appendChild(cart);
+  var b1 = bloco(1, "O que todos aceitam", "A lista se monta sozinha com o resultado do debate. É a base do plano novo.", "pressupostos aceitos");
+  b1.appendChild(ac.length ? el("ul",{class:"limpa", id:"listaAceitos"}, ac.map(function(p){ return el("li",null, etqP(p), nomeParte(p) + ": " + textoFinal(p)); })) : el("p",{class:"dica", id:"semAceitos"},"Nenhum pressuposto foi marcado como aceito por todos na etapa 6."));
+  var b2 = bloco(2, "Nasce um plano novo?", "Que faça a ponte entre os anteriores e vá além deles.", "síntese");
+  b2.appendChild(escolhas("nasce", estado.nasce, [["sim","Sim"],["parte","Em parte"],["nao","Ainda não"]], function(v){ estado.nasce = v; }));
+  if (estado.nasce === "nao") b2.appendChild(el("div",{class:"explica", id:"ainda"}, el("p",null,"O desacordo registrado também é resultado. Há dois caminhos: voltar ao debate com outros pressupostos, ou pesquisar o que falta, no passo 3."), el("div",{class:"acoes"}, el("button",{id:"btnVoltaDebate", onclick:function(){ irPara("e6"); }},"Voltar ao debate"))));
+  if (nasce){
+    por(b2, [rotulo("c_novoNome", "Nome do plano novo"), campo("c_novoNome", estado.novo.nome, "Ex.: Vidro no bar, plástico no mercado", function(v){ estado.novo.nome = v; }), rotulo("c_novoDesc", "Como é", "Duas ou três frases."), caixaTexto("c_novoDesc", estado.novo.desc, "Ex.: Vidro retornável em bares e restaurantes e plástico reciclado nos supermercados.", function(v){ estado.novo.desc = v; }, 3)]);
+    gs.forEach(function(g){ var L = letra(g); por(b2, [rotulo("c_aprov_" + L, "O que ele aproveita do grupo " + L + " (" + g.nome.trim() + ")"), caixaTexto("c_aprov_" + L, estado.aproveita[g.id], "", function(v){ estado.aproveita[g.id] = v; }, 1)]); });
+    por(b2, [rotulo("c_novoAlem", "Em que ele vai além dos anteriores?", "O que nenhum dos grupos tinha pensado."), caixaTexto("c_novoAlem", estado.novo.alem, "Ex.: Trata cada lugar de consumo de um jeito.", function(v){ estado.novo.alem = v; })]);
+    b2.appendChild(el("h4",null,"O plano novo supõe mais alguma coisa?")); b2.appendChild(el("p",{class:"dica"},"Opcional. Todo plano novo traz pressupostos novos."));
+    listaSimples(b2, estado.extras, "extra", "Ex.: Os bares aceitam receber a garrafa de vidro toda semana", MAX_EXTRAS, "x");
+  }
+  b2.appendChild(pratica(par("No exemplo, o plano novo não é “metade vidro, metade plástico”. Ele separa os lugares de consumo, porque o debate mostrou que a devolução depende disso.")));
+  b2.appendChild(saiba(null, par("A ferramenta não escolhe um vencedor nem sugere o plano. A ponte entre as ideias é trabalho do grupo."), erro("forçar um acordo para encerrar a reunião.")));
+  var b3 = bloco(3, "O que falta descobrir?", "Os críticos sem acordo já aparecem aqui. Como tirar a dúvida, quem cuida e até quando?", "livro de planejamento"), x = aDescobrir();
+  if (!x.length) b3.appendChild(el("p",{class:"dica", id:"nadaDescobrir"},"Nenhum pressuposto crítico ou debatido está sem acordo. Se houver outra dúvida, acrescente abaixo."));
+  function campos4(pre, o, cria){ function m(k){ return function(v){ (cria ? cria() : o)[k] = v; }; } o = o || {};
+    return el("div",{class:"grade2 iguais"}, [["pergunta","A pergunta a responder","Ex.: Quantas garrafas a cooperativa recolhe por mês?"],["como","Como descobrir","Ex.: teste de um mês em dois bairros"],["quem","Quem cuida","Ex.: Gerência de vendas"],["quando","Até quando","Ex.: março"]].map(function(t){ return el("div",null, rotulo(pre + "_" + t[0], t[1]), campo(pre + "_" + t[0], o[t[0]], t[2], m(t[0]))); })); }
+  x.forEach(function(p){ var k = cod(p); b3.appendChild(el("div",{class:"item-card", "data-descobrir":k}, el("div",null, etqP(p), nomeParte(p) + ": " + textoFinal(p), " ", chipReg(regiao(p))), semAcordo(p) ? null : el("p",{class:"dica", style:"margin:2px 0"},"Este pressuposto já tem acordo ou saiu do debate. A anotação ficou guardada."),
+    campos4("desc_" + k, estado.descobrir[p.id], function(){ return estado.descobrir[p.id] || (estado.descobrir[p.id] = {pergunta:"", como:"", quem:"", quando:""}); }))); });
+  estado.perguntas.forEach(function(o, i){ var n = i + 1; b3.appendChild(el("div",{class:"item-card", "data-pergunta":String(n)}, el("div",{class:"item-linha"}, el("strong",{style:"flex:1"},"Outra dúvida " + n), el("button",{class:"perigo", "data-remover":"pergunta-" + n, onclick:function(){ confirmarApagar("esta dúvida", [], anotado(o)).then(function(ok){ if (!ok) return; estado.perguntas.splice(estado.perguntas.indexOf(o), 1); fim(); }); }},"Apagar")), campos4("perg_" + n, o))); });
+  if (estado.perguntas.length < MAX_EXTRAS) b3.appendChild(campoAdd("perg_novo", "Outra dúvida que precisa de resposta", "+ Acrescentar", {id:"btnAdd_perg"}, function(t){ estado.perguntas.push({id:novoId("u"), pergunta:t, como:"", quem:"", quando:""}); fim(); focar("perg_novo"); }));
+  b3.appendChild(saiba(null, par("Quando a síntese não resolve tudo, o método pede para registrar a controvérsia e planejar a busca de informação. A página da Universidade de Cambridge chama esse registro de livro de planejamento."), erro("pesquisar o que é fácil de medir, e não o que decide a questão.")));
+  var b4 = bloco(4, "O que acompanhar?", "Opcional. Que sinal mostraria que um pressuposto deixou de ser verdade?", "acompanhamento"), vig = ac.map(function(p){ return {id:p.id, t:rotFinal(p), k:cod(p)}; }).concat(nasce ? validos(estado.extras).map(function(e, i){ return {id:e.id, t:e.nome.trim(), k:"x" + (i + 1)}; }) : []);
+  if (!vig.length) b4.appendChild(el("p",{class:"dica"},"Os pressupostos aceitos por todos aparecem aqui."));
+  vig.forEach(function(v){ b4.appendChild(el("div",null, rotulo("sinal_" + v.k, v.t), campo("sinal_" + v.k, estado.sinais[v.id], "Ex.: menos de 7 em cada 10 garrafas voltam", function(t){ if (t) estado.sinais[v.id] = t; else delete estado.sinais[v.id]; }))); });
+  por(cart, [b1, b2, b3, b4]);
+};
+
+function cartaoGlossario(){
+  return el("section",{class:"cartao", id:"glossario"}, el("h2",null,"Glossário"),
+    el("p",{class:"dica"},"O significado dos termos técnicos usados neste guia."),
+    el("dl",{class:"glossario"}, GLOSSARIO.map(function(x){ return [el("dt",null,x[0]), el("dd",null,x[1])]; })));
+}
+
+/* =====================================================================
+   PÁGINA: RELATÓRIO
+   ===================================================================== */
+function nomeArquivo(){
+  var nome = (estado.estudo.titulo || "estudo-sast").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-zA-Z0-9]+/g,"-").replace(/^-|-$/g,"").toLowerCase().slice(0,50) || "estudo-sast";
+  return nome.replace(/-+$/, "");
+}
+function baixarWord(botao, rel){
+  var nome = nomeArquivo();
+  var textoBotao = botao.textContent;
+  botao.disabled = true; botao.textContent = "Gerando o arquivo do Word...";
+  GeradorWord.baixar(rel, nome + "-relatorio", estado.estudo.titulo.trim() || "Relatório").then(function(){
+    notificar("Arquivo “" + nome + "-relatorio.docx” baixado. Ele abre no Word, no LibreOffice e no Google Docs.");
+  }, function(e){
+    avisar("Não foi possível gerar o arquivo do Word neste navegador. O relatório em PDF continua disponível. Detalhe: " + (e && e.message ? e.message : e));
+  }).then(function(){ botao.disabled = false; botao.textContent = textoBotao; });
+}
+function paginaRelatorio(c){
+  var inAutor = el("input",{type:"text", id:"f_autor", placeholder:"Opcional"}); inAutor.value = autor;
+  inAutor.addEventListener("input", function(){ autor = inAutor.value; montar(); });   // não chama alterou(): não vai para a guarda automática
+  var inInst = el("input",{type:"text", id:"f_inst", placeholder:"Opcional"}); inInst.value = estado.estudo.instituicao;
+  inInst.addEventListener("input", function(){ estado.estudo.instituicao = inInst.value; alterou(); montar(); });
+  var inVer = el("input",{type:"text", id:"f_versao"}); inVer.value = estado.estudo.versaoRelatorio;
+  inVer.addEventListener("input", function(){ estado.estudo.versaoRelatorio = inVer.value; alterou(); montar(); });
+  var rel = el("div",{id:"relatorio"});
+  function montar(){ trocarFilhos(rel, montarRelatorio()); }
+  c.appendChild(el("section",{class:"cartao nao-imprimir"},
+    el("h2",null,"Relatório da aplicação do SAST"),
+    el("p",{class:"dica"},"Confira os dados da capa e revise a prévia abaixo. Depois escolha: “Imprimir / Salvar em PDF” (na janela de impressão, escolha “Salvar como PDF”) ou “Baixar em Word (.docx)”, um arquivo editável, com títulos, tabelas e figuras prontos para copiar para o seu artigo, dissertação ou tese. O relatório sai mesmo com o estudo incompleto: o que faltar aparece como pendência."),
+    el("label",{class:"rotulo", for:"f_autor"},"Autor(es)", el("span",{class:"pergunta"},"Opcional. Por privacidade, o nome não é guardado automaticamente: só vai para o relatório e para o arquivo que você salvar.")), inAutor,
+    el("label",{class:"rotulo", for:"f_inst"},"Instituição", el("span",{class:"pergunta"},"Opcional.")), inInst,
+    el("label",{class:"rotulo", for:"f_versao"},"Versão do relatório", el("span",{class:"pergunta"},"Ex.: 1.0, 1.1. Ajuda a controlar revisões.")), inVer,
+    el("div",{class:"acoes", style:"margin-top:12px"}, el("button",{class:"primario", id:"btnImprimir", onclick:function(){ window.print(); }},"Imprimir / Salvar em PDF"),
+      el("button",{class:"primario", id:"btnWord", onclick:function(ev){ baixarWord(ev.currentTarget, rel); }},"Baixar em Word (.docx)"))));
+  c.appendChild(rel);
+  montar();
+}
+/* =====================================================================
+   MONTAGEM DO RELATÓRIO
+   ===================================================================== */
+function montarRelatorio(){
+  var r = el("div"), hoje = new Date().toLocaleDateString("pt-BR",{day:"2-digit",month:"long",year:"numeric"}), nTab = 0, nFig = 0;
+  function p(t){ return el("p",null,t); }
+  function tituloTab(t){ return el("p",{class:"titulo-tab"}, "Tabela " + (++nTab) + ": " + t); }
+  function vazioP(t){ return el("p",{style:"color:#777;font-style:italic"}, t); }
+  function texto(t, v){ return preenchido(t) ? el("p",{class:"pre"}, String(t).trim()) : vazioP(v || "Não preenchido."); }
+  function cel(t){ return el("td",{class:"pre"}, preenchido(t) ? String(t).trim() : "-"); }
+  function tr(l){ return el("tr",null, l.map(cel)); }
+  function tabela(cabs, linhas, larguras){
+    return el("div",{class:"tab-rel"}, el("table",null, el("thead",null, el("tr",null, cabs.map(function(t, i){ return el("th", larguras && larguras[i] ? {style:"width:" + larguras[i]} : null, t); }))), el("tbody",null, linhas))); }
+  function figura(e, leg){ return el("div",{class:"bloco-fig"}, e, el("p",{class:"legenda-fig", style:"font-size:10pt;text-align:center;margin:4px 0 12px"}, "Figura " + (++nFig) + ": " + leg)); }
+  var MM = "Richard O. Mason e Ian I. Mitroff (1981)";
+  var PROPOSTO = {e1:MM + ".", e2:MM + "; critérios de formação dos grupos conforme Flood e Jackson (1991).", e3:MM + "; perguntas conforme Flood e Jackson (1991).", e4:MM + "; teste do contrário conforme o Institute for Manufacturing.",
+    e5:MM + "; perguntas conforme Flood e Jackson (1991) e Leeuw (2003).", e6:MM + "; perguntas do debate conforme Flood e Jackson (1991) e Leeuw (2003).", e7:MM + "; livro de planejamento conforme o Institute for Manufacturing."};
+  function proposto(id){ return el("p",{class:"proposto"}, el("strong",null,"Proposto por: "), PROPOSTO[id] || MM + ", a partir de trabalhos com James R. Emshoff e Ralph H. Kilmann (1979)."); }
+  var caps = ["Introdução", "Situação-problema e estratégias", "Formação dos grupos", "Partes interessadas", "Pressupostos", "Avaliação dos pressupostos", "Debate dialético", "Síntese", "Quadro de pendências", "Glossário", "Referências"];
+  function h2(i){ return el("h2",{class: i >= 1 && i <= 7 ? "novo-cap" : null}, (i + 1) + ". " + caps[i]); }
+  function add(){ Array.prototype.forEach.call(arguments, function(x){ if (x) r.appendChild(x); }); }
+  function lista(l){ return el("ul",null, l.map(function(t){ return el("li",null,t); })); }
+  function sn(v){ return v === "sim" ? "sim" : v === "nao" ? "não" : "não respondido"; }
+  function h3(t){ return el("h3",null,t); }
+  function nomeReg(p){ var i = regInfo(regiao(p)); return i ? i.nome : ""; }
+  var gs = grupos(), cs = caminhos(), d = debate(), lig = choques(), ac = aceitos(), tituloE = estado.estudo.titulo.trim() || "estudo sem título";
+
+  add(el("div",{class:"capa quebra"}, el("h1",null, estado.estudo.titulo.trim() || "Estudo sem título"), el("div",{class:"sub"},"Relatório de aplicação do SAST (Strategic Assumption Surfacing and Testing)"),
+    el("div",{class:"meta"}, preenchido(autor) ? el("div",null, el("strong",null,"Autor(es): "), autor.trim()) : null, preenchido(estado.estudo.instituicao) ? el("div",null, el("strong",null,"Instituição: "), estado.estudo.instituicao.trim()) : null,
+      el("div",null, el("strong",null,"Data: "), hoje), el("div",null, el("strong",null,"Versão do relatório: "), estado.estudo.versaoRelatorio.trim() || "1.0"))));
+  add(el("div",{class:"sumario quebra"}, el("h2",null,"Sumário"), el("ol",null, caps.map(function(t){ return el("li",null,t); }))));
+
+  // 1
+  add(h2(0), proposto(), p("Este relatório registra a aplicação do SAST (Strategic Assumption Surfacing and Testing, em português Levantamento e Teste de Pressupostos Estratégicos) ao estudo “" + tituloE + "”. O método, proposto por Mason e Mitroff (1981), apoia decisões em que há visões opostas. Grupos que defendem estratégias diferentes tornam explícitos os pressupostos de que elas dependem, avaliam a importância e a certeza de cada um e debatem sobre eles, em busca de uma síntese (Leeuw, 2003)."),
+    estado.modo ? p(estado.modo === "grupo" ? "O estudo foi feito com os grupos reunidos." : "O estudo foi feito por uma pessoa, que levantou os pressupostos de cada lado a partir de documentos e entrevistas.") : null,
+    figura(figSastEl(), "Os estágios do SAST (elaborada com base em Leeuw, 2003)."),
+    h3("O que é próprio da ferramenta"), p("Alguns recursos foram criados para a ferramenta e não fazem parte do método original: as quatro respostas em palavras para importância e certeza, os nomes das quatro regiões do mapa e os pontos de choque marcados entre os grupos."),
+    p(BASE_LIDA.replace("Este guia foi escrito", "A ferramenta foi escrita")));
+  // 2
+  add(h2(1), proposto("e1"), h3("O desacordo"), texto(estado.questao), h3("Estratégias em discussão"));
+  if (cs.length) add(tituloTab("Estratégias em discussão"), tabela(["Estratégia","Descrição"], cs.map(function(x){ return tr([x.nome, x.desc]); }), ["34%", null])); else add(vazioP("Nenhuma estratégia registrada."));
+  if (preenchido(estado.porqueNao)) add(h3("Por que ainda não se resolveu"), texto(estado.porqueNao));
+  add(h3("Condições de uso do método"), lista(["Há visões opostas de verdade: " + sn(estado.serve.opostas) + ".", "As pessoas podem falar sem medo: " + sn(estado.serve.livres) + "."]));
+  // 3
+  add(h2(2), proposto("e2"), el("p",{class:"explicacao"},"Os grupos são formados para ter a maior concordância possível dentro de cada um e a maior diferença possível entre eles."));
+  if (gs.length) add(tituloTab("Grupos formados"), tabela(["Grupo","Estratégia que defende","O que une o grupo","Participantes"], gs.map(function(g){ var x = acha(cs, g.caminho); return tr([letra(g) + ": " + g.nome.trim(), x ? x.nome : "", uniaoNome(g), validos(g.membros).map(function(m){ return m.nome.trim(); }).join("; ")]); }), ["22%", "26%", "24%", null])); else add(vazioP("Nenhum grupo registrado."));
+  // 4
+  add(h2(3), proposto("e3"), el("p",{class:"explicacao"},"Parte interessada é a pessoa, o grupo ou a organização de quem depende o sucesso ou o fracasso da estratégia."));
+  var fs = familias();
+  if (fs.length) add(tituloTab("Partes interessadas identificadas por grupo"), tabela(["Parte interessada"].concat(gs.map(function(g){ return "Grupo " + letra(g); })), fs.map(function(f){ return tr([f.nome].concat(gs.map(function(g){ return f.partes.some(function(q){ return q.g === g.id; }) ? "sim" : ""; }))); }), ["40%"])); else add(vazioP("Nenhuma parte interessada registrada."));
+  // 5
+  add(h2(4), proposto("e4"), el("p",{class:"explicacao"},"Cada grupo registrou o que está supondo sobre cada parte interessada para que a sua estratégia dê certo. No teste do contrário, perguntou se a estratégia mudaria caso o contrário fosse verdade."));
+  if (porGrupo(escritos).length) gs.forEach(function(g){ var l = escritos(g); if (l.length) add(tituloTab("Pressupostos do grupo " + letra(g) + " (" + g.nome.trim() + ")"), tabela(["Código","Parte interessada","Pressuposto","Por que acreditam","O contrário mudaria?"], l.map(function(q){ return tr([cod(q), nomeParte(q), q.texto, q.razao, {sim:"sim", nao:"não"}[q.contrario]]); }), ["9%", "19%", null, "25%", "14%"])); });
+  else add(vazioP("Nenhum pressuposto registrado."));
+  // 6
+  add(h2(5), proposto("e5"), h3("Regra do mapa"), p("Cada pressuposto recebeu duas respostas. Importância: pouco, um pouco, muito ou é decisivo. Certeza: quase nenhuma, pouca, boa ou quase total. São críticos os que importam muito ou são decisivos e têm quase nenhuma ou pouca certeza. São firmes os que importam muito ou são decisivos e têm boa ou quase total certeza. Os demais são secundários, duvidosos ou certos, conforme a certeza. Não se calcula soma, média nem nota de grupo."),
+    p("Pressupostos com resposta “não” no teste do contrário ficam fora do mapa e do debate."));
+  if (porGrupo(presDe).length) gs.forEach(function(g){ var l = presDe(g); if (!l.length) return;
+    add(h3("Grupo " + letra(g) + ": " + g.nome.trim()), tituloTab("Avaliação dos pressupostos do grupo " + letra(g)), tabela(["Pressuposto","Importância","Certeza","Região","Foi ao debate"], l.map(function(q){ return tr([rot(q), IMPORTA[q.imp], CERTEZA[q.cer], nomeReg(q), vaiDebate(q) ? "sim" : "não"]); }), [null, "14%", "14%", "15%", "11%"]));
+    if (l.some(regiao)) add(figura(mapaEl(l), "Mapa de importância e certeza do grupo " + letra(g) + ".")); });
+  else add(vazioP("Nenhuma avaliação registrada."));
+  // 7
+  add(h2(6), proposto("e6"));
+  if (gs.length) add(h3("Apresentação dos grupos"));
+  gs.forEach(function(g){ add(el("p",{class:"pre"}, el("strong",null, "Grupo " + letra(g) + " (" + g.nome.trim() + "): "), preenchido(g.caso) ? g.caso.trim() : "apresentação não registrada.")); if (preenchido(g.esclarecer)) add(el("p",{class:"pre"}, "Perguntas de esclarecimento: " + g.esclarecer.trim())); });
+  add(h3("Pontos de choque"));
+  if (lig.length) add(tituloTab("Pressupostos que se opõem ou coincidem entre os grupos"), tabela(["Pressuposto","Pressuposto do outro grupo","Relação","Observação"], lig.map(function(x){ return tr([rot(x.a), rot(x.b), x.c.tipo === "contra" ? "dizem o contrário" : "dizem o mesmo", x.c.obs]); }), ["30%", "30%", "16%", null])); else add(vazioP("Nenhum ponto de choque registrado."));
+  if (d.some(regiao)) add(figura(mapaEl(d, lig), "Pressupostos levados ao debate por todos os grupos" + (lig.length ? ". Linha vermelha cheia: dizem o contrário. Linha cinza tracejada: dizem o mesmo." : ".")));
+  add(h3("Diferenças entre os pressupostos"), texto(estado.conversa.q1, "Não registradas."), h3("Partes interessadas que concentram os pressupostos críticos"));
+  var cp = criticosPorParte(); if (cp.length) add(tituloTab("Pressupostos críticos por parte interessada"), tabela(["Parte interessada","Quantidade","Pressupostos"], cp.map(function(x){ return tr([x.f.nome, String(x.l.length), x.l.map(cod).join(", ")]); }), [null, "18%", "36%"]));
+  add(texto(estado.conversa.q2, "Comentário não registrado."), h3("Diferenças de importância e certeza"));
+  var rd = respDiferentes(); if (rd.length) add(lista(rd.map(function(x){ return cod(x.a) + " (" + notas(x.a) + ") e " + cod(x.b) + " (" + notas(x.b) + ")."; })));
+  add(texto(estado.conversa.q3, "Comentário não registrado."), h3("Pressupostos dos outros que mais incomodam"));
+  var inc = porGrupo(incomodaDe); if (inc.length) add(tituloTab("O que mais incomoda cada grupo nos pressupostos dos outros"), tabela(["Grupo","Pressuposto","Por quê"], inc.map(function(x){ return tr([letra(acha(gs, x.g)), rot(acha(d, x.p)), x.porque]); }), ["10%", "44%", null])); else add(vazioP("Nada registrado."));
+  add(h3("Modificação dos pressupostos"));
+  if (d.length) add(tituloTab("Pressupostos antes e depois do debate"), tabela(["Código","Antes do debate","Depois do debate","Todos aceitam?"], d.map(function(q){ return tr([cod(q), frase(q), q.acao === "sai" ? "saiu" : q.acao === "fica" ? "sem mudança" : q.acao === "muda" ? textoFinal(q) : "", q.acao === "sai" ? "" : {sim:"sim", nao:"ainda não"}[q.aceito]]); }), ["9%", "38%", null, "14%"])); else add(vazioP("Nenhum pressuposto foi levado ao debate."));
+  // 8
+  add(h2(7), proposto("e7"), h3("Pressupostos aceitos por todos"));
+  if (ac.length) add(tituloTab("Pressupostos aceitos por todos os grupos"), tabela(["Código","Pressuposto","Sinal de que deixou de ser verdade"], ac.map(function(q){ return tr([cod(q), nomeParte(q) + ": " + textoFinal(q), estado.sinais[q.id]]); }), ["9%", null, "34%"])); else add(vazioP("Nenhum pressuposto foi aceito por todos."));
+  add(h3("Nova estratégia"));
+  if (estado.nasce === "sim" || estado.nasce === "parte"){
+    if (estado.nasce === "parte") add(p("A síntese foi parcial: ainda há pontos sem acordo."));
+    add(el("p",null, el("strong",null, preenchido(estado.novo.nome) ? estado.novo.nome.trim() : "Sem nome registrado")), texto(estado.novo.desc, "Descrição não registrada."));
+    var ap = gs.filter(function(g){ return preenchido(estado.aproveita[g.id]); }); if (ap.length) add(tituloTab("O que a nova estratégia aproveita de cada grupo"), tabela(["Grupo","O que aproveita"], ap.map(function(g){ return tr([letra(g) + ": " + g.nome.trim(), estado.aproveita[g.id]]); }), ["30%", null]));
+    add(p("Em que vai além das anteriores:"), texto(estado.novo.alem, "Não registrado."));
+    var ex = validos(estado.extras); if (ex.length) add(tituloTab("Pressupostos próprios da nova estratégia"), tabela(["Pressuposto","Sinal de que deixou de ser verdade"], ex.map(function(e){ return tr([e.nome, estado.sinais[e.id]]); }), [null, "40%"]));
+  } else if (estado.nasce === "nao") add(p("Até este ponto não houve síntese. O desacordo fica registrado, com o que falta descobrir para resolvê-lo."));
+  else add(vazioP("Não registrada."));
+  add(h3("O que falta descobrir (livro de planejamento)"));
+  var li = aDescobrir().map(function(q){ var o = estado.descobrir[q.id] || {}; return tr([rotFinal(q), o.pergunta, o.como, o.quem, o.quando]); }).concat(estado.perguntas.filter(anotado).map(function(o){ return tr(["", o.pergunta, o.como, o.quem, o.quando]); }));
+  if (li.length) add(tituloTab("O que falta descobrir"), tabela(["Pressuposto","Pergunta","Como descobrir","Quem cuida","Até quando"], li, ["28%", "23%", "21%", "15%", null])); else add(vazioP("Nenhuma dúvida registrada."));
+  // 9
+  var pend = []; ETAPAS.forEach(function(et){ itensEtapa(et.id).filter(function(x){ return !x[1]; }).forEach(function(x){ pend.push([String(et.n), x[0]]); }); });
+  add(h2(8), p("Itens ainda não preenchidos, listados para orientar a continuação do estudo."));
+  if (pend.length) add(tituloTab("Pendências por etapa"), tabela(["Etapa","Item"], pend.map(tr), ["12%"])); else add(p("Não há pendências."));
+  add(h2(9), el("dl",{class:"glossario"}, GLOSSARIO.map(function(x){ return [el("dt",null,x[0]), el("dd",null,x[1])]; })), h2(10));
+  ORDEM_REFS.forEach(function(id){ add(el("p",{class:"ref"}, refABNT(id))); });
+  add(el("div",{class:"rodape-rel"}, "Relatório gerado em " + hoje + " pelo Guia SAST, versão " + VERSAO_APP + ". Processamento realizado inteiramente no navegador do usuário."));
+  return r;
+}
+
+/* =====================================================================
+   ARQUIVO: SALVAR / ABRIR / VALIDAR
+   ===================================================================== */
+function validar(d){
+  if (!d || d.formato !== "guia-sast") throw new Error("este arquivo não foi criado pelo Guia SAST.");
+  function txt(v){ return typeof v === "string" ? v : ""; }
+  function idOk(v){ return typeof v === "string" && /^[a-z0-9_]{1,40}$/i.test(v) && !(v in {}); }
+  function lista(v){ return Array.isArray(v) ? v : []; }
+  function obj(v){ return v && typeof v === "object" && !Array.isArray(v) ? v : {}; }
+  function um(v, ops){ return ops.indexOf(v) >= 0 ? v : ops[ops.length - 1]; }     // o último é o valor vazio
+  var SN = ["sim","nao",""], N4 = [1,2,3,4,0], b = novoEstudo(), es = obj(d.estudo), vistos = {};
+  function itens(v, max, campos){ return lista(v).filter(function(x){ if (!x || !idOk(x.id) || vistos[x.id]) return false; vistos[x.id] = true; return true; }).slice(0, max).map(function(x){ var o = {id:x.id}; campos.forEach(function(k){ o[k] = txt(x[k]); }); return o; }); }
+  function por4(v, o){ ["pergunta","como","quem","quando"].forEach(function(k){ o[k] = txt(obj(v)[k]); }); return o; }
+  b.estudo = {titulo:txt(es.titulo), instituicao:txt(es.instituicao), versaoRelatorio:txt(es.versaoRelatorio) || "1.0"};
+  b.questao = txt(d.questao); b.porqueNao = txt(d.porqueNao); b.modo = um(d.modo, ["grupo","individual",""]);
+  b.serve = {opostas:um(obj(d.serve).opostas, SN), livres:um(obj(d.serve).livres, SN)}; b.esconder = d.esconder === "nao" ? "nao" : "sim";
+  b.caminhos = itens(d.caminhos, MAX_CAMINHOS, ["nome","desc"]);
+  var orig = {}; ["grupos","pres"].forEach(function(k){ lista(d[k]).forEach(function(x){ if (x && idOk(x.id) && !orig[x.id]) orig[x.id] = x; }); });
+  b.grupos = itens(d.grupos, MAX_GRUPOS, ["nome","caminho","uniaoOutro","caso","esclarecer"]);
+  b.grupos.forEach(function(g){ var o = orig[g.id]; if (!acha(b.caminhos, g.caminho)) g.caminho = ""; g.uniao = um(o.uniao, UNIOES.map(function(u){ return u.id; }).concat("")); g.membros = itens(o.membros, MAX_MEMBROS, ["nome"]); });
+  var n = {};
+  b.partes = itens(d.partes, 1000, ["g","nome"]).filter(function(q){ if (!acha(b.grupos, q.g)) return false; n[q.g] = (n[q.g] || 0) + 1; return n[q.g] <= MAX_PARTES; });
+  n = {};
+  b.pres = itens(d.pres, 1000, ["parte","texto","razao","novo"]).filter(function(p){ var q = acha(b.partes, p.parte), o = orig[p.id]; if (!q) return false; p.g = q.g; n[p.g] = (n[p.g] || 0) + 1; if (n[p.g] > MAX_PRES) return false;
+    p.contrario = um(o.contrario, SN); p.levar = um(o.levar, SN); p.aceito = um(o.aceito, SN); p.acao = um(o.acao, ["fica","muda","sai",""]); p.imp = um(o.imp, N4); p.cer = um(o.cer, N4); return true; });
+  b.juntas = itens(d.juntas, 100, ["a","b"]).filter(function(j){ return j.a !== j.b && acha(b.partes, j.a) && acha(b.partes, j.b); });
+  var pares = {};
+  b.choques = itens(d.choques, 1000, ["a","b","tipo","obs"]).filter(function(c){ var x = acha(b.pres, c.a), y = acha(b.pres, c.b), k = [c.a, c.b].sort().join("|"); if (!x || !y || x.g === y.g || pares[k] || ["contra","mesmo","nada"].indexOf(c.tipo) < 0) return false; pares[k] = true; return true; });
+  ["q1","q2","q3"].forEach(function(k){ b.conversa[k] = txt(obj(d.conversa)[k]); });
+  n = {};
+  lista(d.incomoda).forEach(function(x){ x = obj(x); var p = acha(b.pres, x.p), g = acha(b.grupos, x.g); if (!p || !g || p.g === g.id || b.incomoda.some(function(y){ return y.g === x.g && y.p === x.p; })) return; n[x.g] = (n[x.g] || 0) + 1; if (n[x.g] <= MAX_INCOMODA) b.incomoda.push({g:x.g, p:x.p, porque:txt(x.porque)}); });
+  b.nasce = um(d.nasce, ["sim","parte","nao",""]); ["nome","desc","alem"].forEach(function(k){ b.novo[k] = txt(obj(d.novo)[k]); });
+  b.grupos.forEach(function(g){ var t = txt(obj(d.aproveita)[g.id]); if (t) b.aproveita[g.id] = t; });
+  b.extras = itens(d.extras, MAX_EXTRAS, ["nome"]); b.perguntas = itens(d.perguntas, MAX_EXTRAS, ["pergunta","como","quem","quando"]);
+  b.pres.forEach(function(p){ var o = por4(obj(d.descobrir)[p.id], {}); if (anotado(o)) b.descobrir[p.id] = o; });
+  b.pres.concat(b.extras).forEach(function(p){ var t = txt(obj(d.sinais)[p.id]); if (t) b.sinais[p.id] = t; });
+  return b;
+}
+function confirmaTroca(msg){
+  if (estudoVazio()) return Promise.resolve(true);
+  return perguntar(msg + "\n\nO estudo atual será substituído. Se quiser mantê-lo, cancele e use “Salvar arquivo” antes.", {ok:"Continuar"});
+}
+$("btnSalvar").addEventListener("click", function(){
+  var dados = JSON.parse(JSON.stringify(estado));
+  if (preenchido(autor)) dados.autor = autor;
+  var blob = new Blob([JSON.stringify(dados, null, 2)], {type:"application/json"});
+  var nome = nomeArquivo();
+  var a = el("a",{href:URL.createObjectURL(blob), download: nome + ".sast.json"});
+  document.body.appendChild(a); a.click(); a.parentNode.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  notificar("Arquivo “" + nome + ".sast.json” baixado. Guarde-o em local seguro.");
+});
+$("btnAbrir").addEventListener("click", function(){ $("arquivo").value = ""; $("arquivo").click(); });
+$("arquivo").addEventListener("change", function(ev){
+  var f = ev.target.files[0]; if (!f) return;
+  confirmaTroca("Abrir o arquivo “" + f.name + "”?").then(function(ok){
+    if (!ok) return;
+    var r = new FileReader();
+    r.onload = function(){
+      try { var d = JSON.parse(r.result); estado = validar(d); limparTela(); autor = typeof d.autor === "string" ? d.autor : ""; guardarLocal(); irPara("inicio"); notificar("Arquivo “" + f.name + "” aberto."); }
+      catch(err){ avisar("Não foi possível abrir o arquivo: " + err.message); }
+    };
+    r.readAsText(f, "utf-8");
+  });
+});
+$("btnNovo").addEventListener("click", function(){
+  if (estudoVazio()){ irPara("e1"); notificar("O estudo já está em branco, pronto para preencher. Comece pela etapa 1, abaixo."); return; }
+  perguntar("Resetar o estudo? Todos os campos serão apagados e você voltará à etapa 1.\n\nSe quiser manter o estudo atual, cancele e use “Salvar arquivo” antes.", {ok:"Resetar", perigo:true}).then(function(ok){
+    if (!ok) return; estado = novoEstudo(); autor = ""; limparTela(); guardarLocal(); irPara("e1");
+    notificar("Estudo resetado. Comece pela etapa 1, abaixo.");
+  });
+});
+/* Voltar à tela inicial da suíte: guarda antes de sair e avisa se não der para guardar */
+$("btnTodosGuias").addEventListener("click", function(ev){
+  guardarLocal();
+  if ($("avisoLocal").classList.contains("erro") && !confirm("Não foi possível guardar o estudo neste navegador. Se sair agora, você perde o que escreveu. Use antes o botão “Salvar arquivo”. Sair mesmo assim?")) ev.preventDefault();
+});
+$("btnExemplo").addEventListener("click", carregarExemplo);
+$("btnGlossario").addEventListener("click", function(){ irPara("glossario"); });
+$("btnApagar").addEventListener("click", function(){
+  perguntar("Apagar o estudo guardado neste navegador?\n\nIsso remove a cópia automática deste computador. Arquivos que você salvou não são afetados.", {ok:"Apagar", perigo:true}).then(function(ok){
+    if (!ok) return;
+    try { localStorage.removeItem(CHAVE_LOCAL); } catch(e){}
+    clearTimeout(timerGuarda); timerGuarda = null;
+    estado = novoEstudo(); autor = ""; limparTela(); irPara("inicio");
+    var a = $("avisoLocal"); a.className = "aviso-local"; a.textContent = "Dados apagados deste navegador. O que você digitar a partir de agora volta a ser guardado automaticamente (só neste computador).";
+  });
+});
+
+/* =====================================================================
+   EXEMPLO FICTÍCIO: a garrafa da fábrica Sucos Boa Sombra
+   (nomes, números e situações inventados)
+   ===================================================================== */
+function exemplo(){
+  var e = estado;
+  e.estudo.titulo = "A garrafa da Sucos Boa Sombra: retornável ou plástico reciclado (caso fictício)";
+  e.estudo.instituicao = "Sucos Boa Sombra (fictícia)";
+  e.questao = "A fábrica precisa trocar a garrafa de plástico comum. Uma parte da equipe quer voltar ao vidro retornável, e outra quer ficar no plástico, agora reciclado. Que garrafa vamos usar nos próximos anos?";
+  e.porqueNao = "Cada área traz os seus números, e as reuniões terminam sem decisão.";
+  e.modo = "grupo"; e.serve = {opostas:"sim", livres:"sim"};
+  e.caminhos = [
+    {id:"k1", nome:"Voltar à garrafa de vidro retornável", desc:"Vender em vidro, recolher as garrafas vazias nos pontos de venda e lavar na fábrica."},
+    {id:"k2", nome:"Ficar no plástico, agora reciclado", desc:"Manter a linha atual e comprar garrafas feitas de plástico reciclado, com apoio à coleta feita por catadores."}
+  ];
+  function m(pre, l){ return l.map(function(t, i){ return {id:pre + (i + 1), nome:t}; }); }
+  e.grupos = [
+    {id:"gA", nome:"Retornável", caminho:"k1", uniao:"caminho", uniaoOutro:"", membros:m("mA", ["Gerência de produção","Setor de meio ambiente","Representante dos operadores"]),
+      caso:"O vidro volta muitas vezes, reduz o lixo e lembra a garrafa que fez a marca ficar conhecida.", esclarecer:"“Quem paga o desconto?” A fábrica, com a economia na compra de garrafas novas."},
+    {id:"gB", nome:"Plástico reciclado", caminho:"k2", uniao:"area", uniaoOutro:"", membros:m("mB", ["Gerência de vendas","Setor financeiro","Representante dos vendedores"]),
+      caso:"O plástico reciclado usa as máquinas que já temos, não quebra no transporte e dá renda a quem recolhe.", esclarecer:""}
+  ];
+  /* id, grupo, parte, pressuposto, importância, certeza, debate, resultado, texto novo, aceito, razão */
+  [
+    ["A1","gA","Consumidores","devolvem a garrafa se houver desconto",4,2,"","muda","devolvem quando consomem no local, como em bares e restaurantes","sim","Era assim com a garrafa antiga da marca."],
+    ["A2","gA","Comerciantes","aceitam guardar as garrafas vazias",4,1,"","muda","bares e restaurantes guardam as vazias se a coleta for semanal","sim",""],
+    ["A3","gA","Fornecedor de garrafas","entrega um vidro que aguenta muitas voltas",3,3,"","","","","O fornecedor já atende outras marcas de bebida."],
+    ["A4","gA","Equipe de produção","aprende a operar a linha de lavagem",3,3,"","","","",""],
+    ["A5","gA","Órgão ambiental","autoriza a água usada na lavagem",3,2,"","fica","","nao",""],
+    ["A6","gA","Transportadora","tem espaço na volta para trazer as vazias",2,4,"sim","fica","","sim","Os caminhões voltam vazios quase todos os dias."],
+    ["A7","gA","Concorrentes","não copiam a ideia no primeiro ano",0,0,"","","","",""],
+    ["B1","gB","Consumidores","não se dão ao trabalho de devolver",4,2,"","muda","quem leva para casa não se dá ao trabalho de devolver","sim","Ouvimos isso nos supermercados."],
+    ["B2","gB","Cooperativa de catadores","recolhe garrafas no volume necessário",4,1,"","fica","","nao",""],
+    ["B3","gB","Comerciantes","preferem embalagem que não ocupa espaço",3,4,"sim","fica","","sim","É a reclamação mais comum dos vendedores."],
+    ["B4","gB","Fornecedor de garrafas","tem plástico reciclado próprio para bebida, a preço estável",4,2,"","fica","","nao",""],
+    ["B5","gB","Órgão ambiental","não vai exigir a volta das embalagens",3,1,"","fica","","nao",""],
+    ["B6","gB","Equipe de produção","segue com a linha atual, sem parar a fábrica",2,4,"","","","",""],
+    ["B7","gB","Transportadora","tem espaço na volta dos caminhões",1,3,"sim","fica","","sim",""]
+  ].forEach(function(x){
+    e.partes.push({id:"q" + x[0], g:x[1], nome:x[2]});
+    e.pres.push({id:"p" + x[0], g:x[1], parte:"q" + x[0], texto:x[3], imp:x[4], cer:x[5], levar:x[6], acao:x[7], novo:x[8], aceito:x[9], razao:x[10], contrario:x[0] === "A7" ? "nao" : "sim"});
+  });
+  e.choques = [{id:"c1", a:"pA1", b:"pB1", tipo:"contra", obs:"Um grupo pensava em quem bebe no bar, e o outro em quem leva para casa."}, {id:"c2", a:"pA2", b:"pB3", tipo:"contra", obs:"O espaço é o problema. A coleta semanal ajuda."},
+    {id:"c3", a:"pA6", b:"pB7", tipo:"mesmo", obs:""}, {id:"c4", a:"pA5", b:"pB5", tipo:"nada", obs:""}];
+  e.conversa = {q1:"Os dois grupos falavam de “consumidores”, mas pensavam em pessoas diferentes. O mesmo aconteceu com os comerciantes: um grupo pensava em bares, e o outro em supermercados.",
+    q2:"Consumidores e órgão ambiental pesam nos dois planos, e ninguém tinha conversado com eles.",
+    q3:"Os dois sabem que os caminhões voltam vazios. Só para o vidro isso faz alguma diferença."};
+  e.incomoda = [{g:"gA", p:"pB2", porque:"Todo o discurso ambiental do plano depende da cooperativa, e ninguém perguntou se ela dá conta."}, {g:"gB", p:"pA2", porque:"Sem lugar para guardar as vazias, o vidro não volta."}, {g:"gB", p:"pA5", porque:"Se a autorização não sair, a linha de lavagem fica parada."}];
+  e.nasce = "parte";
+  e.novo = {nome:"Vidro onde se bebe, plástico onde se leva", desc:"Vidro retornável nos bares e restaurantes da cidade, com coleta semanal das garrafas vazias. Plástico reciclado nos supermercados. Começa com um teste de três meses.", alem:"Separa os lugares de consumo. Nenhum dos dois planos fazia isso, porque cada um pensava em um tipo de consumidor."};
+  e.aproveita = {gA:"A volta da garrafa e o caminhão que já retorna vazio.", gB:"A linha atual e a embalagem leve para quem leva para casa."};
+  e.extras = [{id:"x1", nome:"A fábrica consegue trabalhar com dois tipos de garrafa sem perder o prazo das entregas"}];
+  e.descobrir = {
+    pA5:{pergunta:"Quanta água a lavagem gasta, e ela será autorizada?", como:"Consulta prévia ao órgão ambiental, com o projeto da linha", quem:"Setor de meio ambiente", quando:"em 2 meses"},
+    pB2:{pergunta:"Quantas garrafas a cooperativa recolhe por mês?", como:"Visita e contagem durante um mês", quem:"Gerência de vendas", quando:"no primeiro mês do teste"},
+    pB4:{pergunta:"Qual foi a variação do preço do plástico reciclado nos últimos dois anos?", como:"Cotação com três fornecedores", quem:"Setor financeiro", quando:"em 1 mês"},
+    pB5:{pergunta:"Há regra nova em preparo sobre a volta das embalagens?", como:"Reunião com o órgão ambiental e com o sindicato da indústria", quem:"Setor de meio ambiente", quando:"em 2 meses"}
+  };
+  e.sinais = {pA1:"Menos de 8 em cada 10 garrafas voltam dos bares", pA2:"Bares pedem para sair do teste por falta de espaço", x1:"Mais de um atraso de entrega por semana"};
+}
+window.SAST_TESTE = {estado:function(){ return estado; }, validar:validar, pareceTarefa:pareceTarefa,
+  resumo:function(){   // o que a ferramenta calcula, por código
+    var r = {regioes:{}, debate:debate().map(cod), aceitos:aceitos().map(cod), descobrir:aDescobrir().map(cod), criticos:{}, choques:choques().map(function(x){ return cod(x.a) + "-" + cod(x.b) + "-" + x.c.tipo; }), sugestoes:sugestoes().map(function(x){ return cod(x[0]) + "-" + cod(x[1]); }), familias:familias().map(function(f){ return f.nome; })};
+    porGrupo(escritos).forEach(function(p){ r.regioes[cod(p)] = p.contrario === "nao" ? "fora" : regiao(p); });
+    criticosPorParte().forEach(function(x){ r.criticos[x.f.nome] = x.l.map(cod); });
+    return r; },
+  por:function(d){ estado = validar(d); limparTela(); irPara(pagina); }};
+
+/* =====================================================================
+   INÍCIO
+   ===================================================================== */
+var guardado = lerLocal();
+if (guardado) estado = guardado;
+irPara("inicio");
+</script>
+</body>
+</html>

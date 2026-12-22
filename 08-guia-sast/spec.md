@@ -1,6 +1,6 @@
 # Spec: 08 · Guia SAST (Levantamento e Teste de Pressupostos Estratégicos)
 
-**Status:** aguardando a aprovação do professor (21/12/2026)
+**Status:** aprovada pelo professor e implementada na versão 1.0 (21/12/2026)
 **Pasta:** `/08-guia-sast/`
 
 ---
@@ -281,4 +281,4 @@ Fica escrito na tela ("Saiba mais") e no relatório:
 
 - **21/12/2026:** pedido do professor: implementar seis guias novos para fechar a versão 1 da suíte. O SAST é o primeiro. Pasta `08-guia-sast/`. Padrões do `PADROES.md` aplicados desde o início.
 - **21/12/2026:** exemplo fictício escolhido pelo professor: **garrafa retornável ou plástico reciclado** (Sucos Boa Sombra) ✔ (em vez da manutenção de um hospital ou do curso noturno híbrido).
-- **A decidir:** a aprovação desta spec.
+- **21/12/2026:** spec aprovada ("Pode começar a construir o sast") ✔

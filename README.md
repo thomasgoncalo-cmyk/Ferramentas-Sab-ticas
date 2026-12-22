@@ -23,6 +23,7 @@ Para usar sem internet, baixe o repositório inteiro (botão "Code", opção
 | `05-guia-drama/` | Guia Drama Theory: Teoria do Drama e Análise de Confrontos (Howard e Bryant; 7 etapas + relatório em PDF e Word) | Versão 1.1 pronta (84 + 13 testes) |
 | `06-guia-soda/` | Guia SODA: mapas cognitivos (Eden e Ackermann; 7 etapas + relatório em PDF e Word) | Versão 1.1 pronta (129 + 17 testes) |
 | `07-guia-robustness/` | Guia Robustness Analysis: Análise de Robustez (Rosenhead; 7 etapas + relatório em PDF e Word) | Versão 1.1 pronta (107 + 15 testes) |
+| `08-guia-sast/` | Guia SAST: Levantamento e Teste de Pressupostos Estratégicos (Mason e Mitroff; 7 etapas + relatório em PDF e Word) | Versão 1.0 pronta (119 + 16 testes) |
 
 A tela inicial é o `index.html` da raiz, com as imagens e o teste em `inicio/`.
 Para incluir um guia novo nela, siga o item 6 do `PADROES.md`.
