@@ -550,5 +550,6 @@
 - As contas do exemplo proposto foram conferidas por programa.
 
 **Em aberto**
-- Professor aprovar a spec e escolher o caso do exemplo.
+- Professor aprovar a spec (o exemplo já foi escolhido por ele: renovação
+  da frota da Distribuidora Rota Clara).
 - Plano e tarefas só depois da aprovação.

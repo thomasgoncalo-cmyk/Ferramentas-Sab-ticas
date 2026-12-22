@@ -182,7 +182,7 @@ Ao dar as notas, o grupo costuma lembrar de uma chegada nova; ao ver o quadro, p
 - **A regra da conta escrita por extenso**, para que qualquer pesquisador possa refazer.
 - Usa os **nomes técnicos** do método, com o glossário no final. O que estiver vazio aparece como pendência.
 
-### 7.9 Exemplo fictício (proposta, a confirmar pelo professor)
+### 7.9 Exemplo fictício
 O exemplo só serve para mostrar a ferramenta preenchida. Ele entra com **Carregar exemplo** e sai com **Resetar**.
 
 **Distribuidora Rota Clara: os 40 caminhões estão no fim da vida útil, e ninguém sabe que tipo de veículo vai valer a pena daqui a 8 anos.**
@@ -270,5 +270,5 @@ O exemplo só serve para mostrar a ferramenta preenchida. Ele entra com **Carreg
 ## 12. Decisões do professor
 
 - **21/12/2026:** pedido do professor: começar a spec da Análise de Robustez, sétimo guia da suíte. Pasta `07-guia-robustness/`. Padrões do `PADROES.md` aplicados desde o início.
-- **A confirmar:** exemplo fictício (proposta: renovação da frota da Distribuidora Rota Clara).
+- **21/12/2026:** exemplo fictício escolhido pelo professor: **renovação da frota** (Distribuidora Rota Clara) ✔ (em vez da água para uma cooperativa ou do lixo de uma cidade).
 - **A confirmar:** aprovação da spec. O plano, as tarefas e o app só começam depois.
