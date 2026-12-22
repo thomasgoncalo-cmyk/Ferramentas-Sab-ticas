@@ -187,7 +187,7 @@ Com papel e quadro, os pressupostos se perdem, as notas se misturam e ninguém l
 - Usa os **nomes técnicos** do método, com o glossário no final. O que estiver vazio aparece como pendência.
 
 ### 7.9 Exemplo fictício
-O exemplo só serve para mostrar a ferramenta preenchida. Ele entra com **Carregar exemplo** e sai com **Resetar**. *(Proposta: o professor ainda vai escolher o caso.)*
+O exemplo só serve para mostrar a ferramenta preenchida. Ele entra com **Carregar exemplo** e sai com **Resetar**.
 
 **Sucos Boa Sombra, fábrica fictícia: voltar à garrafa de vidro retornável ou ficar no plástico, agora reciclado?**
 
@@ -280,4 +280,5 @@ Fica escrito na tela ("Saiba mais") e no relatório:
 ## 13. Decisões do professor
 
 - **21/12/2026:** pedido do professor: implementar seis guias novos para fechar a versão 1 da suíte. O SAST é o primeiro. Pasta `08-guia-sast/`. Padrões do `PADROES.md` aplicados desde o início.
-- **A decidir:** o caso do exemplo e a aprovação desta spec.
+- **21/12/2026:** exemplo fictício escolhido pelo professor: **garrafa retornável ou plástico reciclado** (Sucos Boa Sombra) ✔ (em vez da manutenção de um hospital ou do curso noturno híbrido).
+- **A decidir:** a aprovação desta spec.

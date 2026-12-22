@@ -615,5 +615,6 @@
 - As regiões do mapa no exemplo proposto foram conferidas por programa.
 
 **Em aberto**
-- Professor escolher o caso do exemplo e aprovar a spec.
+- Professor aprovar a spec (o exemplo já foi escolhido por ele: garrafa
+  retornável ou plástico reciclado, Sucos Boa Sombra).
 - Plano e tarefas só depois da aprovação.
