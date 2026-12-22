@@ -537,3 +537,18 @@
 
 **Em aberto**
 - `registro/` para o INPI, só no final do projeto.
+
+## Sessão 15: 21/12/2026, spec do Guia Robustness Analysis
+
+**Feito**
+- Pedido do professor: spec da Análise de Robustez (Rosenhead), sétimo guia.
+  Escrita em `07-guia-robustness/spec.md`, nos moldes dos outros guias.
+- 7 etapas em abas livres: decisão, primeiros passos, futuros, chegadas,
+  notas, robustez e debilidade, compromisso.
+- Base: textos abertos (Rosenhead, 2002; Namen, Bornstein e Rosenhead, 2010;
+  tese de Rizakou, 1995). Os pagos não foram lidos, e a spec diz quais são.
+- As contas do exemplo proposto foram conferidas por programa.
+
+**Em aberto**
+- Professor aprovar a spec e escolher o caso do exemplo.
+- Plano e tarefas só depois da aprovação.
