@@ -1,6 +1,6 @@
 # Spec: 11 · Guia IBIS (mapa de questões e mapeamento de diálogo)
 
-**Status:** aguardando aprovação do professor (22/12/2026)
+**Status:** aprovada pelo professor em 22/12/2026. Versão 1.0 construída no mesmo dia.
 **Pasta:** `/11-guia-ibis/`
 
 ---
@@ -358,4 +358,6 @@ Fica escrito na tela ("Saiba mais") e no relatório:
 ## 13. Decisões do professor
 
 - **21/12/2026:** pedido do professor: implementar seis guias novos para fechar a versão 1 da suíte. O IBIS é o quarto. Pasta `11-guia-ibis/`. Padrões do `PADROES.md` aplicados desde o início.
-- **Pendente:** aprovar a spec e escolher o exemplo fictício.
+- **22/12/2026:** spec aprovada, com o exemplo do uso de IA nos trabalhos dos alunos.
+
+**Ajustes feitos na construção:** o que está no ramo de uma pergunta que deixou de importar não gera sinal. No mapa, cada peça fica no alto da sua faixa, para a pergunta de partida aparecer logo ao abrir. No relatório, o mapa vira uma visão geral (perguntas e respostas) e uma figura por ramo com argumentos.

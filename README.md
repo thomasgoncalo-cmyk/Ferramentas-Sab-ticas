@@ -26,6 +26,7 @@ Para usar sem internet, baixe o repositório inteiro (botão "Code", opção
 | `08-guia-sast/` | Guia SAST: Levantamento e Teste de Pressupostos Estratégicos (Mason e Mitroff; 7 etapas + relatório em PDF e Word) | Versão 1.0 pronta (119 + 16 testes) |
 | `09-guia-vsm/` | Guia VSM: Modelo do Sistema Viável (Beer; 7 etapas + relatório em PDF e Word) | Versão 1.0 pronta (88 + 14 testes) |
 | `10-guia-enlace/` | Guia Enlace Causal: diagramas da dinâmica de sistemas (Sterman e Vennix; 7 etapas + relatório em PDF e Word) | Versão 1.0 pronta (124 + 17 testes) |
+| `11-guia-ibis/` | Guia IBIS: mapa de questões e mapeamento de diálogo (Kunz, Rittel e Conklin; 7 etapas + relatório em PDF e Word) | Versão 1.0 pronta (133 + 16 testes) |
 
 A tela inicial é o `index.html` da raiz, com as imagens e o teste em `inicio/`.
 Para incluir um guia novo nela, siga o item 6 do `PADROES.md`.

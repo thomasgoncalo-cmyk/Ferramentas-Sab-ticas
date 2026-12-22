@@ -783,3 +783,29 @@ Com isso, ficam resolvidos os dois pontos em aberto da tela inicial.
 - Professor usar o guia e dizer o que mudar.
 - Conferir com Sterman (2000), caps. 4 e 5, e Vennix (1996), cap. 6, se o
   professor tiver os livros. Não entram no repositório.
+
+## Sessão 26: 22/12/2026, Guia IBIS versão 1.0
+
+**Decisão do professor**
+- Aprovou a spec, com o exemplo do uso de IA nos trabalhos dos alunos.
+
+**Feito**
+- `11-guia-ibis/index.html` com as 7 etapas sobre um só mapa, modo reunião com
+  atalhos de teclado, oito sinais, registro da decisão, relatório em PDF e
+  Word e exemplo completo.
+- Testes: 133 dos critérios de aceite e 16 de ponta a ponta, com um caso novo
+  (o terreno vazio de um bairro, fictício). Todos passaram.
+- Cartão e imagem na tela inicial.
+
+**Escolhas feitas na construção, para o professor rever**
+- A ferramenta não registra quem falou, não vota e não conta argumentos.
+- Um grupo pode escolher mais de uma resposta para a mesma pergunta.
+- O que está no ramo de uma pergunta que "deixou de importar" não gera sinal.
+- Um sinal dispensado volta se a peça mudar de situação.
+- O limite é de 150 peças por mapa.
+- No relatório, o mapa aparece como visão geral e depois ramo por ramo.
+
+**Em aberto**
+- Professor usar o guia e dizer o que mudar.
+- Conferir com Kunz e Rittel (1970), gratuito, e com Conklin (2006), caps. 6 e
+  9, se o professor tiver os textos. O livro não entra no repositório.
