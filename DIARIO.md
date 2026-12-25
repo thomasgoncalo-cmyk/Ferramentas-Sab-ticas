@@ -868,3 +868,28 @@ Com isso, ficam resolvidos os dois pontos em aberto da tela inicial.
 - Professor usar o guia e dizer o que mudar.
 - Conferir com Ackoff (1981), se o professor tiver o livro. Ele é pago e não
   entra no repositório.
+
+## Sessão 29: 25/12/2026, versão 1.0 da suíte completa
+
+**Pedido do professor**
+- Criar a versão completa, com a tela inicial que ele já aprovou.
+
+**Feito**
+- Pacote para baixar e usar sem internet (`baixar/ferramentas-sabaticas.zip`),
+  montado por `inicio/montar_pacote.py`. O link fica na tela inicial, dentro de
+  "Como usar". O visual da tela inicial não mudou.
+- Conferência dos 13 guias com um teste novo, `inicio/testes/teste_padrao.py`.
+- Ajustes de padrão: no SSM, "O que é esta etapa?" (antes "este estágio"),
+  botão e página do Glossário como nos outros guias; no CSH, dois-pontos nos
+  títulos dos passos e a explicação do passo 5 também antes de escolher o uso.
+- Telas que passavam da largura do celular (e uma do SODA no tablet) foram
+  corrigidas em 9 guias: SSM, SCA, CSH, VFT, Drama, SODA, Robustness, SAST e
+  Enlace. O conteúdo e o método não mudaram.
+
+**Escolhas para o professor rever**
+- O pacote para baixar não foi pedido com essas palavras. Se não for útil,
+  basta apagar a pasta `baixar/` e o link.
+
+**Em aberto**
+- Professor usar os guias novos e dizer o que mudar.
+- Registro no INPI, só no final do projeto.

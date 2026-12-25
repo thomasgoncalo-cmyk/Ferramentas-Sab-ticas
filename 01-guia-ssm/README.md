@@ -4,7 +4,8 @@ Ferramenta que guia a aplicação da Soft Systems Methodology (SSM, Peter
 Checkland), estágio por estágio, e gera um relatório organizado e bem
 documentado, pronto para salvar em PDF ou baixar em Word (.docx).
 
-Versão: 2.4 (21/12/2026): botão "Todos os guias", para voltar à tela inicial. A 2.3 é de 10/12/2026: botão “Baixar em Word (.docx)” no relatório, com títulos, tabelas e figuras prontos para copiar para artigos e teses. A 2.2 (10/12/2026) trouxe: tela inicial enxuta, “Explicação mais detalhada” em cada estágio e textos sem travessões. A 2.1 (29/11/2026) trouxe os 7 estágios, o editor de figura rica e o relatório.
+Versão: 2.5 (25/12/2026): glossário também num botão do alto, "O que é esta etapa?" como nos outros guias e telas ajustadas ao celular.
+A 2.4 é de 21/12/2026: botão "Todos os guias", para voltar à tela inicial. A 2.3 é de 10/12/2026: botão “Baixar em Word (.docx)” no relatório, com títulos, tabelas e figuras prontos para copiar para artigos e teses. A 2.2 (10/12/2026) trouxe: tela inicial enxuta, “Explicação mais detalhada” em cada estágio e textos sem travessões. A 2.1 (29/11/2026) trouxe os 7 estágios, o editor de figura rica e o relatório.
 
 ## Como usar
 1. Abra o arquivo `index.html` com dois cliques (Chrome, Edge, Firefox

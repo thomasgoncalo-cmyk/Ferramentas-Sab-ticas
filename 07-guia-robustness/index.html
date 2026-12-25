@@ -204,6 +204,8 @@
     #relatorio h2.novo-cap{break-before:page;page-break-before:always;margin-top:0}
     #relatorio .proposto{break-after:avoid;page-break-after:avoid}
   }
+  /* celular: botões e etiquetas quebram a linha em vez de passar da tela */
+  @media (max-width:620px){#conteudo button, #conteudo .selo, #conteudo .etiqueta{white-space:normal;max-width:100%}}
 </style>
 </head>
 <body>

@@ -32,8 +32,8 @@
   .aviso-local{background:#eef5ec;border-bottom:1px solid #cfe3c9;color:#245b1d;font-size:.85rem;padding:6px 20px}
   .aviso-local.erro{background:var(--aviso-fundo);color:var(--aviso);border-color:#f0d58c}
   #conteudo{min-width:0}
-  .layout{display:grid;grid-template-columns:240px 1fr;gap:18px;max-width:1280px;margin:0 auto;padding:18px}
-  @media (max-width:820px){.layout{grid-template-columns:170px 1fr;gap:10px;padding:10px} nav button{padding:7px 6px;font-size:.9rem} .breve-txt{display:none}}
+  .layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:18px;max-width:1280px;margin:0 auto;padding:18px}
+  @media (max-width:820px){.layout{grid-template-columns:150px minmax(0,1fr);gap:10px;padding:10px} nav button{padding:7px 6px;font-size:.9rem} .breve-txt{display:none}}
   .modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
   .modal[hidden]{display:none}
   .caixa-modal{background:#fff;border-radius:12px;padding:18px 20px;max-width:480px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.25)}
@@ -271,6 +271,8 @@
     #relatorio tr, #relatorio .bloco-fig{break-inside:avoid;page-break-inside:avoid}
     #relatorio thead{display:table-header-group}
   }
+  /* celular: botões e etiquetas quebram a linha em vez de passar da tela */
+  @media (max-width:620px){#conteudo button, #conteudo .selo, #conteudo .etiqueta{white-space:normal;max-width:100%} .passos, .comp-tit{flex-wrap:wrap} .passos button{margin:3px 0} .linha-ator{grid-template-columns:minmax(0,1fr)} #conteudo .sit{white-space:normal} #conteudo .seta{grid-template-columns:minmax(0,1fr)} #relatorio{padding:14px 12px} #relatorio table{font-size:9pt} #relatorio td, #relatorio th{padding:4px 5px;word-break:break-word} #relatorio a{overflow-wrap:anywhere}}
 </style>
 </head>
 <body>
@@ -286,6 +288,7 @@
     <button id="btnSalvar" title="Baixar um arquivo com todo o estudo (cópia de segurança)">Salvar arquivo</button>
     <button id="btnExemplo" title="Carregar um estudo fictício para aprender">Carregar exemplo</button>
     <button id="btnApagar" class="perigo" title="Apagar o estudo guardado neste navegador">Apagar dados deste navegador</button>
+    <button id="btnGlossario" title="Abrir o glossário: o significado de cada termo">? Glossário</button>
     <input type="file" id="arquivo" accept=".json,application/json" hidden>
     <input type="file" id="arqImagem" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
   </div>
@@ -844,7 +847,7 @@ const AJUDA = {
 };
 
 /* Descrição de cada estágio (aparece na tela e no relatório) */
-/* Explicação detalhada de cada estágio (abre com um clique, abaixo de "O que é este estágio?") */
+/* Explicação detalhada de cada estágio (abre com um clique, abaixo de "O que é esta etapa?") */
 const DETALHE_ESTAGIO = {
   e1: [
     ["Para que serve", "A SSM começa antes de existir “um problema” definido. Checkland chama isso de situação-problema não estruturada: há incômodo, reclamações e opiniões diferentes, mas ninguém consegue dizer em uma frase o que está errado. Este estágio serve para conhecer a situação por inteiro antes de escolher um caminho."],
@@ -1081,7 +1084,7 @@ function campoTexto(caminho, chaveAjuda, opcoes = {}){
 }
 function blocoExplica(est){
   const det = DETALHE_ESTAGIO[est.id];
-  return el("div",null, el("div",{class:"explica"}, el("p",null, el("strong",null,"O que é este estágio? "), est.explica),
+  return el("div",null, el("div",{class:"explica"}, el("p",null, el("strong",null,"O que é esta etapa? "), est.explica),
     det ? el("details",{class:"saiba explica-mais", id:"mais_" + est.id}, el("summary",null,"Explicação mais detalhada"),
       el("div",null, det.map(([t,x]) => el("p",null, el("strong",null, t + ": "), x)))) : null));
 }
@@ -1125,6 +1128,7 @@ function desenharMenu(){
   ESTAGIOS.forEach(e => m.append(item(e.id, e.n + ". " + e.curto, e.breve ? "breve" : situacao(e.id), e.breve)));
   m.append(el("div",{class:"grupo-nav"},"Resultado"));
   m.append(el("button",{class: pagina==="relatorio"?"ativo":"", onclick:()=>irPara("relatorio")}, "Relatório (PDF e Word)"));
+  m.append(el("button",{class: pagina==="glossario"?"ativo":"", "data-pagina":"glossario", onclick:()=>irPara("glossario")}, "Glossário"));
 }
 function irPara(p){ pagina = p; desenharMenu(); desenharPagina(); window.scrollTo(0,0); }
 
@@ -1151,9 +1155,10 @@ function desenharPagina(){
   else if (pagina === "e6") paginaE6(c);
   else if (pagina === "e7") paginaE7(c);
   else if (pagina === "relatorio") paginaRelatorio(c);
+  else if (pagina === "glossario") c.append(glossario());
   else paginaEmBreve(c, ESTAGIOS.find(e => e.id === pagina));
   if (pagina === "relatorio") c.insertBefore(navegacaoPassos(pagina), c.querySelector("#relatorio"));
-  else if (pagina !== "inicio") c.appendChild(navegacaoPassos(pagina));
+  else if (pagina !== "inicio" && pagina !== "glossario") c.appendChild(navegacaoPassos(pagina));
   document.title = (estado.estudo.titulo ? estado.estudo.titulo + " | " : "") + "Guia SSM";
 }
 
@@ -3043,6 +3048,7 @@ $("btnTodosGuias").addEventListener("click", function(ev){
   if ($("avisoLocal").classList.contains("erro") && !confirm("Não foi possível guardar o estudo neste navegador. Se sair agora, você perde o que escreveu. Use antes o botão “Salvar arquivo”. Sair mesmo assim?")) ev.preventDefault();
 });
 $("btnExemplo").addEventListener("click", async () => { if (!await confirmaTroca("Carregar o exemplo fictício?")) return; estado = exemplo(); autor = ""; guardarLocal(); irPara("inicio"); notificar("Exemplo fictício carregado. Navegue pelos estágios no menu à esquerda."); });
+$("btnGlossario").addEventListener("click", () => irPara("glossario"));
 $("btnApagar").addEventListener("click", async () => {
   if (!await perguntar("Apagar o estudo guardado neste navegador?\n\nIsso remove a cópia automática deste computador. Arquivos que você salvou não são afetados.", {ok:"Apagar", perigo:true})) return;
   try { localStorage.removeItem(CHAVE_LOCAL); } catch(e){}

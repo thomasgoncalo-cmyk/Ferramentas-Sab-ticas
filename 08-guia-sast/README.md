@@ -13,7 +13,8 @@ todos debatem isso até chegar a um caminho melhor.
 Serve para **qualquer decisão** desse tipo. Nada vem preenchido; o caso da
 garrafa retornável é só um exemplo.
 
-Versão: 1.0 (21/12/2026).
+Versão: 1.1 (25/12/2026): telas ajustadas ao celular.
+A 1.0 é de 21/12/2026.
 
 ## Como usar
 1. Abra o arquivo `index.html` com dois cliques (Chrome, Edge, Firefox ou

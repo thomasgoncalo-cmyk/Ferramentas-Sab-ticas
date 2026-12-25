@@ -89,3 +89,13 @@ entra nela no mesmo envio em que fica pronto (antes disso, não aparece).
 4. Rodar `python inicio/testes/teste_inicio.py`. Ele falha se algum guia do
    repositório estiver fora da lista, sem imagem ou sem relatório.
 5. Incluir a linha do guia na tabela do `README.md`.
+
+## 7. Depois de mudar qualquer guia ou a tela inicial
+1. Rodar os testes do guia que mudou.
+2. Rodar `python inicio/montar_pacote.py`, que refaz o pacote para baixar
+   (`baixar/ferramentas-sabaticas.zip`).
+3. Rodar `python inicio/testes/teste_padrao.py`. Ele abre os guias de dentro do
+   pacote e confere o padrão em todas as etapas: a caixa "O que é esta
+   etapa?", a explicação fechada, os botões, os travessões e se tudo cabe na
+   tela do computador, do tablet e do celular. Falha também se o pacote
+   estiver desatualizado.

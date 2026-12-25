@@ -13,7 +13,8 @@ cada um e aponta três padrões conhecidos.
 Serve para **qualquer problema que mude com o tempo**. Nada vem preenchido; a
 fábrica de telhas é só um exemplo. Não faz simulação nem previsão.
 
-Versão: 1.0 (22/12/2026).
+Versão: 1.1 (25/12/2026): telas ajustadas ao celular.
+A 1.0 é de 22/12/2026.
 
 ## Como usar
 1. Abra o arquivo `index.html` com dois cliques (Chrome, Edge, Firefox ou

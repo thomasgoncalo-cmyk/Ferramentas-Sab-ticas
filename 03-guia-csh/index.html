@@ -177,6 +177,8 @@
     #relatorio tr{break-inside:avoid;page-break-inside:avoid}
     #relatorio thead{display:table-header-group}
   }
+  /* celular: botões e etiquetas quebram a linha em vez de passar da tela */
+  @media (max-width:620px){#conteudo button, #conteudo .selo, #conteudo .etiqueta{white-space:normal;max-width:100%} .usos{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -1187,7 +1189,7 @@ function blocoExplica(id){
 function paginaP1(c){
   var ps = passoPorId("p1");
   var cart = el("section",{class:"cartao"},
-    el("h2",null,"Passo 1 · " + ps.titulo, el("span",{class:"nomeTec"}, ps.tec)),
+    el("h2",null,"Passo 1: " + ps.titulo, el("span",{class:"nomeTec"}, ps.tec)),
     blocoExplica("p1"));
 
   // 1. Sistema
@@ -1318,7 +1320,7 @@ function paginaModo(c, modo){
     passo3Opcional() ? el("p",null, el("strong",null,"Neste estudo este passo é opcional, "), "porque o uso escolhido é “Construir uma visão”.") : null);
 
   var cart = el("section",{class:"cartao"},
-    el("h2",null,"Passo " + ps.n + " · " + titulo, el("span",{class:"nomeTec"}, ps.tec)), intro);
+    el("h2",null,"Passo " + ps.n + ": " + titulo, el("span",{class:"nomeTec"}, ps.tec)), intro);
 
   cart.appendChild(seletorPersp());
   var prog = el("div",{id:"progresso"});
@@ -1442,7 +1444,7 @@ function paginaP4(c){
   var ps = passoPorId("p4"), p = ativa();
   var nomeE = estado.p1.uso === "contestacao" ? "O que a proposta assume" : "Como é";
   var cart = el("section",{class:"cartao"},
-    el("h2",null,"Passo 4 · " + ps.titulo, el("span",{class:"nomeTec"}, ps.tec)),
+    el("h2",null,"Passo 4: " + ps.titulo, el("span",{class:"nomeTec"}, ps.tec)),
     blocoExplica("p4",
       el("p",null, el("strong",null,"O que fazer neste passo: "), "para cada pergunta, leia as duas respostas lado a lado e diga se elas ", el("strong",null,"coincidem"), " ou ", el("strong",null,"não coincidem"), "."),
       el("p",null,"Quando não coincidem, escreva em uma frase qual questão fica em aberto. É isso que vai para o debate. Não se preocupe se houver muitas: segundo Ulrich, diferenças entre o “é” e o “deveria ser” são a regra, não a exceção.")),
@@ -1536,7 +1538,8 @@ function cartaoEntrePerspectivas(){
 function paginaP5(c){
   var ps = passoPorId("p5"), u = usoPorId(estado.p1.uso), p = ativa();
   if (!u){
-    c.appendChild(el("section",{class:"cartao"}, el("h2",null,"Passo 5 · " + ps.titulo),
+    c.appendChild(el("section",{class:"cartao"}, el("h2",null,"Passo 5: " + ps.titulo),
+      blocoExplica("p5"),
       el("div",{class:"avisos"},"O uso do método ainda não foi escolhido. É ele que define o que este passo pede.",
         el("div",{class:"acoes"}, el("button",{class:"primario", onclick:function(){ irPara("p1"); }},"Escolher no passo 1")))));
     return;
@@ -1549,7 +1552,7 @@ function paginaP5(c){
     contestacao:["Por que a proposta está afirmando demais?", "Para cada questão em aberto, monte um argumento curto mostrando que a proposta depende de uma escolha de fronteira que ela não justifica."]
   }[u.id];
   var cart = el("section",{class:"cartao"},
-    el("h2",null,"Passo 5 · " + u.tela, selo(u.selo), el("span",{class:"nomeTec"},"pergunta-guia: “" + u.guia + "”")),
+    el("h2",null,"Passo 5: " + u.tela, selo(u.selo), el("span",{class:"nomeTec"},"pergunta-guia: “" + u.guia + "”")),
     el("p",{class:"guia"}, textos[0]),
     blocoExplica("p5", el("p",null, el("strong",null,"O que fazer neste passo: "), textos[1])),
     seletorPersp());

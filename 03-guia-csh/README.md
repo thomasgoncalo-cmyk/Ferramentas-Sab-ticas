@@ -8,7 +8,8 @@ ou baixar em Word (.docx).
 O método torna visíveis as escolhas que todo projeto faz sem dizer: a quem
 ele serve, quem decide, que conhecimento conta e quem fala pelos afetados.
 
-Versão: 1.3 (21/12/2026): botão "Todos os guias", para voltar à tela inicial. A 1.2 é de 10/12/2026: botão “Baixar em Word (.docx)” no relatório. A 1.1 é de 10/12/2026 e a 1.0, de 29/11/2026.
+Versão: 1.4 (25/12/2026): títulos dos passos com dois-pontos, explicação do passo 5 sempre visível e telas ajustadas ao celular.
+A 1.3 é de 21/12/2026: botão "Todos os guias", para voltar à tela inicial. A 1.2 é de 10/12/2026: botão “Baixar em Word (.docx)” no relatório. A 1.1 é de 10/12/2026 e a 1.0, de 29/11/2026.
 
 ## Como usar
 1. Abra o arquivo `index.html` com dois cliques (Chrome, Edge, Firefox ou

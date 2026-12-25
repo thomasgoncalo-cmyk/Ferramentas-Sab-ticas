@@ -13,7 +13,8 @@ bons em cada futuro.
 Serve para **qualquer decisão** desse tipo. Nada vem preenchido; o caso da
 renovação da frota é só um exemplo.
 
-Versão: 1.1 (21/12/2026): botão "Todos os guias", para voltar à tela inicial. A 1.0 é de 21/12/2026.
+Versão: 1.2 (25/12/2026): telas ajustadas ao celular.
+A 1.1 é de 21/12/2026: botão "Todos os guias", para voltar à tela inicial. A 1.0 é de 21/12/2026.
 
 ## Como usar
 1. Abra o arquivo `index.html` com dois cliques (Chrome, Edge, Firefox ou

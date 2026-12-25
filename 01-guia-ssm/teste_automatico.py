@@ -16,7 +16,8 @@ with sync_playwright() as pw:
     pg.goto(url)
     check("abre sem erros", not erros)
     check("início: autores com 7 links para as fontes", pg.locator("#autoria a.link-ext").count()==7)
-    check("menu com 7 estágios + relatório", pg.locator("nav button").count()==9)
+    check("menu com 7 estágios + relatório + glossário", pg.locator("nav button").count()==10)
+    pg.click("#btnGlossario"); check("glossário abre pelo botão do alto", pg.locator("#conteudo dl.glossario dt").count()>5)
     # estágio 1
     pg.click("nav button[data-pagina=e1]")
     pg.fill("#f_e1_descricao","Situação de teste")
